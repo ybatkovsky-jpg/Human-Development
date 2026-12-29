@@ -98,3 +98,12 @@ Actual retrieval 2026-12-29: https://pubmed.ncbi.nlm.nih.gov/26173288/ abstract 
 SRC-PSY-001: Publisher abstract Results and Conclusions; 25 small trials moderate-high risk; SMD .37 CI .18-.57 I2 41%; low confidence; https://doi.org/10.1371/journal.pone.0111420
 SRC-MOR-005: PubMed abstract Results; 40 papers; five cohorts RR .78 CI .66-.90; experimental wellbeing findings not confirmed; https://pubmed.ncbi.nlm.nih.gov/23968220/
 R004 effect and CI confirmed; R014 RR and CI confirmed; full extraction and harms not verified. Prior INT-001 status retained but not independently reproduced this iteration. Three current excerpts verified; no full methodological acceptance. HD16-01/03 OPEN.
+
+## HD-16.31 — actual retrieval 2026-12-29
+- SRC-PHY-002: PENDING_PROVENANCE | https://pubmed.ncbi.nlm.nih.gov/37414459/ | BJSM access error; PubMed browser challenge; PMC10579494 CAPTCHA
+- SRC-PHY-003: ABSTRACT_CONFIRMED | https://pubmed.ncbi.nlm.nih.gov/37301370/ | Abstract lines 247-253; 77 studies; 186 effects; ES -1.002 CI -1.165 to -0.840; I2 74.97%; reporting bias not confirmed; PMC CAPTCHA
+- SRC-INT-002: CONFIRMED | https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full | Abstract 294-297; Results Table 1 lines 356-374; 242 studies; 1619 effects; N169179; d .56; distributed .85; testing .74; I2 84.87%
+- SRC-INT-003: ABSTRACT_CONFIRMED | https://link.springer.com/article/10.3758/s13421-020-01060-2 | Publisher search excerpt Abstract; 54 studies; 254 effects; N6984; adjusted g approximately zero; direct open failed; PubMed browser challenge
+- SRC-INT-005: PENDING_PROVENANCE | https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063 | DOI access error; publisher abstract excerpt confirms 341 effects only; requested subgroup and intervals not reproduced
+- SRC-INT-006: CONFIRMED | https://www.pnas.org/doi/10.1073/pnas.2422633122 | Abstract lines 152-155 and Student Perception 247-249; practice +48%/+127%; Base exam -17%; Tutor no better on exam; rendered publisher excerpt; exact tutor significance not extracted; PMC CAPTCHA
+CONFIRMED means selected content only, not full text or methodological acceptance. INT-004/007 not attempted. Previous four labels retained as historical, not revalidated. R001 checked; R002/003/015/016 quarantined; R025/026 added. No dose change. Full acceptance 0/39; HD16-01/03 OPEN.
