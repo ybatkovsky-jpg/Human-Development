@@ -32,3 +32,6 @@ Three publications actually retrieved; two indirect mappings and one limitation-
 
 ## HD-16.9
 Three source abstracts and selected excerpts actually retrieved. Three indirect mappings added; 30 provisional support, 2 limitation-only, 8 open. No direct diary evidence; all doses D. Earlier verification claims still require reproducible confirmation. HD16-01/03 OPEN.
+
+## HD-16.10
+Three retrieved publications, three indirect mappings. 33 provisional support, 2 limitation-only, 5 open. All doses D. No direct conflict resolution evidence retrieved this pass. Prior verification claims still require reproducible confirmation. HD16-01/03 OPEN.
