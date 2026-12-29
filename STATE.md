@@ -167,3 +167,6 @@ Repository audit completed: 39 historical source labels, 30 historical extractio
 
 ## HD-16.42
 Mechanical remediation published; HD1641-03/04 CLOSED mechanical, 01/07 OPEN, 02/05/06/08/09/10/11 PARTIAL. Historical coverage 39/39; full acceptance 0/39; HD-16 OPEN; doses D unchanged. HD-17 v0.2 draft, execution gates OPEN. See review/HD16_AUDIT.md. No external sources retrieved.
+
+## HD-16.43
+Lev reports independent mechanical consistency PASS on main @1730cbd. Scientific acceptance not performed; full acceptance 0/39, HD-16 OPEN, doses D. HD-16.44 preparation authorized; systematic search not authorized.
