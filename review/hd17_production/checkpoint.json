@@ -1,0 +1,50 @@
+[
+  {
+    "domain": "PHY",
+    "pages": 1,
+    "retrieved": 250,
+    "hitCount": 82689,
+    "complete": false,
+    "next_cursor": "AoIIQQ+42Sg1NjM3NjEwMg=="
+  },
+  {
+    "domain": "INT",
+    "pages": 1,
+    "retrieved": 250,
+    "hitCount": 2602,
+    "complete": false,
+    "next_cursor": "AoIIQJonGyg1NDExNzM2MA=="
+  },
+  {
+    "domain": "PSY",
+    "pages": 1,
+    "retrieved": 250,
+    "hitCount": 10203,
+    "complete": false,
+    "next_cursor": "AoIIQO9IoSg1NTIxNTg2Mw=="
+  },
+  {
+    "domain": "MOR",
+    "pages": 1,
+    "retrieved": 250,
+    "hitCount": 3656,
+    "complete": false,
+    "next_cursor": "AoIIQJEn/Sg0ODk4MDIwNQ=="
+  },
+  {
+    "domain": "CH",
+    "pages": 2,
+    "retrieved": 428,
+    "hitCount": 428,
+    "complete": true,
+    "next_cursor": "AoIIPi9OxCgyMDA5OTE5Mw=="
+  },
+  {
+    "domain": "MET",
+    "pages": 1,
+    "retrieved": 250,
+    "hitCount": 1336,
+    "complete": false,
+    "next_cursor": "AoIIQHSLICg1NTg3NTgxNQ=="
+  }
+]

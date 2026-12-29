@@ -1,0 +1,21 @@
+{
+  "domain": "MET",
+  "page": 1,
+  "cursor": "*",
+  "next_cursor": "AoIIQHSLICg1NTg3NTgxNQ==",
+  "complete": false,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22Brief+Resilience+Scale%22+OR+ABSTRACT%3A%22Brief+Resilience+Scale%22%29+OR+%28TITLE%3A%22Perceived+Stress+Scale%22+OR+ABSTRACT%3A%22Perceived+Stress+Scale%22%29+OR+%28TITLE%3A%22PSS-10%22+OR+ABSTRACT%3A%22PSS-10%22%29+OR+%28TITLE%3A%22six+minute+walk+test%22+OR+ABSTRACT%3A%22six+minute+walk+test%22%29+OR+%28TITLE%3A%22chair+stand+test%22+OR+ABSTRACT%3A%22chair+stand+test%22%29%29+AND+%28%28TITLE%3A%22validation%22+OR+ABSTRACT%3A%22validation%22%29+OR+%28TITLE%3A%22psychometric%22+OR+ABSTRACT%3A%22psychometric%22%29+OR+%28TITLE%3A%22reliability%22+OR+ABSTRACT%3A%22reliability%22%29+OR+%28TITLE%3A%22validity%22+OR+ABSTRACT%3A%22validity%22%29+OR+%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=%2A",
+  "query": "((TITLE:\"Brief Resilience Scale\" OR ABSTRACT:\"Brief Resilience Scale\") OR (TITLE:\"Perceived Stress Scale\" OR ABSTRACT:\"Perceived Stress Scale\") OR (TITLE:\"PSS-10\" OR ABSTRACT:\"PSS-10\") OR (TITLE:\"six minute walk test\" OR ABSTRACT:\"six minute walk test\") OR (TITLE:\"chair stand test\" OR ABSTRACT:\"chair stand test\")) AND ((TITLE:\"validation\" OR ABSTRACT:\"validation\") OR (TITLE:\"psychometric\" OR ABSTRACT:\"psychometric\") OR (TITLE:\"reliability\" OR ABSTRACT:\"reliability\") OR (TITLE:\"validity\" OR ABSTRACT:\"validity\") OR (TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:12:06.547280+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 1336,
+  "returned": 250,
+  "cumulative": 250,
+  "file": "000001.json.gz",
+  "raw_sha256": "434eaba0c5e93aaa04fd1350f5239e4699e09d439769511cc1d9176f9b19906d",
+  "gzip_sha256": "4f28f6ae702acb2ed1d9448ee049a93cccd21a65e30dcf1de9c4a5fe65102e33"
+}

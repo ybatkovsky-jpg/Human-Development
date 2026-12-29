@@ -1,0 +1,21 @@
+{
+  "domain": "CH",
+  "page": 2,
+  "cursor": "AoIIP5QWeSgzMDA5NDk5Mw==",
+  "next_cursor": "AoIIPi9OxCgyMDA5OTE5Mw==",
+  "complete": true,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22stress+inoculation%22+OR+ABSTRACT%3A%22stress+inoculation%22%29+OR+%28TITLE%3A%22graded+challenge%22+OR+ABSTRACT%3A%22graded+challenge%22%29+OR+%28TITLE%3A%22stress+management+training%22+OR+ABSTRACT%3A%22stress+management+training%22%29+OR+%28TITLE%3A%22cold+water+immersion%22+OR+ABSTRACT%3A%22cold+water+immersion%22%29+OR+%28TITLE%3A%22voluntary+discomfort%22+OR+ABSTRACT%3A%22voluntary+discomfort%22%29+OR+%28TITLE%3A%22challenge+based+learning%22+OR+ABSTRACT%3A%22challenge+based+learning%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=AoIIP5QWeSgzMDA5NDk5Mw%3D%3D",
+  "query": "((TITLE:\"stress inoculation\" OR ABSTRACT:\"stress inoculation\") OR (TITLE:\"graded challenge\" OR ABSTRACT:\"graded challenge\") OR (TITLE:\"stress management training\" OR ABSTRACT:\"stress management training\") OR (TITLE:\"cold water immersion\" OR ABSTRACT:\"cold water immersion\") OR (TITLE:\"voluntary discomfort\" OR ABSTRACT:\"voluntary discomfort\") OR (TITLE:\"challenge based learning\" OR ABSTRACT:\"challenge based learning\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:13:05.365430+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 428,
+  "returned": 178,
+  "cumulative": 428,
+  "file": "000002.json.gz",
+  "raw_sha256": "ac853492e8f2f1faf9770821eca5036512a3940de65246b1926fedb7208fb522",
+  "gzip_sha256": "006f8535128f3f7ced0a9feccc4c67f8ecd899097b5a17901ec5f5fd6743cd0f"
+}
