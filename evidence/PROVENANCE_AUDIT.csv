@@ -1,8 +1,8 @@
 source_uid,historical_status,acceptance_status,extraction_count,reason
-SRC-PHY-001,GUIDELINE_EXCERPT_RECHECKED,PARTIAL_CONTENT_CONFIRMED,0,WHO fact sheet 2026-11-04 lines 439-448; health benefits only; dose not inspected
+SRC-PHY-001,GUIDELINE_EXCERPT_RECHECKED,GUIDELINE_EXCERPT_CONFIRMED,0,WHO 2020 printed p32 adult recommendations; 150-300 moderate or 75-150 vigorous minutes; strength 2+ days; strong recommendation moderate certainty; https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf#page=42
 SRC-INT-001,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,0,PubMed 26173288 abstract lines 243-255 retrieved 2026-12-29; method only
 SRC-INT-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-PSY-001,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
+SRC-PSY-001,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,1,Publisher abstract Results and Conclusions; 25 small trials moderate-high risk; SMD .37 CI .18-.57 I2 41%; low confidence; https://doi.org/10.1371/journal.pone.0111420
 SRC-CH-004,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-CH-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-CH-003,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,2,No independently inspected source excerpt in HD-16.28
@@ -19,7 +19,7 @@ SRC-PSY-007,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently insp
 SRC-PSY-008,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-003,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
-SRC-MOR-005,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
+SRC-MOR-005,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,PubMed abstract Results; 40 papers; five cohorts RR .78 CI .66-.90; experimental wellbeing findings not confirmed; https://pubmed.ncbi.nlm.nih.gov/23968220/
 SRC-MOR-006,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-INT-003,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-INT-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
