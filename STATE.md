@@ -131,3 +131,6 @@ Three source excerpts inspected in this iteration; WHO dose confirmed, Leppin R0
 
 ## HD-16.31
 Current pass: four sources with retrieved content; two pending; optional INT-004/007 not attempted. Registry counts {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":5,"CONFIRMED":2,"PENDING_PROVENANCE":31}. Previous labels not revalidated. Full acceptance 0/39; HD-16 OPEN. Next: retry Currier and Abrami; verify Konrad reporting bias and Bastani tutor inference; INT-004/007.
+
+## HD-16.32
+Three sources reproduced in current pass; Currier pending. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":6,"CONFIRMED":2,"PENDING_PROVENANCE":30}. Full acceptance 0/39; HD-16 OPEN. Next Currier alternative publisher access; Abrami subgroup; Konrad reporting bias; INT-004/007.
