@@ -35,3 +35,12 @@ Targeted search: meta analysis kindness interventions wellbeing Curry 2018 empat
 MOR-003 Curry et al. 2018 https://doi.org/10.1016/j.jesp.2018.02.014 — 27 experiments, 4045 participants, delta .28 for actor wellbeing. Not recipient benefit or durable morality.
 MOR-004 Teding van Berkhout & Malouff 2016 https://pubmed.ncbi.nlm.nih.gov/26191979/ — 18 RCT, 1018 participants after excluding outlier, g=.63, trim-and-fill .51; strongest evidence in professionals/students; maximum followup 6 months. Not isolated active listening.
 MOR-005 Jenkinson et al. 2013 https://pubmed.ncbi.nlm.nih.gov/23968220/ — 40 papers, 5 RCT, 4 non-RCT, 17 cohorts. Observational wellbeing associations not confirmed experimentally; mortality RR .78 [.66,.90] from five cohorts, not causal. No established dose.
+
+## HD-16.7 — 2026-12-29
+Actual targeted web retrieval: queries on Abrami/music/AI; mentoring/mindfulness/stretching; Goyal and Konrad. Not systematic. Prior entries' verification claims require reproducible source logs; this pass does not independently confirm them.
+MOR-006 Eby et al. 2008 https://pubmed.ncbi.nlm.nih.gov/19343074/ — abstract: small favorable associations for mentees, not mentor morality.
+INT-003 Sala & Gobet 2020 https://pubmed.ncbi.nlm.nih.gov/32728850/ — 54 studies, 6984 children, near-zero far transfer after design quality control. Not evidence against acquiring musical skill.
+INT-004 Schellenberg & Lima 2024 https://doi.org/10.1146/annurev-psych-032323-051354 — abstract: weak or nonexistent causal evidence of nonmusical benefits.
+INT-005 Abrami et al. 2015 https://doi.org/10.3102/0034654314551063 — abstract excerpt confirms 341 effect sizes, standardized critical thinking outcomes; effect extraction pending.
+PSY-008 Goyal 2014 https://pubmed.ncbi.nlm.nih.gov/24395196/ — published abstract 47 trials, 3515 participants; anxiety ES .38 [.12,.64] at 8 weeks, attention insufficient or low evidence of no effect. PMC manuscript gives different sample count (3320); use published abstract and flag discrepancy. No five-minute dose validation.
+PHY-003 Konrad et al. 2024 https://pubmed.ncbi.nlm.nih.gov/37301370/ — 77 studies, 186 effects, ROM ES -1.002 [-1.165,-.840], sign favors stretching, I²74.97%; reporting bias noted in full-text excerpt https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866/. Not generic joint mobility or daily ten-minute protocol.
