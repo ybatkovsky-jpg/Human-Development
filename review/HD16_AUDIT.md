@@ -11,3 +11,6 @@ HD16-07 HIGH: CH-004 не проверен; исключён из принято
 
 ## HD-16.2
 CH-004 existence and results verified against publisher and PubMed; remains excluded from core. HD16-07 resolved as reference verification. CH-001/003 also checked. HD16-05/06 remediation: added domain counts and protocol version to daily log; separate assessment and change templates. Pending readback and usage instructions. HD16-01/02/03 remain OPEN. No systematic review.
+
+## HD-16.3
+Three sources checked (Joyce, Celio, Durlak). Hypothesis traceability table separates method evidence from program grade D for all ten. HD16-02 documentation remediation complete; independent review pending. HD16-05/06 readback PASS; usage instructions added. Structural checks only, no real data or full parser test. HD16-01/03 OPEN.
