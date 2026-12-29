@@ -236,3 +236,6 @@ Owner decision 2026-12-29 via Lev: v0.2 APPROVED BY OWNER, scope/outcome hierarc
 
 ## HD-16.46
 Lev external environment retest dated 2026-12-29 recorded in HD17_ACCESS_PILOT_LOG.md; not independently reproduced. Reviewer/adjudicator role requirements and candidate categories in HD17_REVIEWERS.md; no appointment or contact. G1/G2 BLOCKED, G3/G4 OPEN. No external operations. v0.2 APPROVED BY OWNER; full acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-16.47
+Owner amendment 2026-12-29 via Lev: GitHub Release + SHA256 fixation approved; OSF remains open; limited PubMed-domain Europe PMC REST pilot approved. Lev reported 6/6 counts, 5/6 controls, INT miss; exact queries/raw exports not supplied, hashes reported only. See HD17_PILOT_RESULTS.md for counts and two unapproved INT alternatives. Frozen protocol SHA256 manifest and release notes prepared; no tag/release creation tool, release not created. G1 PARTIAL/BLOCKED, G2 PARTIAL (other three bases BLOCKED), G3/G4 OPEN. No new external searches. Full acceptance 0/39, HD-16 OPEN, doses D.
