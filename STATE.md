@@ -146,3 +146,6 @@ Four sources with retrieved content; Joyce partial claims pending. Registry {"GU
 
 ## HD-16.35
 Two abstracts retrieved; two access failures. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":9,"CONFIRMED":8,"PENDING_PROVENANCE":21}. Full acceptance 0/39; HD-16 OPEN. Next retry Goyal and Albulescu via publisher URLs; Joyce outstanding claims.
+
+## HD-16.36
+Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":10,"CONFIRMED":10,"PENDING_PROVENANCE":18}. Goyal PMC N discrepancy pending; Albulescu p discrepancy documented. Full acceptance 0/39; HD-16 OPEN. Next PSY-011/012/013/014 and Goyal manuscript retry.
