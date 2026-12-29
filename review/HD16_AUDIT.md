@@ -77,3 +77,6 @@ Three source excerpts directly returned in current web search; persistent locato
 
 ## HD-16.24
 Four directly retrieved abstracts and selected debrief PDF excerpts. Tannenbaum requires external information; solitary diary not equivalent. Kluger feedback sometimes worsens performance. Park dose 16.51 hours/week not comparable to daily 30 min. Morewedge selected biases and test contexts only. No dose upgrade. Previous 26 registry statuses not independently reproduced in this pass; provenance audit remains mandatory. HD16-01/03 OPEN.
+
+## HD-16.25
+Three abstracts directly retrieved in this iteration. Ebrahimi: clinical interventions not equivalent to unsupervised challenges. Schlaefli: moral judgment test not actual conduct. De Dreu: correlations not causal effects of conflict training. Apology/trust MOR-009 remains pending. Prior 30 recorded checks lack independently reproduced retrieval evidence in this iteration; do not treat as verified scientific conclusions. No dose upgrade. HD16-01/03 OPEN.
