@@ -11,3 +11,9 @@ CH-001 Saunders 1996 PMID 9547044: abstract checked, 37 studies, 1837 participan
 CH-003 Cain 2025 DOI 10.1371/journal.pone.0317615: publisher conclusion checked; limited long-term evidence.
 CH-004 Schepanski et al. 2026 DOI 10.3389/fphys.2026.1926423: publisher and PubMed checked; 13 studies, 4105 participants, substantial bias. Controlled-only depression g=-0.20 [-0.74,0.33], stress 0.03 [-0.79,0.86], mood 0.15 [-0.08,0.39]. No established benefit; exclude from core program. Earlier unverified status superseded. No independent full risk-of-bias assessment.
 Search log: web targeted exact CH-004 DOI, Saunders PMID and Cain DOI on 2026-12-29; not systematic.
+
+## HD-16.3 — 2026-12-29
+PSY-002 Joyce et al. 2018 https://doi.org/10.1136/bmjopen-2017-017858 — publisher results/discussion and PubMed checked; 17 studies, 11 RCT pooled SMD 0.44 [0.23;0.64], I²48%; self-report, mostly waitlist, no subsequent adversity test; dose 2–28 hours, no validation of 10 min/day.
+MOR-001 Celio et al. 2011 https://doi.org/10.1177/105382591103400205 — publisher abstract checked; 62 studies, 11837 students, effects 0.27–0.43 across five outcomes; indirect for adult morality.
+MOR-002 Durlak et al. 2011 https://doi.org/10.1111/j.1467-8624.2010.01564.x — PubMed abstract checked; 213 programs, 270034 school students; social/emotional skills and behavior improved; indirect for adult morality.
+Search: targeted author/year/title web queries, 2026-12-29. No independent bias assessment.
