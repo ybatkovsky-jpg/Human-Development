@@ -2,3 +2,5 @@ search_id,database,query,search_date,filters,result_count,export_reference,revie
 HD1615-01,web targeted,WHO 2020 physical activity guidelines adults 150 300 minutes official WHO,2026-12-29,none,,https://www.who.int/publications/i/item/9789240015128,VERA,EXCERPTS_ONLY
 HD1615-02,web targeted,Currier 2023 resistance training prescription healthy adults network meta analysis BJSM 178 studies,2026-12-29,none,,https://bjsm.bmj.com/content/57/18/1211,VERA,EXCERPTS_ONLY
 HD1615-03,web targeted,Dunlosky 2013 improving students learning effective learning techniques practice testing distributed practice,2026-12-29,none,,https://pubmed.ncbi.nlm.nih.gov/26173288/,VERA,EXCERPTS_ONLY
+HD1616-01,web targeted,Leppin 2014 resilience training meta analysis 782 Joyce 2018 resilience 0.44 systematic review,2026-12-29,none,,https://pmc.ncbi.nlm.nih.gov/articles/PMC4210242/;https://pmc.ncbi.nlm.nih.gov/articles/PMC6009510/,VERA,EXCERPTS_ONLY
+HD1616-02,web targeted,Gollwitzer Sheeran 2006 implementation intentions 94 tests Lally 2010 habits 18 254 days,2026-12-29,none,,https://doi.org/10.1016/S0065-2601(06)38002-1,VERA,EXCERPTS_ONLY_LALLY_PENDING
