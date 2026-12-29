@@ -38,3 +38,6 @@ Three retrieved publications, three indirect mappings. 33 provisional support, 2
 
 ## HD-16.11
 Three retrieved abstracts; two indirect mappings, one limitation-only (adjacent evidence, no diary trial). 35 provisional support, 3 limitation-only, 2 open. Fairness and conflict resolution remain open. Prior verification claims not independently reproduced; all doses D. HD16-01/03 OPEN.
+
+## HD-16.12
+Actual retrieved PubMed excerpts for Bezrukova and De Dreu; discussion pp747–748 for latter. One limitation-only mapping added, fairness remains open. 35 provisional support, 4 limitation-only, 1 open. No causal inference or dose upgrade. Earlier verification claims require reproducible confirmation. HD16-01/03 OPEN. Next: systematic search protocol and source extraction log, not arbitrary coverage target.
