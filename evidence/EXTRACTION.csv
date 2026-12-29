@@ -8,3 +8,5 @@ R006,SRC-PSY-003,varied populations,meta-analysis,if-then plans,comparators vari
 R007,SRC-PSY-004,varied,meta-analysis,cognitive change,varied,varied,emotional outcomes,varied,0.36,,,not extracted,306 comparisons across strategies,PubMed abstract,VERA
 R008,SRC-PSY-005,varied,meta-analysis of RCT,psychological treatment,inactive control,varied,self-reported procrastination,post-treatment,0.34,0.11,0.56,not extracted,I2 61.14%; N718,UCL PDF p1,VERA
 R009,SRC-PSY-008,varied,systematic review of trials,mindfulness meditation,active control,varied,anxiety,8 weeks,0.38,0.12,0.64,not extracted,moderate evidence per authors; sample count discrepancy,PMC Findings,VERA
+R010,SRC-CH-003,healthy adults,systematic review of randomized trials,cold water immersion,varied,varied,stress,12 hours,-1.00,-1.40,-0.61,acute cold shock risk,limited trials and generalizability,PMC Stress Figure 3,VERA
+R011,SRC-CH-003,healthy adults,systematic review of randomized trials,cold water immersion,varied,varied,inflammation,immediate,1.03,0.37,1.68,acute inflammatory response,formal appraisal pending,PMC Inflammation Figure 2,VERA
