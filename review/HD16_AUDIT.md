@@ -41,3 +41,6 @@ Three retrieved abstracts; two indirect mappings, one limitation-only (adjacent 
 
 ## HD-16.12
 Actual retrieved PubMed excerpts for Bezrukova and De Dreu; discussion pp747–748 for latter. One limitation-only mapping added, fairness remains open. 35 provisional support, 4 limitation-only, 1 open. No causal inference or dose upgrade. Earlier verification claims require reproducible confirmation. HD16-01/03 OPEN. Next: systematic search protocol and source extraction log, not arbitrary coverage target.
+
+## HD-16.13
+Created draft systematic review protocol and four audit tables. 39 legacy source IDs inventoried from SOURCES.md (including unresolved candidates); all PENDING_RECHECK. URLs extracted mechanically, not verified; possible ID collisions with exercise IDs, use SRC prefix in new registry. No external retrieval this pass. HD16-01/03 OPEN.
