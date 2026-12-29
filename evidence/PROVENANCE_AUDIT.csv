@@ -22,15 +22,15 @@ SRC-MOR-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected s
 SRC-MOR-005,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,PubMed abstract Results; 40 papers; five cohorts RR .78 CI .66-.90; experimental wellbeing findings not confirmed; https://pubmed.ncbi.nlm.nih.gov/23968220/
 SRC-MOR-006,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-INT-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://link.springer.com/article/10.3758/s13421-020-01060-2; Publisher search excerpt Abstract; 54 studies; 254 effects; N6984; adjusted g approximately zero; direct open failed; PubMed browser challenge"
-SRC-INT-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-INT-005,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,2,"2026-12-29; https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063; Publisher indexed Abstract confirms 341 effects only; direct SAGE access error; g and CI and I2 and adult subgroup not reproduced"
-SRC-PHY-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/37301370/; PubMed indexed Abstract Methods and Results; 77 studies 186 effects ES -1.002 CI -1.165 to -.840 I2 74.97%; PMC10980866 CAPTCHA; reporting bias pending"
+SRC-INT-004,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://doi.org/10.1146/annurev-psych-032323-051354; Annual Reviews Abstract L99-102: weak or nonexistent causal evidence for nonmusical benefits; full text not inspected"
+SRC-INT-005,SECTION_EXCERPT_RECHECKED,CONFIRMED,3,"2026-12-29; https://www.researchgate.net/publication/281952187_Strategies_for_Teaching_Students_to_Think_Critically_A_Meta-Analysis; Article copy Table 2A p294 L1730-1740: k341 g .30 CI .25-.34 I2 72.27%; Table 3A p296 L1831-1846: graduate/adult k17 g .21 CI -.05 to .46; Table 7A/B p300 L2134-2151: k97 g .57 CI .47-.68 I2 82.36%; standardized k31 g .40 CI .26-.53; SAGE abstract L30-33; restricted main text"
+SRC-PHY-003,ABSTRACT_RECHECKED,CONFIRMED,1,"2026-12-29; https://www.sciencedirect.com/science/article/pii/S2095254623000571; Sections 3.1-3.3 L134-154: 77 studies 186 effects N3870 ES -1.002 CI -1.165 to -.840 I2 74.97%; section 3.2 L144 Egger intercept -3.96 p<.001 reporting bias; Discussion L247-248; PMC CAPTCHA"
 SRC-INT-006,SECTION_EXCERPT_RECHECKED,CONFIRMED,0,"2026-12-29; https://www.pnas.org/doi/10.1073/pnas.2422633122; Direct publisher Main Results Table 1 lines 214–236; Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; exact p not reported; 2848 observations; practice +48%/+127% lines 211–212"
 SRC-PSY-009,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,3,No independently inspected source excerpt in HD-16.28
 SRC-PSY-010,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-PSY-011,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-007,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
-SRC-INT-007,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
+SRC-INT-007,ABSTRACT_RECHECKED,CONFIRMED,1,"2026-12-29; https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1202728/full; Sections 4.1.1-4.2.1 L488-515 Table 2: 66 papers 190 effects I2 87.4%; SMD .441 CI .371-.551 as printed; Begg Z5.082 p<.05 possible bias; authors use fail-safe N2546 to conclude no significant bias; fixed-effect CI reversed as printed; academic .650 thinking .386 attitudes .389"
 SRC-PSY-012,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-008,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-MOR-009,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
