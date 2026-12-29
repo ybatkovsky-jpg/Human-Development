@@ -110,3 +110,6 @@ Three directly retrieved source excerpts; registry 26/39 recorded checks, 13 pen
 
 ## HD-16.24
 Four additional abstract checks; registry 30/39 recorded checks, 9 pending. Prior statuses require provenance audit. HD-16 OPEN.
+
+## HD-16.25
+Three directly retrieved abstracts; registry 33/39 recorded checks, 6 pending. Earlier 30 statuses require provenance audit. HD-16 OPEN.
