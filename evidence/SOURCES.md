@@ -62,3 +62,10 @@ Targeted search queries: meta analysis project based learning Zhang Ma 2023 lear
 INT-007 Zhang & Ma 2023 https://doi.org/10.3389/fpsyg.2023.1202728 — 66 experimental/quasi-experimental papers, 190 effects; positive student learning outcomes; I²87.4%, Begg test indicates possible publication bias. Not adult independent engineering or 30-minute dose.
 PSY-012 Harkin et al. 2016 https://doi.org/10.1037/bul0000025 — 138 randomized studies N19951; goal attainment d=.40 [.32,.48], heterogeneity; written monitoring helpful. Not promise keeping specifically or decision forecast accuracy.
 MOR-008 Schlaefli et al. 1985 https://doi.org/10.3102/00346543055003319 — publisher abstract only, 55 studies using DIT, modest effects of dilemma discussions, adult subgroup favorable. Old evidence; full text restricted; judgment not actual conduct; no validation of monthly 15 minutes.
+
+## HD-16.11 — 2026-12-29
+Targeted search, retrieved abstracts only: apology trust repair Yuan 2017; Morewedge 2015 debiasing; Park Synapse new skills. Not systematic.
+MOR-009 Yuan et al. 2017 https://doi.org/10.3724/SP.J.1042.2017.01103 — 18 papers, 36 effects, N4731, d=.44 trust repair; apology not restitution, effects depend on violation and comparator.
+PSY-013 Park et al. 2014 https://pubmed.ncbi.nlm.nih.gov/24214244/ — older adults learning photography/quilting 16.51 h/week for three months improved episodic memory relative to receptive activities. Not general psychological adaptation or short dose.
+PSY-014 Morewedge et al. 2015 https://doi.org/10.1177/2372732215600886 — two longitudinal experiments, game/video training reduced selected cognitive biases for at least two months. Not diary or distributive fairness evidence.
+Provenance correction: earlier claims of source verification are not independently reproduced by this pass; treat as provisional until retrieval logs and extraction records are available.
