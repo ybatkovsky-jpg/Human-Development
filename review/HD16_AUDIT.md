@@ -62,3 +62,6 @@ Actual web results: Saunders PubMed abstract PMID9547044 and Cain publisher/PMC 
 
 ## HD-16.19
 Retrieved publisher abstract Curry and PubMed abstract Teding van Berkhout plus erratum PMID26751154 (author name). Two source checks; Jenkinson not retrieved directly and remains pending. Actor wellbeing and empathy scores not recipient benefit or morality. No dose upgrade. Earlier 13 statuses not independently reproduced here. Registry 15/39 recorded checks; HD16-01/03 OPEN.
+
+## HD-16.20
+Four abstracts retrieved: Celio 62 studies N11837 effects .27-.43; Durlak 213 school programs N270034; Jenkinson 40 papers (5 RCT, 4 non-RCT, 17 cohorts), cohort mortality RR .78 [.66,.90] not causal; Eby small favorable mentee associations. No direct adult moral development or dose evidence. Earlier 15 statuses not independently reproduced this pass. HD16-01/03 OPEN.
