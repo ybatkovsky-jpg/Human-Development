@@ -224,3 +224,6 @@ No external sources retrieved; no new scientific claims. Historical coverage 39/
 | HD1641-10 | PARTIAL | SAFETY open risks documented; clinical clearance, operational severity criteria and validation OPEN |
 | HD1641-11 | PARTIAL | v0.2 draft; CH-002 excluded from core and retained as contextual clinical safety candidate only; registration/access/second reviewer/pilot gates OPEN |
 No historical numerical values changed. No transition to HD-17 execution authorized. Schema changes require downstream consumers to use headers, not fixed column counts. No external source or scientific acceptance implied by mechanical closure.
+
+## HD-16.43 — Lev independent technical consistency check (reported 2026-12-29)
+Reviewer Lev reports PASS against main @1730cbd: seven CSV shapes 39x6,39x9,30x23,76x11,40x17,40x7,10x9; registry status agreement 13 CONFIRMED/25 ABSTRACT_CONFIRMED/1 GUIDELINE_EXCERPT_CONFIRMED; no missing IDs or extraction count mismatches; seven new extraction fields populated; 76 result counts not_recorded; canonical source IDs and provisional grades; nine priority exercise flags; ten untested hypotheses; CH-002 scope and safety amendments present. This is Lev's supplied report, not a new independent test by VERA. Mechanical consistency PASS only. Full acceptance 0/39, HD-16 OPEN, doses D unchanged. No scientific acceptance or search authorization.
