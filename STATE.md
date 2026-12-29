@@ -125,3 +125,6 @@ Repository consistency audit completed. 39 historical labels, 0 accepted under n
 
 ## HD-16.29
 Actual source retrieval: one abstract confirmed (INT-001), one partial content confirmed (PHY-001), 37 pending. Leppin DOI inaccessible. Full scientific acceptance remains 0/39. Next retrieve WHO dose section and psychological/social reviews.
+
+## HD-16.30
+Three source excerpts inspected in this iteration; WHO dose confirmed, Leppin R004 and Jenkinson R014 estimates confirmed. Registry carries four content-confirmation labels including earlier INT-001; 35 pending. Full scientific acceptance 0/39. Next verify resistance training and learning methods.
