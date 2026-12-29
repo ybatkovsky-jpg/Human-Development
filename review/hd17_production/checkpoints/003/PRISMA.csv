@@ -1,0 +1,8 @@
+domain,reported_hitCount,retrieved_memberships,duplicate_same_MED_ID_removed,canonical_unique_reports,export_complete,screened,excluded,candidates,context,uncertain
+PHY,82689,13250,0,13250,False,0,0,0,0,0
+INT,2602,2602,6,2596,True,0,0,0,0,0
+PSY,10203,10203,188,10015,True,0,0,0,0,0
+MOR,3656,3656,218,3438,True,0,0,0,0,0
+CH,428,428,34,394,True,0,0,0,0,0
+MET,1336,1336,74,1262,True,0,0,0,0,0
+TOTAL,100914,31475,520,30955,False,0,0,0,0,0
