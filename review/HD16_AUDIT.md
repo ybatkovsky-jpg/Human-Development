@@ -230,3 +230,6 @@ Reviewer Lev reports PASS against main @1730cbd: seven CSV shapes 39x6,39x9,30x2
 
 ## HD-16.44
 Owner decision package prepared: SYSTEMATIC_REVIEW_PROTOCOL.md v0.2 operational draft, HD17_SEARCH_STRATEGIES.md literal proposed strings for four databases and six streams, HD17_FORMS.md prospective schema, HD17_OWNER_DECISION.md. No search, registration, access or syntax validation performed. G1 owner approval/registration, G2 access, G3 independent reviewer/adjudicator, G4 reproducible pilot all OPEN. Production search NO-GO pending gates and owner authorization. CH-002 contextual only. Full acceptance 0/39, HD-16 OPEN, doses D.
+
+## HD-16.45 — owner decision and G1–G2 attempts
+Owner decision 2026-12-29 via Lev: v0.2 APPROVED BY OWNER, scope/outcome hierarchy/CH-002 contextual only; registration and limited access/pilot authorized. Frozen protocol commit 4e876ff1672a15a1f2dd198b3ec01d247bd6f510. OSF, PubMed limited query, EBSCOhost shared portal and CENTRAL returned tool access errors; no registration, count, export, hash, syntax or recall validation. See HD17_REGISTRATION_PACKAGE.md and HD17_ACCESS_PILOT_LOG.md. G1 BLOCKED registration (approval complete); G2 BLOCKED access; G3 OPEN no appointment; G4 OPEN dependencies. No production search. Full acceptance 0/39, HD-16 OPEN, doses D.
