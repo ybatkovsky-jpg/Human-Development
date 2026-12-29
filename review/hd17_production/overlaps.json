@@ -38,5 +38,15 @@
     "previous_page": 55,
     "previous_position": 500,
     "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 90,
+    "cursor": "AoIIP4aERSg0MDU1NzE4MQ==",
+    "record_id": "MED:31623589",
+    "position": 1,
+    "previous_page": 89,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
   }
 ]
