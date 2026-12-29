@@ -143,3 +143,6 @@ Four sources verified in current pass. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1
 
 ## HD-16.34
 Four sources with retrieved content; Joyce partial claims pending. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":7,"CONFIRMED":8,"PENDING_PROVENANCE":23}. Full acceptance 0/39; HD-16 OPEN. Next PSY-006/007/008/009 and Joyce remaining claims.
+
+## HD-16.35
+Two abstracts retrieved; two access failures. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":9,"CONFIRMED":8,"PENDING_PROVENANCE":21}. Full acceptance 0/39; HD-16 OPEN. Next retry Goyal and Albulescu via publisher URLs; Joyce outstanding claims.
