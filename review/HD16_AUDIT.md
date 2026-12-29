@@ -26,3 +26,6 @@ Three review abstracts verified; three moral exercises mapped indirectly. Readba
 
 ## HD-16.7
 Actual web excerpts retrieved for six publications; Abrami extraction incomplete. Three indirect mappings and one limitation-only mapping added. 25/40 with provisional positive/category/indirect mapping, 1 limitation-only, 14 open. Prior source verification claims not independently reproduced. All doses D. HD16-01/03 OPEN.
+
+## HD-16.8
+Three publications actually retrieved; two indirect mappings and one limitation-only added. 27 provisional support, 2 limitation-only, 11 open. Correction notice for Bastani requires follow-up. Earlier verification claims still require reproducible confirmation. All doses D. HD16-01/03 OPEN.
