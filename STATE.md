@@ -128,3 +128,6 @@ Actual source retrieval: one abstract confirmed (INT-001), one partial content c
 
 ## HD-16.30
 Three source excerpts inspected in this iteration; WHO dose confirmed, Leppin R004 and Jenkinson R014 estimates confirmed. Registry carries four content-confirmation labels including earlier INT-001; 35 pending. Full scientific acceptance 0/39. Next verify resistance training and learning methods.
+
+## HD-16.31
+Current pass: four sources with retrieved content; two pending; optional INT-004/007 not attempted. Registry counts {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":5,"CONFIRMED":2,"PENDING_PROVENANCE":31}. Previous labels not revalidated. Full acceptance 0/39; HD-16 OPEN. Next: retry Currier and Abrami; verify Konrad reporting bias and Bastani tutor inference; INT-004/007.
