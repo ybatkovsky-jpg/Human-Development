@@ -50,3 +50,6 @@ Readback of registry revealed eight rows with mixed URLs, missing URLs or punctu
 
 ## HD-16.15
 Targeted web results actually returned WHO official recommendations, Currier BJSM abstract and Dunlosky publisher sections 8/9.5. Three previously blocked sources rechecked at excerpt level. No full-text quality appraisal. Search log records exact queries; total hit counts unavailable. 4/39 rechecked at excerpt level, 35 pending. No dose grade upgrade. HD16-01/03 OPEN.
+
+## HD-16.16
+Actual returned excerpts from PLoS ONE (Leppin), BMJ Open (Joyce), Elsevier abstract (Gollwitzer). Three rechecked; Lally not returned and remains pending. Leppin low confidence and long-term evidence insufficient; Joyce self-report and 2–28 hours; Gollwitzer goal attainment not generalized willpower. 7/39 registry records excerpt-rechecked (including four earlier recorded statuses not independently reproduced this pass). No dose upgrade. HD16-01/03 OPEN.
