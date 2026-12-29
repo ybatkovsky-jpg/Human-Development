@@ -1,0 +1,19 @@
+# HD-17 — independent reviewer and adjudicator candidates (HD-16.46)
+2026-12-29. Candidate role categories only; no individual contacted, verified, appointed or assumed willing. Owner alone appoints. G3 OPEN.
+## Independent scientific reviewer
+Required: demonstrated training in epidemiology, evidence-based medicine, systematic review methodology or equivalent research methods; practical experience screening studies, extracting quantitative outcomes, interpreting CI/CrI/SE, assessing AMSTAR 2, RoB 2 and relevant nonrandomized/measurement tools, and GRADE. Ability to read English research and document decisions reproducibly; Russian communication desirable. Domain specialists may supplement but not replace methodological competence. Declare financial, professional, authorship, supervisory and personal conflicts; no dependence on project outcome or prior authorship of the program. Recuse from own studies and conflicted decisions. Owner verifies qualifications, availability and independence before appointment.
+Duties: independently screen titles/abstracts and full texts without seeing first reviewer's decisions until submission; independently extract or verify each numerical and harm field against original publication; assess risk of bias and certainty; document reasons, source versions, locators, dates and discrepancies; participate in calibration and consensus. AI may assist but is not a substitute for accountable independent scientific review.
+## Adjudicator
+Required: senior systematic review methodologist or experienced research scientist with demonstrated resolution of eligibility, extraction and bias disagreements; independent of both reviewers and project outcome, declared conflicts, no adjudication of own work. Resolve unresolved disagreements using frozen protocol and source evidence; record rationale, date and decision; unresolved evidence remains pending. Do not silently change protocol or force agreement.
+## Candidate categories (not named or contacted)
+| Role | Candidate pool | Verification before appointment |
+|---|---|---|
+| Second reviewer — preferred | University epidemiologist / evidence synthesis researcher | CV, published systematic reviews, actual screening/extraction and bias experience, independence |
+| Second reviewer — alternative | Research methodologist at medical or public health institute / evidence-based practice center | Same criteria; cross-domain competence |
+| Second reviewer — alternative | Independent systematic review consultant | Work samples, references, conflict and funding disclosure, availability |
+| Adjudicator — preferred | Senior evidence synthesis researcher at a different institution | Senior methodological experience, independence from both reviewers |
+| Adjudicator — alternative | Independent biostatistician with systematic review and risk-of-bias experience | Demonstrated adjudication competence beyond statistics |
+| Supplementary advisers | Exercise science, cognitive/educational psychology, clinical psychology, behavioral ethics, psychometrics specialists | Relevant qualifications and conflict checks; advisory only unless separately qualified and appointed |
+No named individuals proposed because current mandate excludes external operations and no qualifications/availability have been verified. Lev's technical acceptance is not scientific appointment; VERA is research support, not an independent human reviewer. Owner should confirm accountable first reviewer as well, so two genuinely independent scientific judgments are possible.
+## G3 closure checklist
+Owner records names, roles, qualifications evidence, written acceptance and availability, conflict declarations/recusal plan, independent screening/extraction workflow, adjudication process and calibration evidence. No appointment or agreement inferred. G3 remains OPEN until documented. G1/G2 BLOCKED; G4 OPEN. v0.2 APPROVED BY OWNER; full acceptance 0/39; doses D.
