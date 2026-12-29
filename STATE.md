@@ -101,3 +101,6 @@ Four additional abstract checks; registry 19/39 recorded checks, 20 pending. HD-
 
 ## HD-16.21
 Two additional abstract checks; registry 21/39 recorded checks, 18 pending. Abrami and Bastani pending. HD-16 OPEN.
+
+## HD-16.22
+Two additional excerpt checks; registry 23/39 recorded checks, 16 pending. Bastani correction checked, original pending. HD-16 OPEN.
