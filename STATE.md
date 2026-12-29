@@ -107,3 +107,6 @@ Two additional excerpt checks; registry 23/39 recorded checks, 16 pending. Basta
 
 ## HD-16.23
 Three directly retrieved source excerpts; registry 26/39 recorded checks, 13 pending. Prior statuses require provenance audit. HD-16 OPEN.
+
+## HD-16.24
+Four additional abstract checks; registry 30/39 recorded checks, 9 pending. Prior statuses require provenance audit. HD-16 OPEN.
