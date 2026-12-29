@@ -53,3 +53,6 @@ Targeted web results actually returned WHO official recommendations, Currier BJS
 
 ## HD-16.16
 Actual returned excerpts from PLoS ONE (Leppin), BMJ Open (Joyce), Elsevier abstract (Gollwitzer). Three rechecked; Lally not returned and remains pending. Leppin low confidence and long-term evidence insufficient; Joyce self-report and 2–28 hours; Gollwitzer goal attainment not generalized willpower. 7/39 registry records excerpt-rechecked (including four earlier recorded statuses not independently reproduced this pass). No dose upgrade. HD16-01/03 OPEN.
+
+## HD-16.17
+Four source abstracts/excerpts actually retrieved this pass. Lally observational 12 weeks; modeled range 18–254 days not universal; only 39 good fits. Webb cognitive change d=.36; Rozental g=.34 self-report inactive controls; Goyal anxiety ES=.38 at 8 weeks, manuscript N3320 vs published abstract N3515 unresolved. No dose upgrade. Earlier seven registry statuses not independently reproduced this pass. HD16-01/03 OPEN.
