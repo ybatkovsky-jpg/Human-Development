@@ -170,3 +170,6 @@ Mechanical remediation published; HD1641-03/04 CLOSED mechanical, 01/07 OPEN, 02
 
 ## HD-16.43
 Lev reports independent mechanical consistency PASS on main @1730cbd. Scientific acceptance not performed; full acceptance 0/39, HD-16 OPEN, doses D. HD-16.44 preparation authorized; systematic search not authorized.
+
+## HD-16.44
+Owner decision package ready in review/HD17_OWNER_DECISION.md; protocol v0.2 unapproved, proposed search strings and forms prepared. G1–G4 OPEN; no systematic or pilot search executed. GO for owner decision/gated preparation; NO-GO production search. Full acceptance 0/39; HD-16 OPEN; doses D.
