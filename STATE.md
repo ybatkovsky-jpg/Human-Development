@@ -161,3 +161,6 @@ Four primary abstracts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABS
 
 ## HD-16.40
 Six source excerpts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":25,"CONFIRMED":13}. Prior 33 labels not independently revalidated. Full acceptance 0/39; HD-16 OPEN. Next HD-16.41 provenance and extraction reconciliation; HD-17 systematic review preparation.
+
+## HD-16.41
+Repository audit completed: 39 historical source labels, 30 historical extraction rows, 76 search logs, 40 exercises, 10 hypotheses. No external source re-retrieved; full acceptance 0/39; HD-16 OPEN. Discrepancies HD1641-01–11 in review/HD16_AUDIT.md. GO recommendation for HD-17 preparation only; execution NO-GO until owner approval and protocol/access/reviewer gates. Protocol v0.2 proposed amendment unapproved. No dose changes.
