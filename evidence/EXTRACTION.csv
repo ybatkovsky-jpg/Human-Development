@@ -1,1 +1,2 @@
 record_id,source_uid,population,design,intervention,comparator,dose,outcome,followup,effect,ci_low,ci_high,harms,bias,locator,reviewer
+R001,SRC-PHY-003,healthy participants,systematic review and meta-analysis,stretch training,control,varied,range of motion,varied,-1.002,-1.165,-0.840,not extracted,I2 74.97%; formal AMSTAR2 pending,PubMed abstract lines 247-253,VERA
