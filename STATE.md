@@ -140,3 +140,6 @@ Three sources reproduced in current pass; Abrami partial only and pending. Regis
 
 ## HD-16.33
 Four sources verified in current pass. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":5,"CONFIRMED":6,"PENDING_PROVENANCE":27}. Full acceptance 0/39; HD-16 OPEN. Next PSY-002/003/004/005; verify psychological interventions and limitations.
+
+## HD-16.34
+Four sources with retrieved content; Joyce partial claims pending. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":7,"CONFIRMED":8,"PENDING_PROVENANCE":23}. Full acceptance 0/39; HD-16 OPEN. Next PSY-006/007/008/009 and Joyce remaining claims.
