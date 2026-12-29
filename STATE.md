@@ -44,3 +44,6 @@ FINAL_REPORT.md, QUICK_START.md, AGENTS.md опубликованы.
 
 ## HD-16 — OPEN
 Структурная проверка baseline PASS в ограниченном объёме. См. review/HD16_AUDIT.md. README уточнён. Научные ссылки не перепроверены в этом проходе; остальные дефекты открыты.
+
+## HD-16.3
+Three sources checked; traceability added; template readback PASS. HD16-01/03 remain open; independent review pending. HD-16 OPEN.
