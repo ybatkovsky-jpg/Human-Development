@@ -116,3 +116,6 @@ Three directly retrieved abstracts; registry 33/39 recorded checks, 6 pending. E
 
 ## HD-16.26
 Three directly retrieved sources; 36/39 historical registry labels, 3 pending. Only current three independently substantiated in this iteration. Prior 33 require provenance audit. HD-16 OPEN.
+
+## HD-16.27
+Registry first pass 39/39 labels; 3 source excerpts directly substantiated in this iteration. Previous 36 require provenance reconciliation. CH-004 remains excluded from core. HD-16 scientific acceptance NO-GO; next HD-16.28 provenance audit. HD-17 not started.
