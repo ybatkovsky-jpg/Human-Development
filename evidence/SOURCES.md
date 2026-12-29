@@ -69,3 +69,8 @@ MOR-009 Yuan et al. 2017 https://doi.org/10.3724/SP.J.1042.2017.01103 — 18 pap
 PSY-013 Park et al. 2014 https://pubmed.ncbi.nlm.nih.gov/24214244/ — older adults learning photography/quilting 16.51 h/week for three months improved episodic memory relative to receptive activities. Not general psychological adaptation or short dose.
 PSY-014 Morewedge et al. 2015 https://doi.org/10.1177/2372732215600886 — two longitudinal experiments, game/video training reduced selected cognitive biases for at least two months. Not diary or distributive fairness evidence.
 Provenance correction: earlier claims of source verification are not independently reproduced by this pass; treat as provisional until retrieval logs and extraction records are available.
+
+## HD-16.12 — 2026-12-29
+Reproducible targeted search (not systematic): "Bezrukova 2016 meta analysis diversity training 260 samples cognitive behavioral effects"; "De Dreu Weingart 2003 task relationship conflict team performance meta analysis cooperative conflict resolution training adults".
+MOR-010 Bezrukova et al. 2016 https://pubmed.ncbi.nlm.nih.gov/27618543/ DOI 10.1037/bul0000067. Retrieved partial abstract: 260 independent samples, four training outcomes. Results not extracted; candidate only, no evidence for role reversal fairness exercise.
+MOR-011 De Dreu & Weingart 2003 https://pubmed.ncbi.nlm.nih.gov/12940412/ DOI 10.1037/0021-9010.88.4.741. Retrieved abstract and discussion pp747–748: both task and relationship conflict negatively correlated with performance and satisfaction; correlational studies, reverse causality possible. No validation of conflict resolution exercise.
