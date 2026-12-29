@@ -77,3 +77,6 @@ Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
 
 ## HD-16.13
 Draft HD-17 protocol and audit tables created; 39 source IDs pending recheck. No systematic search executed. HD-16 OPEN.
+
+## HD-16.14
+39 source IDs: 1 abstract rechecked, 3 blocked, 35 pending. Eight candidate URL rows repaired. HD-16 OPEN.
