@@ -74,3 +74,6 @@ Retrieved Abrami tables and Zhang Ma abstract; Bastani correction confirms affil
 
 ## HD-16.23
 Three source excerpts directly returned in current web search; persistent locators in registry and extraction. Albulescu Table 3 supports vigor and fatigue but not overall performance; only 4/22 studies low risk of bias. Abstract/table p=.116 vs narrative p=.17 discrepancy; use CI and table. Radtke mixed outcomes; Harkin goal attainment not general willpower. Prior 23 recorded checks not independently reproduced here; provenance audit remains mandatory. No dose upgrade. HD16-01/03 OPEN.
+
+## HD-16.24
+Four directly retrieved abstracts and selected debrief PDF excerpts. Tannenbaum requires external information; solitary diary not equivalent. Kluger feedback sometimes worsens performance. Park dose 16.51 hours/week not comparable to daily 30 min. Morewedge selected biases and test contexts only. No dose upgrade. Previous 26 registry statuses not independently reproduced in this pass; provenance audit remains mandatory. HD16-01/03 OPEN.
