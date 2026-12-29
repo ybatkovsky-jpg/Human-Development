@@ -20,3 +20,12 @@ Search: targeted author/year/title web queries, 2026-12-29. No independent bias 
 
 ## HD-16.4
 PHY-002 Currier et al. 2023 https://pubmed.ncbi.nlm.nih.gov/37414459/ — abstract and results checked: strength network 178 studies/5097; hypertrophy 119/3364. Supports resistance training category, not specific exercise or 10-minute dose. INT-001 Dunlosky https://pubmed.ncbi.nlm.nih.gov/26173288/ — publisher excerpts checked again; retrieval and spacing strong utility, interleaving/self-explanation conditional. MET-001 Smith BRS https://pubmed.ncbi.nlm.nih.gov/18696313/ — abstract and original table checked; four samples, reverse items 2/4/6; Russian validation not checked. Other measurement sources remain open. Targeted web search 2026-12-29, not systematic.
+
+## HD-16.5 — 2026-12-29
+Targeted web search; publisher/PubMed excerpts, not systematic review.
+PSY-003 Gollwitzer & Sheeran 2006 https://doi.org/10.1016/S0065-2601(06)38002-1 — 94 independent tests, d=.65 goal attainment; not general willpower.
+PSY-004 Webb et al. 2012 https://pubmed.ncbi.nlm.nih.gov/22582737/ — 306 experimental comparisons, cognitive change d=.36; not validation of diary protocol.
+PSY-005 Rozental et al. 2018 https://doi.org/10.3389/fpsyg.2018.01588 — 12 studies, 718 participants, g=.34 [0.11,0.56], I²61.14%; self-report, inactive controls; not isolated 15-minute task.
+PSY-006 Lally et al. 2010 https://doi.org/10.1002/ejsp.674 — 96 volunteers, 82 analyzable, modeled automaticity 18–254 days; observational, self-report, no universal deadline.
+PSY-007 Radtke et al. https://doi.org/10.1177/20501579211028647 — 21 studies, 3625 participants, 12 RCT; mixed outcomes, interventions 24h–4 weeks; not 30-minute notification pause.
+PSY-008 Goyal et al. 2014 https://pubmed.ncbi.nlm.nih.gov/24395196/ — bibliographic metadata verified only in this pass; outcome extraction pending.
