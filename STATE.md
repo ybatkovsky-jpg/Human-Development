@@ -113,3 +113,6 @@ Four additional abstract checks; registry 30/39 recorded checks, 9 pending. Prio
 
 ## HD-16.25
 Three directly retrieved abstracts; registry 33/39 recorded checks, 6 pending. Earlier 30 statuses require provenance audit. HD-16 OPEN.
+
+## HD-16.26
+Three directly retrieved sources; 36/39 historical registry labels, 3 pending. Only current three independently substantiated in this iteration. Prior 33 require provenance audit. HD-16 OPEN.
