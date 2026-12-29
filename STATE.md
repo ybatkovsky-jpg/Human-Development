@@ -89,3 +89,6 @@ Three additional sources rechecked against returned excerpts. Registry 7/39 exce
 
 ## HD-16.17
 Four additional excerpt checks; registry 11/39 excerpt-rechecked, 28 pending. HD-16 OPEN.
+
+## HD-16.18
+Two additional excerpt checks; registry 13/39 recorded checks, 26 pending. Cold exposure excluded from core. HD-16 OPEN.
