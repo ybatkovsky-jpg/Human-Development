@@ -104,3 +104,6 @@ Two additional abstract checks; registry 21/39 recorded checks, 18 pending. Abra
 
 ## HD-16.22
 Two additional excerpt checks; registry 23/39 recorded checks, 16 pending. Bastani correction checked, original pending. HD-16 OPEN.
+
+## HD-16.23
+Three directly retrieved source excerpts; registry 26/39 recorded checks, 13 pending. Prior statuses require provenance audit. HD-16 OPEN.
