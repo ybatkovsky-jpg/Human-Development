@@ -152,3 +152,6 @@ Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":10,"CONFIRMED":10
 
 ## HD-16.37
 Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":13,"CONFIRMED":11,"PENDING_PROVENANCE":14}. Goyal manuscript N3320 reproduced; published N3515 not re-retrieved this pass. Full acceptance 0/39; HD-16 OPEN. Next MOR-001/002/003/004; Goyal published abstract retry.
+
+## HD-16.38
+Four primary abstracts retrieved. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":17,"CONFIRMED":11,"PENDING_PROVENANCE":10}. Full acceptance 0/39; HD-16 OPEN. Next MOR-006/007/008/009; Harkin and Goyal outstanding.
