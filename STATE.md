@@ -47,3 +47,6 @@ FINAL_REPORT.md, QUICK_START.md, AGENTS.md опубликованы.
 
 ## HD-16.3
 Three sources checked; traceability added; template readback PASS. HD16-01/03 remain open; independent review pending. HD-16 OPEN.
+
+## HD-16.4
+Exercise evidence map added for all 40 entries; 15 mapped provisionally, 25 open. Three references checked including one recheck. HD-16 remains OPEN.
