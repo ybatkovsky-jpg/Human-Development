@@ -14,3 +14,6 @@ CH-004 existence and results verified against publisher and PubMed; remains excl
 
 ## HD-16.3
 Three sources checked (Joyce, Celio, Durlak). Hypothesis traceability table separates method evidence from program grade D for all ten. HD16-02 documentation remediation complete; independent review pending. HD16-05/06 readback PASS; usage instructions added. Structural checks only, no real data or full parser test. HD16-01/03 OPEN.
+
+## HD-16.4
+Added EXERCISE_EVIDENCE_MAP.csv: 40 IDs; 9 category, 2 method, 2 conditional method, 2 indirect, 25 open. All doses D. WHO reference carried forward, not rechecked this pass. Currier, Dunlosky and Smith checked via available excerpts. HD16-01/03 remain OPEN. No independent review.
