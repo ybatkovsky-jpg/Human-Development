@@ -14,9 +14,9 @@ SRC-MET-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected s
 SRC-PSY-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://www.sciencedirect.com/science/article/abs/pii/S0065260106380021; Indexed publisher abstract; 94 independent tests d .65 goal attainment via if-then plans; not general willpower. DOI direct open failed."
 SRC-PSY-004,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/22582737/; Indexed PubMed Abstract; 306 comparisons across strategies; cognitive change d+ .36; direct open browser challenge."
 SRC-PSY-005,ABSTRACT_RECHECKED,CONFIRMED,1,"2026-12-29; https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01588/full; Direct publisher Abstract L379-387 and Methods L415-423; 12 studies 21 comparisons N718 g .34 CI .11-.56 I2 61.14%; self-report inactive controls post-treatment only."
-SRC-PSY-006,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-PSY-007,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-PSY-008,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
+SRC-PSY-006,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://doi.org/10.1002/ejsp.674; Wiley Abstract L121-125; 96 volunteers; 82 sufficient data; 84 days; model fit 62 good fit 39; estimated 18-254 days to 95% asymptote; single missed opportunity not material"
+SRC-PSY-007,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://doi.org/10.1177/20501579211028647; SAGE Abstract L28-32; 21 studies N3625; 12 RCT; mixed positive null negative findings"
+SRC-PSY-008,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/24395196/; Browser challenge L0-4; no article content retrieved"
 SRC-MOR-003,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-005,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,PubMed abstract Results; 40 papers; five cohorts RR .78 CI .66-.90; experimental wellbeing findings not confirmed; https://pubmed.ncbi.nlm.nih.gov/23968220/
@@ -26,7 +26,7 @@ SRC-INT-004,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://doi.org
 SRC-INT-005,SECTION_EXCERPT_RECHECKED,CONFIRMED,3,"2026-12-29; https://www.researchgate.net/publication/281952187_Strategies_for_Teaching_Students_to_Think_Critically_A_Meta-Analysis; Article copy Table 2A p294 L1730-1740: k341 g .30 CI .25-.34 I2 72.27%; Table 3A p296 L1831-1846: graduate/adult k17 g .21 CI -.05 to .46; Table 7A/B p300 L2134-2151: k97 g .57 CI .47-.68 I2 82.36%; standardized k31 g .40 CI .26-.53; SAGE abstract L30-33; restricted main text"
 SRC-PHY-003,ABSTRACT_RECHECKED,CONFIRMED,1,"2026-12-29; https://www.sciencedirect.com/science/article/pii/S2095254623000571; Sections 3.1-3.3 L134-154: 77 studies 186 effects N3870 ES -1.002 CI -1.165 to -.840 I2 74.97%; section 3.2 L144 Egger intercept -3.96 p<.001 reporting bias; Discussion L247-248; PMC CAPTCHA"
 SRC-INT-006,SECTION_EXCERPT_RECHECKED,CONFIRMED,0,"2026-12-29; https://www.pnas.org/doi/10.1073/pnas.2422633122; Direct publisher Main Results Table 1 lines 214–236; Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; exact p not reported; 2848 observations; practice +48%/+127% lines 211–212"
-SRC-PSY-009,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,3,No independently inspected source excerpt in HD-16.28
+SRC-PSY-009,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,3,"2026-12-29; https://doi.org/10.1371/journal.pone.0272460; Internal Error; URL not accessible; no article content retrieved"
 SRC-PSY-010,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-PSY-011,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-007,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
