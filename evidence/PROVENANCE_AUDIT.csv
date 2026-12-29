@@ -1,6 +1,6 @@
 source_uid,historical_status,acceptance_status,extraction_count,reason
-SRC-PHY-001,GUIDELINE_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-INT-001,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
+SRC-PHY-001,GUIDELINE_EXCERPT_RECHECKED,PARTIAL_CONTENT_CONFIRMED,0,WHO fact sheet 2026-11-04 lines 439-448; health benefits only; dose not inspected
+SRC-INT-001,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,0,PubMed 26173288 abstract lines 243-255 retrieved 2026-12-29; method only
 SRC-INT-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-PSY-001,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-CH-004,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
