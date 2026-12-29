@@ -53,3 +53,6 @@ Exercise evidence map added for all 40 entries; 15 mapped provisionally, 25 open
 
 ## HD-16.5
 Psychological evidence: five findings extracted, one metadata-only; four exercise mappings added. 19/40 provisionally mapped. HD-16 OPEN.
+
+## HD-16.6
+Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
