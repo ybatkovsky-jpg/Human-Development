@@ -35,3 +35,6 @@ Three source abstracts and selected excerpts actually retrieved. Three indirect 
 
 ## HD-16.10
 Three retrieved publications, three indirect mappings. 33 provisional support, 2 limitation-only, 5 open. All doses D. No direct conflict resolution evidence retrieved this pass. Prior verification claims still require reproducible confirmation. HD16-01/03 OPEN.
+
+## HD-16.11
+Three retrieved abstracts; two indirect mappings, one limitation-only (adjacent evidence, no diary trial). 35 provisional support, 3 limitation-only, 2 open. Fairness and conflict resolution remain open. Prior verification claims not independently reproduced; all doses D. HD16-01/03 OPEN.
