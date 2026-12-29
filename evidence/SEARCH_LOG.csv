@@ -36,3 +36,7 @@ HD1627-03,web targeted,10.3389/fphys.2026.1926423 cold water,2026-12-29,none,,ht
 "HD1632-2","direct web open","SRC-PHY-003","2026-12-29","none","","https://pubmed.ncbi.nlm.nih.gov/37301370/","VERA","ABSTRACT_CONFIRMED"
 "HD1632-3","direct web open","SRC-INT-006","2026-12-29","none","","https://www.pnas.org/doi/10.1073/pnas.2422633122","VERA","CONFIRMED"
 "HD1632-4","direct web open","SRC-PHY-002","2026-12-29","none","","https://pubmed.ncbi.nlm.nih.gov/37414459/","VERA","PENDING_PROVENANCE"
+"HD1632B-1","targeted retrieval","SRC-PHY-002","2026-12-29","none","","https://bjsm.bmj.com/content/57/18/1211.full","VERA","CONFIRMED"
+"HD1632B-2","targeted retrieval","SRC-PHY-003","2026-12-29","none","","https://pubmed.ncbi.nlm.nih.gov/37301370/","VERA","ABSTRACT_CONFIRMED"
+"HD1632B-3","targeted retrieval","SRC-INT-005","2026-12-29","none","","https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063","VERA","PENDING_PROVENANCE"
+"HD1632B-4","targeted retrieval","SRC-INT-006","2026-12-29","none","","https://www.pnas.org/doi/10.1073/pnas.2422633122","VERA","CONFIRMED"
