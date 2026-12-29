@@ -158,3 +158,6 @@ Four primary abstracts retrieved. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABS
 
 ## HD-16.39
 Four primary abstracts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":21,"CONFIRMED":11,"PENDING_PROVENANCE":6}. Full acceptance 0/39; HD-16 OPEN. Next MOR-010/011, CH-001/003/004, MET-001 pending verification; check registry.
+
+## HD-16.40
+Six source excerpts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":25,"CONFIRMED":13}. Prior 33 labels not independently revalidated. Full acceptance 0/39; HD-16 OPEN. Next HD-16.41 provenance and extraction reconciliation; HD-17 systematic review preparation.
