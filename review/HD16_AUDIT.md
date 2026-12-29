@@ -207,3 +207,20 @@ Scope: repository main content inspected; no external publication retrieved in t
 - HD1641-11 HIGH: systematic protocol v0.1 not registered, searches not executed, access and second reviewer unconfirmed; exact database strategies, deduplication, screening and extraction forms, outcome hierarchy and overlap plan must be frozen before execution. CH-002 clinical exposure candidate outside 39-source registry needs explicit inclusion/exclusion decision.
 ### Decision
 GO for HD-17 preparation only, subject to owner approval; NO-GO for execution until protocol/access/reviewer gates pass; NO-GO for scientific acceptance or mass deployment. HD16-01/03 remain OPEN. No doses changed. No transition authorized by this audit.
+
+## HD-16.42 — remediation, 2026-12-29
+No external sources retrieved; no new scientific claims. Historical coverage 39/39; full acceptance 0/39; HD-16 OPEN. All doses D unchanged.
+| ID | Status | Remediation / residual |
+|---|---|---|
+| HD1641-01 | OPEN | All 39 historical labels explicitly marked HISTORICAL_NOT_REVALIDATED in both registries; independent retrieval outstanding |
+| HD1641-02 | PARTIAL | Four status mismatches reconciled; PHY-001 fact sheet vs guideline PDF and INT-001 SAGE sections vs PubMed abstract documented, source scope verification OPEN |
+| HD1641-03 | CLOSED mechanical | Extraction counts recomputed, INT-002/006 now 2 each |
+| HD1641-04 | CLOSED mechanical | Three historical dates copied from SOURCE_VERIFICATION, not independently verified |
+| HD1641-05 | PARTIAL | Existing result_count populated not_recorded for 76 entries; targeted scope and replay status added; original queries preserved, no fabricated executable search history; systematic search OPEN |
+| HD1641-06 | PARTIAL | Seven extraction fields added; original 16 fields unchanged; R002/003 CrI, R028/029 SE only, interval level not extracted; R001 sign convention OPEN; R030 printed CI anomaly OPEN; Goyal N3515 vs 3320 OPEN; Albulescu p=.116 vs .17 OPEN; effect labels provisional transcription, not verified |
+| HD1641-07 | OPEN | All 30 rows historical; 28 harm_status not_extracted, two historical harm notes not comprehensive; independent extraction and synthesis pending |
+| HD1641-08 | PARTIAL | Canonical SRC IDs in source columns, WHO alias resolved, legacy group candidates distinct from exercise-specific mapping, all grades provisional, nine priority exercises flagged; scientific appraisal OPEN |
+| HD1641-09 | PARTIAL | H01–H10 explicitly UNTESTED_PROGRAM_HYPOTHESIS, canonical source IDs; empirical testing OPEN |
+| HD1641-10 | PARTIAL | SAFETY open risks documented; clinical clearance, operational severity criteria and validation OPEN |
+| HD1641-11 | PARTIAL | v0.2 draft; CH-002 excluded from core and retained as contextual clinical safety candidate only; registration/access/second reviewer/pilot gates OPEN |
+No historical numerical values changed. No transition to HD-17 execution authorized. Schema changes require downstream consumers to use headers, not fixed column counts. No external source or scientific acceptance implied by mechanical closure.
