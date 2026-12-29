@@ -155,3 +155,6 @@ Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":13,"CONFIRMED":11
 
 ## HD-16.38
 Four primary abstracts retrieved. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":17,"CONFIRMED":11,"PENDING_PROVENANCE":10}. Full acceptance 0/39; HD-16 OPEN. Next MOR-006/007/008/009; Harkin and Goyal outstanding.
+
+## HD-16.39
+Four primary abstracts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":21,"CONFIRMED":11,"PENDING_PROVENANCE":6}. Full acceptance 0/39; HD-16 OPEN. Next MOR-010/011, CH-001/003/004, MET-001 pending verification; check registry.
