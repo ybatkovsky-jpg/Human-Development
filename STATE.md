@@ -71,3 +71,6 @@ Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
 
 ## HD-16.11
 35 provisional support, 3 limitation-only, 2 open. HD-16 OPEN; next fairness/conflict resolution and reproducible source audit.
+
+## HD-16.12
+35 provisional support, 4 limitation-only, 1 open. HD-16 OPEN. Next reproducible source audit and fairness evidence; prepare systematic review protocol.
