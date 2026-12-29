@@ -95,3 +95,6 @@ Two additional excerpt checks; registry 13/39 recorded checks, 26 pending. Cold 
 
 ## HD-16.19
 Two additional excerpt checks; registry 15/39 recorded checks, 24 pending. HD-16 OPEN.
+
+## HD-16.20
+Four additional abstract checks; registry 19/39 recorded checks, 20 pending. HD-16 OPEN.
