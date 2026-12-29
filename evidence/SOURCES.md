@@ -17,3 +17,6 @@ PSY-002 Joyce et al. 2018 https://doi.org/10.1136/bmjopen-2017-017858 — publis
 MOR-001 Celio et al. 2011 https://doi.org/10.1177/105382591103400205 — publisher abstract checked; 62 studies, 11837 students, effects 0.27–0.43 across five outcomes; indirect for adult morality.
 MOR-002 Durlak et al. 2011 https://doi.org/10.1111/j.1467-8624.2010.01564.x — PubMed abstract checked; 213 programs, 270034 school students; social/emotional skills and behavior improved; indirect for adult morality.
 Search: targeted author/year/title web queries, 2026-12-29. No independent bias assessment.
+
+## HD-16.4
+PHY-002 Currier et al. 2023 https://pubmed.ncbi.nlm.nih.gov/37414459/ — abstract and results checked: strength network 178 studies/5097; hypertrophy 119/3364. Supports resistance training category, not specific exercise or 10-minute dose. INT-001 Dunlosky https://pubmed.ncbi.nlm.nih.gov/26173288/ — publisher excerpts checked again; retrieval and spacing strong utility, interleaving/self-explanation conditional. MET-001 Smith BRS https://pubmed.ncbi.nlm.nih.gov/18696313/ — abstract and original table checked; four samples, reverse items 2/4/6; Russian validation not checked. Other measurement sources remain open. Targeted web search 2026-12-29, not systematic.
