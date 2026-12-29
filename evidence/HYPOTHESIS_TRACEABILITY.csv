@@ -1,11 +1,11 @@
-"id","hypothesis","metrics","source_uids","method_grade_provisional","program_grade","limitation","program_test_status"
-"H01","Программа улучшает силу и выносливость","P01;P02","SRC-PHY-001","B","D","Косвенная поддержка физической активности","UNTESTED_PROGRAM_HYPOTHESIS"
-"H02","Активное обучение улучшает усвоение","I01","SRC-INT-001;SRC-INT-002","B","D","Поддержка метода но не дозы","UNTESTED_PROGRAM_HYPOTHESIS"
-"H03","Психологические упражнения помогают управлять стрессом","S01;S03","SRC-PSY-001;SRC-PSY-002","C","D","Самооценка устойчивости не равна стрессу или переносу","UNTESTED_PROGRAM_HYPOTHESIS"
-"H04","Рефлексия повышает ответственность","M01","SRC-MOR-001;SRC-MOR-002","C","D","Косвенные данные учащихся","UNTESTED_PROGRAM_HYPOTHESIS"
-"H05","Испытания развивают адаптивность","I03","SRC-CH-001","C","D","Нет доказательства общего переноса","UNTESTED_PROGRAM_HYPOTHESIS"
-"H06","Интеграция экономит время","X02","","D","D","Нет равнодозового сравнения","UNTESTED_PROGRAM_HYPOTHESIS"
-"H07","90 минут лучше 60","P01;I01;S01;M01","","D","D","Последовательный дизайн не причинный","UNTESTED_PROGRAM_HYPOTHESIS"
-"H08","Совместимость с работой и семьёй","X01;X03","","D","D","Нужна отдельная обратная связь","UNTESTED_PROGRAM_HYPOTHESIS"
-"H09","Усложнение повышает устойчивость занятий","X01;S05;X03","","D","D","Нет прямого сравнения","UNTESTED_PROGRAM_HYPOTHESIS"
-"H10","Прогресс возможен без опасных лишений","P01;I01;X04","SRC-PHY-001;SRC-INT-001","B","D","Поддержка отдельных методов","UNTESTED_PROGRAM_HYPOTHESIS"
+"id","hypothesis","metrics",source_uids,"method_grade_provisional","program_grade","limitation","program_test_status",program_test_status
+"H01","Программа улучшает силу и выносливость","P01;P02",SRC-"SRC-PHY-001","B","D","Косвенная поддержка физической активности","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H02","Активное обучение улучшает усвоение","I01",SRC-"SRC-INT-001;SRC-SRC-INT-002","B","D","Поддержка метода но не дозы","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H03","Психологические упражнения помогают управлять стрессом","S01;S03",SRC-"SRC-PSY-001;SRC-SRC-PSY-002","C","D","Самооценка устойчивости не равна стрессу или переносу","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H04","Рефлексия повышает ответственность","M01",SRC-"SRC-MOR-001;SRC-SRC-MOR-002","C","D","Косвенные данные учащихся","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H05","Испытания развивают адаптивность","I03",SRC-"SRC-CH-001","C","D","Нет доказательства общего переноса","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H06","Интеграция экономит время","X02",SRC-"","D","D","Нет равнодозового сравнения","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H07","90 минут лучше 60","P01;I01;S01;M01",SRC-"","D","D","Последовательный дизайн не причинный","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H08","Совместимость с работой и семьёй","X01;X03",SRC-"","D","D","Нужна отдельная обратная связь","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H09","Усложнение повышает устойчивость занятий","X01;S05;X03",SRC-"","D","D","Нет прямого сравнения","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
+"H10","Прогресс возможен без опасных лишений","P01;I01;X04",SRC-"SRC-PHY-001;SRC-SRC-INT-001","B","D","Поддержка отдельных методов","UNTESTED_PROGRAM_HYPOTHESIS",UNTESTED_PROGRAM_HYPOTHESIS
