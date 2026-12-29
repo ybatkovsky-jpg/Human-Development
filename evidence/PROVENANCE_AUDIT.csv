@@ -6,14 +6,14 @@ SRC-PSY-001,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,1,Publisher abstract Re
 SRC-CH-004,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-CH-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-CH-003,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,2,No independently inspected source excerpt in HD-16.28
-SRC-PSY-002,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
+SRC-PSY-002,SECTION_EXCERPT_RECHECKED,CONFIRMED,1,"2026-12-29; https://bmjopen.bmj.com/content/8/6/e017858.long; Indexed publisher excerpt: Meta-analysis / Effects of resilience intervention programmes / Figure 2; 11 studies SMD .44 CI .23-.64 I2 48%; self-report; intervention description before Table 2: 2-28 hours. Direct open failed; 17 total and mostly waitlist not reproduced."
 SRC-MOR-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-MOR-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-PHY-002,ABSTRACT_RECHECKED,CONFIRMED,2,"2026-12-29; https://bjsm.bmj.com/content/57/18/1211.full; Publisher indexed excerpts Abstract Results and Results Network geometry; 178/5097 strength; 119/3364 hypertrophy; SMD 1.60 CrI 1.38–1.82 and .66 CrI .47–.85; direct BJSM and EuropePMC opens failed"
 SRC-MET-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-PSY-003,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
-SRC-PSY-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
-SRC-PSY-005,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
+SRC-PSY-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://www.sciencedirect.com/science/article/abs/pii/S0065260106380021; Indexed publisher abstract; 94 independent tests d .65 goal attainment via if-then plans; not general willpower. DOI direct open failed."
+SRC-PSY-004,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/22582737/; Indexed PubMed Abstract; 306 comparisons across strategies; cognitive change d+ .36; direct open browser challenge."
+SRC-PSY-005,ABSTRACT_RECHECKED,CONFIRMED,1,"2026-12-29; https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01588/full; Direct publisher Abstract L379-387 and Methods L415-423; 12 studies 21 comparisons N718 g .34 CI .11-.56 I2 61.14%; self-report inactive controls post-treatment only."
 SRC-PSY-006,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-PSY-007,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-PSY-008,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
