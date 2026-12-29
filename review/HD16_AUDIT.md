@@ -29,3 +29,6 @@ Actual web excerpts retrieved for six publications; Abrami extraction incomplete
 
 ## HD-16.8
 Three publications actually retrieved; two indirect mappings and one limitation-only added. 27 provisional support, 2 limitation-only, 11 open. Correction notice for Bastani requires follow-up. Earlier verification claims still require reproducible confirmation. All doses D. HD16-01/03 OPEN.
+
+## HD-16.9
+Three source abstracts and selected excerpts actually retrieved. Three indirect mappings added; 30 provisional support, 2 limitation-only, 8 open. No direct diary evidence; all doses D. Earlier verification claims still require reproducible confirmation. HD16-01/03 OPEN.
