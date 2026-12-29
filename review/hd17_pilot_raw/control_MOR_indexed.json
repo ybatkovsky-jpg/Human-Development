@@ -1,0 +1,1 @@
+{"version":"6.9","hitCount":1,"request":{"queryString":"EXT_ID:26191979 AND SRC:MED","internalQuery":"EXT_ID:26191979 AND SRC:MED","resultType":"IDLIST","cursorMark":"*","pageSize":1,"sort":"","synonym":false},"resultList":{"result":[{"id":"26191979","source":"MED","pmid":"26191979"}]}}

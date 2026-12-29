@@ -1,0 +1,1 @@
+{"version":"6.9","hitCount":1,"request":{"queryString":"DOI:\"10.3389/fpsyg.2018.01588\"","resultType":"idlist","cursorMark":"*","pageSize":1,"sort":"","synonym":false},"resultList":{"result":[{"id":"30214421","source":"MED","pmid":"30214421","pmcid":"PMC6125391","fullTextIdList":{"fullTextId":["PMC6125391"]}}]}}
