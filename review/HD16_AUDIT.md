@@ -23,3 +23,6 @@ Five sources with extracted findings, one metadata-only. Four psychological exer
 
 ## HD-16.6
 Three review abstracts verified; three moral exercises mapped indirectly. Readback 22/40 mapped, 18 open. No evidence of universal morality or specific doses. HD16-01/03 OPEN.
+
+## HD-16.7
+Actual web excerpts retrieved for six publications; Abrami extraction incomplete. Three indirect mappings and one limitation-only mapping added. 25/40 with provisional positive/category/indirect mapping, 1 limitation-only, 14 open. Prior source verification claims not independently reproduced. All doses D. HD16-01/03 OPEN.
