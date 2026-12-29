@@ -1,11 +1,17 @@
 [
   {
     "domain": "PHY",
-    "pages": 33,
-    "retrieved": 13250,
+    "pages": 34,
+    "retrieved": 13749,
     "hitCount": 82689,
     "complete": false,
-    "next_cursor": "AoIIQCuqqCg1MDI4MTc3OA=="
+    "next_cursor": "AoIIQCf9OCg0MzgwNDgxMQ==",
+    "raw_memberships": 13750,
+    "unique_in_domain": 13749,
+    "boundary_overlaps": 1,
+    "missing_unique": 68940,
+    "status": "PARTIAL",
+    "terminal_reason": null
   },
   {
     "domain": "INT",
@@ -13,7 +19,13 @@
     "retrieved": 2602,
     "hitCount": 2602,
     "complete": true,
-    "next_cursor": "AoIIPfuDoic4NDQyODU1"
+    "next_cursor": "AoIIPfuDoic4NDQyODU1",
+    "raw_memberships": 2602,
+    "unique_in_domain": 2602,
+    "boundary_overlaps": 0,
+    "missing_unique": 0,
+    "status": "COMPLETE",
+    "terminal_reason": "legacy_count_reached"
   },
   {
     "domain": "PSY",
@@ -21,7 +33,13 @@
     "retrieved": 10203,
     "hitCount": 10203,
     "complete": true,
-    "next_cursor": "AoIIPdduwSgzMDUzMTkxMA=="
+    "next_cursor": "AoIIPdduwSgzMDUzMTkxMA==",
+    "raw_memberships": 10203,
+    "unique_in_domain": 10203,
+    "boundary_overlaps": 0,
+    "missing_unique": 0,
+    "status": "COMPLETE",
+    "terminal_reason": "legacy_count_reached"
   },
   {
     "domain": "MOR",
@@ -29,7 +47,13 @@
     "retrieved": 3656,
     "hitCount": 3656,
     "complete": true,
-    "next_cursor": "AoIIPhSYCyc3NDQ3NTIy"
+    "next_cursor": "AoIIPhSYCyc3NDQ3NTIy",
+    "raw_memberships": 3656,
+    "unique_in_domain": 3656,
+    "boundary_overlaps": 0,
+    "missing_unique": 0,
+    "status": "COMPLETE",
+    "terminal_reason": "legacy_count_reached"
   },
   {
     "domain": "CH",
@@ -37,7 +61,13 @@
     "retrieved": 428,
     "hitCount": 428,
     "complete": true,
-    "next_cursor": "AoIIPi9OxCgyMDA5OTE5Mw=="
+    "next_cursor": "AoIIPi9OxCgyMDA5OTE5Mw==",
+    "raw_memberships": 428,
+    "unique_in_domain": 428,
+    "boundary_overlaps": 0,
+    "missing_unique": 0,
+    "status": "COMPLETE",
+    "terminal_reason": "legacy_count_reached"
   },
   {
     "domain": "MET",
@@ -45,6 +75,12 @@
     "retrieved": 1336,
     "hitCount": 1336,
     "complete": true,
-    "next_cursor": "AoIIPih62Sc5MDU0ODU4"
+    "next_cursor": "AoIIPih62Sc5MDU0ODU4",
+    "raw_memberships": 1336,
+    "unique_in_domain": 1336,
+    "boundary_overlaps": 0,
+    "missing_unique": 0,
+    "status": "COMPLETE",
+    "terminal_reason": "legacy_count_reached"
   }
 ]
