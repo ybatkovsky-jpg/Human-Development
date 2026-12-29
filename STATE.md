@@ -50,3 +50,6 @@ Three sources checked; traceability added; template readback PASS. HD16-01/03 re
 
 ## HD-16.4
 Exercise evidence map added for all 40 entries; 15 mapped provisionally, 25 open. Three references checked including one recheck. HD-16 remains OPEN.
+
+## HD-16.5
+Psychological evidence: five findings extracted, one metadata-only; four exercise mappings added. 19/40 provisionally mapped. HD-16 OPEN.
