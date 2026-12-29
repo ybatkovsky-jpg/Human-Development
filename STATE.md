@@ -59,3 +59,6 @@ Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
 
 ## HD-16.7
 25 provisional mappings, 1 limitation-only, 14 open. Six publications retrieved, one incomplete extraction. HD-16 OPEN.
+
+## HD-16.8
+27 provisional support, 2 limitation-only, 11 open. Three publications retrieved. HD-16 OPEN.
