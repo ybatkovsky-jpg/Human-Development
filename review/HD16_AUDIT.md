@@ -80,3 +80,6 @@ Four directly retrieved abstracts and selected debrief PDF excerpts. Tannenbaum 
 
 ## HD-16.25
 Three abstracts directly retrieved in this iteration. Ebrahimi: clinical interventions not equivalent to unsupervised challenges. Schlaefli: moral judgment test not actual conduct. De Dreu: correlations not causal effects of conflict training. Apology/trust MOR-009 remains pending. Prior 30 recorded checks lack independently reproduced retrieval evidence in this iteration; do not treat as verified scientific conclusions. No dose upgrade. HD16-01/03 OPEN.
+
+## HD-16.26
+Directly retrieved PubMed PMID40560616, PMC12232635, PMID18696313, PMID27618543 on 2026-12-29. Bastani: school mathematics, practice gains not independent learning; Smith: four validation samples, self-report; Bezrukova: 260 samples, overall g=.38, smaller behavioral effects. No dose upgrade. IMPORTANT: earlier 33 recheck labels are historical claims, not independently substantiated by this iteration; require retrieval evidence before scientific acceptance. Registry 36/39 labeled; three pending (CH-004, INT-004, MOR-009). HD16-01/03 OPEN.
