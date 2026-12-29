@@ -47,3 +47,6 @@ Created draft systematic review protocol and four audit tables. 39 legacy source
 
 ## HD-16.14
 Readback of registry revealed eight rows with mixed URLs, missing URLs or punctuation/truncation. Corrected candidate URLs using existing bibliography; not external validation. 39 source IDs: 1 abstract rechecked (Konrad PMID 37301370, DOI 10.1016/j.jshs.2023.06.002), 3 direct accesses blocked (WHO, Currier, Dunlosky), 35 pending. Extracted ROM effect and CI from PubMed abstract. No systematic search or grade upgrade. HD16-01/03 OPEN.
+
+## HD-16.15
+Targeted web results actually returned WHO official recommendations, Currier BJSM abstract and Dunlosky publisher sections 8/9.5. Three previously blocked sources rechecked at excerpt level. No full-text quality appraisal. Search log records exact queries; total hit counts unavailable. 4/39 rechecked at excerpt level, 35 pending. No dose grade upgrade. HD16-01/03 OPEN.
