@@ -18,5 +18,25 @@
     "previous_page": 42,
     "previous_position": 500,
     "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 55,
+    "cursor": "AoIIP+SJ+Cg0NTY3NDI3Ng==",
+    "record_id": "MED:35338798",
+    "position": 1,
+    "previous_page": 54,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 56,
+    "cursor": "AoIIP+DDvSg1MTExNjY3Mg==",
+    "record_id": "MED:39086810",
+    "position": 1,
+    "previous_page": 55,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
   }
 ]
