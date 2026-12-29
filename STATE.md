@@ -182,3 +182,6 @@ Lev access retest recorded; reviewer candidate categories prepared, owner appoin
 
 ## HD-16.47
 Owner amendment approved GitHub Release+SHA256 and limited Europe PMC pilot; frozen v0.2 unchanged. Lev pilot reported 6/6 queries, 5/6 controls; INT amendment pending owner choice. G1 PARTIAL/BLOCKED release not created, OSF OPEN; G2 PARTIAL, ERIC/PsycINFO/CENTRAL BLOCKED; G3/G4 OPEN. No new external searches. Full acceptance 0/39, HD-16 OPEN, doses D, production NO-GO.
+
+## HD-16.48
+Release published by Lev and independently read back: https://github.com/ybatkovsky-jpg/Human-Development/releases/tag/hd17-protocol-v0.2, ID 502209421, annotated tag hd17-protocol-v0.2 → 4e876ff1672a15a1f2dd198b3ec01d247bd6f510; frozen hashes 3/3 match. G1 CLOSED (owner-approved alternative), OSF separately OPEN. Raw pilot evidence verified at 6c95023: SHA256 manifest 21/21 OK, 20/20 JSON parse, all six baseline primary hashes and exact translated queries match; 6/6 counts, 5/6 controls, baseline INT miss. G2 PARTIAL; ERIC/PsycINFO/CENTRAL BLOCKED; G3/G4 OPEN. No production search, full acceptance 0/39, HD-16 OPEN, doses D. INT amendment recorded separately in HD-16.49.

@@ -1,5 +1,10 @@
-# HD-17 v0.2 release preparation
-Owner amendment 2026-12-29 via Lev: GitHub Release + SHA256 accepted as protocol fixation; OSF remains open pending owner login. Frozen approved source commit 4e876ff1672a15a1f2dd198b3ec01d247bd6f510. Proposed tag hd17-protocol-v0.2, target exactly frozen commit. Release/tag NOT CREATED: available GitHub connector has no release/tag creation action. Owner or Lev can create release at https://github.com/ybatkovsky-jpg/Human-Development/releases/new and select tag targeting frozen commit (verify target before publishing); attach frozen files and SHA256 manifest. Hashes computed over UTF-8 content returned by GitHub connector, SHA256 implementation checked against abc known vector; verify downloaded raw bytes before release. Not an OSF registration. G1 PARTIAL/BLOCKED release publication.
+# HD-17 v0.2 published release — HD-16.48
+Owner amendment 2026-12-29 via Lev: GitHub Release + SHA256 accepted as protocol fixation. Published by Lev; VERA independently read back GitHub release metadata and annotated tag on 2026-12-29.
+- Release: https://github.com/ybatkovsky-jpg/Human-Development/releases/tag/hd17-protocol-v0.2
+- Release ID: 502209421; published_at 2026-12-29T10:20:24Z; draft=false, prerelease=false.
+- Tag: hd17-protocol-v0.2; annotated tag object 749befdcbb5390d20b135114425cafc47f851520 (unsigned); resolves to commit 4e876ff1672a15a1f2dd198b3ec01d247bd6f510, also release target_commitish.
+- Release body identifies owner-approved v0.2, all three SHA256 hashes below, not OSF registration, production NO-GO, full acceptance 0/39. VERA decoded the three frozen files from GitHub and independently recomputed SHA256: 3/3 match.
+- G1 CLOSED (owner-approved alternative). OSF registration separately OPEN pending owner login; no OSF registration claimed. GitHub reports immutable=false; the commit SHA and file hashes identify the frozen content, not a guarantee of release/tag immutability. Do not retag or replace the frozen baseline. Subsequent amendments must be separately recorded.
 
 ```
 3272a9483aaeef5dde25c00b1ae06ebdf1cb10ff3935f2a9e1d95e66249fc6d9  review/SYSTEMATIC_REVIEW_PROTOCOL.md
