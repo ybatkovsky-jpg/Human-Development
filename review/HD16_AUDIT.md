@@ -115,3 +115,10 @@ Actual retrieved excerpts 2026-12-29:
 - SRC-INT-006: CONFIRMED | https://www.pnas.org/doi/10.1073/pnas.2422633122 | Abstract L152-156; Table 1 L214-236: exam Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; control .321; 2848 observations; practice +48%/+127%
 - SRC-PHY-002: PENDING_PROVENANCE | https://pubmed.ncbi.nlm.nih.gov/37414459/ | PubMed browser challenge; BJSM inaccessible
 R027-029 added; R015/016 remain pending. INT-004/007 not attempted. No dose change. Prior statuses outside current scope not revalidated. Full acceptance 0/39; HD-16 OPEN.
+
+## HD-16.32 follow-up — 2026-12-29
+- SRC-PHY-002: CONFIRMED | https://bjsm.bmj.com/content/57/18/1211.full | Publisher indexed excerpts Abstract Results and Results Network geometry; 178/5097 strength; 119/3364 hypertrophy; SMD 1.60 CrI 1.38–1.82 and .66 CrI .47–.85; direct BJSM and EuropePMC opens failed
+- SRC-PHY-003: ABSTRACT_CONFIRMED | https://pubmed.ncbi.nlm.nih.gov/37301370/ | PubMed indexed Abstract Methods and Results; 77 studies 186 effects ES -1.002 CI -1.165 to -.840 I2 74.97%; PMC10980866 CAPTCHA; reporting bias pending
+- SRC-INT-005: PENDING_PROVENANCE | https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063 | Publisher indexed Abstract confirms 341 effects only; direct SAGE access error; g and CI and I2 and adult subgroup not reproduced
+- SRC-INT-006: CONFIRMED | https://www.pnas.org/doi/10.1073/pnas.2422633122 | Direct publisher Main Results Table 1 lines 214–236; Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; exact p not reported; 2848 observations; practice +48%/+127% lines 211–212
+Actual web outputs: BJSM indexed excerpts, PubMed indexed abstract, SAGE partial abstract, PNAS direct article. R002/003 reproduced; R027 pending current pass; R015/016 remain pending. INT-004/007 not attempted. No dose change; full acceptance 0/39; HD-16 OPEN. Other historical labels not revalidated.
