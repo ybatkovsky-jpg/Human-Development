@@ -44,3 +44,7 @@ HD1627-03,web targeted,10.3389/fphys.2026.1926423 cold water,2026-12-29,none,,ht
 "HD1633-2","targeted retrieval","SRC-PHY-003","2026-12-29","none","","https://www.sciencedirect.com/science/article/pii/S2095254623000571","VERA","CONFIRMED"
 "HD1633-3","targeted retrieval","SRC-INT-004","2026-12-29","none","","https://doi.org/10.1146/annurev-psych-032323-051354","VERA","ABSTRACT_CONFIRMED"
 "HD1633-4","targeted retrieval","SRC-INT-007","2026-12-29","none","","https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1202728/full","VERA","CONFIRMED"
+"HD1634-1","indexed primary source after failed direct open","SRC-PSY-002","2026-12-29","none","","https://bmjopen.bmj.com/content/8/6/e017858.long","VERA","CONFIRMED"
+"HD1634-2","indexed primary source after failed direct open","SRC-PSY-003","2026-12-29","none","","https://www.sciencedirect.com/science/article/abs/pii/S0065260106380021","VERA","ABSTRACT_CONFIRMED"
+"HD1634-3","indexed primary source after failed direct open","SRC-PSY-004","2026-12-29","none","","https://pubmed.ncbi.nlm.nih.gov/22582737/","VERA","ABSTRACT_CONFIRMED"
+"HD1634-4","direct publisher open","SRC-PSY-005","2026-12-29","none","","https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01588/full","VERA","CONFIRMED"
