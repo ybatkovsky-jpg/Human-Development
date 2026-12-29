@@ -173,3 +173,6 @@ Lev reports independent mechanical consistency PASS on main @1730cbd. Scientific
 
 ## HD-16.44
 Owner decision package ready in review/HD17_OWNER_DECISION.md; protocol v0.2 unapproved, proposed search strings and forms prepared. G1–G4 OPEN; no systematic or pilot search executed. GO for owner decision/gated preparation; NO-GO production search. Full acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-16.45
+2026-12-29 owner approval via Lev: v0.2 APPROVED BY OWNER, frozen at 4e876ff1672a15a1f2dd198b3ec01d247bd6f510. Registration and limited access/pilot authorized only. G1 BLOCKED external registration; G2 BLOCKED tool access; G3 OPEN owner appointment; G4 OPEN dependencies. Registration package and actual attempt log in review/. No registration or search results obtained. Production search NO-GO until G1–G4 and separate owner authorization. Full acceptance 0/39; HD-16 OPEN; doses D.
