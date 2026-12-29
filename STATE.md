@@ -83,3 +83,6 @@ Draft HD-17 protocol and audit tables created; 39 source IDs pending recheck. No
 
 ## HD-16.15
 4/39 source records rechecked at excerpt level; 35 pending. Previously blocked foundational sources accessible through alternative indexed excerpts. HD-16 OPEN.
+
+## HD-16.16
+Three additional sources rechecked against returned excerpts. Registry 7/39 excerpt-rechecked, 32 pending. Lally pending. HD-16 OPEN.
