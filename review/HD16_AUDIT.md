@@ -44,3 +44,6 @@ Actual retrieved PubMed excerpts for Bezrukova and De Dreu; discussion pp747–7
 
 ## HD-16.13
 Created draft systematic review protocol and four audit tables. 39 legacy source IDs inventoried from SOURCES.md (including unresolved candidates); all PENDING_RECHECK. URLs extracted mechanically, not verified; possible ID collisions with exercise IDs, use SRC prefix in new registry. No external retrieval this pass. HD16-01/03 OPEN.
+
+## HD-16.14
+Readback of registry revealed eight rows with mixed URLs, missing URLs or punctuation/truncation. Corrected candidate URLs using existing bibliography; not external validation. 39 source IDs: 1 abstract rechecked (Konrad PMID 37301370, DOI 10.1016/j.jshs.2023.06.002), 3 direct accesses blocked (WHO, Currier, Dunlosky), 35 pending. Extracted ROM effect and CI from PubMed abstract. No systematic search or grade upgrade. HD16-01/03 OPEN.
