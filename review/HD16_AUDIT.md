@@ -136,3 +136,10 @@ R001/015/016/027 updated; R030 added. CONFIRMED refers to inspected sections onl
 - SRC-PSY-004: ABSTRACT_CONFIRMED | https://pubmed.ncbi.nlm.nih.gov/22582737/ | Indexed PubMed Abstract; 306 comparisons across strategies; cognitive change d+ .36; direct open browser challenge.
 - SRC-PSY-005: CONFIRMED | https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01588/full | Direct publisher Abstract L379-387 and Methods L415-423; 12 studies 21 comparisons N718 g .34 CI .11-.56 I2 61.14%; self-report inactive controls post-treatment only.
 Retrieved web references: turn466181search3/6, turn466181search1, turn466181search0, turn152530view3. Direct failures recorded above; indexed primary text is not full text. R005–008 locators updated; no new extraction rows. Joyce total 17 and mostly waitlist pending. Other historical labels not revalidated. No dose change; full acceptance 0/39; HD-16 OPEN.
+
+## HD-16.35 — 2026-12-29
+- SRC-PSY-006: ABSTRACT_CONFIRMED | https://doi.org/10.1002/ejsp.674 | Wiley Abstract L121-125; 96 volunteers; 82 sufficient data; 84 days; model fit 62 good fit 39; estimated 18-254 days to 95% asymptote; single missed opportunity not material
+- SRC-PSY-007: ABSTRACT_CONFIRMED | https://doi.org/10.1177/20501579211028647 | SAGE Abstract L28-32; 21 studies N3625; 12 RCT; mixed positive null negative findings
+- SRC-PSY-008: PENDING_PROVENANCE | https://pubmed.ncbi.nlm.nih.gov/24395196/ | Browser challenge L0-4; no article content retrieved
+- SRC-PSY-009: PENDING_PROVENANCE | https://doi.org/10.1371/journal.pone.0272460 | Internal Error; URL not accessible; no article content retrieved
+Actual tool responses turn112021view0–3. Two abstracts inspected; two access failures. No new pooled effect extraction. Historical PSY-008/009 rows quarantined. Joyce not attempted. No dose change; full acceptance 0/39; HD-16 OPEN.
