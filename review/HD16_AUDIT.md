@@ -233,3 +233,6 @@ Owner decision package prepared: SYSTEMATIC_REVIEW_PROTOCOL.md v0.2 operational 
 
 ## HD-16.45 — owner decision and G1–G2 attempts
 Owner decision 2026-12-29 via Lev: v0.2 APPROVED BY OWNER, scope/outcome hierarchy/CH-002 contextual only; registration and limited access/pilot authorized. Frozen protocol commit 4e876ff1672a15a1f2dd198b3ec01d247bd6f510. OSF, PubMed limited query, EBSCOhost shared portal and CENTRAL returned tool access errors; no registration, count, export, hash, syntax or recall validation. See HD17_REGISTRATION_PACKAGE.md and HD17_ACCESS_PILOT_LOG.md. G1 BLOCKED registration (approval complete); G2 BLOCKED access; G3 OPEN no appointment; G4 OPEN dependencies. No production search. Full acceptance 0/39, HD-16 OPEN, doses D.
+
+## HD-16.46
+Lev external environment retest dated 2026-12-29 recorded in HD17_ACCESS_PILOT_LOG.md; not independently reproduced. Reviewer/adjudicator role requirements and candidate categories in HD17_REVIEWERS.md; no appointment or contact. G1/G2 BLOCKED, G3/G4 OPEN. No external operations. v0.2 APPROVED BY OWNER; full acceptance 0/39; HD-16 OPEN; doses D.
