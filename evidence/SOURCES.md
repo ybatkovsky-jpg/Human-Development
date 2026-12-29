@@ -29,3 +29,9 @@ PSY-005 Rozental et al. 2018 https://doi.org/10.3389/fpsyg.2018.01588 — 12 stu
 PSY-006 Lally et al. 2010 https://doi.org/10.1002/ejsp.674 — 96 volunteers, 82 analyzable, modeled automaticity 18–254 days; observational, self-report, no universal deadline.
 PSY-007 Radtke et al. https://doi.org/10.1177/20501579211028647 — 21 studies, 3625 participants, 12 RCT; mixed outcomes, interventions 24h–4 weeks; not 30-minute notification pause.
 PSY-008 Goyal et al. 2014 https://pubmed.ncbi.nlm.nih.gov/24395196/ — bibliographic metadata verified only in this pass; outcome extraction pending.
+
+## HD-16.6 — 2026-12-29
+Targeted search: meta analysis kindness interventions wellbeing Curry 2018 empathy training randomized trials Teding van Berkhout 2016 volunteering systematic review Jenkinson 2013 adults. Abstracts checked, not systematic review.
+MOR-003 Curry et al. 2018 https://doi.org/10.1016/j.jesp.2018.02.014 — 27 experiments, 4045 participants, delta .28 for actor wellbeing. Not recipient benefit or durable morality.
+MOR-004 Teding van Berkhout & Malouff 2016 https://pubmed.ncbi.nlm.nih.gov/26191979/ — 18 RCT, 1018 participants after excluding outlier, g=.63, trim-and-fill .51; strongest evidence in professionals/students; maximum followup 6 months. Not isolated active listening.
+MOR-005 Jenkinson et al. 2013 https://pubmed.ncbi.nlm.nih.gov/23968220/ — 40 papers, 5 RCT, 4 non-RCT, 17 cohorts. Observational wellbeing associations not confirmed experimentally; mortality RR .78 [.66,.90] from five cohorts, not causal. No established dose.
