@@ -80,3 +80,6 @@ Draft HD-17 protocol and audit tables created; 39 source IDs pending recheck. No
 
 ## HD-16.14
 39 source IDs: 1 abstract rechecked, 3 blocked, 35 pending. Eight candidate URL rows repaired. HD-16 OPEN.
+
+## HD-16.15
+4/39 source records rechecked at excerpt level; 35 pending. Previously blocked foundational sources accessible through alternative indexed excerpts. HD-16 OPEN.
