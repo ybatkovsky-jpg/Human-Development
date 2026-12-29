@@ -49,3 +49,6 @@ Pilot plan: review/HD17_G4_PILOT_PLAN.md. Frozen v0.2 release and earlier audit 
 | G3 | CLOSED | Owner appointment of sole AI assessor; owner confirms/adjudicates, no independent human dual review |
 | G4 | OPEN | Bounded pilot executed, owner confirmation pending |
 Production search NO-GO until G4 closed; conditional owner authorization already recorded.
+
+## HD-17.1 — binding owner confirmation and execution authorization
+2026-12-29, owner decision relayed by Lev (HD-17.1): owner confirms all 90 preliminary G4 decisions without correction (54 include = 12 candidate + 42 contextual; 28 uncertain; 8 exclude). Per-report confirmation recorded in review/hd17_g4_pilot/owner_confirmation.csv, overlaid on screen.csv and flow.csv; original AI decisions preserved. G4 CLOSED; G1–G4 CLOSED. HD-17 execution AUTHORIZED by owner on 2026-12-29, production search GO for exactly the six Europe PMC REST SRC:MED queries PHY/INT-A/PSY/MOR/CH/MET. No native PubMed/ERIC/PsycINFO/CENTRAL search. Frozen v0.2 release preserved; this is a dated owner decision, not a rewrite. Single AI assessor, owner confirmation, incomplete database coverage, no scientific acceptance increase (0/39), doses D, HD-16 OPEN. Production export to be executed and separately logged in review/hd17_production/; no production results claimed by this decision. Pilot 90 stays separate from production flow.

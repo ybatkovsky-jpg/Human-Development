@@ -33,16 +33,23 @@ judgments={}
 for l in (P/'judgments.tsv').read_text().splitlines():
  rid,dec,code,why=l.split('\t');assert rid not in judgments;judgments[rid]=(dec,code,why)
 assert set(judgments)=={r['raw_id'] for r in rows}
+confirmations={r['report_id']:r for r in csv.DictReader(open('owner_confirmation.csv',newline=''))}
+assert not confirmations or set(confirmations)==set(judgments)
 screen=[]
 for r in rows:
  rid=r['raw_id'];dec,code,why=judgments[rid]
  screen.append(dict(report_id=rid,domain=r['domain'],stage='title_abstract',assessor='VERA_AI',decision={'I':'include','U':'uncertain','E':'exclude'}[dec],reason_code=code,notes=why,evidence_locator=f"raw/{r['domain']}.json resultList.result[{int(rid[-3:])-1}] title/abstractText (PMID {r['pmid']})",date='2026-12-29',owner_status='pending',owner_decision='not_recorded',owner_reason='not_recorded',owner_date='not_recorded'))
+for r in screen:
+ c=confirmations.get(r['report_id'])
+ if c:
+  assert c['owner_decision']==r['decision']
+  r.update(owner_status='confirmed',owner_decision=c['owner_decision'],owner_reason=c['owner_reason'],owner_date=c['owner_date'])
 save('screen.csv',screen)
 flow=[]
 for d in domains+['TOTAL']:
  subset=[r for r in screen if d=='TOTAL' or r['domain']==d];c=collections.Counter(r['decision'] for r in subset)
  context=sum(r['reason_code']=='contextual_only' for r in subset)
  n=len(subset);assert n==sum(c.values())
- flow.append(dict(domain=d,identified_sample=n,duplicates_removed=0,unique_screened=n,provisional_excluded=c['exclude'],candidate_advance=c['include']-context,contextual_advance=context,uncertain_advance=c['uncertain'],total_advance=c['include']+c['uncertain'],full_text_assessed=0,final_included=0,owner_confirmed=0))
+ flow.append(dict(domain=d,identified_sample=n,duplicates_removed=0,unique_screened=n,provisional_excluded=c['exclude'],candidate_advance=c['include']-context,contextual_advance=context,uncertain_advance=c['uncertain'],total_advance=c['include']+c['uncertain'],full_text_assessed=0,final_included=0,owner_confirmed=sum(r['owner_status']=='confirmed' for r in subset)))
 save('flow.csv',flow)
 print(*flow,sep='\n');print('missing metadata', {k:sum(r[k]=='not_reported' for r in rows) for k in ['pmid','pmcid','doi','title','abstract','authors','journal','year','language','publication_type']})
