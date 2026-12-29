@@ -56,3 +56,6 @@ Psychological evidence: five findings extracted, one metadata-only; four exercis
 
 ## HD-16.6
 Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
+
+## HD-16.7
+25 provisional mappings, 1 limitation-only, 14 open. Six publications retrieved, one incomplete extraction. HD-16 OPEN.
