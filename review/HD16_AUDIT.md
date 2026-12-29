@@ -8,3 +8,6 @@ HD16-05 MED: дневник содержит только общие колич�
 HD16-06 MED: нет отдельной таблицы повторных тестов и версий протокола. OPEN.
 HD16-07 HIGH: CH-004 не проверен; исключён из принятой доказательной базы. OPEN.
 Вердикт: структурная проверка PASS в указанном объёме; полный HD-16 OPEN. Внешние ссылки в данном проходе не проверены, полный контент-аудит и независимая приёмка не проведены.
+
+## HD-16.2
+CH-004 existence and results verified against publisher and PubMed; remains excluded from core. HD16-07 resolved as reference verification. CH-001/003 also checked. HD16-05/06 remediation: added domain counts and protocol version to daily log; separate assessment and change templates. Pending readback and usage instructions. HD16-01/02/03 remain OPEN. No systematic review.
