@@ -74,3 +74,6 @@ Prosocial evidence added; 22/40 provisional mappings, all doses D. HD-16 OPEN.
 
 ## HD-16.12
 35 provisional support, 4 limitation-only, 1 open. HD-16 OPEN. Next reproducible source audit and fairness evidence; prepare systematic review protocol.
+
+## HD-16.13
+Draft HD-17 protocol and audit tables created; 39 source IDs pending recheck. No systematic search executed. HD-16 OPEN.
