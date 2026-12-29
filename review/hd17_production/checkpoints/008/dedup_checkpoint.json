@@ -1,0 +1,10 @@
+{
+  "identified_retrieved": 51475,
+  "same_MED_ID_duplicates": 823,
+  "boundary_overlap_duplicates": 4,
+  "cross_domain_duplicates": 819,
+  "unique_MED_ID_reports": 50652,
+  "collision_candidate_pairs": 38,
+  "screened_production": 0,
+  "final": false
+}
