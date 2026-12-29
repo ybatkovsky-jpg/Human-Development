@@ -92,3 +92,9 @@ Actual repository files inspected: SOURCE_VERIFICATION, EXTRACTION, SEARCH_LOG, 
 
 ## HD-16.29
 Actual retrieval 2026-12-29: https://pubmed.ncbi.nlm.nih.gov/26173288/ abstract lines 243–255 confirms high utility of practice testing and distributed practice; moderate utility of self-explanation and interleaving. No universal intelligence or exact daily dose established. https://www.who.int/news-room/fact-sheets/detail/physical-activity lines 439–448 confirms general physical and mental health benefits; dose section not inspected. https://doi.org/10.1371/journal.pone.0111420 returned access error; remains pending. Moral sources not inspected. No full methodological acceptance or dose upgrade. Provenance: one abstract confirmed, one partial content confirmed, 37 pending. HD16-01/03 OPEN.
+
+## HD-16.30
+2026-12-29: direct NCBI opens for NBK566046, PMC4210242 and PMID23968220 returned CAPTCHA. Alternate targeted search returned actual WHO guideline printed p32 and publisher/PubMed abstract excerpts. SRC-PHY-001: WHO 2020 printed p32 adult recommendations; 150-300 moderate or 75-150 vigorous minutes; strength 2+ days; strong recommendation moderate certainty; https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf#page=42
+SRC-PSY-001: Publisher abstract Results and Conclusions; 25 small trials moderate-high risk; SMD .37 CI .18-.57 I2 41%; low confidence; https://doi.org/10.1371/journal.pone.0111420
+SRC-MOR-005: PubMed abstract Results; 40 papers; five cohorts RR .78 CI .66-.90; experimental wellbeing findings not confirmed; https://pubmed.ncbi.nlm.nih.gov/23968220/
+R004 effect and CI confirmed; R014 RR and CI confirmed; full extraction and harms not verified. Prior INT-001 status retained but not independently reproduced this iteration. Three current excerpts verified; no full methodological acceptance. HD16-01/03 OPEN.
