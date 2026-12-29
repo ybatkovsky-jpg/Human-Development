@@ -122,3 +122,6 @@ Registry first pass 39/39 labels; 3 source excerpts directly substantiated in th
 
 ## HD-16.28
 Repository consistency audit completed. 39 historical labels, 0 accepted under new provenance gate; 39 pending. PROVENANCE_AUDIT.csv is authoritative for acceptance. No external sources inspected this iteration. HD-16 OPEN; next priority source retrieval and extraction reconciliation.
+
+## HD-16.29
+Actual source retrieval: one abstract confirmed (INT-001), one partial content confirmed (PHY-001), 37 pending. Leppin DOI inaccessible. Full scientific acceptance remains 0/39. Next retrieve WHO dose section and psychological/social reviews.
