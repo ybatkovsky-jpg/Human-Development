@@ -1,0 +1,92 @@
+[
+  {
+    "domain": "PHY",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22physical+activity%22+OR+ABSTRACT%3A%22physical+activity%22%29+OR+%28TITLE%3A%22aerobic+exercise%22+OR+ABSTRACT%3A%22aerobic+exercise%22%29+OR+%28TITLE%3A%22resistance+training%22+OR+ABSTRACT%3A%22resistance+training%22%29+OR+%28TITLE%3A%22strength+training%22+OR+ABSTRACT%3A%22strength+training%22%29+OR+%28TITLE%3A%22walking%22+OR+ABSTRACT%3A%22walking%22%29+OR+%28TITLE%3A%22cycling%22+OR+ABSTRACT%3A%22cycling%22%29+OR+%28TITLE%3A%22swimming%22+OR+ABSTRACT%3A%22swimming%22%29+OR+%28TITLE%3A%22balance+training%22+OR+ABSTRACT%3A%22balance+training%22%29+OR+%28TITLE%3A%22stretching%22+OR+ABSTRACT%3A%22stretching%22%29+OR+%28TITLE%3A%22mobility+training%22+OR+ABSTRACT%3A%22mobility+training%22%29+OR+%28TITLE%3A%22loaded+carry%22+OR+ABSTRACT%3A%22loaded+carry%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"physical activity\" OR ABSTRACT:\"physical activity\") OR (TITLE:\"aerobic exercise\" OR ABSTRACT:\"aerobic exercise\") OR (TITLE:\"resistance training\" OR ABSTRACT:\"resistance training\") OR (TITLE:\"strength training\" OR ABSTRACT:\"strength training\") OR (TITLE:\"walking\" OR ABSTRACT:\"walking\") OR (TITLE:\"cycling\" OR ABSTRACT:\"cycling\") OR (TITLE:\"swimming\" OR ABSTRACT:\"swimming\") OR (TITLE:\"balance training\" OR ABSTRACT:\"balance training\") OR (TITLE:\"stretching\" OR ABSTRACT:\"stretching\") OR (TITLE:\"mobility training\" OR ABSTRACT:\"mobility training\") OR (TITLE:\"loaded carry\" OR ABSTRACT:\"loaded carry\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:09.759890+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 82689,
+    "returned": 15,
+    "sha256": "a3eb3b85c163e314132be2218cf4f4273619830fa0b94a24be04aa5574d3e7d8",
+    "path": "raw/PHY.json"
+  },
+  {
+    "domain": "INT",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22retrieval+practice%22+OR+ABSTRACT%3A%22retrieval+practice%22%29+OR+%28TITLE%3A%22practice+testing%22+OR+ABSTRACT%3A%22practice+testing%22%29+OR+%28TITLE%3A%22spaced+learning%22+OR+ABSTRACT%3A%22spaced+learning%22%29+OR+%28TITLE%3A%22distributed+practice%22+OR+ABSTRACT%3A%22distributed+practice%22%29+OR+%28TITLE%3A%22interleaved+practice%22+OR+ABSTRACT%3A%22interleaved+practice%22%29+OR+%28TITLE%3A%22self+explanation%22+OR+ABSTRACT%3A%22self+explanation%22%29+OR+%28TITLE%3A%22language+learning%22+OR+ABSTRACT%3A%22language+learning%22%29+OR+%28TITLE%3A%22mathematics+learning%22+OR+ABSTRACT%3A%22mathematics+learning%22%29+OR+%28TITLE%3A%22critical+thinking%22+OR+ABSTRACT%3A%22critical+thinking%22%29+OR+%28TITLE%3A%22AI+tutoring%22+OR+ABSTRACT%3A%22AI+tutoring%22%29+OR+%28TITLE%3A%22music+training%22+OR+ABSTRACT%3A%22music+training%22%29+OR+%28TITLE%3A%22project+based+learning%22+OR+ABSTRACT%3A%22project+based+learning%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29+OR+%28TITLE%3A%22review%22+OR+ABSTRACT%3A%22review%22%29+OR+%28TITLE%3A%22literature+review%22+OR+ABSTRACT%3A%22literature+review%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"retrieval practice\" OR ABSTRACT:\"retrieval practice\") OR (TITLE:\"practice testing\" OR ABSTRACT:\"practice testing\") OR (TITLE:\"spaced learning\" OR ABSTRACT:\"spaced learning\") OR (TITLE:\"distributed practice\" OR ABSTRACT:\"distributed practice\") OR (TITLE:\"interleaved practice\" OR ABSTRACT:\"interleaved practice\") OR (TITLE:\"self explanation\" OR ABSTRACT:\"self explanation\") OR (TITLE:\"language learning\" OR ABSTRACT:\"language learning\") OR (TITLE:\"mathematics learning\" OR ABSTRACT:\"mathematics learning\") OR (TITLE:\"critical thinking\" OR ABSTRACT:\"critical thinking\") OR (TITLE:\"AI tutoring\" OR ABSTRACT:\"AI tutoring\") OR (TITLE:\"music training\" OR ABSTRACT:\"music training\") OR (TITLE:\"project based learning\" OR ABSTRACT:\"project based learning\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\") OR (TITLE:\"review\" OR ABSTRACT:\"review\") OR (TITLE:\"literature review\" OR ABSTRACT:\"literature review\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:09.760598+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 2602,
+    "returned": 15,
+    "sha256": "6c7752de15b95ba4db56269946d32fd231cd9994d0792a2fab39d65b9f120005",
+    "path": "raw/INT.json"
+  },
+  {
+    "domain": "PSY",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22mindfulness%22+OR+ABSTRACT%3A%22mindfulness%22%29+OR+%28TITLE%3A%22meditation%22+OR+ABSTRACT%3A%22meditation%22%29+OR+%28TITLE%3A%22cognitive+reappraisal%22+OR+ABSTRACT%3A%22cognitive+reappraisal%22%29+OR+%28TITLE%3A%22implementation+intentions%22+OR+ABSTRACT%3A%22implementation+intentions%22%29+OR+%28TITLE%3A%22decision+journal%22+OR+ABSTRACT%3A%22decision+journal%22%29+OR+%28TITLE%3A%22procrastination%22+OR+ABSTRACT%3A%22procrastination%22%29+OR+%28TITLE%3A%22public+speaking%22+OR+ABSTRACT%3A%22public+speaking%22%29+OR+%28TITLE%3A%22digital+detox%22+OR+ABSTRACT%3A%22digital+detox%22%29+OR+%28TITLE%3A%22microbreak%22+OR+ABSTRACT%3A%22microbreak%22%29+OR+%28TITLE%3A%22debriefing%22+OR+ABSTRACT%3A%22debriefing%22%29+OR+%28TITLE%3A%22new+skill+learning%22+OR+ABSTRACT%3A%22new+skill+learning%22%29+OR+%28TITLE%3A%22resilience+training%22+OR+ABSTRACT%3A%22resilience+training%22%29+OR+%28TITLE%3A%22debiasing%22+OR+ABSTRACT%3A%22debiasing%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"mindfulness\" OR ABSTRACT:\"mindfulness\") OR (TITLE:\"meditation\" OR ABSTRACT:\"meditation\") OR (TITLE:\"cognitive reappraisal\" OR ABSTRACT:\"cognitive reappraisal\") OR (TITLE:\"implementation intentions\" OR ABSTRACT:\"implementation intentions\") OR (TITLE:\"decision journal\" OR ABSTRACT:\"decision journal\") OR (TITLE:\"procrastination\" OR ABSTRACT:\"procrastination\") OR (TITLE:\"public speaking\" OR ABSTRACT:\"public speaking\") OR (TITLE:\"digital detox\" OR ABSTRACT:\"digital detox\") OR (TITLE:\"microbreak\" OR ABSTRACT:\"microbreak\") OR (TITLE:\"debriefing\" OR ABSTRACT:\"debriefing\") OR (TITLE:\"new skill learning\" OR ABSTRACT:\"new skill learning\") OR (TITLE:\"resilience training\" OR ABSTRACT:\"resilience training\") OR (TITLE:\"debiasing\" OR ABSTRACT:\"debiasing\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:09.761044+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 10203,
+    "returned": 15,
+    "sha256": "f263dfa9549b3c5e2bad1f83b752dd63a7336e9d0c1f5b9157fd1ff4bb061ec3",
+    "path": "raw/PSY.json"
+  },
+  {
+    "domain": "MOR",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22service+learning%22+OR+ABSTRACT%3A%22service+learning%22%29+OR+%28TITLE%3A%22social+emotional+learning%22+OR+ABSTRACT%3A%22social+emotional+learning%22%29+OR+%28TITLE%3A%22prosocial+behavior%22+OR+ABSTRACT%3A%22prosocial+behavior%22%29+OR+%28TITLE%3A%22kindness%22+OR+ABSTRACT%3A%22kindness%22%29+OR+%28TITLE%3A%22volunteering%22+OR+ABSTRACT%3A%22volunteering%22%29+OR+%28TITLE%3A%22mentoring%22+OR+ABSTRACT%3A%22mentoring%22%29+OR+%28TITLE%3A%22empathy+training%22+OR+ABSTRACT%3A%22empathy+training%22%29+OR+%28TITLE%3A%22active+listening%22+OR+ABSTRACT%3A%22active+listening%22%29+OR+%28TITLE%3A%22moral+dilemma%22+OR+ABSTRACT%3A%22moral+dilemma%22%29+OR+%28TITLE%3A%22moral+reasoning%22+OR+ABSTRACT%3A%22moral+reasoning%22%29+OR+%28TITLE%3A%22fairness%22+OR+ABSTRACT%3A%22fairness%22%29+OR+%28TITLE%3A%22conflict+resolution%22+OR+ABSTRACT%3A%22conflict+resolution%22%29+OR+%28TITLE%3A%22apology%22+OR+ABSTRACT%3A%22apology%22%29+OR+%28TITLE%3A%22trust+repair%22+OR+ABSTRACT%3A%22trust+repair%22%29+OR+%28TITLE%3A%22feedback+intervention%22+OR+ABSTRACT%3A%22feedback+intervention%22%29+OR+%28TITLE%3A%22diversity+training%22+OR+ABSTRACT%3A%22diversity+training%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"service learning\" OR ABSTRACT:\"service learning\") OR (TITLE:\"social emotional learning\" OR ABSTRACT:\"social emotional learning\") OR (TITLE:\"prosocial behavior\" OR ABSTRACT:\"prosocial behavior\") OR (TITLE:\"kindness\" OR ABSTRACT:\"kindness\") OR (TITLE:\"volunteering\" OR ABSTRACT:\"volunteering\") OR (TITLE:\"mentoring\" OR ABSTRACT:\"mentoring\") OR (TITLE:\"empathy training\" OR ABSTRACT:\"empathy training\") OR (TITLE:\"active listening\" OR ABSTRACT:\"active listening\") OR (TITLE:\"moral dilemma\" OR ABSTRACT:\"moral dilemma\") OR (TITLE:\"moral reasoning\" OR ABSTRACT:\"moral reasoning\") OR (TITLE:\"fairness\" OR ABSTRACT:\"fairness\") OR (TITLE:\"conflict resolution\" OR ABSTRACT:\"conflict resolution\") OR (TITLE:\"apology\" OR ABSTRACT:\"apology\") OR (TITLE:\"trust repair\" OR ABSTRACT:\"trust repair\") OR (TITLE:\"feedback intervention\" OR ABSTRACT:\"feedback intervention\") OR (TITLE:\"diversity training\" OR ABSTRACT:\"diversity training\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:16.562996+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 3656,
+    "returned": 15,
+    "sha256": "7c6176165e9fdefa8d9e67c90254d21d627478a79da036bae329ed517bc50dd7",
+    "path": "raw/MOR.json"
+  },
+  {
+    "domain": "CH",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22stress+inoculation%22+OR+ABSTRACT%3A%22stress+inoculation%22%29+OR+%28TITLE%3A%22graded+challenge%22+OR+ABSTRACT%3A%22graded+challenge%22%29+OR+%28TITLE%3A%22stress+management+training%22+OR+ABSTRACT%3A%22stress+management+training%22%29+OR+%28TITLE%3A%22cold+water+immersion%22+OR+ABSTRACT%3A%22cold+water+immersion%22%29+OR+%28TITLE%3A%22voluntary+discomfort%22+OR+ABSTRACT%3A%22voluntary+discomfort%22%29+OR+%28TITLE%3A%22challenge+based+learning%22+OR+ABSTRACT%3A%22challenge+based+learning%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"stress inoculation\" OR ABSTRACT:\"stress inoculation\") OR (TITLE:\"graded challenge\" OR ABSTRACT:\"graded challenge\") OR (TITLE:\"stress management training\" OR ABSTRACT:\"stress management training\") OR (TITLE:\"cold water immersion\" OR ABSTRACT:\"cold water immersion\") OR (TITLE:\"voluntary discomfort\" OR ABSTRACT:\"voluntary discomfort\") OR (TITLE:\"challenge based learning\" OR ABSTRACT:\"challenge based learning\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:17.449478+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 428,
+    "returned": 15,
+    "sha256": "aaa6f8d011c20e36da90cb8007a91d922a154f1d9575522fc43d466a468e3ded",
+    "path": "raw/CH.json"
+  },
+  {
+    "domain": "MET",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22Brief+Resilience+Scale%22+OR+ABSTRACT%3A%22Brief+Resilience+Scale%22%29+OR+%28TITLE%3A%22Perceived+Stress+Scale%22+OR+ABSTRACT%3A%22Perceived+Stress+Scale%22%29+OR+%28TITLE%3A%22PSS-10%22+OR+ABSTRACT%3A%22PSS-10%22%29+OR+%28TITLE%3A%22six+minute+walk+test%22+OR+ABSTRACT%3A%22six+minute+walk+test%22%29+OR+%28TITLE%3A%22chair+stand+test%22+OR+ABSTRACT%3A%22chair+stand+test%22%29%29+AND+%28%28TITLE%3A%22validation%22+OR+ABSTRACT%3A%22validation%22%29+OR+%28TITLE%3A%22psychometric%22+OR+ABSTRACT%3A%22psychometric%22%29+OR+%28TITLE%3A%22reliability%22+OR+ABSTRACT%3A%22reliability%22%29+OR+%28TITLE%3A%22validity%22+OR+ABSTRACT%3A%22validity%22%29+OR+%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=15",
+    "query": "((TITLE:\"Brief Resilience Scale\" OR ABSTRACT:\"Brief Resilience Scale\") OR (TITLE:\"Perceived Stress Scale\" OR ABSTRACT:\"Perceived Stress Scale\") OR (TITLE:\"PSS-10\" OR ABSTRACT:\"PSS-10\") OR (TITLE:\"six minute walk test\" OR ABSTRACT:\"six minute walk test\") OR (TITLE:\"chair stand test\" OR ABSTRACT:\"chair stand test\")) AND ((TITLE:\"validation\" OR ABSTRACT:\"validation\") OR (TITLE:\"psychometric\" OR ABSTRACT:\"psychometric\") OR (TITLE:\"reliability\" OR ABSTRACT:\"reliability\") OR (TITLE:\"validity\" OR ABSTRACT:\"validity\") OR (TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\")) AND SRC:MED",
+    "attempts": [
+      {
+        "timestamp_utc": "2026-12-29T11:01:20.117478+00:00",
+        "status": 200
+      }
+    ],
+    "hitCount": 1336,
+    "returned": 15,
+    "sha256": "ad356c5911a071f5b97074b027b1b94f8915be15905e6ac7306a26b160c16595",
+    "path": "raw/MET.json"
+  }
+]

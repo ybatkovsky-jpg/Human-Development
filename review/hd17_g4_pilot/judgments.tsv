@@ -1,0 +1,90 @@
+PHY-001	U	insufficient_info	Adult physical activity RCT review; attention outcome cross-domain, confirm PHY/INT routing.
+PHY-002	I	contextual_only	Older adults with mild cognitive impairment; controlled exercise, clinical context.
+PHY-003	I	contextual_only	Children with neuromuscular disease; indirect clinical/child evidence.
+PHY-004	I	contextual_only	Oral cancer recovery, clinical population, association evidence separately.
+PHY-005	E	design	Review protocol only; no completed study results.
+PHY-006	I	contextual_only	Diabetes plus obesity population; exercise RCT review, clinical context.
+PHY-007	I	contextual_only	Breast cancer survivors; walking and resistance interventions, clinical context.
+PHY-008	I	eligible_candidate	Adult community group walking, controlled review, physical activity and depressive outcomes.
+PHY-009	I	contextual_only	Pediatric headache RCT ages 8–17.
+PHY-010	U	insufficient_info	Controlled exercise review with arterial stiffness; adult/clinical composition not explicit.
+PHY-011	I	contextual_only	Cancer-related fatigue exercise review, clinical population.
+PHY-012	I	contextual_only	Children/adolescents, aerobic exercise and sleep.
+PHY-013	I	contextual_only	Post-stroke balance/fall fear, clinical population.
+PHY-014	I	contextual_only	Adolescent physical activity and emotional competence, child evidence.
+PHY-015	I	eligible_candidate	Adults 60+ exercise review with sleep outcome; secondary outcome, check comparators.
+INT-001	U	insufficient_info	Spaced learning RCT review with retention; learner ages and separability not explicit.
+INT-002	U	insufficient_info	Nursing education and critical thinking; age and causal designs need confirmation.
+INT-003	U	insufficient_info	Project-based mathematics review spans educational levels; adult results separability unknown.
+INT-004	U	insufficient_info	VR mathematics motivation only; age, comparator and secondary outcome eligibility uncertain.
+INT-005	I	contextual_only	Eleventh-grade students, quasi-experimental project-based learning.
+INT-006	I	eligible_candidate	In-service nurses, controlled VR training with knowledge and practical skills; occupational transfer limited.
+INT-007	U	insufficient_info	Concept mapping critical thinking review; age and intervention mapping need confirmation.
+INT-008	U	insufficient_info	Technology-based simulation and critical thinking; adult separability and assessment unknown.
+INT-009	U	insufficient_info	Controlled problem-based learning in undergraduate nursing; adult eligibility and intervention mapping unclear.
+INT-010	U	insufficient_info	Nurses/students controlled simulation; skill and cognition outcomes, age and adult separability uncertain.
+INT-011	U	insufficient_info	Educational drama controlled-study review with critical thinking; adult ages and intervention mapping unclear.
+INT-012	U	insufficient_info	AI education controlled review with critical thinking; age and tutor modality unclear.
+INT-013	U	insufficient_info	Spaced repetition/retrieval review in medical students; adult ages and controlled subset need confirmation.
+INT-014	U	insufficient_info	AI-supported interventional review; learner age and comparators not confirmed.
+INT-015	U	insufficient_info	AI versus expert surgical tutoring review; adult ages and independent transfer need confirmation.
+PSY-001	I	contextual_only	Nursing-home residents and depression; institutional context limits transfer.
+PSY-002	U	insufficient_info	University screen-time reduction RCT with stress outcomes; adult ages need confirmation.
+PSY-003	I	contextual_only	Hemodialysis patients; mindfulness cluster RCT clinical context.
+PSY-004	E	design	ADHD/procrastination review protocol, no completed results.
+PSY-005	I	contextual_only	Hemodialysis mindfulness RCT; clinical population.
+PSY-006	U	insufficient_info	Undergraduates meditation RCT with PSS-10; adult ages unclear.
+PSY-007	I	eligible_candidate	Adult US/UK samples, randomized meditation versus control, wellbeing outcome.
+PSY-008	I	eligible_candidate	Genetic counselors, randomized mindfulness, occupational burnout; adult professional group.
+PSY-009	I	contextual_only	Observational prevalence and measurement of procrastination; not causal efficacy; descriptive context only.
+PSY-010	I	eligible_candidate	Adult randomized meditation adverse experiences, mandatory harm stream; possible related report of PSY-007.
+PSY-011	I	contextual_only	Implementation intentions in children, indirect.
+PSY-012	U	insufficient_info	Athlete mindfulness RCT review, age range and adult separability unclear.
+PSY-013	I	contextual_only	Parkinson disease clinical review.
+PSY-014	I	contextual_only	Chronic bothersome tinnitus clinical mindfulness review.
+PSY-015	U	insufficient_info	Virtual simulation debriefing and learning; PSY outcome relevance and adult age unclear.
+MOR-001	U	insufficient_info	Adults 55+ volunteering RCT; wellbeing/self-efficacy measured, observed prosocial/recipient outcome unclear.
+MOR-002	I	contextual_only	Preschool intervention with young-adult follow-up; childhood exposure indirect.
+MOR-003	I	contextual_only	Storytelling in youth 0–18; contextual, associations separate.
+MOR-004	I	contextual_only	Children randomized moral reasoning discussions; indirect.
+MOR-005	U	insufficient_info	Medical students quasi-experiment on moral dilemmas; age and behavioural outcome uncertain.
+MOR-006	I	contextual_only	Prosocial behavior and mental health correlation meta-analysis; association only.
+MOR-007	I	contextual_only	Youth prosocial behavior associations; indirect, noncausal.
+MOR-008	I	contextual_only	Adolescents and parents joint empathy training; mixed, adult separability unknown.
+MOR-009	I	contextual_only	School age mindfulness/social outcomes; indirect.
+MOR-010	E	design	Review estimates organizational justice levels, not practice intervention or association/safety effect.
+MOR-011	U	insufficient_info	Parent video-feedback RCT; adult parent outcomes and child context, mapping to prosocial practice uncertain.
+MOR-012	E	intervention	Antibiotic stewardship audit feedback targets prescribing, not personal prosocial development.
+MOR-013	E	design	Service learning review protocol, no empirical synthesis yet.
+MOR-014	U	insufficient_info	Loving-kindness meditation RCT healthy population; social support self-report, age and observed outcome unclear.
+MOR-015	I	contextual_only	Community peace/conflict interventions in affected populations; mixed designs and harm context, not individual practice.
+CH-001	I	contextual_only	Cold-water athletic recovery review; cold exposure outside core, safety context only.
+CH-002	I	contextual_only	Cold-water crossover trial in collegiate athletes; cold exposure, not historical SRC-CH-002 clinical-exposure candidate.
+CH-003	I	contextual_only	Adult cold-water exposure psychological review; separate cold safety context, no dose inference.
+CH-004	I	contextual_only	Cold/hot water sports recovery review, cold safety context.
+CH-005	I	eligible_candidate	SME leaders stress management RCT, work-related functioning; possible linked report CH-011.
+CH-006	U	insufficient_info	Higher-education challenge-based learning; age and task-function relevance need confirmation.
+CH-007	I	contextual_only	Cold immersion football recovery review, outside core.
+CH-008	I	contextual_only	Cold immersion muscle recovery RCT review, outside core.
+CH-009	I	contextual_only	Acute cold immersion recovery review, outside core.
+CH-010	I	contextual_only	Cold immersion umbrella review, outside core; overlap to check.
+CH-011	I	eligible_candidate	SME managers stress management RCT; possible linked report CH-005, verify study ID.
+CH-012	I	contextual_only	Cold immersion umbrella review, outside core; overlap to check.
+CH-013	I	contextual_only	Cold immersion balance in healthy young adults, outside core.
+CH-014	I	contextual_only	Cold immersion vs cryotherapy exercise recovery review, outside core.
+CH-015	U	insufficient_info	Controlled stress inoculation among university students; age and scale validation unknown.
+MET-001	I	eligible_candidate	PSS-10 psychometric evaluation in community adults.
+MET-002	I	contextual_only	Danish adolescent PSS-10 validation; age indirect.
+MET-003	I	contextual_only	6MWT psychometrics in schizophrenia; clinical context.
+MET-004	I	eligible_candidate	Adult COSMIN systematic review includes PSS-10; verify measure-specific evidence.
+MET-005	I	contextual_only	Chair-stand reliability/validity in endometriosis; clinical context.
+MET-006	U	insufficient_info	Non-English PSS-10 psychometric review; adult separability and languages need verification.
+MET-007	E	outcome	Validates AMAT; 6MWT only comparator, not target validation evidence.
+MET-008	I	eligible_candidate	PSS-10 validation in pregnant women; population-specific, no generalization.
+MET-009	I	contextual_only	PSS-4 adolescent validation with PSS-10 comparison; age and measure indirect.
+MET-010	E	outcome	Validates antipsychotic side-effect scale; PSS-10 only comparator.
+MET-011	U	insufficient_info	Spanish PSS-10 validation nursing students; adult ages and sample details unclear.
+MET-012	U	insufficient_info	Nursing-specific PSS-N rather than PSS-10; possible contextual metric, confirm relevance.
+MET-013	I	contextual_only	Child-specific perceived stress scale ages 9–11, contextual only.
+MET-014	I	eligible_candidate	PSS shortened versions reliability in obstetric samples; population-specific.
+MET-015	E	design	Protocol for movement-evoked pain measurement; no completed validity results.
