@@ -164,3 +164,6 @@ Six source excerpts inspected. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRA
 
 ## HD-16.41
 Repository audit completed: 39 historical source labels, 30 historical extraction rows, 76 search logs, 40 exercises, 10 hypotheses. No external source re-retrieved; full acceptance 0/39; HD-16 OPEN. Discrepancies HD1641-01–11 in review/HD16_AUDIT.md. GO recommendation for HD-17 preparation only; execution NO-GO until owner approval and protocol/access/reviewer gates. Protocol v0.2 proposed amendment unapproved. No dose changes.
+
+## HD-16.42
+Mechanical remediation published; HD1641-03/04 CLOSED mechanical, 01/07 OPEN, 02/05/06/08/09/10/11 PARTIAL. Historical coverage 39/39; full acceptance 0/39; HD-16 OPEN; doses D unchanged. HD-17 v0.2 draft, execution gates OPEN. See review/HD16_AUDIT.md. No external sources retrieved.
