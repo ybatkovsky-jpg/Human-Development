@@ -17,3 +17,6 @@ Three sources checked (Joyce, Celio, Durlak). Hypothesis traceability table sepa
 
 ## HD-16.4
 Added EXERCISE_EVIDENCE_MAP.csv: 40 IDs; 9 category, 2 method, 2 conditional method, 2 indirect, 25 open. All doses D. WHO reference carried forward, not rechecked this pass. Currier, Dunlosky and Smith checked via available excerpts. HD16-01/03 remain OPEN. No independent review.
+
+## HD-16.5
+Five sources with extracted findings, one metadata-only. Four psychological exercises mapped; 19/40 mapped, 21 open (prior map 15/40). Habit formation evidence informs adherence, not general willpower. No direct evidence for arbitrary deprivation. All doses D. HD16-01/03 OPEN.
