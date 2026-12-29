@@ -71,3 +71,6 @@ Actual returned publisher/PubMed excerpts: Donoghue Hattie 2021 (242 studies, 16
 
 ## HD-16.22
 Retrieved Abrami tables and Zhang Ma abstract; Bastani correction confirms affiliation correction only, original pending. Adult subgroup Abrami CI includes zero. Project learning evidence student-specific. No dose upgrade. Earlier 21 recorded checks not independently reproduced here; their retrieval provenance requires audit. HD16-01/03 OPEN.
+
+## HD-16.23
+Three source excerpts directly returned in current web search; persistent locators in registry and extraction. Albulescu Table 3 supports vigor and fatigue but not overall performance; only 4/22 studies low risk of bias. Abstract/table p=.116 vs narrative p=.17 discrepancy; use CI and table. Radtke mixed outcomes; Harkin goal attainment not general willpower. Prior 23 recorded checks not independently reproduced here; provenance audit remains mandatory. No dose upgrade. HD16-01/03 OPEN.
