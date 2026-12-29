@@ -20,3 +20,6 @@ Added EXERCISE_EVIDENCE_MAP.csv: 40 IDs; 9 category, 2 method, 2 conditional met
 
 ## HD-16.5
 Five sources with extracted findings, one metadata-only. Four psychological exercises mapped; 19/40 mapped, 21 open (prior map 15/40). Habit formation evidence informs adherence, not general willpower. No direct evidence for arbitrary deprivation. All doses D. HD16-01/03 OPEN.
+
+## HD-16.6
+Three review abstracts verified; three moral exercises mapped indirectly. Readback 22/40 mapped, 18 open. No evidence of universal morality or specific doses. HD16-01/03 OPEN.
