@@ -137,3 +137,6 @@ Three sources reproduced in current pass; Currier pending. Registry {"GUIDELINE_
 
 ## HD-16.32 follow-up
 Three sources reproduced in current pass; Abrami partial only and pending. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":5,"CONFIRMED":3,"PENDING_PROVENANCE":30}. Full acceptance 0/39; HD-16 OPEN. Next Abrami tables; Konrad reporting bias; INT-004/007.
+
+## HD-16.33
+Four sources verified in current pass. Registry {"GUIDELINE_EXCERPT_CONFIRMED":1,"ABSTRACT_CONFIRMED":5,"CONFIRMED":6,"PENDING_PROVENANCE":27}. Full acceptance 0/39; HD-16 OPEN. Next PSY-002/003/004/005; verify psychological interventions and limitations.
