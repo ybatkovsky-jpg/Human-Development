@@ -1,0 +1,21 @@
+{
+  "domain": "MOR",
+  "page": 8,
+  "cursor": "AoIIP7vO+Cg0NTEwODE1NQ==",
+  "next_cursor": "AoIIP6IOpyg0ODg0MTY5Ng==",
+  "complete": false,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22service+learning%22+OR+ABSTRACT%3A%22service+learning%22%29+OR+%28TITLE%3A%22social+emotional+learning%22+OR+ABSTRACT%3A%22social+emotional+learning%22%29+OR+%28TITLE%3A%22prosocial+behavior%22+OR+ABSTRACT%3A%22prosocial+behavior%22%29+OR+%28TITLE%3A%22kindness%22+OR+ABSTRACT%3A%22kindness%22%29+OR+%28TITLE%3A%22volunteering%22+OR+ABSTRACT%3A%22volunteering%22%29+OR+%28TITLE%3A%22mentoring%22+OR+ABSTRACT%3A%22mentoring%22%29+OR+%28TITLE%3A%22empathy+training%22+OR+ABSTRACT%3A%22empathy+training%22%29+OR+%28TITLE%3A%22active+listening%22+OR+ABSTRACT%3A%22active+listening%22%29+OR+%28TITLE%3A%22moral+dilemma%22+OR+ABSTRACT%3A%22moral+dilemma%22%29+OR+%28TITLE%3A%22moral+reasoning%22+OR+ABSTRACT%3A%22moral+reasoning%22%29+OR+%28TITLE%3A%22fairness%22+OR+ABSTRACT%3A%22fairness%22%29+OR+%28TITLE%3A%22conflict+resolution%22+OR+ABSTRACT%3A%22conflict+resolution%22%29+OR+%28TITLE%3A%22apology%22+OR+ABSTRACT%3A%22apology%22%29+OR+%28TITLE%3A%22trust+repair%22+OR+ABSTRACT%3A%22trust+repair%22%29+OR+%28TITLE%3A%22feedback+intervention%22+OR+ABSTRACT%3A%22feedback+intervention%22%29+OR+%28TITLE%3A%22diversity+training%22+OR+ABSTRACT%3A%22diversity+training%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=AoIIP7vO%2BCg0NTEwODE1NQ%3D%3D",
+  "query": "((TITLE:\"service learning\" OR ABSTRACT:\"service learning\") OR (TITLE:\"social emotional learning\" OR ABSTRACT:\"social emotional learning\") OR (TITLE:\"prosocial behavior\" OR ABSTRACT:\"prosocial behavior\") OR (TITLE:\"kindness\" OR ABSTRACT:\"kindness\") OR (TITLE:\"volunteering\" OR ABSTRACT:\"volunteering\") OR (TITLE:\"mentoring\" OR ABSTRACT:\"mentoring\") OR (TITLE:\"empathy training\" OR ABSTRACT:\"empathy training\") OR (TITLE:\"active listening\" OR ABSTRACT:\"active listening\") OR (TITLE:\"moral dilemma\" OR ABSTRACT:\"moral dilemma\") OR (TITLE:\"moral reasoning\" OR ABSTRACT:\"moral reasoning\") OR (TITLE:\"fairness\" OR ABSTRACT:\"fairness\") OR (TITLE:\"conflict resolution\" OR ABSTRACT:\"conflict resolution\") OR (TITLE:\"apology\" OR ABSTRACT:\"apology\") OR (TITLE:\"trust repair\" OR ABSTRACT:\"trust repair\") OR (TITLE:\"feedback intervention\" OR ABSTRACT:\"feedback intervention\") OR (TITLE:\"diversity training\" OR ABSTRACT:\"diversity training\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:21:20.730372+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 3656,
+  "returned": 250,
+  "cumulative": 2000,
+  "file": "000008.json.gz",
+  "raw_sha256": "863155f3691477b71fdd657986e354048b75b41c957ce3231d3161e6786d484e",
+  "gzip_sha256": "cd31222850d1b3710444bf2c64a0afa42ab6232a98ba0faa1c6417c34176d0db"
+}

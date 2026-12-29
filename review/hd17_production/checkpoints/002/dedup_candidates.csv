@@ -1,0 +1,9 @@
+raw_id,other_report,reason
+INT-000009-019,INT-000008-237,"same normalized title/year, distinct MED ID; verify authors/version"
+INT-000010-002,INT-000009-234,"same normalized title/year, distinct MED ID; verify authors/version"
+PSY-000010-226,PSY-000002-241,"same normalized title/year, distinct MED ID; verify authors/version"
+MOR-000006-226,MOR-000004-032,"same normalized DOI, distinct MED ID; adjudicate"
+MOR-000011-197,MOR-000011-196,"same normalized title/year, distinct MED ID; verify authors/version"
+MOR-000012-109,MOR-000012-064,"same normalized DOI, distinct MED ID; adjudicate"
+MOR-000012-109,MOR-000012-064,"same normalized title/year, distinct MED ID; verify authors/version"
+MET-000005-139,MET-000005-110,"same normalized title/year, distinct MED ID; verify authors/version"

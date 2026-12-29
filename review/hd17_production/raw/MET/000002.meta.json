@@ -1,0 +1,21 @@
+{
+  "domain": "MET",
+  "page": 2,
+  "cursor": "AoIIQHSLICg1NTg3NTgxNQ==",
+  "next_cursor": "AoIIQCQYECg1NDMzMjc2MQ==",
+  "complete": false,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22Brief+Resilience+Scale%22+OR+ABSTRACT%3A%22Brief+Resilience+Scale%22%29+OR+%28TITLE%3A%22Perceived+Stress+Scale%22+OR+ABSTRACT%3A%22Perceived+Stress+Scale%22%29+OR+%28TITLE%3A%22PSS-10%22+OR+ABSTRACT%3A%22PSS-10%22%29+OR+%28TITLE%3A%22six+minute+walk+test%22+OR+ABSTRACT%3A%22six+minute+walk+test%22%29+OR+%28TITLE%3A%22chair+stand+test%22+OR+ABSTRACT%3A%22chair+stand+test%22%29%29+AND+%28%28TITLE%3A%22validation%22+OR+ABSTRACT%3A%22validation%22%29+OR+%28TITLE%3A%22psychometric%22+OR+ABSTRACT%3A%22psychometric%22%29+OR+%28TITLE%3A%22reliability%22+OR+ABSTRACT%3A%22reliability%22%29+OR+%28TITLE%3A%22validity%22+OR+ABSTRACT%3A%22validity%22%29+OR+%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=AoIIQHSLICg1NTg3NTgxNQ%3D%3D",
+  "query": "((TITLE:\"Brief Resilience Scale\" OR ABSTRACT:\"Brief Resilience Scale\") OR (TITLE:\"Perceived Stress Scale\" OR ABSTRACT:\"Perceived Stress Scale\") OR (TITLE:\"PSS-10\" OR ABSTRACT:\"PSS-10\") OR (TITLE:\"six minute walk test\" OR ABSTRACT:\"six minute walk test\") OR (TITLE:\"chair stand test\" OR ABSTRACT:\"chair stand test\")) AND ((TITLE:\"validation\" OR ABSTRACT:\"validation\") OR (TITLE:\"psychometric\" OR ABSTRACT:\"psychometric\") OR (TITLE:\"reliability\" OR ABSTRACT:\"reliability\") OR (TITLE:\"validity\" OR ABSTRACT:\"validity\") OR (TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:20:33.858071+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 1336,
+  "returned": 250,
+  "cumulative": 500,
+  "file": "000002.json.gz",
+  "raw_sha256": "c05758f3816a2e2cf2c2901acfe4bad392ca5b3942d5df7936b616ed480a7c9a",
+  "gzip_sha256": "b8b24d27e446da1136438f2ce7ab3b2710240e08709667d5eeb10b6146d40e14"
+}

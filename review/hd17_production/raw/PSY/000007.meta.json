@@ -1,0 +1,21 @@
+{
+  "domain": "PSY",
+  "page": 7,
+  "cursor": "AoIIQIqGtig0OTk1NTUyMQ==",
+  "next_cursor": "AoIIQIBhXig1Mzk0OTgyMQ==",
+  "complete": false,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22mindfulness%22+OR+ABSTRACT%3A%22mindfulness%22%29+OR+%28TITLE%3A%22meditation%22+OR+ABSTRACT%3A%22meditation%22%29+OR+%28TITLE%3A%22cognitive+reappraisal%22+OR+ABSTRACT%3A%22cognitive+reappraisal%22%29+OR+%28TITLE%3A%22implementation+intentions%22+OR+ABSTRACT%3A%22implementation+intentions%22%29+OR+%28TITLE%3A%22decision+journal%22+OR+ABSTRACT%3A%22decision+journal%22%29+OR+%28TITLE%3A%22procrastination%22+OR+ABSTRACT%3A%22procrastination%22%29+OR+%28TITLE%3A%22public+speaking%22+OR+ABSTRACT%3A%22public+speaking%22%29+OR+%28TITLE%3A%22digital+detox%22+OR+ABSTRACT%3A%22digital+detox%22%29+OR+%28TITLE%3A%22microbreak%22+OR+ABSTRACT%3A%22microbreak%22%29+OR+%28TITLE%3A%22debriefing%22+OR+ABSTRACT%3A%22debriefing%22%29+OR+%28TITLE%3A%22new+skill+learning%22+OR+ABSTRACT%3A%22new+skill+learning%22%29+OR+%28TITLE%3A%22resilience+training%22+OR+ABSTRACT%3A%22resilience+training%22%29+OR+%28TITLE%3A%22debiasing%22+OR+ABSTRACT%3A%22debiasing%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=AoIIQIqGtig0OTk1NTUyMQ%3D%3D",
+  "query": "((TITLE:\"mindfulness\" OR ABSTRACT:\"mindfulness\") OR (TITLE:\"meditation\" OR ABSTRACT:\"meditation\") OR (TITLE:\"cognitive reappraisal\" OR ABSTRACT:\"cognitive reappraisal\") OR (TITLE:\"implementation intentions\" OR ABSTRACT:\"implementation intentions\") OR (TITLE:\"decision journal\" OR ABSTRACT:\"decision journal\") OR (TITLE:\"procrastination\" OR ABSTRACT:\"procrastination\") OR (TITLE:\"public speaking\" OR ABSTRACT:\"public speaking\") OR (TITLE:\"digital detox\" OR ABSTRACT:\"digital detox\") OR (TITLE:\"microbreak\" OR ABSTRACT:\"microbreak\") OR (TITLE:\"debriefing\" OR ABSTRACT:\"debriefing\") OR (TITLE:\"new skill learning\" OR ABSTRACT:\"new skill learning\") OR (TITLE:\"resilience training\" OR ABSTRACT:\"resilience training\") OR (TITLE:\"debiasing\" OR ABSTRACT:\"debiasing\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:19:29.626417+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 10203,
+  "returned": 250,
+  "cumulative": 1750,
+  "file": "000007.json.gz",
+  "raw_sha256": "d737c73b28a9ccec9334e5276d8502807c578b2672131dcbd0296fc37aefe46e",
+  "gzip_sha256": "ddfb079514a636a69a957b9ff92d84d525474c102dfba995618fb61341734973"
+}

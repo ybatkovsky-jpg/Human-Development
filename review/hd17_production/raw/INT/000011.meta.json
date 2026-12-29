@@ -1,0 +1,21 @@
+{
+  "domain": "INT",
+  "page": 11,
+  "cursor": "AoIIPpfbtCgyNDk3MzE5Ng==",
+  "next_cursor": "AoIIPfuDoic4NDQyODU1",
+  "complete": true,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22retrieval+practice%22+OR+ABSTRACT%3A%22retrieval+practice%22%29+OR+%28TITLE%3A%22practice+testing%22+OR+ABSTRACT%3A%22practice+testing%22%29+OR+%28TITLE%3A%22spaced+learning%22+OR+ABSTRACT%3A%22spaced+learning%22%29+OR+%28TITLE%3A%22distributed+practice%22+OR+ABSTRACT%3A%22distributed+practice%22%29+OR+%28TITLE%3A%22interleaved+practice%22+OR+ABSTRACT%3A%22interleaved+practice%22%29+OR+%28TITLE%3A%22self+explanation%22+OR+ABSTRACT%3A%22self+explanation%22%29+OR+%28TITLE%3A%22language+learning%22+OR+ABSTRACT%3A%22language+learning%22%29+OR+%28TITLE%3A%22mathematics+learning%22+OR+ABSTRACT%3A%22mathematics+learning%22%29+OR+%28TITLE%3A%22critical+thinking%22+OR+ABSTRACT%3A%22critical+thinking%22%29+OR+%28TITLE%3A%22AI+tutoring%22+OR+ABSTRACT%3A%22AI+tutoring%22%29+OR+%28TITLE%3A%22music+training%22+OR+ABSTRACT%3A%22music+training%22%29+OR+%28TITLE%3A%22project+based+learning%22+OR+ABSTRACT%3A%22project+based+learning%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29+OR+%28TITLE%3A%22review%22+OR+ABSTRACT%3A%22review%22%29+OR+%28TITLE%3A%22literature+review%22+OR+ABSTRACT%3A%22literature+review%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=250&cursorMark=AoIIPpfbtCgyNDk3MzE5Ng%3D%3D",
+  "query": "((TITLE:\"retrieval practice\" OR ABSTRACT:\"retrieval practice\") OR (TITLE:\"practice testing\" OR ABSTRACT:\"practice testing\") OR (TITLE:\"spaced learning\" OR ABSTRACT:\"spaced learning\") OR (TITLE:\"distributed practice\" OR ABSTRACT:\"distributed practice\") OR (TITLE:\"interleaved practice\" OR ABSTRACT:\"interleaved practice\") OR (TITLE:\"self explanation\" OR ABSTRACT:\"self explanation\") OR (TITLE:\"language learning\" OR ABSTRACT:\"language learning\") OR (TITLE:\"mathematics learning\" OR ABSTRACT:\"mathematics learning\") OR (TITLE:\"critical thinking\" OR ABSTRACT:\"critical thinking\") OR (TITLE:\"AI tutoring\" OR ABSTRACT:\"AI tutoring\") OR (TITLE:\"music training\" OR ABSTRACT:\"music training\") OR (TITLE:\"project based learning\" OR ABSTRACT:\"project based learning\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\") OR (TITLE:\"review\" OR ABSTRACT:\"review\") OR (TITLE:\"literature review\" OR ABSTRACT:\"literature review\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T11:20:13.532089+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 2602,
+  "returned": 102,
+  "cumulative": 2602,
+  "file": "000011.json.gz",
+  "raw_sha256": "37dbe5b84f23e68b380c3de22711007a3101903c5cfe8cb74656bdd4b89ac0dc",
+  "gzip_sha256": "c65fc17b83973453d7ce00ba9d65cf0fe224107d1b6882af0eaf45f2c71a0f93"
+}

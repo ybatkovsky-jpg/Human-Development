@@ -1,0 +1,8 @@
+{
+  "identified_retrieved": 14116,
+  "same_MED_ID_duplicates": 175,
+  "unique_MED_ID_reports": 13941,
+  "collision_candidate_pairs": 8,
+  "screened_production": 0,
+  "final": false
+}
