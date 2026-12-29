@@ -56,3 +56,8 @@ HD1627-03,web targeted,10.3389/fphys.2026.1926423 cold water,2026-12-29,none,,ht
 "HD1636-2","targeted primary source retrieval","SRC-PSY-009","2026-12-29","none","","https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272460","VERA","CONFIRMED"
 "HD1636-3","targeted primary source retrieval","SRC-PSY-002","2026-12-29","none","","https://bmjopen.bmj.com/content/8/6/e017858.long","VERA","CONFIRMED"
 "HD1636-4","targeted primary source retrieval","SRC-PSY-010","2026-12-29","none","","https://doi.org/10.1177/0018720812448394","VERA","CONFIRMED"
+"HD1637-1","indexed primary source after direct access failure","SRC-PSY-011","2026-12-29","none","","https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00488/full","VERA","CONFIRMED"
+"HD1637-2","indexed primary source after direct access failure","SRC-PSY-012","2026-12-29","none","","https://pubmed.ncbi.nlm.nih.gov/26479070/","VERA","ABSTRACT_CONFIRMED"
+"HD1637-3","indexed primary source after direct access failure","SRC-PSY-013","2026-12-29","none","","https://journals.sagepub.com/doi/full/10.1177/0956797613499592","VERA","ABSTRACT_CONFIRMED"
+"HD1637-4","indexed primary source after direct access failure","SRC-PSY-014","2026-12-29","none","","https://journals.sagepub.com/doi/pdf/10.1177/2372732215600886","VERA","ABSTRACT_CONFIRMED"
+"HD1637-5","indexed primary source after direct access failure","SRC-PSY-008","2026-12-29","none","","https://pmc.ncbi.nlm.nih.gov/articles/PMC4142584/","VERA","ABSTRACT_CONFIRMED"
