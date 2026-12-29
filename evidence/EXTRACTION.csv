@@ -10,3 +10,5 @@ R008,SRC-PSY-005,varied,meta-analysis of RCT,psychological treatment,inactive co
 R009,SRC-PSY-008,varied,systematic review of trials,mindfulness meditation,active control,varied,anxiety,8 weeks,0.38,0.12,0.64,not extracted,moderate evidence per authors; sample count discrepancy,PMC Findings,VERA
 R010,SRC-CH-003,healthy adults,systematic review of randomized trials,cold water immersion,varied,varied,stress,12 hours,-1.00,-1.40,-0.61,acute cold shock risk,limited trials and generalizability,PMC Stress Figure 3,VERA
 R011,SRC-CH-003,healthy adults,systematic review of randomized trials,cold water immersion,varied,varied,inflammation,immediate,1.03,0.37,1.68,acute inflammatory response,formal appraisal pending,PMC Inflammation Figure 2,VERA
+R012,SRC-MOR-003,mostly students,meta-analysis of experiments,acts of kindness,varied,varied,actor subjective wellbeing,varied,0.28,,,not extracted,recipient benefit not measured,publisher abstract and section 5.1,VERA
+R013,SRC-MOR-004,varied populations,meta-analysis of RCT,empathy training,varied,varied,empathy,up to 6 months,0.63,,,not extracted,one outlier excluded; trim-and-fill adjusted g=.51,PubMed abstract,VERA
