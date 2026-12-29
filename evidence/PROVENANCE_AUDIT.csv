@@ -9,7 +9,7 @@ SRC-CH-003,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,2,No independently inspe
 SRC-PSY-002,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-MOR-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-MOR-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-PHY-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,2,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/37414459/; BJSM access error; PubMed browser challenge; PMC10579494 CAPTCHA"
+SRC-PHY-002,ABSTRACT_RECHECKED,PENDING_PROVENANCE,2,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/37414459/; PubMed browser challenge; BJSM inaccessible"
 SRC-MET-001,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-PSY-003,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-PSY-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
@@ -23,9 +23,9 @@ SRC-MOR-005,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,PubMed abstract Results; 40 
 SRC-MOR-006,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
 SRC-INT-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,0,"2026-12-29; https://link.springer.com/article/10.3758/s13421-020-01060-2; Publisher search excerpt Abstract; 54 studies; 254 effects; N6984; adjusted g approximately zero; direct open failed; PubMed browser challenge"
 SRC-INT-004,ABSTRACT_RECHECKED,PENDING_PROVENANCE,0,No independently inspected source excerpt in HD-16.28
-SRC-INT-005,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,2,"2026-12-29; https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063; DOI access error; publisher abstract excerpt confirms 341 effects only; requested subgroup and intervals not reproduced"
-SRC-PHY-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/37301370/; Abstract lines 247-253; 77 studies; 186 effects; ES -1.002 CI -1.165 to -0.840; I2 74.97%; reporting bias not confirmed; PMC CAPTCHA"
-SRC-INT-006,SECTION_EXCERPT_RECHECKED,CONFIRMED,0,"2026-12-29; https://www.pnas.org/doi/10.1073/pnas.2422633122; Abstract lines 152-155 and Student Perception 247-249; practice +48%/+127%; Base exam -17%; Tutor no better on exam; rendered publisher excerpt; exact tutor significance not extracted; PMC CAPTCHA"
+SRC-INT-005,SECTION_EXCERPT_RECHECKED,ABSTRACT_CONFIRMED,2,"2026-12-29; https://journals.sagepub.com/doi/10.3102/0034654314551063; Abstract L30-33: 341 effects; g=.30 p<.001; CI and adult subgroup pending; restricted access"
+SRC-PHY-003,ABSTRACT_RECHECKED,ABSTRACT_CONFIRMED,1,"2026-12-29; https://pubmed.ncbi.nlm.nih.gov/37301370/; Abstract L247-251: 77 studies 186 effects ES -1.002 CI -1.165 to -.840 I2 74.97%; PMC browser challenge; reporting bias pending"
+SRC-INT-006,SECTION_EXCERPT_RECHECKED,CONFIRMED,0,"2026-12-29; https://www.pnas.org/doi/10.1073/pnas.2422633122; Abstract L152-156; Table 1 L214-236: exam Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; control .321; 2848 observations; practice +48%/+127%"
 SRC-PSY-009,SECTION_EXCERPT_RECHECKED,PENDING_PROVENANCE,3,No independently inspected source excerpt in HD-16.28
 SRC-PSY-010,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
 SRC-PSY-011,ABSTRACT_RECHECKED,PENDING_PROVENANCE,1,No independently inspected source excerpt in HD-16.28
