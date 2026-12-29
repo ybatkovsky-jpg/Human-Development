@@ -176,3 +176,6 @@ Owner decision package ready in review/HD17_OWNER_DECISION.md; protocol v0.2 una
 
 ## HD-16.45
 2026-12-29 owner approval via Lev: v0.2 APPROVED BY OWNER, frozen at 4e876ff1672a15a1f2dd198b3ec01d247bd6f510. Registration and limited access/pilot authorized only. G1 BLOCKED external registration; G2 BLOCKED tool access; G3 OPEN owner appointment; G4 OPEN dependencies. Registration package and actual attempt log in review/. No registration or search results obtained. Production search NO-GO until G1–G4 and separate owner authorization. Full acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-16.46
+Lev access retest recorded; reviewer candidate categories prepared, owner appointment pending. G1/G2 BLOCKED; G3/G4 OPEN. No external operations or registration/search claims. v0.2 APPROVED BY OWNER; full acceptance 0/39; HD-16 OPEN; doses D; production NO-GO.
