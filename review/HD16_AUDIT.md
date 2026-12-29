@@ -56,3 +56,6 @@ Actual returned excerpts from PLoS ONE (Leppin), BMJ Open (Joyce), Elsevier abst
 
 ## HD-16.17
 Four source abstracts/excerpts actually retrieved this pass. Lally observational 12 weeks; modeled range 18–254 days not universal; only 39 good fits. Webb cognitive change d=.36; Rozental g=.34 self-report inactive controls; Goyal anxiety ES=.38 at 8 weeks, manuscript N3320 vs published abstract N3515 unresolved. No dose upgrade. Earlier seven registry statuses not independently reproduced this pass. HD16-01/03 OPEN.
+
+## HD-16.18
+Actual web results: Saunders PubMed abstract PMID9547044 and Cain publisher/PMC results PMID39879231. Saunders 37 studies 70 tests N1837; structured training supports performance under stress, not deprivation. Cain 11 studies N3177; stress reduction at 12h only among assessed times; acute inflammation increased. No proof of generalized willpower. CH-004 not rechecked; exclude cold immersion from core. Registry 13/39 recorded excerpt checks, only two independently retrieved this pass. Earlier statuses not reproduced here. HD16-01/03 OPEN.
