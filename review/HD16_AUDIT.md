@@ -68,3 +68,6 @@ Four abstracts retrieved: Celio 62 studies N11837 effects .27-.43; Durlak 213 sc
 
 ## HD-16.21
 Actual returned publisher/PubMed excerpts: Donoghue Hattie 2021 (242 studies, 1619 effects, N169179; distributed practice and testing highest ranked); Sala Gobet 2020 (54 studies, 254 effects, N6984 children; near-zero nonmusic transfer after design quality adjustment). Abrami and Bastani not returned in this search; pending. No new dose grade. Earlier 19 recorded checks not independently reproduced this pass. HD16-01/03 OPEN.
+
+## HD-16.22
+Retrieved Abrami tables and Zhang Ma abstract; Bastani correction confirms affiliation correction only, original pending. Adult subgroup Abrami CI includes zero. Project learning evidence student-specific. No dose upgrade. Earlier 21 recorded checks not independently reproduced here; their retrieval provenance requires audit. HD16-01/03 OPEN.
