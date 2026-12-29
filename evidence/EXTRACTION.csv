@@ -15,3 +15,7 @@ R013,SRC-MOR-004,varied populations,meta-analysis of RCT,empathy training,varied
 R014,SRC-MOR-005,volunteers,meta-analysis of five cohorts,formal volunteering,non-volunteers,varied,mortality risk ratio,varied,0.78,0.66,0.90,not extracted,observational confounding; experimental evidence did not confirm wellbeing associations,PubMed abstract Results,VERA
 R015,SRC-INT-005,graduate and adult students,meta-analysis subgroup,critical thinking instruction,varied,varied,generic critical thinking,varied,0.21,-0.05,0.46,not extracted,17 effects; interval includes zero,Table 3A,VERA
 R016,SRC-INT-005,students,meta-analysis,critical thinking instruction,varied,varied,content-specific critical thinking,varied,0.57,0.47,0.68,not extracted,97 effects; I2 82.36%,Table 7A,VERA
+R017,SRC-PSY-009,employees and students,meta-analysis,micro-breaks,varied,up to 10 minutes,vigor,short term,0.36,0.16,0.55,not extracted,9 samples N913,Table 3,VERA
+R018,SRC-PSY-009,employees and students,meta-analysis,micro-breaks,varied,up to 10 minutes,fatigue reduction,short term,0.35,0.19,0.50,not extracted,9 samples N803,Table 3,VERA
+R019,SRC-PSY-009,employees and students,meta-analysis,micro-breaks,varied,up to 10 minutes,performance,short term,0.16,-0.04,0.37,not extracted,15 samples N1132; CI includes zero,Table 3,VERA
+R020,SRC-PSY-012,varied populations,meta-analysis randomized studies,progress monitoring,control,varied,goal attainment,varied,0.40,0.32,0.48,not extracted,138 studies N19951,PubMed abstract,VERA
