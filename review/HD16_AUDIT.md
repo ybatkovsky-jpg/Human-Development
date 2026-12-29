@@ -107,3 +107,11 @@ R004 effect and CI confirmed; R014 RR and CI confirmed; full extraction and harm
 - SRC-INT-005: PENDING_PROVENANCE | https://journals.sagepub.com/doi/pdf/10.3102/0034654314551063 | DOI access error; publisher abstract excerpt confirms 341 effects only; requested subgroup and intervals not reproduced
 - SRC-INT-006: CONFIRMED | https://www.pnas.org/doi/10.1073/pnas.2422633122 | Abstract lines 152-155 and Student Perception 247-249; practice +48%/+127%; Base exam -17%; Tutor no better on exam; rendered publisher excerpt; exact tutor significance not extracted; PMC CAPTCHA
 CONFIRMED means selected content only, not full text or methodological acceptance. INT-004/007 not attempted. Previous four labels retained as historical, not revalidated. R001 checked; R002/003/015/016 quarantined; R025/026 added. No dose change. Full acceptance 0/39; HD16-01/03 OPEN.
+
+## HD-16.32
+Actual retrieved excerpts 2026-12-29:
+- SRC-INT-005: ABSTRACT_CONFIRMED | https://journals.sagepub.com/doi/10.3102/0034654314551063 | Abstract L30-33: 341 effects; g=.30 p<.001; CI and adult subgroup pending; restricted access
+- SRC-PHY-003: ABSTRACT_CONFIRMED | https://pubmed.ncbi.nlm.nih.gov/37301370/ | Abstract L247-251: 77 studies 186 effects ES -1.002 CI -1.165 to -.840 I2 74.97%; PMC browser challenge; reporting bias pending
+- SRC-INT-006: CONFIRMED | https://www.pnas.org/doi/10.1073/pnas.2422633122 | Abstract L152-156; Table 1 L214-236: exam Base -.054 SE .022 p<.05; Tutor -.004 SE .013 nonsignificant; control .321; 2848 observations; practice +48%/+127%
+- SRC-PHY-002: PENDING_PROVENANCE | https://pubmed.ncbi.nlm.nih.gov/37414459/ | PubMed browser challenge; BJSM inaccessible
+R027-029 added; R015/016 remain pending. INT-004/007 not attempted. No dose change. Prior statuses outside current scope not revalidated. Full acceptance 0/39; HD-16 OPEN.
