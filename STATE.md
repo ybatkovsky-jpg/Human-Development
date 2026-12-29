@@ -179,3 +179,6 @@ Owner decision package ready in review/HD17_OWNER_DECISION.md; protocol v0.2 una
 
 ## HD-16.46
 Lev access retest recorded; reviewer candidate categories prepared, owner appointment pending. G1/G2 BLOCKED; G3/G4 OPEN. No external operations or registration/search claims. v0.2 APPROVED BY OWNER; full acceptance 0/39; HD-16 OPEN; doses D; production NO-GO.
+
+## HD-16.47
+Owner amendment approved GitHub Release+SHA256 and limited Europe PMC pilot; frozen v0.2 unchanged. Lev pilot reported 6/6 queries, 5/6 controls; INT amendment pending owner choice. G1 PARTIAL/BLOCKED release not created, OSF OPEN; G2 PARTIAL, ERIC/PsycINFO/CENTRAL BLOCKED; G3/G4 OPEN. No new external searches. Full acceptance 0/39, HD-16 OPEN, doses D, production NO-GO.
