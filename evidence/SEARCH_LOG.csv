@@ -1,1 +1,4 @@
 search_id,database,query,search_date,filters,result_count,export_reference,reviewer,status
+HD1615-01,web targeted,WHO 2020 physical activity guidelines adults 150 300 minutes official WHO,2026-12-29,none,,https://www.who.int/publications/i/item/9789240015128,VERA,EXCERPTS_ONLY
+HD1615-02,web targeted,Currier 2023 resistance training prescription healthy adults network meta analysis BJSM 178 studies,2026-12-29,none,,https://bjsm.bmj.com/content/57/18/1211,VERA,EXCERPTS_ONLY
+HD1615-03,web targeted,Dunlosky 2013 improving students learning effective learning techniques practice testing distributed practice,2026-12-29,none,,https://pubmed.ncbi.nlm.nih.gov/26173288/,VERA,EXCERPTS_ONLY
