@@ -119,3 +119,6 @@ Three directly retrieved sources; 36/39 historical registry labels, 3 pending. O
 
 ## HD-16.27
 Registry first pass 39/39 labels; 3 source excerpts directly substantiated in this iteration. Previous 36 require provenance reconciliation. CH-004 remains excluded from core. HD-16 scientific acceptance NO-GO; next HD-16.28 provenance audit. HD-17 not started.
+
+## HD-16.28
+Repository consistency audit completed. 39 historical labels, 0 accepted under new provenance gate; 39 pending. PROVENANCE_AUDIT.csv is authoritative for acceptance. No external sources inspected this iteration. HD-16 OPEN; next priority source retrieval and extraction reconciliation.
