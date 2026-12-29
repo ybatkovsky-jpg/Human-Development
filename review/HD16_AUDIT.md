@@ -59,3 +59,6 @@ Four source abstracts/excerpts actually retrieved this pass. Lally observational
 
 ## HD-16.18
 Actual web results: Saunders PubMed abstract PMID9547044 and Cain publisher/PMC results PMID39879231. Saunders 37 studies 70 tests N1837; structured training supports performance under stress, not deprivation. Cain 11 studies N3177; stress reduction at 12h only among assessed times; acute inflammation increased. No proof of generalized willpower. CH-004 not rechecked; exclude cold immersion from core. Registry 13/39 recorded excerpt checks, only two independently retrieved this pass. Earlier statuses not reproduced here. HD16-01/03 OPEN.
+
+## HD-16.19
+Retrieved publisher abstract Curry and PubMed abstract Teding van Berkhout plus erratum PMID26751154 (author name). Two source checks; Jenkinson not retrieved directly and remains pending. Actor wellbeing and empathy scores not recipient benefit or morality. No dose upgrade. Earlier 13 statuses not independently reproduced here. Registry 15/39 recorded checks; HD16-01/03 OPEN.
