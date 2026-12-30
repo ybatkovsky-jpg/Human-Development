@@ -251,6 +251,8 @@ def extract_abstracts(needed):
 def verify_samples(a_ids, b_ids, frame, exclusions, rules, a_expected=None, b_expected=None, extra=None):
     errs = []
     fa = {r['report_id']: r for r in frame}
+    if len(a_ids) != len(set(a_ids)): errs.append('duplicate A ids')
+    if len(b_ids) != len(set(b_ids)): errs.append('duplicate B ids')
     a_ids = set(a_ids); b_ids = set(b_ids)
     if a_ids & b_ids: errs.append('A/B overlap: ' + str(len(a_ids & b_ids)))
     if (a_ids | b_ids) & set(exclusions): errs.append('sample intersects exclusions')
@@ -274,9 +276,23 @@ def verify_samples(a_ids, b_ids, frame, exclusions, rules, a_expected=None, b_ex
             bcounts[cat] = bcounts.get(cat, 0) + 1
         for cid, exp in b_expected.items():
             if bcounts.get(cid, 0) != exp: errs.append(f'category {cid}: got {bcounts.get(cid, 0)} expected {exp}')
-    if len(a_ids) != len(set(a_ids)) or len(b_ids) != len(set(b_ids)): errs.append('duplicate ids')
     return dict(errors=errs, a_n=len(a_ids), b_n=len(b_ids), overlap=len(a_ids & b_ids), a_strata=counts,
                 exclusions_overlap=len((a_ids | b_ids) & set(exclusions)))
+
+def verify_written_csvs(path_a, path_b, expected_a, expected_b):
+    """SMP-12: verify the written sample CSVs (row counts, unique report_id/sample_id, exact ids)."""
+    errs = []
+    for name, path, expected in (('A', path_a, set(expected_a)), ('B', path_b, set(expected_b))):
+        if not pathlib.Path(path).exists():
+            errs.append(name + ' file missing'); continue
+        rows = list(csv.DictReader(open(path, encoding='utf-8')))
+        ids = [r.get('report_id', '') for r in rows]
+        if len(ids) != len(expected): errs.append(f'{name} row count {len(ids)} != expected {len(expected)}')
+        if len(ids) != len(set(ids)): errs.append(name + ' duplicate report_id in CSV')
+        if set(ids) != expected: errs.append(name + ' ids differ from selection')
+        sids = [r.get('sample_id', '') for r in rows]
+        if len(sids) != len(set(sids)): errs.append(name + ' duplicate sample_id')
+    return errs
 
 def write_samples_csv(a_list, b_list, frame, abstracts):
     fa = {r['report_id']: r for r in frame}
@@ -310,12 +326,13 @@ def form_samples():
     # SMP-10: frozen frame SHA256 check
     frozen = RULES.get('frame_sha256'); actual = sha256_file(HOLDOUT / 'frame.json.gz')
     if not frozen or actual != frozen: raise SystemExit('frame SHA256 mismatch with frozen value')
-    ex, stats, mapping = load_exclusions({r['report_id']: r for r in frame})
+    # SMP-12: use FROZEN exclusions written by --prepare-frame (never re-derive from the cleaned frame)
+    ex = {r['report_id']: r['reason'] for r in csv.DictReader(open(HOLDOUT / 'sampling_exclusions.csv', encoding='utf-8'))}
     rng = random.Random(RULES['seed'])
-    a = draw_a(frame, RULES, rng); a_ids = {x['report_id'] for x in a if 'report_id' in x}
+    a = draw_a(frame, RULES, rng); a_list = [x['report_id'] for x in a if 'report_id' in x]; a_ids = set(a_list)
     a_expected = {x['_stratum_expected']['domain']: x['_stratum_expected']['expected'] for x in a if '_stratum_expected' in x}
     b5 = compute_b5_flags(set(r['report_id'] for r in frame) - a_ids)
-    already = set(a_ids); b = draw_b(frame, RULES, b5, already, rng); b_ids = {x['report_id'] for x in b if 'report_id' in x}
+    already = set(a_ids); b = draw_b(frame, RULES, b5, already, rng); b_list = [x['report_id'] for x in b if 'report_id' in x]; b_ids = set(b_list)
     b_expected = {x['_category_expected']['category_id']: x['_category_expected']['expected'] for x in b if '_category_expected' in x}
     abstracts = extract_abstracts(a_ids | b_ids)
     # SMP-13 coverage
@@ -326,7 +343,7 @@ def form_samples():
     # category membership re-check (SMP-12)
     feats = {**b5}
     cat_extra = {x['report_id']: {'category_id': x['category_id']} for x in b if 'report_id' in x}
-    ver = verify_samples(a_ids, b_ids, frame, ex, RULES, a_expected=a_expected, b_expected=b_expected, extra=cat_extra)
+    ver = verify_samples(a_list, b_list, frame, ex, RULES, a_expected=a_expected, b_expected=b_expected, extra=cat_extra)
     # verify each B record meets its category rule
     catmap = {c['id']: c for c in RULES['holdout_b']['categories']}
     fmap = {r['report_id']: r for r in frame}
@@ -344,6 +361,12 @@ def form_samples():
         raise SystemExit('VERIFICATION FAILED: ' + '; '.join(ver['errors']))
     # SMP-14: write final CSVs only after successful verification
     write_samples_csv(a, b, frame, abstracts)
+    werr = verify_written_csvs(HOLDOUT / 'HOLDOUT_A_sample.csv', HOLDOUT / 'HOLDOUT_B_sample.csv', a_list, b_list)
+    ver['written_csv_errors'] = werr
+    ver['errors'] += werr
+    if ver['errors']:
+        (HOLDOUT / 'sampling_verification.json').write_text(json.dumps(ver, indent=2) + '\n')
+        raise SystemExit('WRITTEN CSV VERIFICATION FAILED: ' + '; '.join(ver['errors']))
     ver['sha256'] = {n: sha256_file(HOLDOUT / n) for n in ['HOLDOUT_A_sample.csv', 'HOLDOUT_B_sample.csv', 'HOLDOUT_decisions_template.csv']}
     (HOLDOUT / 'sampling_verification.json').write_text(json.dumps(ver, indent=2) + '\n')
     print(json.dumps(ver))

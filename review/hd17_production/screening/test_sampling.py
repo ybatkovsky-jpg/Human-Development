@@ -99,6 +99,21 @@ class TestSampling(unittest.TestCase):
         v = S.verify_samples(set(), set(), frame, {}, S.RULES)
         self.assertTrue(any('stratum' in e for e in v['errors']))
 
+    def test_duplicate_ids_detected_before_set(self):
+        frame = [dict(report_id='R1', stratum='PHY', domains={'PHY'})]
+        rules = copy.deepcopy(S.RULES); rules['holdout_a']['domain_quotas'] = {'PHY': 1}
+        v = S.verify_samples(['R1', 'R1'], [], frame, {}, rules)
+        self.assertTrue(any('duplicate A ids' in e for e in v['errors']))
+
+    def test_written_csvs_duplicate_detected(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td)
+            pa = d / 'A.csv'; pb = d / 'B.csv'
+            pa.write_text('sample_id,report_id\nHA-001,R1\nHA-002,R1\n', encoding='utf-8')
+            pb.write_text('sample_id,report_id\nHB-001,R2\n', encoding='utf-8')
+            errs = S.verify_written_csvs(pa, pb, ['R1', 'R2'], ['R2'])
+            self.assertTrue(any('duplicate report_id' in e for e in errs) or any('row count' in e for e in errs))
+
     def test_seed_and_quota_constants(self):
         self.assertEqual(S.RULES['seed'], 20261230)
         self.assertEqual(sum(S.RULES['holdout_a']['domain_quotas'].values()), 600)

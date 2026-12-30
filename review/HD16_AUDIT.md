@@ -337,3 +337,6 @@ SMP-01: linked exclusions corrected to 83 (audit json/csv; prior 2,099 sentinel 
 
 ## HD-17.17B.1 — SMP-08..15 (2026-12-30, Lev)
 Pilot mapping 90/90 MATCHED; distinct exclusions 263 (180+83) → eligible 99,438; frame integrity passed. Frame SHA frozen; ratio CI (linearization + Kish Wilson boundary); stricter verification, coverage report, write-after-verify; owner gate bound to approved gold sha. Tests 53/53 OK. 900 NOT formed (owner confirmation pending); mass HOLD; acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-17.17B.2 prep — SMP-12 final fix (2026-12-30, Lev)
+Duplicate check before set conversion; frozen exclusions loaded; written CSV verification added; tests 55/55 OK. HOLDOUT not formed (owner confirmation pending); HOLD; acceptance 0/39; HD-16 OPEN.
