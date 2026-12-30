@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "errors": [],
+  "checks": {
+    "A_reselected_n": 600,
+    "A_ids_exact_match": true,
+    "A_strata_counts": {
+      "CH": 100,
+      "INT": 100,
+      "MET": 100,
+      "MOR": 100,
+      "PHY": 100,
+      "PSY": 100
+    },
+    "A_weight_mismatches": 0,
+    "B_rules_checked": 300,
+    "B_rules_matched": 300,
+    "B_rule_mismatches": 0,
+    "B_category_counts": {
+      "B1": 60,
+      "B2": 50,
+      "B3": 50,
+      "B4": 50,
+      "B5": 40,
+      "B6": 50
+    },
+    "A_B_overlap": 0,
+    "A_exclusion_overlap": 0,
+    "B_exclusion_overlap": 0,
+    "key_matches_A_and_B": true
+  },
+  "note": "Independent local audit; no VERA decisions read. B exact RNG reselection is not re-run here; all selected B records are checked against their category rule. A is reselected exactly from frame/seed."
+}

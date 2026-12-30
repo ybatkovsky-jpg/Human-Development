@@ -394,3 +394,6 @@ Added holdout_report.py; synthetic 900-row E2E test exercises it. Renders gates,
 
 ## HD-17.17C — evaluator CLI robustness (2026-12-30, Lev)
 Evaluator defaults resolve relative to script; rejects classifier input not 900 unique rows. Full suite 70/70 OK. No labels/rules/thresholds/predictions changed; payload withheld.
+
+## HD-17.17C — independent HOLDOUT selection audit (2026-12-30, Lev)
+Independent audit PASS: A reselected from frame/seed exactly (600 report_ids, 100 per stratum, weights 0 mismatches); 300/300 B match assigned rule; quota counts 60/50/50/50/40/50; A/B/exclusion overlaps 0; key matches samples. Report review/HD17_17C_HOLDOUT_SELECTION_AUDIT.md; JSON holdout_eval/HOLDOUT_SELECTION_AUDIT.json. No VERA decisions/predictions read. B exact RNG reselection not re-run in this pass; no rules/thresholds changed; payload withheld.

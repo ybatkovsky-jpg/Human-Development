@@ -336,3 +336,6 @@ Added holdout_report.py (Markdown renderer from evaluation JSON) and exercised i
 
 ## HD-17.17C — evaluator CLI robustness (2026-12-30, Lev)
 holdout_eval.py defaults for key/form/A/B/manifest/rules/gold now resolve relative to the script (no cwd dependence), and it refuses a classifier input that is not 900 unique sample rows. Full suite 70/70 OK. No labels/rules/thresholds/predictions changed; payload withheld.
+
+## HD-17.17C — independent HOLDOUT selection audit (2026-12-30, Lev)
+Added audit_holdout_selection.py (independent reimplementation; no VERA decisions/predictions read). PASS: A reselected from frame+seed 20261230 gives exactly 600 report_ids matching the frozen sample; per-stratum counts 100 each; weights match N_h/100 for all 600; all 300 B records match their assigned category rule (B1 60/B2 50/B3 50/B4 50/B5 40/B6 50); A/B overlap 0; A/exclusion and B/exclusion overlaps 0; key matches A/B. Report review/HD17_17C_HOLDOUT_SELECTION_AUDIT.md; JSON holdout_eval/HOLDOUT_SELECTION_AUDIT.json. Limitation: B exact RNG reselection not re-run in this pass; B category membership checked. No rules/thresholds/predictions changed; payload withheld.
