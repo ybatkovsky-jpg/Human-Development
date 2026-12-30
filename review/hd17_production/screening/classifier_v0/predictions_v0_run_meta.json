@@ -1,0 +1,8 @@
+{
+  "classifier_version": "0.1.0",
+  "n": 180,
+  "decision_sha256": "aabbedb182670343f5c70ef85cbd04a3821e5883eb93271453fb755bf838ba7c",
+  "total_ms": 807.75,
+  "mean_ms_per_record": 4.4875,
+  "max_ms": 21.5056
+}

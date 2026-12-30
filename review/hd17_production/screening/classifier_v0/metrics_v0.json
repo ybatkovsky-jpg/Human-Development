@@ -1,0 +1,270 @@
+{
+  "classifier_version": "0.1.0",
+  "n": 180,
+  "accuracy": 0.7056,
+  "confusion": {
+    "include": {
+      "include": 106,
+      "uncertain": 11,
+      "exclude": 0
+    },
+    "uncertain": {
+      "include": 24,
+      "uncertain": 19,
+      "exclude": 0
+    },
+    "exclude": {
+      "include": 13,
+      "uncertain": 5,
+      "exclude": 2
+    }
+  },
+  "per_class_one_vs_rest": {
+    "include": {
+      "support": 117,
+      "tp": 106,
+      "fp": 37,
+      "fn": 11,
+      "tn": 26,
+      "precision": 0.7413,
+      "recall_sensitivity": 0.906,
+      "specificity": 0.4127,
+      "f1": 0.8154,
+      "recall_ci95": [
+        0.8395,
+        0.9467
+      ],
+      "precision_ci95": [
+        0.6638,
+        0.8061
+      ],
+      "specificity_ci95": [
+        0.2996,
+        0.5358
+      ]
+    },
+    "uncertain": {
+      "support": 43,
+      "tp": 19,
+      "fp": 16,
+      "fn": 24,
+      "tn": 121,
+      "precision": 0.5429,
+      "recall_sensitivity": 0.4419,
+      "specificity": 0.8832,
+      "f1": 0.4872,
+      "recall_ci95": [
+        0.3043,
+        0.5889
+      ],
+      "precision_ci95": [
+        0.3819,
+        0.6953
+      ],
+      "specificity_ci95": [
+        0.8187,
+        0.9268
+      ]
+    },
+    "exclude": {
+      "support": 20,
+      "tp": 2,
+      "fp": 0,
+      "fn": 18,
+      "tn": 160,
+      "precision": 1.0,
+      "recall_sensitivity": 0.1,
+      "specificity": 1.0,
+      "f1": 0.1818,
+      "recall_ci95": [
+        0.0279,
+        0.301
+      ],
+      "precision_ci95": [
+        0.3424,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.9766,
+        1.0
+      ]
+    }
+  },
+  "advance": {
+    "gold_advance": 160,
+    "pred_advance": 178,
+    "intersection": 160,
+    "advance_sensitivity": 1.0,
+    "advance_sensitivity_ci95": [
+      0.9766,
+      1.0
+    ],
+    "false_exclusion_of_advance": 0,
+    "false_exclusion_ids": []
+  },
+  "by_domain": {
+    "CH": {
+      "n": 30,
+      "accuracy": 0.7333,
+      "confusion": {
+        "include": {
+          "include": 17,
+          "uncertain": 6,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 2,
+          "uncertain": 3,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 0,
+          "uncertain": 0,
+          "exclude": 2
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "INT": {
+      "n": 30,
+      "accuracy": 0.6333,
+      "confusion": {
+        "include": {
+          "include": 12,
+          "uncertain": 0,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 3,
+          "uncertain": 7,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 4,
+          "uncertain": 4,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "MET": {
+      "n": 30,
+      "accuracy": 0.8,
+      "confusion": {
+        "include": {
+          "include": 24,
+          "uncertain": 0,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 5,
+          "uncertain": 0,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 1,
+          "uncertain": 0,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "MOR": {
+      "n": 30,
+      "accuracy": 0.5333,
+      "confusion": {
+        "include": {
+          "include": 13,
+          "uncertain": 2,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 7,
+          "uncertain": 3,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 4,
+          "uncertain": 1,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "PHY": {
+      "n": 30,
+      "accuracy": 0.7333,
+      "confusion": {
+        "include": {
+          "include": 19,
+          "uncertain": 2,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 3,
+          "uncertain": 3,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 3,
+          "uncertain": 0,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "PSY": {
+      "n": 30,
+      "accuracy": 0.8,
+      "confusion": {
+        "include": {
+          "include": 21,
+          "uncertain": 1,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 4,
+          "uncertain": 3,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 1,
+          "uncertain": 0,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    }
+  },
+  "consistency": {
+    "reason_code_track_consistent": 1.0,
+    "reason_code_exact_agreement_gold_v2": 0.5667,
+    "raw_code_exact_agreement": 0.0,
+    "design_exact_agreement": 0.3611
+  },
+  "timing": {
+    "total_ms": 807.75,
+    "mean_ms_per_record": 4.4875,
+    "max_ms": 21.5056
+  },
+  "reproducibility": {
+    "decision_sha256": "aabbedb182670343f5c70ef85cbd04a3821e5883eb93271453fb755bf838ba7c"
+  },
+  "acceptance": {
+    "processed": 180,
+    "expected": 180,
+    "unique": 180,
+    "missing": [],
+    "duplicates": 0,
+    "format_valid": true,
+    "auto_excluded": 0,
+    "canonical_set_mutated": false
+  },
+  "notes": "Internal calibration on 180 records used to develop rules; not independent validation. No gold labels/notes used as inputs."
+}

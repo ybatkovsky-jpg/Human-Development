@@ -319,3 +319,6 @@ Evidence table for 98 collision pairs (196 rows) at review/hd17_production/adjud
 
 ## HD-17.15 — calibration summary + gold v1 + classifier spec (2026-12-30, Lev)
 Calibration 180/180 (include 117 / exclude 20 / uncertain 43); canonical code taxonomy; gold v1 + owner confirmation form in review/hd17_production/screening/; summary review/HD17_CALIBRATION_SUMMARY.md; draft classifier spec review/HD17_SCREENING_CLASSIFIER_SPEC.md. Adjudication 98/98 (uncertain 49, merge 11, keep 38; merges not applied). Screening 0/99,701; mass auto-exclusion HOLD; acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-17.16A — rule-based classifier v0 (2026-12-30, Lev)
+Gold v2 (taxonomy corrected per VERA HD-17.16 review; decisions/raw codes unchanged). Rules v0.1.0 + classifier_v0.py + evaluate_v0.py + artifacts in review/hd17_production/screening/ and report review/HD17_CLASSIFIER_V0_REPORT.md. Internal calibration (n=180): accuracy 0.7056; ADVANCE sensitivity 1.0; false exclusion of ADVANCE 0; exclude precision 1.0 / recall 0.1; reproducible decision hash; 180/180, 0 auto-excluded. NOT independent validation; owner confirmation pending; mass classification and auto-exclusion HOLD. HD-16 OPEN; acceptance 0/39; doses D.
