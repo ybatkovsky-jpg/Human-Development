@@ -439,3 +439,6 @@ VERA could not read next range from full blind form. Added make_blind_packets.py
 
 ## HD-17.17C — CP-006 transcribed and accepted (2026-12-30)
 VERA provided CP-006 fields in chat after GitHub publication unavailable; 5 include (INC_SR/INC_OBS/INC_OBS/INC_RCT/INC_OBS). Lev transcribed exact fields; all quotes found in abstracts; three offsets corrected from same quotes (0136→0:83, 0138→0:68, 0140→0:56), no decision/code/notes change. File committed 489f33c; canonical blob SHA d0480570…; audit PASS; cumulative 140/900 (80/42/18); report HD17_17C_CHECKPOINT_006_AUDIT.md. Next BLD-0141–0145; 760 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-007 transcribed and accepted (2026-12-30)
+VERA provided BLD-0141–0145 from pasted packet: 4 include/1 uncertain (INC_RCT, INC_SR, INC_SR, INC_SAFETY_CONTEXT, UNC_DESIGN). Lev transcribed exact fields; all quotes found; five end offsets corrected from same quotes (0:135, 0:53, 0:127, 0:31, 0:44), no decision/code/notes change. Commit 6977859; canonical blob SHA 41c666b3…; audit PASS; cumulative 145/900 (84/43/18). Next BLD-0146–0150; 755 remain. No key/predictions read; payload withheld.
