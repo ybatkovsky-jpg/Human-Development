@@ -463,3 +463,6 @@ VERA provided BLD-0171–0175 from pasted packet: 5 include/0 uncertain/0 exclud
 
 ## HD-17.17C — CP-014 transcribed and accepted (2026-12-30)
 VERA provided BLD-0176–0180 from pasted packet: 4 include/0 uncertain/1 exclude (INC_SR, EXC_INTERVENTION, INC_OBS, INC_OBS, INC_SR). Lev transcribed exact fields; all five quotes found and all five declared evidence offsets matched exactly; decisions/codes/notes unchanged. BLD-0177 exclusion by intervention type preserved per VERA. Commit 3f7f621; canonical blob SHA 0a45c55c…; audit PASS; cumulative 180/900 (108/47/25). Next BLD-0181–0185; 720 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-015 transcribed and accepted (2026-12-30)
+VERA provided BLD-0181–0185 from pasted packet: 3 include/1 uncertain/1 exclude (INC_OBS, INC_OBS, INC_SR, UNC_PROTOCOL, EXC_INTERVENTION). Lev transcribed exact fields; all five quotes found and all five declared evidence offsets matched exactly; decisions/codes/notes unchanged. VERA flagged three abstract interpretation/CI inconsistencies in BLD-0183 for full-text verification; her include preserved. Commit 04d70d2; canonical blob SHA 8561c1ce…; audit PASS; cumulative 185/900 (111/48/26). Next BLD-0186–0190; 715 remain. No key/predictions read; payload withheld.
