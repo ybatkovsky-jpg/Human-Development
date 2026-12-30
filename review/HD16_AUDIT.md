@@ -370,3 +370,6 @@ Frozen frame/holdout_stats local test: weighted ratio lower for perfect 600/600 
 
 ## HD-17.17C — end-to-end evaluator test fix (2026-12-30, Lev)
 Private synthetic 900-row E2E test (no real labels) found B categories grouped by display name while B4 checked 'B4'; fixed to category_id. Added regression test. E2E smoke passes; full suite 65/65 OK (9 evaluator tests). Evaluator-only fix; holdout decisions/predictions/weights/rules/thresholds unchanged; payload withheld; blinding intact.
+
+## HD-17.17C — gate alternatives and reproducibility recheck (2026-12-30, Lev)
+Evaluator now emits reference-only gate_alternatives for weighted/unweighted interval readings; primary gate remains provisional; no selection made by code. E2E synthetic passes. Repeat input build is byte-identical (SHA f4401273…); 7/7 commitment hashes match. Full suite 66/66 OK (10 evaluator tests). No labels/rules/thresholds/weights/predictions changed; payload withheld.

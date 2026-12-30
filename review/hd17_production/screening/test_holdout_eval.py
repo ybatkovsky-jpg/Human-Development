@@ -93,6 +93,20 @@ class TestHoldoutEval(unittest.TestCase):
         self.assertEqual(HE.overall_gate(a(0.90, 0.80))['overall'], 'FAIL')
         self.assertEqual(HE.overall_gate(a(0.97, 0.96, safety='FAIL'))['overall'], 'FAIL')
 
+    def test_gate_alternatives_expose_interval_choice(self):
+        a = dict(
+            advance_sensitivity=dict(denominator=600, estimate=1.0, lower=0.974276),
+            exclude_precision=dict(denominator=100, estimate=1.0, lower=0.963),
+            false_exclusions_of_advance=dict(n=0),
+            critical_safety=dict(status='PASS'),
+            unweighted=dict(
+                advance_sensitivity=dict(denominator=600, estimate=1.0, wilson95=[0.993638, 1.0]),
+                exclude_precision=dict(denominator=100, estimate=1.0, wilson95=[0.963007, 1.0])))
+        alt = HE.gate_alternatives(a)
+        self.assertEqual(alt['weighted_sensitivity_weighted_precision']['overall'], 'FAIL')
+        self.assertEqual(alt['unweighted_sensitivity_unweighted_precision']['overall'], 'PASS')
+        self.assertEqual(alt['unweighted_sensitivity_weighted_precision']['overall'], 'PASS')
+
     def test_merge_decision_files_duplicate_conflict(self):
         with tempfile.TemporaryDirectory() as td:
             d = pathlib.Path(td)

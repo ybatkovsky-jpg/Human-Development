@@ -243,6 +243,42 @@ def precision_status(metric):
     return 'INSUFFICIENT_EVIDENCE'
 
 
+def _combine_statuses(s_status, p_status, safety_status):
+    statuses = [s_status, p_status] + ([safety_status] if safety_status != 'NOT_APPLICABLE' else [])
+    if 'FAIL' in statuses: return 'FAIL'
+    if 'INSUFFICIENT_EVIDENCE' in statuses: return 'INSUFFICIENT_EVIDENCE'
+    return 'PASS'
+
+
+def unweighted_sensitivity_status(a):
+    u = a['advance_sensitivity']['unweighted'] if 'unweighted' in a['advance_sensitivity'] else a.get('unweighted', {}).get('advance_sensitivity', {})
+    den = u.get('denominator', 0)
+    if den == 0: return 'INSUFFICIENT_EVIDENCE'
+    lower = u.get('wilson95', [None, None])[0]
+    return 'PASS' if lower is not None and lower >= SENS_THRESHOLD and a['false_exclusions_of_advance']['n'] == 0 else 'FAIL'
+
+
+def unweighted_precision_status(a):
+    u = a['exclude_precision']['unweighted'] if 'unweighted' in a['exclude_precision'] else a.get('unweighted', {}).get('exclude_precision', {})
+    return precision_status(dict(estimate=u.get('estimate'), lower=(u.get('wilson95') or [None, None])[0]))
+
+
+def gate_alternatives(a):
+    """Report all pre-specified-interval readings without choosing the final reading."""
+    ws = a['advance_sensitivity']
+    sv_w = 'INSUFFICIENT_EVIDENCE' if ws.get('denominator', 0) == 0 else ('PASS' if ws.get('lower') is not None and ws['lower'] >= SENS_THRESHOLD and a['false_exclusions_of_advance']['n'] == 0 else 'FAIL')
+    pv_w = precision_status(a['exclude_precision'])
+    sv_u = unweighted_sensitivity_status(a)
+    pv_u = unweighted_precision_status(a)
+    safety = a['critical_safety']['status']
+    return dict(
+        note='Reference-only alternatives; no alternative is selected by this code. Final primary reading must be specified before evaluation by the frozen protocol/VERA/owner.',
+        weighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_w, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_w, pv_w, safety)),
+        unweighted_sensitivity_unweighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_u, critical_safety=safety, overall=_combine_statuses(sv_u, pv_u, safety)),
+        unweighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_u, pv_w, safety)),
+    )
+
+
 def overall_gate(a):
     sv = a['advance_sensitivity']; pv = a['exclude_precision']
     if sv.get('denominator', 0) == 0: s_status = 'INSUFFICIENT_EVIDENCE'
@@ -251,10 +287,7 @@ def overall_gate(a):
     else: s_status = 'FAIL'
     p_status = precision_status(pv)
     safety_status = a['critical_safety']['status']
-    statuses = [s_status, p_status] + ([safety_status] if safety_status != 'NOT_APPLICABLE' else [])
-    if 'FAIL' in statuses: overall = 'FAIL'
-    elif 'INSUFFICIENT_EVIDENCE' in statuses: overall = 'INSUFFICIENT_EVIDENCE'
-    else: overall = 'PASS'
+    overall = _combine_statuses(s_status, p_status, safety_status)
     return dict(
         advance_sensitivity=dict(status=s_status, lower95=sv.get('lower'), threshold=SENS_THRESHOLD, false_exclusions=a['false_exclusions_of_advance']['n']),
         exclude_precision=dict(status=p_status, point=pv.get('estimate'), lower95=pv.get('lower'), threshold=PREC_THRESHOLD, denominator=pv.get('denominator')),
@@ -342,7 +375,7 @@ def main():
         input_sha256=sha256_file(a.input), predictions_sha256=sha256_file(a.predictions),
         decision_sources=sources, decisions_sha256=';'.join(s['sha256'] for s in sources),
         thresholds=dict(advance_sensitivity_lower95=SENS_THRESHOLD, exclude_precision_lower95=PREC_THRESHOLD, false_exclusions_advance=0, critical_safety_false_exclusions=0),
-        gate=gate, A=A, B=B,
+        gate=gate, gate_alternatives=gate_alternatives(A), A=A, B=B,
         limits='Single AI assessor (VERA) also produced calibration gold; no independent credentialed human review; title/abstract screening only; HD-16 OPEN; acceptance 0/39; doses D; mass classification and auto-exclusion HOLD.'
     )
     if a.run_meta:
