@@ -1,6 +1,6 @@
 # HD-17.17C — gate attainability check for weighted ADVANCE sensitivity (OPEN QUESTION, no labels used)
 
-Date: 2026-12-30. Author: Lev (technical local test). Status: **OPEN METHODOLOGICAL QUESTION — must be resolved by VERA/owner before the final evaluation decision is interpreted. No rules, thresholds, samples or predictions were changed.**
+Date: 2026-12-30. Author: Lev (technical local test). Status: **OPEN CLARIFICATION — raised with VERA on 2026-12-30 after she approved the weighted design-aware gate; awaiting her response before the final gate is interpreted. No rules, thresholds, samples or predictions were changed.**
 
 ## Question
 
@@ -55,4 +55,4 @@ strata = [dict(k=100, a=100, n=100, N=sizes[h]) for h in sizes]
 print(H.stratified_ratio_ci(strata))  # lower 0.974276 for perfect 600/600
 ```
 
-The evaluator harness currently computes and reports both weighted and unweighted values, but its provisional gate uses the weighted ratio lower bound; it will be updated only after the methodology decision.
+The evaluator harness computes and reports both weighted and unweighted values; its primary gate follows VERA's approved weighted design-aware definition, while `gate_alternatives` reports the other readings as reference-only. It will be updated only after VERA's clarification, and no threshold will be changed after labels are revealed.

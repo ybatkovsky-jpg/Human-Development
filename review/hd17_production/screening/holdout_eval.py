@@ -1,11 +1,11 @@
-"""HD-17.17C final HOLDOUT evaluation (Lev, technical; no rule tuning).
+"""HD-17.17C final HOLDOUT evaluation (Lev, technical; no rule tuning; gate definitions VERA-approved 2026-12-30).
 
 REFUSES to evaluate until exactly 900 complete, valid VERA blinded decisions exist.
 Uses classifier predictions produced under the hash-only prediction commitment and the
-pre-specified weighted methods in holdout_stats.py. The critical-safety operationalization
-and precision/gate wording are marked PROVISIONAL pending VERA confirmation; thresholds are
-the frozen ones (ADVANCE sensitivity lower 95% bound >= 0.98; EXCLUDE precision lower 95%
-bound >= 0.95 with adequacy, else INSUFFICIENT_EVIDENCE; zero false exclusions).
+pre-specified weighted methods in holdout_stats.py. Gate/critical-safety definitions were
+approved by VERA on 2026-12-30 before payload reveal; thresholds are the frozen ones
+(ADVANCE sensitivity lower 95% bound >= 0.98; EXCLUDE precision lower 95% bound >= 0.95
+with adequacy, else INSUFFICIENT_EVIDENCE; zero false exclusions).
 """
 import argparse
 import collections
@@ -204,7 +204,7 @@ def compute_A(rows, stratum_sizes, safety_terms):
         false_exclusions_of_advance=dict(n=len(false_adv), ids=false_adv),
         per_stratum=per_stratum,
         critical_safety=dict(
-            operationalization='PROVISIONAL: gold-ADVANCE records whose title/abstract matches any safety_terms in rules_v0_3.json',
+            operationalization='VERA-APPROVED 2026-12-30: gold-ADVANCE records whose title/abstract matches any safety_terms in rules_v0_3.json',
             safety_signal_n=len(safety_rows), safety_signal_advance_n=len(safety_adv),
             false_exclusions_n=len(safety_false), false_exclusion_ids=safety_false,
             status='FAIL' if safety_false else ('PASS' if safety_adv else 'NOT_APPLICABLE')),
@@ -290,7 +290,7 @@ def gate_alternatives(a):
     pv_u = unweighted_precision_status(a)
     safety = a['critical_safety']['status']
     return dict(
-        note='Reference-only alternatives; no alternative is selected by this code. Final primary reading must be specified before evaluation by the frozen protocol/VERA/owner.',
+        note='Reference-only sensitivity checks; the primary gate uses the VERA-APPROVED 2026-12-30 weighted design-aware intervals. Alternatives are not a post-hoc choice.',
         weighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_w, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_w, pv_w, safety)),
         unweighted_sensitivity_unweighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_u, critical_safety=safety, overall=_combine_statuses(sv_u, pv_u, safety)),
         unweighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_u, pv_w, safety)),
@@ -311,7 +311,7 @@ def overall_gate(a):
         exclude_precision=dict(status=p_status, point=pv.get('estimate'), lower95=pv.get('lower'), threshold=PREC_THRESHOLD, denominator=pv.get('denominator')),
         critical_safety=dict(status=safety_status, false_exclusions=a['critical_safety']['false_exclusions_n']),
         overall=overall,
-        policy_note='PROVISIONAL pending VERA confirmation: PASS requires sensitivity lower>=0.98, zero false exclusions of gold-ADVANCE, critical safety zero false exclusions, and precision point & lower>=0.95. Precision point>=0.95 with lower<0.95 is INSUFFICIENT_EVIDENCE; point<0.95 is FAIL.'
+        policy_note='VERA-APPROVED 2026-12-30 (before payload reveal): PASS requires weighted design-aware sensitivity lower>=0.98, zero false exclusions of gold-ADVANCE, critical safety zero false exclusions, and precision point & lower>=0.95. Precision point>=0.95 with lower<0.95 is INSUFFICIENT_EVIDENCE; point<0.95 is FAIL.'
     )
 
 

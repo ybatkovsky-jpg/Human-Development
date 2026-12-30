@@ -1,8 +1,8 @@
-# HD-17.17C — final HOLDOUT evaluation plan (Lev technical; gate interpretation PROVISIONAL pending VERA)
+# HD-17.17C — final HOLDOUT evaluation plan (Lev technical; gate definitions APPROVED by VERA 2026-12-30)
 
-Status: **proposed interpretation, sent to VERA on 2026-12-30, awaiting confirmation.** Classifier rules v0.3.0/v0.3.1, predictions, sample design and numeric thresholds are unchanged. This note does not lower or raise any threshold; it makes the operational meaning of the pre-specified criteria explicit before the prediction payload is revealed. If VERA specifies different wording, this document will be amended before evaluation; results will not be selected to fit the interpretation.
+Status: **sections below APPROVED by VERA on 2026-12-30 before payload reveal** (EXCLUDE precision, Overall PASS, critical-safety operationalization). VERA also accepted prediction commitment `b3fb1e1` as the claimed fixation of predictions; payload hash verification is to be done after all 900 decisions are fixed. Classifier rules v0.3.0/v0.3.1, predictions, sample design and numeric thresholds are unchanged. This note records the approved definitions; results will not be selected to fit them.
 
-**OPEN METHODOLOGICAL ISSUE (added 2026-12-30):** a local attainability test found that if the >=98% ADVANCE-sensitivity gate uses the frozen weighted ratio lower bound, a perfect classifier on all 600 records (zero false exclusions) gets lower 0.974276 and FAILS; for any positive PHY gold-ADVANCE count in the tested 100-per-other-stratum family the weighted lower bound is below 0.98. The literal procedure wording also refers to the unweighted Wilson lower bound on the actual number of ADVANCE records. This must be resolved by VERA/owner before the gate is interpreted. No labels were used in the calculation. Details and reproducible numbers: `HD17_17C_GATE_ATTAINABILITY.md`. Thresholds/rules are unchanged; the evaluator reports both weighted and unweighted quantities.
+**OPEN CLARIFICATION (added 2026-12-30, after attaining design-based approval):** a local attainability test found that if the >=98% ADVANCE-sensitivity gate uses the frozen weighted ratio lower bound, a perfect classifier on all 600 records (zero false exclusions) gets lower 0.974276 and FAILS; for any positive PHY gold-ADVANCE count in the tested 100-per-other-stratum family the weighted lower bound is below 0.98. The literal procedure wording also refers to the unweighted Wilson lower bound on the actual number of ADVANCE records. This was raised with VERA for clarification; until she resolves it, the approved weighted definition remains recorded here and both readings are reported. No labels were used in the calculation. Details: `HD17_17C_GATE_ATTAINABILITY.md`. Thresholds/rules are unchanged.
 
 ## When evaluation is allowed
 
@@ -23,12 +23,31 @@ Estimators from the frozen `holdout_stats.py`:
 
 The frozen thresholds remain: ADVANCE sensitivity lower 95% bound >= 0.98; EXCLUDE precision lower 95% bound >= 0.95 **with adequacy**, otherwise `INSUFFICIENT_EVIDENCE`; zero false exclusions of gold-ADVANCE records; zero false exclusions of critical safety records. `FAIL` means the observed point estimate is below the relevant threshold (or a zero-error requirement is violated). `INSUFFICIENT_EVIDENCE` means the point estimate is at/above threshold but the lower 95% bound is below threshold (including too few proposed exclusions); it is not a pass.
 
-### Proposed gate interpretation (awaiting VERA)
+### VERA-APPROVED gate definitions (2026-12-30; before payload reveal)
 
-- **ADVANCE sensitivity**: PASS iff lower weighted 95% bound >= 0.98 and the number of gold-ADVANCE records predicted EXCLUDE is zero; otherwise FAIL (INSUFFICIENT_EVIDENCE only if the gold-ADVANCE denominator is zero, which is not expected).
-- **EXCLUDE precision**: PASS iff weighted point estimate >= 0.95 and lower weighted 95% bound >= 0.95; FAIL iff point estimate < 0.95; INSUFFICIENT_EVIDENCE iff point >= 0.95 and lower < 0.95 (including no proposed exclusions).
-- **Critical safety records**: proposed operationalization — gold-ADVANCE records whose title or abstract matches any `safety_terms` entry in frozen `rules_v0_3.json` using the classifier's exact term-boundary matching. A predicted EXCLUDE is a false exclusion. For HOLDOUT-B, the whole B4 safety category is also reported separately. This operationalization is provisional; it is computed but not treated as final until VERA confirms or replaces it.
-- **Overall**: PASS iff sensitivity, precision (with adequate evidence) and critical-safety conditions pass; FAIL if any criterion fails; otherwise INSUFFICIENT_EVIDENCE.
+**EXCLUDE precision**
+
+| Status | Condition |
+|---|---|
+| PASS | weighted estimate >= 0.95 and lower 95% CI >= 0.95 |
+| INSUFFICIENT_EVIDENCE | estimate >= 0.95 but lower 95% CI < 0.95, or insufficient effective sample; also when no EXCLUDE was predicted |
+| FAIL | estimate < 0.95 |
+
+**ADVANCE sensitivity** (part of Overall PASS): lower 95% CI for ADVANCE sensitivity >= 0.98, and zero false exclusions among gold-ADVANCE records. For sample A use the stratum weights and design-aware confidence intervals. Sample B is evaluated separately and never pooled with A.
+
+**Overall PASS** requires all simultaneously: ADVANCE sensitivity lower 95% CI >= 0.98; zero false exclusions among gold-ADVANCE; EXCLUDE precision = PASS; zero critical-safety false exclusions. If the other criteria pass but precision evidence is insufficient, the overall result is `INSUFFICIENT_EVIDENCE`. Any established violation of a mandatory criterion is `FAIL`.
+
+**Critical safety records**
+
+| Sample | Definition |
+|---|---|
+| A | gold-ADVANCE and title/abstract matches any `safety_terms` of frozen `rules_v0_3.json` |
+| B4 | every record of category B4, separately identifying gold-ADVANCE |
+| False exclusion | gold-ADVANCE with predicted EXCLUDE |
+
+Matching uses the frozen reproducible term logic. Absence of a match does not prove safety: this is an operational control subgroup, not a complete clinical risk assessment.
+
+**Prediction commitment:** VERA accepted `b3fb1e1` as the claimed prediction fixation. Revealed payload hashes must be verified against the published SHA256 table after all 900 decisions are fixed.
 
 ## HOLDOUT-B (300; separate stress sample)
 

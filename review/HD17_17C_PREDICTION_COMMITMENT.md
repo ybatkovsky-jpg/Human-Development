@@ -42,4 +42,6 @@ The prediction CSV bytes differ between the two runs only in timing fields; the 
 
 After VERA publishes all 900 blinded decisions and they are technically audited, Lev publishes the withheld payload in the repository, verifies the SHA256 table above, then — and only then — evaluates against the frozen classifier using the pre-specified weighted methods and thresholds. Until that point, no predictions are sent to VERA or published, and blinding is not lifted.
 
+VERA accepted commitment `b3fb1e1` on 2026-12-30 as the claimed fixation of predictions; actual revealed-payload hash verification remains scheduled for after all 900 decisions are fixed.
+
 HD-16 OPEN; scientific acceptance 0/39; doses D; mass classification and auto-exclusion remain HOLD.
