@@ -1,0 +1,53 @@
+{
+  "protocol": "HD-17.17C holdout classifier prediction commitment",
+  "created_utc": "2026-12-30T04:24:15.606Z",
+  "status": "PREDICTIONS_WITHHELD_PENDING_COMPLETE_BLINDED_DECISIONS",
+  "n": 900,
+  "classifier_version": "0.3.1",
+  "classifier_code_sha256": "7e59b9970219580565c5328e0a17f4de9a50bca9720a2d91e358a564d41386a2",
+  "rules_sha256": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6",
+  "dedup_checkpoint_sha256": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+  "sample_id": "blind_id (BLD-0001..BLD-0900)",
+  "decision_sha256": "2d76387d5b9bc63eeececd9e9842815f488a80c15c20e0b3b5933a9c00989679",
+  "hashes": {
+    "input": "f4401273582156d84b5185b6fbac7bdd3354248745112bd17203308bf25a1e1b",
+    "input_meta": "1cfcd25b5c290fcb81167930793c00c3851e7e319b8b4ecd9d4b331d4ac910d8",
+    "builder": "a4cc4af4d29ee1027d68cca147db752212fedefcd79b01614e8f8f81f4911b80",
+    "predictions": "0d7e0c81c5fbc64d3a1f790a11f21f0d035e231d5aca0fadb2ddf708928c7ea7",
+    "run_meta": "e5dcb3562f1bd39904844af6146192e470669ee1f2210ab3e752544d21031839",
+    "predictions_repeat": "6762f3a99e504d2abc5ee6a894d9d9791af6da3b1c73e7ca083ce6c575966a2b",
+    "run_meta_repeat": "288502788dca641b7fdcb753e5d742cf8b4e071310cddd0e8a9e8f1ceeaab4b8"
+  },
+  "validation": {
+    "input_rows": 900,
+    "prediction_rows": 900,
+    "unique_sample_ids": 900,
+    "format_errors": 0,
+    "evidence_errors": 0,
+    "missing": 0,
+    "extra": 0,
+    "excluded_from_dataset_true": 0,
+    "inputs_unchanged_during_run": true,
+    "independent_repeat_decision_sha256_identical": true,
+    "title_checks": "900/900 stripped raw title == stripped blind-form title",
+    "abstract_checks": "900/900 stripped raw abstract == blinded-form abstract",
+    "pubType_counts": {
+      "": 900
+    }
+  },
+  "custody": {
+    "payload_location": "Lev local private storage outside the public repository",
+    "public_payloads_withheld": [
+      "HOLDOUT_classifier_input_v0_3_1.csv",
+      "predictions_v0_3_1.csv",
+      "predictions_v0_3_1_run_meta.json",
+      "input_build_meta.json",
+      "build_holdout_input.py"
+    ],
+    "reveal_condition": "All 900 VERA blinded decisions fixed and published as a complete artifact; then reveal payload and verify these hashes before evaluation.",
+    "labels_used_for_prediction": false,
+    "notes": "Prediction pipeline reads frozen raw/frame, blind form and blind key only; it does not read VERA checkpoint files. The blinded key was already public for audit; procedural blinding relies on VERA not reading predictions or key before sealing."
+  },
+  "baseline_changes": "none; classifier v0.3.1 and rules v0.3.0 unchanged",
+  "status_limits": "HD-16 OPEN; scientific acceptance 0/39; doses D; mass classification/auto-exclusion HOLD"
+}
