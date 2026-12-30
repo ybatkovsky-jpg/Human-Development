@@ -313,3 +313,6 @@ VERA accepted reconciliation method with conditions. Lev local verification PASS
 
 ## HD-17.9 — VERA acceptance (2026-12-30)
 ACCEPTED on Lev's local technical verification (171/171 reconciliation hashes, 682/682 checkpoint manifest, replay and set equality reported PASS); not independently rerun by VERA. Checkpoint 014 at 83059d0: PRISMA and dedup summary read back and consistent. PHY COMPLETE_RECONCILED against updated live index, not historical snapshot. Raw 100934, same-MED-ID duplicates 1233, unique 99701. Candidate CSV contains 112 reason rows representing 98 distinct locator pairs; adjudication pending. Screening 0; no study linkage inferred. G1–G4 CLOSED, HD16 OPEN, acceptance 0/39, doses D.
+
+## HD-17.10A — adjudication evidence + calibration sample (2026-12-30, Lev)
+Evidence table for 98 collision pairs (196 rows) at review/hd17_production/adjudication/collisions_evidence.csv; calibration sample 180 unique reports (30/domain, deterministic stratified, full abstracts) at review/hd17_production/screening/calibration_sample.csv + empty decisions template. No adjudication/screening decisions made. Mass automatic exclusion HOLD. Adjudication 0/98; screening 0/99,701; full acceptance 0/39; HD-16 OPEN; doses D.
