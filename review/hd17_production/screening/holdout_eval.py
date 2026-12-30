@@ -209,8 +209,8 @@ def compute_B(rows, safety_terms):
     ex_k = sum(1 for r in rows if r['pred'] == 'exclude' and r['gold'] == 'exclude')
     false_adv = sorted(r['blind_id'] for r in rows if r['gold'] in ADVANCE and r['pred'] == 'exclude')
     by_cat = {}
-    for cat in sorted(set(r['category'] for r in rows)):
-        rr = [r for r in rows if r['category'] == cat]
+    for cat in sorted(set(r['category_id'] for r in rows)):
+        rr = [r for r in rows if r['category_id'] == cat]
         c = {g: {p: 0 for p in DECISIONS} for g in DECISIONS}
         for r in rr: c[r['gold']][r['pred']] += 1
         a_den = sum(1 for r in rr if r['gold'] in ADVANCE); a_k = sum(1 for r in rr if r['gold'] in ADVANCE and r['pred'] in ADVANCE)
@@ -219,7 +219,7 @@ def compute_B(rows, safety_terms):
                            advance_sensitivity=None if a_den == 0 else round(a_k / a_den, 6),
                            exclude_precision=None if p_den == 0 else round(p_k / p_den, 6),
                            false_exclusions_of_advance=sum(1 for r in rr if r['gold'] in ADVANCE and r['pred'] == 'exclude'))
-    b4 = [r for r in rows if r['category'] == 'B4']
+    b4 = [r for r in rows if r['category_id'] == 'B4']
     b4_adv = [r for r in b4 if r['gold'] in ADVANCE]
     b4_false = sorted(r['blind_id'] for r in b4_adv if r['pred'] == 'exclude')
     return dict(

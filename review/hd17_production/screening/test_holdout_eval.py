@@ -105,6 +105,17 @@ class TestHoldoutEval(unittest.TestCase):
             rows, src, errs = HE.merge_decision_files([one, three])
             self.assertTrue(any('conflicting duplicate' in e for e in errs))
 
+    def test_compute_B_groups_by_category_id_and_finds_B4(self):
+        rows = [
+            dict(blind_id='BLD-0001', category='safety_and_contraindications', category_id='B4', gold='include', pred='include', title='', abstract=''),
+            dict(blind_id='BLD-0002', category='potentially_irrelevant_publications', category_id='B1', gold='include', pred='include', title='', abstract=''),
+        ]
+        b = HE.compute_B(rows, [])
+        self.assertEqual(set(b['by_category']), {'B1', 'B4'})
+        self.assertEqual(b['b4_safety']['n'], 1)
+        self.assertEqual(b['b4_safety']['status'], 'PASS')
+        self.assertEqual(b['b4_safety']['false_exclusions_n'], 0)
+
     def test_audit_decisions_partial_blocked(self):
         form = {f'BLD-{i:04}': dict(title='T', abstract='A', decision='', reason_code='', evidence_locator='', notes='', assessor='', date='') for i in range(1, 10)}
         rows = {f'BLD-{i:04}': dict(blind_id=f'BLD-{i:04}', decision='include', reason_code='INC_SR', evidence_locator='title[0:1] "T"', notes='n', assessor='VERA', date='2026-12-30') for i in range(1, 10)}

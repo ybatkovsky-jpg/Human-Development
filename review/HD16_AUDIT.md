@@ -367,3 +367,6 @@ VERA ChatGPT rate limit ("Вы исчерпали свой лимит. Повт�
 
 ## HD-17.17C — gate attainability finding (2026-12-30, Lev, no labels used)
 Frozen frame/holdout_stats local test: weighted ratio lower for perfect 600/600 ADVANCE sensitivity = 0.974276 <0.98; with other strata at 100, any positive PHY count fails (max 0.979636 at k=1; min 0.953975 at k=18). Unweighted Wilson 600/600 = [0.993638,1.0]. Procedure line 34 also names the unweighted actual-count Wilson bound; SMP-11 names weighted ratio CI. Open methodological interpretation for VERA/owner before final gate; no labels/rules/thresholds changed. Memo review/HD17_17C_GATE_ATTAINABILITY.md. Goal reactivated; local work continues.
+
+## HD-17.17C — end-to-end evaluator test fix (2026-12-30, Lev)
+Private synthetic 900-row E2E test (no real labels) found B categories grouped by display name while B4 checked 'B4'; fixed to category_id. Added regression test. E2E smoke passes; full suite 65/65 OK (9 evaluator tests). Evaluator-only fix; holdout decisions/predictions/weights/rules/thresholds unchanged; payload withheld; blinding intact.
