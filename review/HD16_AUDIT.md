@@ -352,3 +352,6 @@ Git CRLF/LF normalization made 21/43 manifest hashes differ from committed LF bl
 
 ## HD-17 byte-exact custody for classifier inputs (2026-12-30, Lev)
 Run-meta/evaluator inputs calibration_sample.csv (51cfab…, CRLF) and ../dedup_checkpoint.csv (a4f97…) were outside the initial manifest and lacked .gitattributes protection. Added both to .gitattributes (-text) and manifest; calibration_sample re-staged with its CRLF bytes. Manifest now 46 entries; staged-blob verification 46/46. No semantic data/rules/decisions change.
+
+## HD-17.17C — checkpoint 002 audit (2026-12-30, VERA; Lev technical audit)
+Commit 11da016: BLD-0061–BLD-0120, 60/60 unique sequential IDs; 32 include / 20 uncertain / 8 exclude; SHA da0699be… matches publication. Independent check PASS: all codes in gold v2.1 taxonomy, decision-code prefix 60/60, evidence spans 60/60 (58 abstract, 2 title), assessor/date complete. Combined 120 decisions: 67 include / 36 uncertain / 17 exclude. Report review/HD17_17C_CHECKPOINT_002_AUDIT.md. Blinding maintained. Next BLD-0121–BLD-0180; 780 remain. Fresh-worktree manifest 46/46 and classifier-input hashes preserved. Mass HOLD; HD-16 OPEN; acceptance 0/39; doses D.
