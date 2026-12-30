@@ -1,0 +1,31 @@
+sample_id,decision,reason_code,evidence_locator,notes,assessor,date
+CAL-001,include,I01,"MED:42878280;calibration_sample.csv:2","Adult exercise RCT network meta-analysis; attention outcome",VERA,2026-12-30
+CAL-002,include,I01,"MED:43033417;calibration_sample.csv:3","Observational association track; wearable activity and obesity",VERA,2026-12-30
+CAL-003,include,I02,"MED:41687466;calibration_sample.csv:4","Clinical safety/feasibility track; single arm not efficacy",VERA,2026-12-30
+CAL-004,include,I01,"MED:38111659;calibration_sample.csv:5","Clinical RCT respiratory rehabilitation; active comparator",VERA,2026-12-30
+CAL-005,include,I01,"MED:41973424;calibration_sample.csv:6","Clinical observational target trial emulation; not randomized efficacy",VERA,2026-12-30
+CAL-006,exclude,E02,"MED:39894269;calibration_sample.csv:7","Hip osteoarthritis and surgical outcomes; no development intervention or relevant activity exposure",VERA,2026-12-30
+CAL-007,uncertain,U02,"MED:37456641;calibration_sample.csv:8","Trial protocol only; seek results and retain linkage",VERA,2026-12-30
+CAL-008,include,I01,"MED:41077957;calibration_sample.csv:9","Controlled crossover stretching intervention; discomfort and posture",VERA,2026-12-30
+CAL-009,uncertain,U02,"MED:36803443;calibration_sample.csv:10","Qualitative barriers study; contextual relevance not controlled efficacy",VERA,2026-12-30
+CAL-010,include,I01,"MED:31348415;calibration_sample.csv:11","Cluster randomized multicomponent firefighter wellness intervention",VERA,2026-12-30
+CAL-011,include,I01,"MED:39638595;calibration_sample.csv:12","Observational track; physical activity predictor of sarcopenia and cognition",VERA,2026-12-30
+CAL-012,uncertain,U02,"MED:41583231;calibration_sample.csv:13","Clinical cross-sectional dietary study; activity secondary; assess association eligibility",VERA,2026-12-30
+CAL-013,include,I01,"MED:26078203;calibration_sample.csv:14","Clinical randomized resistance training frequency comparison",VERA,2026-12-30
+CAL-014,include,I01,"MED:39008430;calibration_sample.csv:15","Clinical longitudinal activity and physical/mental health associations",VERA,2026-12-30
+CAL-015,include,I01,"MED:28351367;calibration_sample.csv:16","Systematic review of RCT behavior change techniques for activity",VERA,2026-12-30
+CAL-016,include,I01,"MED:21055889;calibration_sample.csv:17","Observational exercise adoption predictors; not efficacy",VERA,2026-12-30
+CAL-017,exclude,E02,"MED:37946368;calibration_sample.csv:18","Surgical amputation timing rather than development exercise",VERA,2026-12-30
+CAL-018,include,I01,"MED:29094169;calibration_sample.csv:19","Observational activity and sleep associations; occupational versus leisure",VERA,2026-12-30
+CAL-019,include,I03,"MED:32576190;calibration_sample.csv:20","Measurement validation track; MSK-HQ reliability and responsiveness",VERA,2026-12-30
+CAL-020,include,I01,"MED:33021348;calibration_sample.csv:21","Child separate track; randomized multicomponent prevention",VERA,2026-12-30
+CAL-021,include,I01,"MED:22477640;calibration_sample.csv:22","Clinical randomized rehabilitation aftercare; multicomponent and null physiological findings retained",VERA,2026-12-30
+CAL-022,uncertain,U02,"MED:30664943;calibration_sample.csv:23","Trial design only; seek results and retain linkage",VERA,2026-12-30
+CAL-023,exclude,E02,"MED:26573517;calibration_sample.csv:24","Parasitic infection and infertility; no relevant intervention or exposure",VERA,2026-12-30
+CAL-024,include,I01,"MED:28420660;calibration_sample.csv:25","Observational activity as mediator of education and diabetes; separate track",VERA,2026-12-30
+CAL-025,uncertain,U02,"MED:30832631;calibration_sample.csv:26","Occupational activity cohort protocol; seek results",VERA,2026-12-30
+CAL-026,include,I01,"MED:23497835;calibration_sample.csv:27","Clinical observational predictors of exercise self-care",VERA,2026-12-30
+CAL-027,uncertain,U02,"MED:28426535;calibration_sample.csv:28","Frailty composite includes activity; assess separable association",VERA,2026-12-30
+CAL-028,include,I01,"MED:10079417;calibration_sample.csv:29","Clinical randomized exercise frequency; psychological outcomes and deterioration",VERA,2026-12-30
+CAL-029,include,I01,"MED:23130170;calibration_sample.csv:30","Clinical observational depression and activity mediation; separate track",VERA,2026-12-30
+CAL-030,include,I01,"MED:30808464;calibration_sample.csv:31","Child separate track; controlled resistance training meta-analysis; null result retained",VERA,2026-12-30
