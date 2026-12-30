@@ -119,3 +119,33 @@ CAL-117,uncertain,U02,"MED:27585613;calibration_sample.csv:118","Observational r
 CAL-118,include,I01-RCT,"MED:21709518;calibration_sample.csv:119","Parent mentoring pilot within randomized trial; clinical caregiver context; increased worry retained",VERA,2026-12-30
 CAL-119,uncertain,U02,"MED:16186262;calibration_sample.csv:120","Provider feedback controlled trial; patient glycemic outcome; verify individual development relevance",VERA,2026-12-30
 CAL-120,exclude,E02,"MED:8456750;calibration_sample.csv:121","Lipid lowering drug therapy rather than development intervention",VERA,2026-12-30
+CAL-121,include,I01-SR,"MED:42870311;calibration_sample.csv:122","Systematic review of cold immersion recovery; safety context only for cold exposure",VERA,2026-12-30
+CAL-122,include,I01-NRCT,"MED:42851464;calibration_sample.csv:123","Controlled stress inoculation training; performance anxiety",VERA,2026-12-30
+CAL-123,include,I02,"MED:40221072;calibration_sample.csv:124","Randomized cold immersion physiology; safety/context not challenge prescription",VERA,2026-12-30
+CAL-124,include,I01-SR,"MED:40456115;calibration_sample.csv:125","Systematic review of stress management RCTs; clinical track",VERA,2026-12-30
+CAL-125,exclude,E01,"MED:42398414;calibration_sample.csv:126","Crop microbial inoculation; nonhuman population",VERA,2026-12-30
+CAL-126,include,I01-SR,"MED:34957788;calibration_sample.csv:127","Stress management systematic review in cardiac rehabilitation",VERA,2026-12-30
+CAL-127,include,I01-SR,"MED:36862831;calibration_sample.csv:128","Cold immersion recovery systematic review; adverse performance effects retained; context",VERA,2026-12-30
+CAL-128,include,I02,"MED:39245195;calibration_sample.csv:129","Pain modulation crossover experiment; safety context only; not prescribed challenge",VERA,2026-12-30
+CAL-129,include,I01-RCT,"MED:38388370;calibration_sample.csv:130","Randomized stress inoculation counseling; clinical PMS track",VERA,2026-12-30
+CAL-130,include,I01-RCT,"MED:32856353;calibration_sample.csv:131","Cluster randomized stress management in nurses",VERA,2026-12-30
+CAL-131,uncertain,U02,"MED:39488730;calibration_sample.csv:132","Scoping review of rehabilitation RCTs; verify relevant outcomes",VERA,2026-12-30
+CAL-132,include,I02,"MED:31652109;calibration_sample.csv:133","Randomized cold immersion recovery; null result retained; context only",VERA,2026-12-30
+CAL-133,include,I02,"MED:40150834;calibration_sample.csv:134","Sleep deprivation and cold injury physiology; prohibited challenge safety context only",VERA,2026-12-30
+CAL-134,uncertain,U02,"MED:33980201;calibration_sample.csv:135","Pregnancy stress reduction trial protocol; seek results",VERA,2026-12-30
+CAL-135,include,I02,"MED:30692939;calibration_sample.csv:136","Comparative recovery study with cold immersion; context only; verify allocation",VERA,2026-12-30
+CAL-136,uncertain,U02,"MED:37820789;calibration_sample.csv:137","Clinical exposure therapy neuroimaging; verify comparator and functional outcomes; contextual only",VERA,2026-12-30
+CAL-137,uncertain,U03,"MED:33722385;calibration_sample.csv:138","Corrigendum without abstract; link original report",VERA,2026-12-30
+CAL-138,include,I01-RCT,"MED:25055847;calibration_sample.csv:139","Cluster randomized workplace stress management",VERA,2026-12-30
+CAL-139,include,I02,"MED:22722961;calibration_sample.csv:140","Randomized crossover cold immersion recovery and HRV; context only",VERA,2026-12-30
+CAL-140,exclude,E01,"MED:37759070;calibration_sample.csv:141","Plant drought tolerance; nonhuman population",VERA,2026-12-30
+CAL-141,include,I02,"MED:33620545;calibration_sample.csv:142","Cold vasodilation physiology with nitrate intervention; safety context only",VERA,2026-12-30
+CAL-142,include,I01-NRCT,"MED:22911962;calibration_sample.csv:143","Controlled cognitive behavioral stress management in nurses",VERA,2026-12-30
+CAL-143,include,I02,"MED:31425459;calibration_sample.csv:144","Randomized precooling performance study; safety context only",VERA,2026-12-30
+CAL-144,include,I01-OBS,"MED:21823783;calibration_sample.csv:145","Secondary mediation analysis of clinical RCT; link parent; association not randomized contrast",VERA,2026-12-30
+CAL-145,include,I03,"MED:28627220;calibration_sample.csv:146","PSS-10 dimensionality reliability validity and invariance",VERA,2026-12-30
+CAL-146,include,I01-RCT,"MED:22117123;calibration_sample.csv:147","Randomized computerized stress management; clinical HIV track",VERA,2026-12-30
+CAL-147,include,I01-SR,"MED:23434565;calibration_sample.csv:148","Meta-analysis of cooling recovery RCTs; context only",VERA,2026-12-30
+CAL-148,include,I02,"MED:24933401;calibration_sample.csv:149","Observational childhood adversity and depression; safety context only; no deliberate adversity",VERA,2026-12-30
+CAL-149,include,I01-RCT,"MED:11772897;calibration_sample.csv:150","Randomized stress management adjunct in diabetes; clinical track",VERA,2026-12-30
+CAL-150,uncertain,U02,"MED:17150146;calibration_sample.csv:151","Infertility psychosocial thesis; relevant validation or association eligibility unclear",VERA,2026-12-30
