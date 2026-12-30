@@ -28,5 +28,22 @@ class TestHoldoutStats(unittest.TestCase):
         # estimate dominated by the large stratum (0 successes there)
         self.assertLess(r['estimate'], 0.2)
 
+    def test_ratio_conditional_boundary_not_degenerate(self):
+        r = H.stratified_ratio_ci([dict(k=50, a=50, n=100, N=100000)])
+        self.assertEqual(r['estimate'], 1.0)
+        self.assertLess(r['lower'], 1.0); self.assertGreater(r['lower'], 0.9)
+
+    def test_ratio_mixed_estimate(self):
+        r = H.stratified_ratio_ci([dict(k=40, a=50, n=100, N=1000), dict(k=10, a=25, n=50, N=500)])
+        self.assertAlmostEqual(r['estimate'], 500 / 750, places=4)
+        self.assertLessEqual(r['lower'], r['estimate']); self.assertGreaterEqual(r['upper'], r['estimate'])
+
+    def test_ratio_zero_denominator(self):
+        r = H.stratified_ratio_ci([dict(k=0, a=0, n=100, N=1000)])
+        self.assertIsNone(r['estimate'])
+
+    def test_wilson_float_bounds(self):
+        lo, hi = H.wilson_float(30, 30); self.assertLess(lo, 1.0); self.assertEqual(hi, 1.0)
+
 if __name__ == '__main__':
     unittest.main()

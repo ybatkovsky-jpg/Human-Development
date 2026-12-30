@@ -1,19 +1,23 @@
 {
-  "date_utc": "2026-12-30T01:50:07.808387+00:00",
+  "date_utc": "2026-12-30T01:54:59.600582+00:00",
   "source": "review/hd17_production/dedup_checkpoint.csv",
   "source_sha256": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
   "calibration_sha256": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
   "pilot_sha256": "7ecf69127e56d00ef14a372678b3dd520b7975915519bdf281f9507cfe3fb458",
   "unique_reports": 99701,
-  "exclusions_total": 353,
+  "exclusions_total": 263,
   "exclusions_by_reason": {
     "calibration_180": 180,
-    "pilot_90": 90,
-    "linked_version_calibration_or_pilot": 83
+    "pilot_90_matched": 83
   },
-  "linked_version_keys_doi": 257,
-  "linked_version_keys_title_year": 263,
-  "linked_audit": "holdout/linked_exclusion_audit.json",
+  "pilot_stats": {
+    "pilot_n": 90,
+    "pilot_matched": 90,
+    "pilot_not_in_frame": 0,
+    "pilot_ambiguous": 0,
+    "pilot_matches_overlapping_calibration": 7,
+    "linked_versions_added_beyond_calibration_pilot": 0
+  },
   "eligible_reports": 99438,
   "domain_counts_eligible": {
     "PHY": 82646,
@@ -31,13 +35,5 @@
     "PHY": 81713,
     "PSY": 9900
   },
-  "seed": 20261230,
-  "eligible_inclusion_probability": {
-    "CH": 0.26041667,
-    "INT": 0.03910833,
-    "MET": 0.07745933,
-    "MOR": 0.0278319,
-    "PHY": 0.0012238,
-    "PSY": 0.01010101
-  }
+  "seed": 20261230
 }

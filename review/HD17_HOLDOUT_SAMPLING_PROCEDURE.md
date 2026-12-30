@@ -4,7 +4,7 @@ This is the single final edition; it supersedes earlier drafts/appendices. Sampl
 
 ## Data and frame
 - Frame: 99,701 unique MED-ID reports (checkpoint 014 dedup_checkpoint.csv; report_id, domains, title/year/doi).
-- Exclusions (HOLD-03): 180 calibration reports + 90 G4 pilot reports + linked versions sharing normalized DOI or normalized title+year with any calibration/pilot report. Recorded per report in screening/holdout/sampling_exclusions.csv (353 excluded: 180+90+83 linked; linked-version audit: holdout/linked_exclusion_audit.json — clean valid keys only, sentinels excluded; previous 2099 was a sentinel-key artifact).
+- Exclusions (HOLD-03): 263 distinct canonical reports = 180 calibration + 83 pilot-matched reports (90 pilot records all matched via PMID; 7 coincide with calibration; 0 linked versions beyond pilot). Mappings: holdout/pilot_identity_mapping.csv; audit holdout/linked_exclusion_audit.json (sentinels excluded); integrity: holdout/frame_integrity_verification.json (99,701 − 263 = 99,438 = sum of strata).
 - Eligible frame: 99,438 reports. Strata sizes after deterministic assignment: CH 384, INT 2557, MET 1291, MOR 3593, PHY 81713, PSY 9900 (see frame manifest for SHA256 and counts).
 - Fixed seed 20261230 (HOLD-04). Python random.Random(seed); pools sorted by report_id; stratum order alphabetical.
 
@@ -56,3 +56,6 @@ For HOLDOUT-A stratified proportion estimates (module screening/holdout_stats.py
 - Variance: sum_h W_h^2 * FPC_h * p_adj_h(1-p_adj_h)/n_adj_h, where FPC_h = max(0, 1 - n_h/N_h), n_adj_h = n_h + z^2, p_adj_h = (k_h + z^2/2)/n_adj_h (Agresti-Coull boundary adjustment), z = 1.95996.
 - CI = estimate +- z * sqrt(variance), clipped to [0,1]. Reported with method string.
 - EXCLUDE precision adequacy: lower Wilson 95% bound >=95% requires adequate number of proposed exclusions; otherwise INSUFFICIENT_EVIDENCE (>=73 zero-error unweighted; for stratified design use the weighted interval and adequacy rule).
+
+## Ratio CI method for conditional metrics (pre-specified; SMP-11)
+Sensitivity ADVANCE and precision EXCLUDE are conditional weighted ratios (denominator subgroup size unknown in advance). Method (holdout_stats.stratified_ratio_ci): for each stratum h with sample n_h, population N_h, weight w_h=N_h/n_h, denominator count a_h and numerator k_h in the sample, estimate R = Σ w_h k_h / Σ w_h a_h. Variance by Taylor linearization of z_i = A_i(B_i − R): Var = Σ_h w_h² (1 − n_h/N_h) n_h s_h² / D², D = Σ w_h a_h; normal 95% CI clipped to [0,1]. If variance is zero (e.g., zero errors), use the weighted Wilson interval with Kish effective denominator n_eff = D² / Σ_h w_h² a_h, so a zero-error result never yields a degenerate [1,1] interval. Fixed before holdout labels; tests test_holdout_stats.py.

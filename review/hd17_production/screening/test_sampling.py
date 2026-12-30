@@ -19,13 +19,13 @@ class TestSampling(unittest.TestCase):
         rules['holdout_a']['domain_quotas'] = {'PHY': 100, 'CH': 100}
         a1 = S.draw_a(frame, rules, random.Random(rules['seed'])); a2 = S.draw_a(frame, rules, random.Random(rules['seed']))
         self.assertEqual(a1, a2)
-        got = [x for x in a1 if 'report_id' in x]; short = [x for x in a1 if '_shortfall' in x]
+        got = [x for x in a1 if 'report_id' in x]; short = [x for x in a1 if '_stratum_expected' in x and x['_stratum_expected']['expected'] < x['_stratum_expected']['quota']]
         phy = [x for x in got if x['stratum'] == 'PHY']; ch = [x for x in got if x['stratum'] == 'CH']
         self.assertEqual(len(phy), 100); self.assertEqual(len(ch), 50)
         self.assertEqual(len({x['report_id'] for x in got}), 150)
         self.assertEqual(phy[0]['inclusion_probability'], round(100 / 120, 8))
         self.assertEqual(ch[0]['weight'], 1.0)
-        self.assertEqual(short[0]['_shortfall']['domain'], 'CH')
+        self.assertEqual(short[0]['_stratum_expected']['domain'], 'CH')
 
     def test_draw_b_categories_rng_continuation(self):
         rules = copy.deepcopy(S.RULES)
@@ -85,6 +85,19 @@ class TestSampling(unittest.TestCase):
                 (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps(bad2)); ok, _ = S.owner_confirmed(); self.assertFalse(ok)
             finally:
                 S.HOLDOUT = old
+
+    def test_map_pilot_records(self):
+        reports = {'R1': dict(pmid='111', doi='10.1/x'), 'R2': dict(pmid='222', doi='not_reported')}
+        pilot = [dict(report_id='PHY-001', pmid='111', doi='not_reported'), dict(report_id='PHY-002', pmid='999', doi='not_reported'), dict(report_id='PHY-003', pmid='', doi='10.1/x')]
+        m = S.map_pilot_records(pilot, reports)
+        st = {x['pilot_id']: x['match_status'] for x in m}
+        self.assertEqual(st['PHY-001'], 'MATCHED'); self.assertEqual(st['PHY-002'], 'NOT_IN_FRAME'); self.assertEqual(st['PHY-003'], 'MATCHED')
+        self.assertEqual(m[0]['canonical_report_id'], 'R1')
+
+    def test_empty_selection_rejected(self):
+        frame = [dict(report_id='R1', stratum='PHY', domains={'PHY'})]
+        v = S.verify_samples(set(), set(), frame, {}, S.RULES)
+        self.assertTrue(any('stratum' in e for e in v['errors']))
 
     def test_seed_and_quota_constants(self):
         self.assertEqual(S.RULES['seed'], 20261230)

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "canonical": 99701,
+  "exclusions": 263,
+  "eligible": 99438,
+  "strata_sum": 99438,
+  "all_exclusions_in_frame": true,
+  "pilot_mapping_rows": 90,
+  "pilot_matched": 90,
+  "pilot_not_in_frame": 0,
+  "pilot_ambiguous": 0
+}

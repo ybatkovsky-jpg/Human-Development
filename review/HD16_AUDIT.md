@@ -334,3 +334,6 @@ Technical patch v0.3.1 (FREEZE-01..06; rules unchanged; decisions identical to v
 
 ## HD-17.17B — SMP remediation (2026-12-30, Lev)
 SMP-01: linked exclusions corrected to 83 (audit json/csv; prior 2,099 sentinel artifact); exclusions 353 → eligible 99,438; strata CH 384 INT 2557 MET 1291 MOR 3593 PHY 81713 PSY 9900. SMP-02..07 fixed (form-samples gated by owner confirmation bound to gold SHA 0c93a014…; RNG continuity; B2 JSON patterns; B5 abstracts/language; verification). Weighted CI pre-specified. Tests 47/47 OK. 900 not formed (owner confirmation pending); mass screening HOLD; acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-17.17B.1 — SMP-08..15 (2026-12-30, Lev)
+Pilot mapping 90/90 MATCHED; distinct exclusions 263 (180+83) → eligible 99,438; frame integrity passed. Frame SHA frozen; ratio CI (linearization + Kish Wilson boundary); stricter verification, coverage report, write-after-verify; owner gate bound to approved gold sha. Tests 53/53 OK. 900 NOT formed (owner confirmation pending); mass HOLD; acceptance 0/39; HD-16 OPEN; doses D.
