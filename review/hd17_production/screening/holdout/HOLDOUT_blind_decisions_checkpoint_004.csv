@@ -1,0 +1,6 @@
+blind_id,decision,reason_code,evidence_locator,notes,assessor,date
+"BLD-0126","include","INC_RCT","abstract[531:584] ""Randomization stratified by age and educational level""","Personalized behavioral feedback versus information control; short-term and null longer-term outcomes retained.","VERA","2026-12-30"
+"BLD-0127","uncertain","UNC_DESIGN","abstract[574:634] ""A narrative review was conducted by systematically searching""","Relevant clinical exercise and stress interventions; narrative synthesis eligibility and overlap require checking.","VERA","2026-12-30"
+"BLD-0128","include","INC_SAFETY_CONTEXT","abstract[5863:5909] ""athletic performance may be adversely affected""","Secondary commentary on a systematic review of local cooling; safety context only, link parent review and avoid double counting.","VERA","2026-12-30"
+"BLD-0129","exclude","EXC_INTERVENTION","abstract[836:880] ""predictive models utilizing ML for mortality""","Machine learning for clinical outcome prediction, not human learning or developmental intervention.","VERA","2026-12-30"
+"BLD-0130","uncertain","UNC_RELEVANCE","abstract[464:505] ""Elementary schools were randomly assigned""","Controlled critical thinking and substance prevention intervention; pediatric applicability requires separate assessment.","VERA","2026-12-30"
