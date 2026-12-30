@@ -149,3 +149,33 @@ CAL-147,include,I01-SR,"MED:23434565;calibration_sample.csv:148","Meta-analysis 
 CAL-148,include,I02,"MED:24933401;calibration_sample.csv:149","Observational childhood adversity and depression; safety context only; no deliberate adversity",VERA,2026-12-30
 CAL-149,include,I01-RCT,"MED:11772897;calibration_sample.csv:150","Randomized stress management adjunct in diabetes; clinical track",VERA,2026-12-30
 CAL-150,uncertain,U02,"MED:17150146;calibration_sample.csv:151","Infertility psychosocial thesis; relevant validation or association eligibility unclear",VERA,2026-12-30
+CAL-151,include,I03,"MED:42729433;calibration_sample.csv:152","PSS-10 factorial validity reliability and invariance in adults",VERA,2026-12-30
+CAL-152,include,I03,"MED:38439053;calibration_sample.csv:153","PSS-10 psychometric evaluation in occupational multilingual sample",VERA,2026-12-30
+CAL-153,include,I03,"MED:41938655;calibration_sample.csv:154","Caregiving self-efficacy scale translation and validation; caregiver context",VERA,2026-12-30
+CAL-154,include,I03,"MED:40597027;calibration_sample.csv:155","Sleep-related cognitive stress scale development and validation",VERA,2026-12-30
+CAL-155,include,I03,"MED:41124307;calibration_sample.csv:156","Accessible coping measure validation in aphasia; clinical track",VERA,2026-12-30
+CAL-156,uncertain,U02,"MED:42436870;calibration_sample.csv:157","Stress and sleep associations with dermatological outcomes; scope unclear",VERA,2026-12-30
+CAL-157,include,I03,"MED:42803493;calibration_sample.csv:158","Language-based mental health support assessment validation; clinical context",VERA,2026-12-30
+CAL-158,include,I01-SR,"MED:40054127;calibration_sample.csv:159","Systematic review of fall prevention exercise; frail older adults PHY track",VERA,2026-12-30
+CAL-159,exclude,E02,"MED:37916421;calibration_sample.csv:160","Intravenous iron treatment rather than development intervention or measurement validation",VERA,2026-12-30
+CAL-160,include,I03,"MED:37581783;calibration_sample.csv:161","Shame and guilt scale translation and psychometric validation; not moral worth measure",VERA,2026-12-30
+CAL-161,include,I02,"MED:39468405;calibration_sample.csv:162","Systematic review of violence exposure and mental health; safety context only",VERA,2026-12-30
+CAL-162,include,I01-SR,"MED:36984770;calibration_sample.csv:163","Systematic review of clinical exercise programs in cirrhosis and transplantation",VERA,2026-12-30
+CAL-163,include,I03,"MED:38929686;calibration_sample.csv:164","Chair stand and sit-to-stand validity and reproducibility in MS",VERA,2026-12-30
+CAL-164,include,I03,"MED:29079549;calibration_sample.csv:165","Sensor-based chair stand and stair climb criterion validity and reliability",VERA,2026-12-30
+CAL-165,uncertain,U02,"MED:36922535;calibration_sample.csv:166","Functional test feasibility review and interviews; verify measurement validation evidence",VERA,2026-12-30
+CAL-166,include,I03,"MED:40370707;calibration_sample.csv:167","Pilot stress detection model evaluation; verify independent validation and limitations",VERA,2026-12-30
+CAL-167,include,I03,"MED:31807105;calibration_sample.csv:168","Sleep hygiene index psychometric analysis in students",VERA,2026-12-30
+CAL-168,include,I03,"MED:34367649;calibration_sample.csv:169","Bangla WHO-5 validation",VERA,2026-12-30
+CAL-169,include,I01-RCT,"MED:38411747;calibration_sample.csv:170","Randomized procedural hypnosis with stress and anxiety outcomes; clinical PSY context",VERA,2026-12-30
+CAL-170,include,I03,"MED:22031349;calibration_sample.csv:171","Outdoor six-minute walk GPS reproducibility and validity; stroke context",VERA,2026-12-30
+CAL-171,include,I03,"MED:37119230;calibration_sample.csv:172","Pandemic stress questionnaire translation and validation",VERA,2026-12-30
+CAL-172,uncertain,U02,"MED:34098863;calibration_sample.csv:173","Uncontrolled student confidence pre-post evaluation; no clear measurement validation",VERA,2026-12-30
+CAL-173,include,I03,"MED:15929962;calibration_sample.csv:174","Six-minute walk reliability and validity; child track",VERA,2026-12-30
+CAL-174,include,I03,"MED:31495866;calibration_sample.csv:175","Systematic scoping review of sarcopenia screening tool validity",VERA,2026-12-30
+CAL-175,include,I03,"MED:23866243;calibration_sample.csv:176","PSS normative data and factor structure in Mexico",VERA,2026-12-30
+CAL-176,include,I03,"MED:23886842;calibration_sample.csv:177","Physical function ICU test clinimetric validation; clinical track",VERA,2026-12-30
+CAL-177,include,I03,"MED:21505940;calibration_sample.csv:178","Transfer mobility test reliability and validity in geriatric rehabilitation",VERA,2026-12-30
+CAL-178,include,I03,"MED:31073389;calibration_sample.csv:179","Brief caregiver burden interview validation",VERA,2026-12-30
+CAL-179,uncertain,U02,"MED:28738849;calibration_sample.csv:180","Depression immune biomarkers; relevant stress association or measurement validation unclear",VERA,2026-12-30
+CAL-180,uncertain,U02,"MED:2247314;calibration_sample.csv:181","Clinical pain psychosocial correlates and follow-up; verify eligible association or intervention design",VERA,2026-12-30
