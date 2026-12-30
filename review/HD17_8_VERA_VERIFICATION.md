@@ -1,0 +1,7 @@
+# HD-17.8 VERA verification — 2026-12-30
+Decision: ACCEPTED WITH CONDITIONS (method and reported arithmetic only). Technical verification pending.
+Read at 512e93a: reconciliation.json, review/HD17_PHY_RECONCILIATION.md, SHA256SUMS.txt (171 syntactically valid entries). Full byte hashes, raw replay and independent set comparison not executed. No claim of historical snapshot recovery: live-index drift +4; cause of individual missing IDs not established.
+Approved procedural amendment: separate idlist and core fill supplement using unchanged frozen query; retain original raw and record drift. Do not mark COMPLETE_RECONCILED until independent verification.
+Reported provisional counts: PHY 82656 chain unique +37 fill =82693; raw global 100934; boundary 16; domain memberships 100918; cross-domain 1217; global MED IDs 99701; 84 collision candidates historical, recompute after fill. Production screening 0; full text 0. No study count inferred.
+Checkpoint 014 final manifest/dedup pending. Require local SHA256SUMS verification, original replay, independent ID set equality (chain union fill = idlist, chain intersect fill empty), raw/gzip hashes, global dedup including fill, refreshed collision list. Keep uncertain collisions separate pending evidence. Study linkage only with documented evidence; otherwise unresolved. Screen after dedup, uncertain advance, no language/null findings exclusions.
+G1–G4 CLOSED; owner authorization active; HD16 OPEN; full acceptance 0/39; doses D.
