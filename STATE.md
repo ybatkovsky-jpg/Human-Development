@@ -330,3 +330,6 @@ VERA chose to keep the weighted estimate and design-aware CI for the primary adm
 
 ## HD-17.17C — reveal-time payload verifier prepared (2026-12-30, Lev)
 Added holdout_commitment_verify.py + test_holdout_commitment_verify.py. It verifies the planned payload layout against PREDICTION_COMMITMENT.json: all 7 file SHA256 values, run-meta n/classifier_version/decision_sha256, input-hash before==after, and presence of input/rules/dedup hashes. Tested with synthetic tamper test and against the actual withheld private payload: 7/7 hash match, ok=true. Planned reveal layout documented in review/HD17_17C_PREDICTION_COMMITMENT.md. No payload copied to the public repo; no labels/rules/thresholds changed. Full suite 70/70 OK (test_holdout_commitment_verify included).
+
+## HD-17.17C — final report renderer prepared (2026-12-30, Lev)
+Added holdout_report.py (Markdown renderer from evaluation JSON) and exercised it in the synthetic 900-row E2E test. It renders approved gate verdicts, weighted A metrics plus unweighted diagnostics, confusion matrix, critical-safety A, per-stratum tables, separate B metrics/categories/B4, validation/provenance and limits; it explicitly notes no thresholds/rules/samples/labels changed. Full suite 70/70 OK. No payload, labels, rules or thresholds changed; payload still withheld.

@@ -9,6 +9,7 @@ Status: **sections below APPROVED by VERA on 2026-12-30 before payload reveal** 
 1. VERA has published complete blinded decisions for all 900 `BLD-*` records and the merged decisions pass the technical audit (unique IDs, valid gold v2.1 code taxonomy, decision/code consistency, evidence spans, required fields).
 2. The withheld prediction payload is published and verified against the hash-only commitment in `screening/holdout_eval/PREDICTION_COMMITMENT.json` using `holdout_commitment_verify.py` (planned layout and command in `HD17_17C_PREDICTION_COMMITMENT.md`).
 3. Only then is the key used to join predictions and decisions to HOLDOUT-A/B and the evaluation is run by `screening/holdout_eval.py`.
+4. The frozen result JSON is rendered to `review/HD17_17C_FINAL_EVALUATION_REPORT.md` by `screening/holdout_report.py` (same script outputs both weighted/unweighted and both A/B sections).
 
 Partial checkpoints are audited but never evaluated against predictions.
 

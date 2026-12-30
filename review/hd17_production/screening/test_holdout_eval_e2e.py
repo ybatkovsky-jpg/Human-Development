@@ -11,6 +11,8 @@ import sys
 import tempfile
 import unittest
 
+import holdout_report
+
 SCR = pathlib.Path(__file__).resolve().parent
 DOMAINS = ['CH', 'INT', 'MET', 'MOR', 'PHY', 'PSY']
 SIZES = {'CH': 384, 'INT': 2557, 'MET': 1291, 'MOR': 3593, 'PHY': 81713, 'PSY': 9900}
@@ -94,6 +96,12 @@ class TestHoldoutEvalE2E(unittest.TestCase):
             self.assertEqual(r['B']['b4_safety']['status'], 'PASS')
             self.assertEqual(set(r['B']['by_category']), {'B1', 'B2', 'B3', 'B4', 'B5', 'B6'})
             self.assertIn('gate_alternatives', r)
+            md = holdout_report.render_markdown(r)
+            self.assertIn('## Overall gate', md)
+            self.assertIn('## HOLDOUT-A (n=600', md)
+            self.assertIn('## HOLDOUT-B (n=300', md)
+            self.assertIn('B4 safety category', md)
+            self.assertIn('No thresholds, classifier rules, samples or labels were changed', md)
 
 
 if __name__ == '__main__':

@@ -388,3 +388,6 @@ VERA keeps weighted design-aware estimate/CI as primary; unweighted Wilson diagn
 
 ## HD-17.17C — reveal-time payload verifier prepared (2026-12-30, Lev)
 Added holdout_commitment_verify.py + test_holdout_commitment_verify.py. Verifies all 7 payload SHA256 values, run-meta n/version/decision_sha256, input before==after, and input/rules/dedup hashes. Actual private payload: ok=true, 7/7. Synthetic tamper test passes. Reveal layout in review/HD17_17C_PREDICTION_COMMITMENT.md. No payload published; no labels/rules/thresholds changed. Full suite 70/70 OK.
+
+## HD-17.17C — final report renderer prepared (2026-12-30, Lev)
+Added holdout_report.py; synthetic 900-row E2E test exercises it. Renders gates, weighted A + unweighted diagnostics, confusion, critical-safety A, per-stratum, separate B/categories/B4, validation/provenance/limits. Full suite 70/70 OK. No payload/labels/rules/thresholds changed; payload withheld.
