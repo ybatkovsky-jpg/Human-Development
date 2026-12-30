@@ -1,0 +1,162 @@
+[
+  {
+    "domain": "PHY",
+    "page": 34,
+    "cursor": "AoIIQCuqqCg1MDI4MTc3OA==",
+    "record_id": "MED:37407926",
+    "position": 5,
+    "previous_page": 33,
+    "previous_position": 493,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 43,
+    "cursor": "AoIIQA4K0ig1MjI0MzQyNg==",
+    "record_id": "MED:39761561",
+    "position": 1,
+    "previous_page": 42,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 55,
+    "cursor": "AoIIP+SJ+Cg0NTY3NDI3Ng==",
+    "record_id": "MED:35338798",
+    "position": 1,
+    "previous_page": 54,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 56,
+    "cursor": "AoIIP+DDvSg1MTExNjY3Mg==",
+    "record_id": "MED:39086810",
+    "position": 1,
+    "previous_page": 55,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 90,
+    "cursor": "AoIIP4aERSg0MDU1NzE4MQ==",
+    "record_id": "MED:31623589",
+    "position": 1,
+    "previous_page": 89,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 93,
+    "cursor": "AoIIP4C5NSg0NzY4NjM3Mw==",
+    "record_id": "MED:36696645",
+    "position": 3,
+    "previous_page": 92,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 110,
+    "cursor": "AoIIP0eCjygzMzE3NTg0MA==",
+    "record_id": "MED:25386899",
+    "position": 1,
+    "previous_page": 109,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 115,
+    "cursor": "AoIIPzkBXCg0Nzk0ODU4NA==",
+    "record_id": "MED:36874737",
+    "position": 1,
+    "previous_page": 114,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 150,
+    "cursor": "AoIIPrn9DCgzNzc3NzIzNA==",
+    "record_id": "MED:24067210",
+    "position": 1,
+    "previous_page": 149,
+    "previous_position": 499,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 151,
+    "cursor": "AoIIPrS/YygzMDcwODc0Mg==",
+    "record_id": "MED:23220343",
+    "position": 1,
+    "previous_page": 150,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 153,
+    "cursor": "AoIIPqrdrCgxMTc1NjA2Mg==",
+    "record_id": "MED:11417438",
+    "position": 1,
+    "previous_page": 152,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 158,
+    "cursor": "AoIIPpIgwigzMzI2NDk0Nw==",
+    "record_id": "MED:21997881",
+    "position": 1,
+    "previous_page": 157,
+    "previous_position": 499,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 158,
+    "cursor": "AoIIPpIgwigzMzI2NDk0Nw==",
+    "record_id": "MED:25464463",
+    "position": 3,
+    "previous_page": 157,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 163,
+    "cursor": "AoIIPnQAMigyMzI1NTczOA==",
+    "record_id": "MED:19139252",
+    "position": 1,
+    "previous_page": 162,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 171,
+    "cursor": "AoIIPhB7aigxMjY2NTYyNQ==",
+    "record_id": "MED:15205714",
+    "position": 1,
+    "previous_page": 170,
+    "previous_position": 499,
+    "decision": "boundary_overlap"
+  },
+  {
+    "domain": "PHY",
+    "page": 171,
+    "cursor": "AoIIPhB7aigxMjY2NTYyNQ==",
+    "record_id": "MED:9167925",
+    "position": 2,
+    "previous_page": 170,
+    "previous_position": 500,
+    "decision": "boundary_overlap"
+  }
+]

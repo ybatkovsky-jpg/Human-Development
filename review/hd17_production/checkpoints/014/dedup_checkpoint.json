@@ -1,0 +1,12 @@
+{
+  "identified_retrieved": 100934,
+  "same_MED_ID_duplicates": 1233,
+  "boundary_overlap_duplicates": 16,
+  "cross_domain_duplicates": 1217,
+  "unique_MED_ID_reports": 99701,
+  "collision_candidate_pairs": 112,
+  "screened_production": 0,
+  "final": false,
+  "fill_records": 37,
+  "includes": "PHY cursor chain + PHY idlist reconciliation fill; other domains cursor chain"
+}
