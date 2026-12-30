@@ -361,3 +361,6 @@ Private classifier input built from frozen raw/frame/key/form only: 900 rows, ra
 
 ## HD-17.17C — final evaluation harness (2026-12-30, Lev)
 Added holdout_eval.py + test_holdout_eval.py. Refuses partial decisions (120/900 test blocked, no output); audits complete decisions/evidence; validates predictions; uses frozen holdout_stats weighted methods for A, separate unweighted stress results for B. Proposed gate and critical-safety operationalization in review/HD17_17C_EVALUATION_PLAN.md are explicitly provisional pending VERA; no rule/threshold change. Tests 64/64 OK (8 evaluator tests, including manual weighted-ratio check). Predictions withheld; blinding intact; mass HOLD; HD-16 OPEN; acceptance 0/39; doses D.
+
+## HD-17.17C — external blocker (2026-12-30, Lev)
+VERA ChatGPT rate limit ("Вы исчерпали свой лимит. Повторите попытку позже") after checkpoint 002 / methodology message. No checkpoint 003, no new VERA commits; progress 120/900 (67/36/17), 780 remain (next BLD-0121). Persisted across goal rounds 10–12; remote e957560. Evaluator ready (64/64); predictions withheld; gate interpretation pending VERA. Mass HOLD; HD-16 OPEN; acceptance 0/39; doses D.
