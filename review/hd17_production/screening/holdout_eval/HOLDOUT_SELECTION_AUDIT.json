@@ -13,6 +13,9 @@
       "PSY": 100
     },
     "A_weight_mismatches": 0,
+    "B_reselected_n": 300,
+    "B_exact_reselection": true,
+    "B_shortfalls": [],
     "B_rules_checked": 300,
     "B_rules_matched": 300,
     "B_rule_mismatches": 0,
@@ -24,10 +27,11 @@
       "B5": 40,
       "B6": 50
     },
+    "B_key_category_matches_sample": true,
     "A_B_overlap": 0,
     "A_exclusion_overlap": 0,
     "B_exclusion_overlap": 0,
     "key_matches_A_and_B": true
   },
-  "note": "Independent local audit; no VERA decisions read. B exact RNG reselection is not re-run here; all selected B records are checked against their category rule. A is reselected exactly from frame/seed."
+  "note": "Independent local audit; no VERA decisions or predictions read. A and B are both reselected exactly from frame/seed/raw; B5 uses raw abstracts/language, not blind-form text. All 300 B are also checked against their assigned category using the blinded form."
 }
