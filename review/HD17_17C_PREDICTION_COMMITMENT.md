@@ -44,4 +44,20 @@ After VERA publishes all 900 blinded decisions and they are technically audited,
 
 VERA accepted commitment `b3fb1e1` on 2026-12-30 as the claimed fixation of predictions; actual revealed-payload hash verification remains scheduled for after all 900 decisions are fixed.
 
+## Planned reveal layout and verifier
+
+When all 900 decisions are fixed, copy the withheld files into `review/hd17_production/screening/holdout_eval/payload/` using this mapping, then run `python -X utf8 review/hd17_production/screening/holdout_commitment_verify.py`:
+
+| Commitment key | Path under `holdout_eval/` |
+|---|---|
+| input | `payload/HOLDOUT_classifier_input_v0_3_1.csv` |
+| input_meta | `payload/input_build_meta.json` |
+| builder | `payload/build_holdout_input.py` |
+| predictions | `payload/v0_3_1/predictions_v0_3_1.csv` |
+| run_meta | `payload/v0_3_1/predictions_v0_3_1_run_meta.json` |
+| predictions_repeat | `payload/v0_3_1_repeat/predictions_v0_3_1.csv` |
+| run_meta_repeat | `payload/v0_3_1_repeat/predictions_v0_3_1_run_meta.json` |
+
+The verifier checks all 7 file SHA256 values, both run-meta substantive hashes, input-hash before/after equality, and presence of the frozen input/rules/dedup hashes. It has been tested locally against the withheld payload (7/7 match) with a synthetic tamper test; no payload has been copied into the public repository.
+
 HD-16 OPEN; scientific acceptance 0/39; doses D; mass classification and auto-exclusion remain HOLD.
