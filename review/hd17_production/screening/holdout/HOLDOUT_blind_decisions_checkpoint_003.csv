@@ -1,0 +1,6 @@
+blind_id,decision,reason_code,evidence_locator,notes,assessor,date
+"BLD-0121","include","INC_OBS","abstract[395:450] ""A sample of 103 monozygotic and 77 dizygotic twin pairs""","Twin observational study of perceived stress; contextual association, not intervention efficacy.","VERA","2026-12-30"
+"BLD-0122","uncertain","UNC_PROTOCOL","abstract[620:682] ""will be randomly assigned to the intervention or control group""","Postoperative activity and nutrition intervention protocol; no results.","VERA","2026-12-30"
+"BLD-0123","uncertain","UNC_DESIGN","abstract[464:560] ""Items on a course evaluation gauged how students felt the project contributed to their learning.""","Reflective arts-based learning; comparator and objective learning outcomes not established.","VERA","2026-12-30"
+"BLD-0124","include","INC_NRCT","abstract[136:176] ""This two-group, quasi-experimental study""","Controlled educational intervention assessing clinical reasoning and diagnostic accuracy.","VERA","2026-12-30"
+"BLD-0125","include","INC_SR","abstract[212:244] ""We included 13 out of 50 studies""","Empathy training meta-analysis; verify systematic methods and eligible designs at full text.","VERA","2026-12-30"
