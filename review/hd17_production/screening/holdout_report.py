@@ -107,7 +107,8 @@ def render_markdown(r):
         L.append(f"- decisions: `{s.get('path')}`; n={s.get('n')}; SHA256 `{s.get('sha256')}`")
     L.append(f"- classifier input SHA256: `{r.get('input_sha256', '—')}`")
     L.append(f"- predictions SHA256: `{r.get('predictions_sha256', '—')}`")
-    L.append(f"- run-meta: `{json.dumps(r.get('run_meta', {}), ensure_ascii=False)}`")
+    rm = r.get('run_meta', {})
+    L.append(f"- run-meta: classifier_version={rm.get('classifier_version', '—')}; n={rm.get('n', '—')}; decision_sha256=`{rm.get('decision_sha256', '—')}`; input hashes before==after: {rm.get('input_sha256_before') == rm.get('input_sha256_after')}")
     L.append('')
     if r.get('gate_alternatives'):
         L.append('Reference-only interval diagnostics (not the primary gate):')

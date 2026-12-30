@@ -342,3 +342,6 @@ Added audit_holdout_selection.py (independent reimplementation; no VERA decision
 
 ## HD-17 — baseline path-portability test (2026-12-30, Lev)
 Clean detached worktree at main: classifier v0.3.1 reproduced n=180 decision_sha256 900f88d3… exactly; evaluate_v0_3_1.py reproduced accuracy 0.6944, ADVANCE sensitivity 1.0, 0 format/dup/missing/auto-excluded and all other metrics, with input hash values 51cfab…/a4f97…/797b4d… matching. Only canonical_unchanged=false due to absolute Windows path keys in the committed run-meta vs current worktree path; before==after true and values match. This is a path-key portability limitation of baseline internal calibration, not a data/rules change and not used by holdout_eval/holdout_commitment_verify. Recorded in review/HD17_BASELINE_PORTABILITY_NOTE.md; frozen baseline left unchanged. No labels/rules/thresholds/predictions changed; payload withheld.
+
+## HD-17.17C — report renderer hygiene (2026-12-30, Lev)
+holdout_report.py now prints only run-meta classifier_version, n, decision_sha256 and input-before==after status in the public report, instead of embedding absolute local input path keys. E2E and full suite 70/70 OK. No data/labels/rules/thresholds/predictions changed; payload withheld.

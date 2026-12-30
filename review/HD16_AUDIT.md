@@ -400,3 +400,6 @@ Independent audit PASS: A reselected from frame/seed exactly (600 report_ids, 10
 
 ## HD-17 baseline path-portability test (2026-12-30, Lev)
 Clean worktree baseline replay: classifier decision_sha256 900f88d3… exact; evaluator accuracy 0.6944, sensitivity 1.0, metrics identical; input hash values match. canonical_unchanged=false is solely due to absolute path keys in committed calibration run-meta vs new worktree path; before==after true. Not a content/rules change; holdout evaluation does not use those path keys. Note review/HD17_BASELINE_PORTABILITY_NOTE.md; baseline unchanged; payload withheld.
+
+## HD-17.17C — report renderer hygiene (2026-12-30, Lev)
+Final Markdown renderer now emits run-meta summary only (version, n, decision hash, input before==after), not absolute local path keys. E2E + full suite 70/70 OK. No data/rules/thresholds/predictions changed; payload withheld.
