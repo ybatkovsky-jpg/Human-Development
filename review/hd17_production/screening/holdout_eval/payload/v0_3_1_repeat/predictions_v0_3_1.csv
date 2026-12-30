@@ -1,0 +1,901 @@
+sample_id,domain,domains_all,decision_pred,reason_code_pred,design_pred,track_pred,population_pred,relevance_hits,rel_domains,nonhuman_terms,human_terms,safety_hits,clinical_hits,missing_abstract,evidence_field,evidence_start,evidence_end,evidence_quote,relevance_evidence_field,relevance_evidence_start,relevance_evidence_end,relevance_evidence_quote,rule_ids,classifier_version,elapsed_ms,excluded_from_dataset
+BLD-0001,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,0,false,title,112,129,Systematic Review,abstract,186,203,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,17.2894,false
+BLD-0002,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,0,0,false,title,2,15,meta-analysis,abstract,1112,1120,fairness,REL:none,0.3.1,9.1521,false
+BLD-0003,MOR,MOR,include,INC_RCT,rct,core,unclear,1,MOR,0,0,0,0,false,abstract,1053,1080,randomized controlled trial,abstract,1361,1373,volunteering,DESIGN:rct;REL:MOR,0.3.1,7.0048,false
+BLD-0004,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,2,1,false,,,,,abstract,838,855,physical activity,DEFAULT:none,0.3.1,7.0600,false
+BLD-0005,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,0,false,title,8,18,validation,abstract,1941,1963,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,14.9611,false
+BLD-0006,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,1,0,false,title,74,91,Systematic Review,,,,,REL:none,0.3.1,7.6684,false
+BLD-0007,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,PSY,0,2,2,1,false,title,101,118,systematic review,abstract,1314,1325,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,9.0108,false
+BLD-0008,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,2,PSY,0,2,0,1,false,title,101,122,Randomized Controlled,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.9734,false
+BLD-0009,INT,INT,include,INC_NRCT,nrct,core,human,2,INT,0,3,0,0,false,title,2,20,quasi-experimental,abstract,1941,1958,critical thinking,DESIGN:nrct;REL:INT,0.3.1,10.5589,false
+BLD-0010,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,2,1,0,false,title,81,108,randomized controlled trial,abstract,241,248,walking,REL:none,0.3.1,7.7034,false
+BLD-0011,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,3,0,0,false,title,43,53,validation,abstract,952,974,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,9.2138,false
+BLD-0012,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,1,0,false,abstract,457,469,cohort study,title,59,69,Stretching,REL:none,0.3.1,5.1860,false
+BLD-0013,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,2,0,1,false,abstract,430,457,randomized controlled trial,abstract,804,821,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.1462,false
+BLD-0014,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,1,false,title,62,75,Meta-Analysis,abstract,220,228,exercise,DESIGN:systematic_review;REL:PHY,0.3.1,7.4800,false
+BLD-0015,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,5,0,0,false,title,31,39,Validity,abstract,210,233,psychometric properties,DESIGN:validation;REL:MET,0.3.1,7.2577,false
+BLD-0016,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,3,0,1,false,abstract,252,264,Cohort Study,abstract,1601,1618,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.7718,false
+BLD-0017,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,2,0,2,false,,,,,abstract,748,765,physical activity,DEFAULT:none,0.3.1,5.9705,false
+BLD-0018,PHY,MET;PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,4,MET;PHY,0,3,2,0,false,title,135,152,Systematic Review,abstract,1339,1359,Six-minute Walk Test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,10.7002,false
+BLD-0019,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,3,0,0,false,title,121,138,Systematic Review,abstract,1396,1407,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,7.2108,false
+BLD-0020,PSY,PSY,include,INC_NRCT,nrct,core,human,1,PSY,0,3,0,0,false,abstract,350,368,quasi-experimental,title,26,37,Mindfulness,DESIGN:nrct;REL:PSY,0.3.1,4.2992,false
+BLD-0021,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,1,0,0,false,title,76,94,cluster randomised,abstract,185,195,debriefing,DESIGN:rct;REL:PSY,0.3.1,5.1325,false
+BLD-0022,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,1,0,0,false,abstract,261,288,randomized controlled trial,abstract,1143,1152,prosocial,DESIGN:rct;REL:MOR,0.3.1,5.8100,false
+BLD-0023,PSY,PSY,uncertain,UNC_DESIGN,narrative_review,uncertain,human,7,PSY,0,2,0,0,false,title,115,131,Narrative Review,abstract,1099,1110,mindfulness,DEFAULT:narrative_review,0.3.1,6.9723,false
+BLD-0024,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,2,0,0,false,abstract,260,281,randomized controlled,abstract,415,441,stress management training,DESIGN:rct;REL:CH,0.3.1,6.7171,false
+BLD-0025,MET,MET,include,INC_MEAS,validation,measurement,unclear,5,MET,0,0,0,0,false,abstract,339,347,validity,title,24,46,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.4109,false
+BLD-0026,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,1,false,title,28,40,cohort study,abstract,2794,2803,mentoring,REL:none,0.3.1,20.8051,false
+BLD-0027,INT,INT,include,INC_MEAS,validation,measurement,human,4,INT,0,1,0,0,false,abstract,1376,1385,validated,title,10,27,critical thinking,DESIGN:validation;REL:INT,0.3.1,10.6547,false
+BLD-0028,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,3,PHY,0,3,1,1,false,title,72,89,systematic review,abstract,1543,1560,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,7.6411,false
+BLD-0029,MOR,MOR,uncertain,UNC_RELEVANCE,nrct,uncertain,human,0,,0,1,0,0,false,title,157,175,quasi-experimental,,,,,REL:none,0.3.1,5.8984,false
+BLD-0030,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,abstract,490,510,cold water immersion,DEFAULT:none,0.3.1,11.1302,false
+BLD-0031,PHY,MOR;PHY,include,INC_RCT,rct,core,human,3,MOR;PHY,0,3,0,0,false,title,8,35,Randomized Controlled Trial,abstract,1016,1037,feedback intervention,"DESIGN:rct;REL:MOR,PHY",0.3.1,6.3028,false
+BLD-0032,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,3,0,0,false,,,,,abstract,1097,1104,walking,DEFAULT:none,0.3.1,5.3852,false
+BLD-0033,PSY,PSY,include,INC_RCT,rct,core,unclear,1,PSY,0,0,0,0,false,abstract,146,173,randomized controlled trial,abstract,1075,1085,meditation,DESIGN:rct;REL:PSY,0.3.1,5.0155,false
+BLD-0034,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,3,0,0,false,title,2,29,Randomized Controlled Trial,abstract,762,771,prosocial,DESIGN:rct;REL:MOR,0.3.1,5.0404,false
+BLD-0035,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,1,MOR,0,3,0,0,false,,,,,title,33,42,prosocial,DEFAULT:none,0.3.1,5.4883,false
+BLD-0036,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,2,0,0,false,title,64,78,study protocol,title,21,37,balance training,DESIGN:protocol,0.3.1,8.4092,false
+BLD-0037,CH,CH,include,INC_NRCT,nrct,core,unclear,2,CH,0,0,0,1,false,abstract,428,453,controlled clinical trial,abstract,614,640,stress management training,DESIGN:nrct;REL:CH,0.3.1,6.9961,false
+BLD-0038,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PSY,0,2,0,1,false,title,0,9,PROTOCOL:,title,10,21,Mindfulness,DESIGN:protocol,0.3.1,3.0001,false
+BLD-0039,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,4,0,0,false,title,113,130,systematic review,title,22,39,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.0274,false
+BLD-0040,MOR,MOR,include,INC_RCT,rct,core,human,2,MOR,0,2,0,0,false,abstract,357,384,randomized controlled trial,title,30,39,Prosocial,DESIGN:rct;REL:MOR,0.3.1,5.3452,false
+BLD-0041,PSY,PSY,include,INC_OBS,observational,core,human,1,PSY,0,1,0,0,false,abstract,603,615,cohort study,abstract,1021,1031,debriefing,DESIGN:observational;REL:PSY,0.3.1,8.9385,false
+BLD-0042,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,2,0,0,false,title,111,123,psychometric,abstract,867,889,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.7932,false
+BLD-0043,PHY,PHY,exclude,EXC_NONHUMAN,none,exclude,nonhuman,3,PHY,3,0,0,0,false,,,,,abstract,1492,1509,Exercise training,POP:nonhuman,0.3.1,6.7931,false
+BLD-0044,MET,MET,include,INC_OBS,observational,core,human,3,MET,0,2,0,0,false,title,79,98,observational study,abstract,578,584,PSS-10,DESIGN:observational;REL:MET,0.3.1,7.8555,false
+BLD-0045,PHY,PHY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,unclear,1,PHY,0,0,0,0,true,title,0,11,Corrigendum,title,98,115,physical activity,MISSING_ABSTRACT,0.3.1,1.3454,false
+BLD-0046,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,3,CH;PHY,0,0,0,0,false,,,,,title,10,30,cold water immersion,DEFAULT:none,0.3.1,7.4898,false
+BLD-0047,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,2,0,false,title,66,83,systematic review,abstract,1265,1272,walking,REL:none,0.3.1,6.7507,false
+BLD-0048,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PSY,0,3,0,1,false,title,0,14,Protocol for a,title,110,121,Mindfulness,DESIGN:protocol,0.3.1,8.4718,false
+BLD-0049,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PHY,0,3,0,0,false,title,154,168,protocol paper,abstract,1033,1050,physical activity,DESIGN:protocol,0.3.1,5.1117,false
+BLD-0050,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,2,0,0,false,,,,,title,0,20,Cold water immersion,DEFAULT:none,0.3.1,5.5826,false
+BLD-0051,INT,INT,include,INC_MEAS,validation,measurement,human,2,INT,0,3,0,2,false,title,16,26,validation,abstract,1396,1413,critical thinking,DESIGN:validation;REL:INT,0.3.1,5.6853,false
+BLD-0052,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,3,0,1,false,title,114,126,Cohort Study,abstract,632,649,physical activity,DESIGN:observational;REL:PHY,0.3.1,6.4925,false
+BLD-0053,PSY,PSY,include,INC_SR,systematic_review,core,unclear,4,PSY,0,0,0,0,false,title,87,104,systematic review,abstract,278,288,meditation,DESIGN:systematic_review;REL:PSY,0.3.1,4.6183,false
+BLD-0054,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,3,0,2,false,abstract,998,1004,cohort,title,46,63,physical activity,DESIGN:observational;REL:PHY,0.3.1,8.1143,false
+BLD-0055,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,3,PHY,0,2,1,1,false,title,89,106,Systematic Review,abstract,840,859,Resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,7.2104,false
+BLD-0056,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,1,0,0,false,title,128,142,protocol for a,abstract,1230,1239,mentoring,DESIGN:protocol,0.3.1,8.6712,false
+BLD-0057,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,1,0,0,false,title,112,132,randomised crossover,abstract,457,477,cold-water immersion,DESIGN:rct;REL:CH,0.3.1,7.0023,false
+BLD-0058,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,4,MET;PHY,0,1,0,0,false,title,33,50,systematic review,abstract,701,721,Six-Minute Walk Test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,7.8335,false
+BLD-0059,MOR,MOR,include,INC_SR,systematic_review,core,unclear,3,MOR,0,0,0,0,false,title,78,95,Systematic Review,abstract,1103,1122,conflict resolution,DESIGN:systematic_review;REL:MOR,0.3.1,7.8194,false
+BLD-0060,PSY,MOR;PSY,include,INC_MEAS,validation,measurement,human,4,PSY,0,3,0,1,false,abstract,678,688,validation,title,47,58,Mindfulness,DESIGN:validation;REL:PSY,0.3.1,12.3352,false
+BLD-0061,MET,MET,include,INC_SR,systematic_review,core,human,3,MET,0,1,0,1,false,title,46,63,systematic review,abstract,543,563,six minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,4.2001,false
+BLD-0062,CH,CH,uncertain,UNC_DESIGN,qualitative,uncertain,human,2,CH,0,4,0,0,false,abstract,286,297,focus group,title,49,75,Stress Management Training,DEFAULT:qualitative,0.3.1,6.1761,false
+BLD-0063,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,1,0,2,false,abstract,433,458,randomized clinical trial,abstract,27,44,exercise training,DESIGN:rct;REL:PHY,0.3.1,4.7978,false
+BLD-0064,INT,INT,uncertain,UNC_DESIGN,none,uncertain,unclear,1,INT,0,0,0,0,false,,,,,abstract,536,553,critical thinking,DEFAULT:none,0.3.1,4.8495,false
+BLD-0065,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,0,0,false,title,51,65,trial protocol,abstract,19,36,physical activity,DESIGN:protocol,0.3.1,9.2587,false
+BLD-0066,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,5,PHY,0,1,1,0,false,title,86,100,trial protocol,title,11,28,strength training,DESIGN:protocol,0.3.1,8.2149,false
+BLD-0067,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,2,0,2,false,,,,,abstract,518,535,physical activity,DEFAULT:none,0.3.1,3.7825,false
+BLD-0068,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,1,0,false,title,128,140,cohort study,title,49,56,walking,REL:none,0.3.1,7.1335,false
+BLD-0069,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,1,0,0,false,title,113,129,Randomised Trial,abstract,523,543,cold-water immersion,DESIGN:rct;REL:CH,0.3.1,3.8947,false
+BLD-0070,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,0,false,title,10,18,Validity,title,36,52,Chair Stand Test,DESIGN:validation;REL:MET,0.3.1,6.3864,false
+BLD-0071,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,0,1,false,title,201,215,Protocol for a,abstract,1577,1594,physical activity,DESIGN:protocol,0.3.1,9.1016,false
+BLD-0072,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,1,0,0,false,abstract,394,421,randomized controlled trial,abstract,1546,1558,volunteering,DESIGN:rct;REL:MOR,0.3.1,6.6722,false
+BLD-0073,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,2,PSY,0,3,3,0,false,,,,,title,32,43,mindfulness,DEFAULT:none,0.3.1,6.7498,false
+BLD-0074,INT,INT,include,INC_SR,systematic_review,core,unclear,2,INT,0,0,0,0,false,title,0,13,Meta-analytic,abstract,1263,1281,retrieval practice,DESIGN:systematic_review;REL:INT,0.3.1,6.5348,false
+BLD-0075,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,1,0,1,false,title,81,102,Randomized Controlled,abstract,295,305,meditation,DESIGN:rct;REL:PSY,0.3.1,5.9306,false
+BLD-0076,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,unclear,2,PHY,0,0,1,0,false,title,50,63,meta-analysis,title,29,46,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.6563,false
+BLD-0077,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,2,PHY,0,1,1,2,false,abstract,753,759,cohort,title,61,69,exercise,DESIGN:observational;REL:PHY,0.3.1,11.4107,false
+BLD-0078,PHY,PHY,exclude,EXC_NONHUMAN,systematic_review,exclude,nonhuman,0,,1,0,0,0,false,title,64,77,meta-analysis,title,38,45,cycling,POP:nonhuman,0.3.1,6.8368,false
+BLD-0079,INT,INT,include,INC_OBS,observational,core,human,3,INT,0,5,0,0,false,abstract,119,131,cohort study,title,32,48,Foreign Language,DESIGN:observational;REL:INT,0.3.1,5.6203,false
+BLD-0080,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,4,0,1,false,title,81,98,systematic review,abstract,1182,1198,Aerobic Exercise,DESIGN:systematic_review;REL:PHY,0.3.1,7.2890,false
+BLD-0081,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,2,2,3,false,title,140,154,study protocol,abstract,842,859,physical activity,DESIGN:protocol,0.3.1,8.4733,false
+BLD-0082,CH,CH,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,unclear,1,CH,0,0,0,0,true,title,61,74,meta-analysis,title,0,20,Cold water immersion,MISSING_ABSTRACT,0.3.1,0.8397,false
+BLD-0083,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,89,102,meta-analysis,title,12,29,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,4.9878,false
+BLD-0084,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,1,false,title,0,12,Psychometric,title,48,70,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,6.4212,false
+BLD-0085,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,title,58,75,systematic review,abstract,1216,1224,fairness,REL:none,0.3.1,6.3078,false
+BLD-0086,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,1,0,false,abstract,244,256,cohort study,title,55,62,Walking,REL:none,0.3.1,4.5928,false
+BLD-0087,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,2,0,0,false,,,,,abstract,477,497,distributed practice,DEFAULT:none,0.3.1,6.8919,false
+BLD-0088,CH,CH,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,2,0,0,false,title,68,95,randomised controlled trial,,,,,REL:none,0.3.1,8.5626,false
+BLD-0089,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,unclear,1,PSY,0,0,0,0,false,,,,,title,32,42,Debriefing,DEFAULT:none,0.3.1,9.4461,false
+BLD-0090,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,87,104,systematic review,abstract,884,892,swimming,REL:none,0.3.1,6.4329,false
+BLD-0091,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,0,false,title,76,88,cohort study,abstract,132,149,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.5827,false
+BLD-0092,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,3,0,1,false,title,146,163,systematic review,abstract,810,819,mentoring,REL:none,0.3.1,8.4174,false
+BLD-0093,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,6,MET;PHY,0,2,0,0,false,title,95,112,systematic review,abstract,1002,1022,six-minute walk test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,9.2709,false
+BLD-0094,PSY,PSY,include,INC_OBS,observational,core,human,1,PSY,0,4,0,0,false,abstract,1473,1479,cohort,abstract,2045,2055,debriefing,DESIGN:observational;REL:PSY,0.3.1,11.1028,false
+BLD-0095,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,title,105,122,systematic review,abstract,1409,1418,mentoring,REL:none,0.3.1,7.5487,false
+BLD-0096,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,3,0,1,false,title,112,129,systematic review,abstract,251,265,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,8.6044,false
+BLD-0097,PHY,PHY,include,INC_SR,systematic_review,core,human,5,PHY,0,1,0,1,false,abstract,617,630,meta-analysis,title,8,25,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.9387,false
+BLD-0098,PHY,PHY,include,INC_NRCT,nrct,core,human,3,PHY,0,2,0,0,false,abstract,1004,1022,quasi-experimental,abstract,271,288,physical activity,DESIGN:nrct;REL:PHY,0.3.1,9.1011,false
+BLD-0099,PHY,MET;PHY,include,INC_MEAS,validation,measurement,human,4,MET,0,3,0,0,false,abstract,517,527,validation,abstract,643,659,chair stand test,DESIGN:validation;REL:MET,0.3.1,9.6197,false
+BLD-0100,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,2,0,0,false,title,84,105,randomized controlled,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.5334,false
+BLD-0101,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,2,false,abstract,195,207,cohort study,title,22,39,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.0684,false
+BLD-0102,MOR,MOR,include,INC_MEAS,validation,measurement,human,4,MOR,0,4,0,0,false,abstract,834,843,validated,abstract,1199,1208,prosocial,DESIGN:validation;REL:MOR,0.3.1,4.6636,false
+BLD-0103,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,1,0,2,false,title,116,141,randomized clinical trial,title,59,67,exercise,DESIGN:rct;REL:PHY,0.3.1,6.7452,false
+BLD-0104,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,1,INT,0,1,0,0,false,title,73,87,scoping review,abstract,1017,1034,critical thinking,DEFAULT:scoping_review,0.3.1,7.5906,false
+BLD-0105,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,3,PHY,0,1,1,1,false,title,102,118,randomized pilot,title,14,33,resistance training,DESIGN:rct;REL:PHY,0.3.1,6.4846,false
+BLD-0106,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,83,100,systematic review,abstract,198,206,swimming,REL:none,0.3.1,5.7680,false
+BLD-0107,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,1,0,0,false,title,85,99,study protocol,abstract,1047,1064,physical activity,DESIGN:protocol,0.3.1,8.0397,false
+BLD-0108,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,5,PHY,0,2,1,2,false,title,88,105,Systematic Review,title,23,42,Resistance Training,DESIGN:systematic_review;REL:PHY,0.3.1,9.0232,false
+BLD-0109,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,1,MOR,0,1,0,0,false,,,,,abstract,68,89,feedback intervention,DEFAULT:none,0.3.1,7.5390,false
+BLD-0110,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PHY,0,4,0,1,false,title,160,174,Protocol for a,abstract,200,217,Physical activity,DESIGN:protocol,0.3.1,9.7060,false
+BLD-0111,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,2,0,1,false,abstract,531,543,cohort study,abstract,723,740,physical activity,DESIGN:observational;REL:PHY,0.3.1,9.1495,false
+BLD-0112,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,3,PSY,0,2,2,1,false,title,102,119,systematic review,abstract,294,305,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,5.9298,false
+BLD-0113,PSY,PSY,include,INC_SR,systematic_review,core,unclear,3,PSY,0,0,0,0,false,title,2,19,Systematic Review,abstract,812,831,resilience training,DESIGN:systematic_review;REL:PSY,0.3.1,6.8823,false
+BLD-0114,PHY,PHY;PSY,include,INC_RCT,rct,core,human,4,PHY;PSY,0,3,0,0,false,title,129,156,Randomized Controlled Trial,abstract,644,661,physical activity,"DESIGN:rct;REL:PHY,PSY",0.3.1,9.5523,false
+BLD-0115,MET,MET,uncertain,UNC_DESIGN,narrative_review,uncertain,human,2,MET,0,1,1,1,false,title,101,118,literature review,title,24,44,six-minute walk test,DEFAULT:narrative_review,0.3.1,4.6413,false
+BLD-0116,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,0,false,title,74,82,Validity,abstract,650,672,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,5.9636,false
+BLD-0117,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,2,false,,,,,abstract,434,441,walking,DEFAULT:none,0.3.1,5.1938,false
+BLD-0118,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,1,false,title,88,94,cohort,abstract,1226,1243,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.1029,false
+BLD-0119,PHY,PHY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,human,1,PHY,0,1,0,0,true,title,0,7,Erratum,title,44,63,Resistance Training,MISSING_ABSTRACT,0.3.1,1.2366,false
+BLD-0120,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,3,1,1,false,,,,,title,21,40,resistance training,DEFAULT:none,0.3.1,6.0745,false
+BLD-0121,MET,MET,include,INC_MEAS,validation,measurement,unclear,4,MET,0,0,0,0,false,abstract,1436,1444,validity,abstract,524,546,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.2398,false
+BLD-0122,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,1,0,false,title,244,258,study protocol,title,50,67,physical activity,DESIGN:protocol,0.3.1,7.5158,false
+BLD-0123,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,3,0,0,false,,,,,abstract,228,245,critical thinking,DEFAULT:none,0.3.1,4.5529,false
+BLD-0124,INT,INT,include,INC_NRCT,nrct,core,human,2,INT,0,1,0,0,false,abstract,152,170,quasi-experimental,abstract,86,103,critical thinking,DESIGN:nrct;REL:INT,0.3.1,3.7543,false
+BLD-0125,MOR,MOR,include,INC_SR,systematic_review,core,unclear,1,MOR,0,0,0,0,false,title,56,69,meta-analysis,title,21,37,empathy training,DESIGN:systematic_review;REL:MOR,0.3.1,6.0062,false
+BLD-0126,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,3,0,0,false,title,83,110,randomized controlled trial,abstract,340,361,feedback intervention,DESIGN:rct;REL:MOR,0.3.1,9.7917,false
+BLD-0127,PHY,PHY;PSY,uncertain,UNC_DESIGN,narrative_review,uncertain,human,5,PHY;PSY,0,1,0,0,false,title,179,195,narrative review,abstract,2099,2118,resistance training,DEFAULT:narrative_review,0.3.1,14.2861,false
+BLD-0128,CH,CH,include,INC_SR,systematic_review,core,human,1,CH,0,3,0,0,false,abstract,111,128,systematic review,abstract,988,1008,cold-water immersion,DESIGN:systematic_review;REL:CH,0.3.1,18.2720,false
+BLD-0129,MOR,MOR,uncertain,UNC_RELEVANCE,validation,uncertain,unclear,0,,0,0,0,0,false,abstract,1335,1345,validation,abstract,1736,1744,fairness,REL:none,0.3.1,7.9405,false
+BLD-0130,INT,INT,include,INC_RCT,rct,core,human,1,INT,0,2,0,0,false,abstract,488,505,randomly assigned,abstract,195,212,critical thinking,DESIGN:rct;REL:INT,0.3.1,6.3882,false
+BLD-0131,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,2,0,0,false,title,150,164,trial protocol,abstract,878,895,physical activity,DESIGN:protocol,0.3.1,9.0474,false
+BLD-0132,CH,CH,include,INC_SR,systematic_review,core,human,1,CH,0,3,0,1,false,title,142,159,systematic review,abstract,1006,1024,stress inoculation,DESIGN:systematic_review;REL:CH,0.3.1,10.6542,false
+BLD-0133,MET,MET,uncertain,UNC_RELEVANCE,validation,uncertain,human,0,,0,2,0,0,false,title,11,22,Reliability,title,11,22,Reliability,REL:none,0.3.1,11.1751,false
+BLD-0134,MOR,MOR,include,INC_RCT,rct,core,unclear,1,MOR,0,0,0,0,false,abstract,1631,1647,randomized trial,abstract,216,237,feedback intervention,DESIGN:rct;REL:MOR,0.3.1,6.3477,false
+BLD-0135,PSY,MOR;PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,MOR;PSY,0,2,0,2,false,abstract,1024,1038,Study protocol,abstract,1797,1805,kindness,DESIGN:protocol,0.3.1,9.3269,false
+BLD-0136,INT,INT,include,INC_SR,systematic_review,core,human,1,INT,0,1,0,0,false,title,94,111,Systematic Review,title,50,67,Critical Thinking,DESIGN:systematic_review;REL:INT,0.3.1,3.0896,false
+BLD-0137,PHY,PHY,include,INC_OBS,observational,core,human,3,PHY,0,2,0,2,false,abstract,295,301,cohort,abstract,717,733,aerobic exercise,DESIGN:observational;REL:PHY,0.3.1,7.0023,false
+BLD-0138,MET,MET,include,INC_MEAS,validation,measurement,unclear,5,MET,0,0,0,0,false,title,0,10,Validation,title,40,62,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,6.3266,false
+BLD-0139,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,4,0,1,false,title,142,167,Randomized Clinical Trial,abstract,654,664,meditation,DESIGN:rct;REL:PSY,0.3.1,11.0067,false
+BLD-0140,MET,MET,include,INC_MEAS,validation,measurement,unclear,3,MET,0,0,0,0,false,abstract,317,328,reliability,abstract,1362,1384,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.5695,false
+BLD-0141,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,1,0,1,false,abstract,289,306,randomly assigned,title,70,85,muscle strength,DESIGN:rct;REL:PHY,0.3.1,5.2153,false
+BLD-0142,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,3,MET,0,2,2,2,false,title,107,124,systematic review,abstract,741,761,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,8.9670,false
+BLD-0143,PHY,PHY,include,INC_SR,systematic_review,core,human,7,PHY,0,2,0,0,false,title,81,94,meta-analysis,abstract,1326,1345,resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,7.1682,false
+BLD-0144,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,abstract,262,279,Systematic review,abstract,429,437,fairness,REL:none,0.3.1,6.6047,false
+BLD-0145,INT,INT,uncertain,UNC_DESIGN,none,uncertain,unclear,3,INT,0,0,0,0,false,,,,,abstract,782,799,language learning,DEFAULT:none,0.3.1,4.7452,false
+BLD-0146,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,3,0,0,false,,,,,title,78,98,cold water immersion,DEFAULT:none,0.3.1,5.7601,false
+BLD-0147,CH,CH,uncertain,UNC_POPULATION,none,uncertain,mixed_or_ambiguous,1,CH,3,2,0,0,false,,,,,title,0,18,Stress inoculation,POP:mixed,0.3.1,5.2759,false
+BLD-0148,PHY,CH;PHY,include,INC_SR,systematic_review,core,human,5,CH;PHY,0,1,0,0,false,title,147,164,Systematic Review,abstract,1620,1640,cold-water immersion,"DESIGN:systematic_review;REL:CH,PHY",0.3.1,15.0834,false
+BLD-0149,MOR,MOR,uncertain,UNC_RELEVANCE,validation,uncertain,unclear,0,,0,0,1,0,false,title,64,74,Validation,abstract,1307,1315,fairness,REL:none,0.3.1,8.4594,false
+BLD-0150,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,1,INT,0,1,1,2,false,,,,,abstract,492,509,critical thinking,DEFAULT:none,0.3.1,4.1501,false
+BLD-0151,MOR,CH;MOR,include,INC_RCT,rct,core,human,2,CH,0,3,0,0,false,abstract,1129,1156,Randomised controlled trial,abstract,1668,1694,stress management training,DESIGN:rct;REL:CH,0.3.1,14.7743,false
+BLD-0152,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,1,MOR,0,2,0,1,false,title,55,72,Qualitative Study,abstract,1462,1478,Active Listening,DEFAULT:qualitative,0.3.1,7.6305,false
+BLD-0153,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,0,false,title,21,31,validation,abstract,797,819,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,9.0594,false
+BLD-0154,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,3,0,0,false,title,140,154,Protocol for a,title,83,100,Physical Activity,DESIGN:protocol,0.3.1,9.8046,false
+BLD-0155,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,2,0,0,false,,,,,title,46,64,stress inoculation,DEFAULT:none,0.3.1,4.5848,false
+BLD-0156,MOR,MOR,include,INC_SR,systematic_review,core,human,3,MOR,0,1,0,1,false,abstract,434,447,meta-analysis,abstract,719,728,prosocial,DESIGN:systematic_review;REL:MOR,0.3.1,6.4993,false
+BLD-0157,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,6,PSY,0,2,0,0,false,title,169,183,study protocol,title,25,36,Mindfulness,DESIGN:protocol,0.3.1,8.0287,false
+BLD-0158,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,3,CH;PHY,0,0,0,0,false,,,,,abstract,39,59,cold water immersion,DEFAULT:none,0.3.1,5.3495,false
+BLD-0159,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,3,0,0,false,title,140,158,quasi-experimental,title,64,81,critical thinking,DESIGN:nrct;REL:INT,0.3.1,8.1876,false
+BLD-0160,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,PHY,0,1,0,1,false,,,,,title,16,35,resistance training,DEFAULT:none,0.3.1,5.4071,false
+BLD-0161,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,1,1,false,abstract,1342,1359,systematic review,abstract,2510,2517,walking,REL:none,0.3.1,11.4605,false
+BLD-0162,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,0,false,title,26,34,validity,abstract,651,671,six minute walk test,DESIGN:validation;REL:MET,0.3.1,5.0667,false
+BLD-0163,PSY,CH;PSY,include,INC_RCT,rct,core,human,5,CH;PSY,0,1,0,0,false,abstract,202,229,randomized controlled trial,title,13,39,Stress Management Training,"DESIGN:rct;REL:CH,PSY",0.3.1,5.5949,false
+BLD-0164,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,1,0,2,false,title,119,144,randomized clinical trial,abstract,839,858,resistance training,DESIGN:rct;REL:PHY,0.3.1,8.2287,false
+BLD-0165,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,2,CH,0,1,0,1,false,,,,,abstract,533,553,cold water immersion,DEFAULT:none,0.3.1,5.9492,false
+BLD-0166,PSY,PSY,include,INC_SR,systematic_review,core,human,4,PSY,0,1,0,0,false,title,29,46,systematic review,abstract,1877,1887,meditation,DESIGN:systematic_review;REL:PSY,0.3.1,9.5350,false
+BLD-0167,PHY,CH;PHY,include,INC_RCT,rct,core,human,3,CH;PHY,0,2,0,0,false,abstract,611,631,randomized crossover,abstract,2143,2163,cold water immersion,"DESIGN:rct;REL:CH,PHY",0.3.1,12.3086,false
+BLD-0168,INT,INT,include,INC_RCT,rct,core,human,1,INT,0,3,0,0,false,abstract,2281,2297,randomised trial,abstract,1659,1676,critical thinking,DESIGN:rct;REL:INT,0.3.1,8.4006,false
+BLD-0169,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,0,false,abstract,556,573,systematic review,title,32,49,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,3.3045,false
+BLD-0170,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,2,0,4,false,title,117,131,Protocol for a,abstract,1074,1091,physical activity,DESIGN:protocol,0.3.1,8.8726,false
+BLD-0171,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,0,false,title,91,108,systematic review,title,14,30,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,9.6859,false
+BLD-0172,CH,CH,uncertain,UNC_DESIGN,none,uncertain,unclear,1,CH,0,0,0,0,false,,,,,title,10,30,cold water immersion,DEFAULT:none,0.3.1,5.4610,false
+BLD-0173,PSY,PSY,include,INC_SR,systematic_review,core,human,2,PSY,0,1,0,0,false,title,76,89,meta-analysis,title,0,11,Mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,4.6286,false
+BLD-0174,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,title,132,138,Cohort,abstract,415,432,Physical activity,DESIGN:observational;REL:PHY,0.3.1,4.3498,false
+BLD-0175,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,abstract,423,440,systematic review,abstract,204,221,Physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,4.3432,false
+BLD-0176,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,1,false,title,94,111,systematic review,title,22,39,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,7.7979,false
+BLD-0177,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,2,MOR,0,1,0,1,false,,,,,abstract,886,899,moral dilemma,DEFAULT:none,0.3.1,5.6262,false
+BLD-0178,PHY,PHY,include,INC_OBS,observational,core,human,3,PHY,0,2,0,0,false,abstract,245,257,cohort study,title,97,114,Physical Activity,DESIGN:observational;REL:PHY,0.3.1,7.2319,false
+BLD-0179,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,2,0,0,false,title,42,54,psychometric,title,73,95,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,3.5561,false
+BLD-0180,PHY,PHY,include,INC_SR,systematic_review,core,human,4,PHY,0,2,0,2,false,title,76,93,systematic review,abstract,1181,1197,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,5.7116,false
+BLD-0181,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,1,0,2,false,abstract,1084,1090,cohort,title,16,33,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.8648,false
+BLD-0182,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,0,false,abstract,619,625,cohort,title,24,33,mentoring,REL:none,0.3.1,8.7611,false
+BLD-0183,INT,INT,include,INC_SR,systematic_review,core,human,3,INT,0,1,0,0,false,title,173,190,systematic review,abstract,1167,1184,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,8.0448,false
+BLD-0184,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PSY,0,1,0,1,false,title,174,188,study protocol,title,70,81,mindfulness,DESIGN:protocol,0.3.1,8.8428,false
+BLD-0185,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,0,1,false,title,130,147,Systematic Review,abstract,1084,1092,fairness,REL:none,0.3.1,5.4478,false
+BLD-0186,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,3,0,0,false,title,15,25,Validation,abstract,1245,1267,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,8.6655,false
+BLD-0187,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,unclear,0,,0,0,0,1,false,abstract,77,83,cohort,abstract,532,541,mentoring,REL:none,0.3.1,3.2425,false
+BLD-0188,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,1,false,,,,,abstract,719,726,walking,DEFAULT:none,0.3.1,8.8251,false
+BLD-0189,MOR,MOR,include,INC_SR,systematic_review,core,human,1,MOR,0,2,0,0,false,title,48,65,Systematic Review,title,11,29,Diversity Training,DESIGN:systematic_review;REL:MOR,0.3.1,6.0488,false
+BLD-0190,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,2,0,0,false,title,129,142,meta-analysis,abstract,1249,1265,chair stand test,DESIGN:systematic_review;REL:MET,0.3.1,8.7634,false
+BLD-0191,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,4,0,1,false,title,138,165,randomized controlled trial,abstract,1320,1337,Physical activity,DESIGN:rct;REL:PHY,0.3.1,6.3916,false
+BLD-0192,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,3,3,1,false,abstract,1171,1185,trial protocol,abstract,801,808,walking,DESIGN:protocol,0.3.1,14.8371,false
+BLD-0193,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,2,0,0,false,abstract,274,286,cohort study,abstract,896,913,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.3981,false
+BLD-0194,INT,INT,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,4,INT,0,2,1,0,false,title,57,74,Systematic Review,abstract,1377,1394,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,12.0331,false
+BLD-0195,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,4,PHY,0,0,0,0,false,,,,,abstract,533,550,physical activity,DEFAULT:none,0.3.1,5.3730,false
+BLD-0196,PHY,PHY,include,INC_RCT,rct,core,human,6,PHY,0,4,0,3,false,abstract,1653,1680,Randomised controlled trial,abstract,2701,2717,aerobic exercise,DESIGN:rct;REL:PHY,0.3.1,25.6040,false
+BLD-0197,PSY,PSY,include,INC_MEAS,validation,measurement,human,2,PSY,0,2,0,0,false,abstract,913,924,reliability,title,0,11,Mindfulness,DESIGN:validation;REL:PSY,0.3.1,8.1405,false
+BLD-0198,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,6,0,0,false,abstract,1044,1071,randomized controlled trial,abstract,1775,1786,mindfulness,DESIGN:rct;REL:PSY,0.3.1,12.5566,false
+BLD-0199,MOR,MOR,include,INC_NRCT,nrct,core,human,1,MOR,0,2,0,0,false,abstract,433,451,quasi-experimental,abstract,736,748,volunteering,DESIGN:nrct;REL:MOR,0.3.1,6.5852,false
+BLD-0200,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,1,0,2,false,abstract,266,283,randomly assigned,abstract,775,783,exercise,DESIGN:rct;REL:PHY,0.3.1,7.1409,false
+BLD-0201,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,4,0,1,false,abstract,2052,2058,cohort,abstract,1153,1170,physical activity,DESIGN:observational;REL:PHY,0.3.1,8.9616,false
+BLD-0202,INT,INT,include,INC_RCT,rct,core,human,3,INT,0,1,0,0,false,abstract,646,673,RAndomized COnTrolled TriAl,abstract,1415,1433,retrieval practice,DESIGN:rct;REL:INT,0.3.1,6.5755,false
+BLD-0203,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,observational,clinical_safety,human,3,PHY,0,1,1,1,false,title,85,102,Prospective Study,title,43,57,Rehabilitation,DESIGN:observational;REL:PHY,0.3.1,9.3748,false
+BLD-0204,PHY,PHY,include,INC_RCT,rct,core,human,5,PHY,0,1,0,0,false,abstract,430,447,randomly assigned,abstract,873,890,physical function,DESIGN:rct;REL:PHY,0.3.1,5.9185,false
+BLD-0205,PSY,PSY,include,INC_SR,systematic_review,core,human,2,PSY,0,1,0,1,false,title,96,113,systematic review,title,29,40,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,5.0486,false
+BLD-0206,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,3,0,0,false,title,92,102,validation,abstract,743,765,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,4.7862,false
+BLD-0207,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,human,4,INT,0,1,0,0,false,abstract,375,392,literature review,abstract,1217,1234,critical thinking,DEFAULT:narrative_review,0.3.1,6.8236,false
+BLD-0208,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,2,0,0,false,title,67,94,randomized controlled trial,title,13,24,mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.0590,false
+BLD-0209,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,3,0,0,false,title,122,135,protocol of a,abstract,1760,1777,physical activity,DESIGN:protocol,0.3.1,9.9575,false
+BLD-0210,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,unclear,2,INT,0,0,0,1,false,abstract,544,560,narrative review,abstract,2139,2156,critical thinking,DEFAULT:narrative_review,0.3.1,8.2817,false
+BLD-0211,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,unclear,2,INT,0,0,0,0,false,title,33,47,scoping review,abstract,970,987,critical thinking,DEFAULT:scoping_review,0.3.1,6.4356,false
+BLD-0212,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,1,2,false,,,,,abstract,996,1003,walking,DEFAULT:none,0.3.1,7.2977,false
+BLD-0213,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,title,83,96,Meta-analysis,abstract,81,98,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.5026,false
+BLD-0214,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,3,PHY,0,3,2,1,false,abstract,1297,1324,randomized controlled trial,title,23,40,physical activity,DESIGN:rct;REL:PHY,0.3.1,5.6710,false
+BLD-0215,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,4,0,0,false,abstract,201,213,cohort study,title,30,39,mentoring,REL:none,0.3.1,6.1475,false
+BLD-0216,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,3,PHY,0,2,1,2,false,title,102,115,Meta-Analysis,abstract,2160,2174,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,7.5347,false
+BLD-0217,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,2,PHY,0,1,1,0,false,title,134,152,longitudinal study,title,57,74,physical activity,DESIGN:observational;REL:PHY,0.3.1,4.6724,false
+BLD-0218,INT,INT,uncertain,UNC_RELEVANCE,nrct,uncertain,human,0,,0,2,0,0,false,abstract,253,271,quasi-experimental,abstract,138,146,learning,REL:none,0.3.1,8.6096,false
+BLD-0219,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,0,false,title,61,67,cohort,abstract,869,886,physical activity,DESIGN:observational;REL:PHY,0.3.1,4.6966,false
+BLD-0220,INT,INT,include,INC_OBS,observational,core,human,2,INT,0,2,0,0,false,title,73,88,cross-sectional,abstract,710,727,critical thinking,DESIGN:observational;REL:INT,0.3.1,5.7298,false
+BLD-0221,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,3,0,0,false,title,130,157,Randomized Controlled Trial,title,89,106,Physical Activity,DESIGN:rct;REL:PHY,0.3.1,10.5720,false
+BLD-0222,PSY,PSY,include,INC_MEAS,validation,measurement,human,1,PSY,0,3,0,0,false,title,0,10,Validation,abstract,556,581,implementation intentions,DESIGN:validation;REL:PSY,0.3.1,4.9230,false
+BLD-0223,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,1,1,false,,,,,abstract,955,974,functional capacity,DEFAULT:none,0.3.1,6.5183,false
+BLD-0224,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,1,0,0,false,,,,,abstract,536,553,physical activity,DEFAULT:none,0.3.1,5.5376,false
+BLD-0225,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,1,0,2,false,title,140,155,Cross-Sectional,abstract,345,362,physical activity,DESIGN:observational;REL:PHY,0.3.1,10.8445,false
+BLD-0226,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,1,0,0,false,title,47,74,Randomized Controlled Trial,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,4.4747,false
+BLD-0227,PSY,PSY,uncertain,UNC_DESIGN,scoping_review,uncertain,human,4,PSY,0,2,0,0,false,title,81,95,Scoping Review,abstract,549,560,mindfulness,DEFAULT:scoping_review,0.3.1,8.4170,false
+BLD-0228,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,2,0,0,false,title,16,24,validity,abstract,1158,1180,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,8.2992,false
+BLD-0229,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,abstract,530,536,cohort,title,87,104,Physical Activity,DESIGN:observational;REL:PHY,0.3.1,11.9737,false
+BLD-0230,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,2,0,4,false,title,97,118,randomized controlled,abstract,85,102,physical activity,DESIGN:rct;REL:PHY,0.3.1,5.3367,false
+BLD-0231,PHY,PHY,include,INC_SR,systematic_review,core,human,4,PHY,0,1,0,1,false,title,98,115,systematic review,title,11,28,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.6763,false
+BLD-0232,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,2,0,1,false,abstract,1581,1608,randomized controlled trial,title,10,27,Physical Activity,DESIGN:rct;REL:PHY,0.3.1,8.7487,false
+BLD-0233,MOR,MOR,include,INC_OBS,observational,core,human,2,MOR,0,1,0,0,false,abstract,249,261,Cohort Study,title,0,9,Prosocial,DESIGN:observational;REL:MOR,0.3.1,4.7538,false
+BLD-0234,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,0,false,abstract,413,424,reliability,abstract,272,294,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,2.9477,false
+BLD-0235,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,1,0,0,false,abstract,430,448,quasi-experimental,abstract,706,723,critical thinking,DESIGN:nrct;REL:INT,0.3.1,6.9909,false
+BLD-0236,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,3,false,,,,,abstract,955,962,walking,DEFAULT:none,0.3.1,5.5490,false
+BLD-0237,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,3,0,2,false,title,142,159,Systematic Review,title,46,63,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.8790,false
+BLD-0238,MET,MET,include,INC_MEAS,validation,measurement,human,7,MET,0,1,0,1,false,title,13,23,Validation,abstract,723,745,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,7.0981,false
+BLD-0239,PHY,PHY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,unclear,2,PHY,0,0,0,0,true,title,84,101,Systematic Review,title,16,32,Aerobic Exercise,MISSING_ABSTRACT,0.3.1,0.9988,false
+BLD-0240,CH,CH,include,INC_OBS,observational,core,human,2,CH,0,1,0,0,false,abstract,1197,1203,cohort,title,64,84,Cold Water Immersion,DESIGN:observational;REL:CH,0.3.1,8.4013,false
+BLD-0241,INT,INT,include,INC_RCT,rct,core,human,3,INT,0,1,0,1,false,abstract,379,404,randomized clinical trial,abstract,215,233,retrieval practice,DESIGN:rct;REL:INT,0.3.1,10.5314,false
+BLD-0242,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,3,0,1,false,title,79,106,randomized controlled trial,title,117,128,mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.9922,false
+BLD-0243,MOR,MOR,uncertain,UNC_RELEVANCE,validation,uncertain,human,0,,0,1,0,1,false,abstract,696,706,validation,abstract,2277,2285,fairness,REL:none,0.3.1,12.7806,false
+BLD-0244,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,2,1,false,title,103,120,Systematic Review,abstract,292,299,walking,REL:none,0.3.1,7.4207,false
+BLD-0245,INT,INT,include,INC_MEAS,validation,measurement,unclear,3,INT,0,0,0,0,false,title,51,61,validation,abstract,1260,1277,language learning,DESIGN:validation;REL:INT,0.3.1,5.6460,false
+BLD-0246,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,3,0,0,false,title,104,122,longitudinal study,abstract,1043,1050,walking,DESIGN:observational;REL:PHY,0.3.1,9.3588,false
+BLD-0247,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,3,0,1,false,title,123,144,randomized controlled,title,14,40,stress management training,DESIGN:rct;REL:CH,0.3.1,5.7163,false
+BLD-0248,PSY,CH;PSY,include,INC_RCT,rct,core,human,4,CH;PSY,0,1,0,2,false,title,2,29,randomized controlled trial,title,72,98,stress management training,"DESIGN:rct;REL:CH,PSY",0.3.1,5.1792,false
+BLD-0249,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,5,0,0,false,,,,,abstract,1090,1107,physical activity,DEFAULT:none,0.3.1,6.9968,false
+BLD-0250,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,3,0,0,false,title,74,91,Systematic review,abstract,1319,1336,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.1222,false
+BLD-0251,PSY,MOR;PSY,include,INC_RCT,rct,core,human,2,MOR;PSY,0,1,0,0,false,abstract,392,413,randomised controlled,abstract,607,615,kindness,"DESIGN:rct;REL:MOR,PSY",0.3.1,7.7034,false
+BLD-0252,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,4,0,0,false,abstract,368,380,cohort study,abstract,92,109,physical activity,DESIGN:observational;REL:PHY,0.3.1,6.0650,false
+BLD-0253,PHY,PHY,include,INC_NRCT,nrct,core,human,2,PHY,0,2,0,0,false,abstract,406,424,Quasi-experimental,abstract,440,454,Rehabilitation,DESIGN:nrct;REL:PHY,0.3.1,6.7414,false
+BLD-0254,PHY,PHY,uncertain,UNC_DESIGN,scoping_review,uncertain,unclear,2,PHY,0,0,1,1,false,title,62,76,scoping review,abstract,544,561,physical activity,DEFAULT:scoping_review,0.3.1,4.4426,false
+BLD-0255,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,2,false,abstract,863,873,validation,abstract,685,707,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,6.3689,false
+BLD-0256,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,8,MET;PHY,0,1,0,1,false,title,113,130,systematic review,abstract,740,760,six-minute walk test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,9.3370,false
+BLD-0257,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,PHY,0,1,0,1,false,,,,,abstract,1064,1079,muscle strength,DEFAULT:none,0.3.1,6.0893,false
+BLD-0258,INT,INT,include,INC_OBS,observational,core,human,3,INT,0,1,0,0,false,abstract,542,548,cohort,abstract,777,793,self-explanation,DESIGN:observational;REL:INT,0.3.1,5.6070,false
+BLD-0259,MET,MET,include,INC_SR,systematic_review,core,human,2,MET,0,2,0,1,false,title,67,84,systematic review,abstract,755,775,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,4.9123,false
+BLD-0260,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,PHY,0,1,2,1,false,title,95,112,Systematic Review,abstract,247,266,resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,5.6870,false
+BLD-0261,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,1,0,0,false,title,123,135,cohort study,title,88,97,prosocial,DESIGN:observational;REL:MOR,0.3.1,6.2344,false
+BLD-0262,CH,CH,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,0,false,title,182,209,randomized controlled trial,abstract,431,449,stress inoculation,DESIGN:rct;REL:CH,0.3.1,8.0457,false
+BLD-0263,PSY,PSY,include,INC_NRCT,nrct,core,human,1,PSY,0,2,0,1,false,title,140,154,non-randomized,abstract,1225,1235,meditation,DESIGN:nrct;REL:PSY,0.3.1,9.6204,false
+BLD-0264,MET,MET,uncertain,UNC_RELEVANCE,validation,uncertain,human,0,,0,3,0,1,false,title,102,112,Validation,title,102,112,Validation,REL:none,0.3.1,10.1083,false
+BLD-0265,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,2,0,0,false,abstract,265,285,randomized crossover,title,120,140,cold-water immersion,DESIGN:rct;REL:CH,0.3.1,8.2791,false
+BLD-0266,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,abstract,2602,2619,Systematic review,abstract,2458,2466,fairness,REL:none,0.3.1,14.5316,false
+BLD-0267,PSY,CH;PSY,include,INC_RCT,rct,core,human,7,CH;PSY,0,2,0,0,false,title,2,29,randomized controlled trial,abstract,349,375,Stress management training,"DESIGN:rct;REL:CH,PSY",0.3.1,7.9592,false
+BLD-0268,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,3,MET;PHY,0,2,0,0,false,title,156,173,systematic review,abstract,1436,1456,six-minute walk test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,12.1943,false
+BLD-0269,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,2,0,1,false,title,145,161,randomized trial,abstract,846,867,cognitive reappraisal,DESIGN:rct;REL:PSY,0.3.1,7.9123,false
+BLD-0270,PHY,PHY;PSY,include,INC_RCT,rct,core,human,6,PHY;PSY,0,4,0,1,false,title,37,64,Randomized Controlled Trial,abstract,287,304,physical activity,"DESIGN:rct;REL:PHY,PSY",0.3.1,8.0261,false
+BLD-0271,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,2,0,0,false,title,111,117,Cohort,abstract,95,112,physical function,DESIGN:observational;REL:PHY,0.3.1,7.4319,false
+BLD-0272,INT,INT,uncertain,UNC_DESIGN,none,uncertain,unclear,1,INT,0,0,0,0,false,,,,,title,0,17,Critical Thinking,DEFAULT:none,0.3.1,6.9036,false
+BLD-0273,INT,INT,include,INC_OBS,observational,core,human,2,INT,0,2,0,1,false,abstract,601,607,survey,abstract,763,780,Critical Thinking,DESIGN:observational;REL:INT,0.3.1,4.0986,false
+BLD-0274,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,2,PHY,0,0,0,0,false,,,,,abstract,977,993,aerobic exercise,DEFAULT:none,0.3.1,8.5085,false
+BLD-0275,CH,CH,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,0,false,title,151,171,Randomized Crossover,abstract,597,617,cold-water immersion,DESIGN:rct;REL:CH,0.3.1,5.4914,false
+BLD-0276,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,PSY,0,1,1,0,false,title,82,99,Systematic Review,abstract,922,933,Mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,5.4650,false
+BLD-0277,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,1,0,0,false,title,117,131,Protocol for a,abstract,92,100,conflict,DESIGN:protocol,0.3.1,11.9647,false
+BLD-0278,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,5,0,1,false,,,,,title,36,56,Cold-Water Immersion,DEFAULT:none,0.3.1,12.2160,false
+BLD-0279,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PSY,0,1,0,0,false,title,0,14,Study protocol,title,71,82,mindfulness,DESIGN:protocol,0.3.1,6.6423,false
+BLD-0280,PHY,PHY;PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,4,PHY;PSY,0,5,1,2,false,abstract,193,218,randomized clinical trial,abstract,707,724,physical activity,"DESIGN:rct;REL:PHY,PSY",0.3.1,9.0282,false
+BLD-0281,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,3,0,1,false,title,221,235,protocol for a,title,53,67,Rehabilitation,DESIGN:protocol,0.3.1,4.8369,false
+BLD-0282,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,3,0,0,false,,,,,title,0,20,Cold water immersion,DEFAULT:none,0.3.1,9.2151,false
+BLD-0283,PSY,PSY,include,INC_SR,systematic_review,core,human,5,PSY,0,3,0,1,false,title,120,137,systematic review,title,10,21,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,7.1117,false
+BLD-0284,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,human,2,PHY,0,1,0,1,true,title,189,216,Randomized Controlled Trial,title,52,69,Physical Activity,MISSING_ABSTRACT,0.3.1,1.2536,false
+BLD-0285,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,2,CH,0,1,0,0,false,,,,,title,69,95,stress management training,DEFAULT:none,0.3.1,4.2709,false
+BLD-0286,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,4,0,0,false,abstract,612,628,randomized trial,abstract,342,368,stress management training,DESIGN:rct;REL:CH,0.3.1,5.8989,false
+BLD-0287,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,69,86,Systematic Review,title,17,34,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,4.9972,false
+BLD-0288,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,observational,clinical_safety,human,2,PSY,0,1,2,2,false,title,103,122,observational study,title,0,11,Mindfulness,DESIGN:observational;REL:PSY,0.3.1,6.4876,false
+BLD-0289,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,2,0,0,false,abstract,32,44,cohort study,abstract,777,793,active listening,DESIGN:observational;REL:MOR,0.3.1,6.4298,false
+BLD-0290,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,4,0,0,false,title,131,148,systematic review,abstract,983,1000,Physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.5662,false
+BLD-0291,INT,INT,include,INC_RCT,rct,core,human,2,INT,0,1,0,0,false,abstract,383,399,randomized trial,abstract,1161,1178,critical thinking,DESIGN:rct;REL:INT,0.3.1,8.3165,false
+BLD-0292,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,3,2,false,,,,,abstract,1786,1793,walking,DEFAULT:none,0.3.1,9.4991,false
+BLD-0293,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,2,0,0,false,title,3,30,randomized controlled trial,abstract,1242,1259,physical activity,DESIGN:rct;REL:PHY,0.3.1,9.9784,false
+BLD-0294,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,1,0,0,false,title,133,150,Systematic review,abstract,1384,1404,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,5.9294,false
+BLD-0295,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,3,0,0,false,title,78,105,randomized controlled trial,title,54,65,mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.0869,false
+BLD-0296,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,2,0,0,false,abstract,137,145,validity,title,48,68,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,4.1560,false
+BLD-0297,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,2,false,title,99,116,systematic review,abstract,986,1005,Resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,5.0073,false
+BLD-0298,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,0,false,title,135,152,Systematic Review,abstract,1214,1230,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,5.5873,false
+BLD-0299,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,human,2,INT,0,1,0,1,false,abstract,719,735,narrative review,title,74,91,language learning,DEFAULT:narrative_review,0.3.1,6.1524,false
+BLD-0300,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,3,0,1,false,title,107,121,study protocol,abstract,1311,1328,physical activity,DESIGN:protocol,0.3.1,11.2906,false
+BLD-0301,PHY,PHY,include,INC_SR,systematic_review,core,unclear,2,PHY,0,0,0,0,false,title,59,76,Systematic Review,abstract,1482,1496,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,5.6201,false
+BLD-0302,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,abstract,512,532,cold water immersion,DEFAULT:none,0.3.1,4.8712,false
+BLD-0303,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,3,0,1,false,title,85,102,systematic review,abstract,939,946,walking,REL:none,0.3.1,7.5861,false
+BLD-0304,INT,INT,include,INC_OBS,observational,core,human,2,INT,0,1,0,0,false,abstract,448,460,cohort study,abstract,84,101,language learning,DESIGN:observational;REL:INT,0.3.1,5.1850,false
+BLD-0305,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,1,PHY,0,4,0,1,false,abstract,777,804,randomized controlled trial,abstract,1472,1489,physical activity,DESIGN:rct;REL:PHY,0.3.1,10.2045,false
+BLD-0306,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,3,0,2,false,title,91,108,systematic review,abstract,785,801,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,4.7014,false
+BLD-0307,PSY,PSY,include,INC_NRCT,nrct,core,human,1,PSY,0,2,0,0,false,abstract,390,408,quasi-experimental,title,6,16,debriefing,DESIGN:nrct;REL:PSY,0.3.1,4.3912,false
+BLD-0308,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,1,0,0,false,title,118,145,randomized controlled trial,abstract,489,509,cold water immersion,DESIGN:rct;REL:CH,0.3.1,4.8950,false
+BLD-0309,PSY,MOR;PSY,include,INC_RCT,rct,core,human,3,MOR;PSY,0,3,0,1,false,title,117,142,Randomized Clinical Trial,title,21,29,Kindness,"DESIGN:rct;REL:MOR,PSY",0.3.1,7.5818,false
+BLD-0310,PSY,MOR;PSY,include,INC_RCT,rct,core,human,5,MOR;PSY,0,1,0,1,false,abstract,20,47,randomized controlled trial,abstract,420,428,kindness,"DESIGN:rct;REL:MOR,PSY",0.3.1,7.2779,false
+BLD-0311,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,1,0,0,false,title,2,29,randomized controlled trial,title,48,59,mindfulness,DESIGN:rct;REL:PSY,0.3.1,4.3364,false
+BLD-0312,MOR,MOR,include,INC_SR,systematic_review,core,human,2,MOR,0,2,0,0,false,title,89,106,systematic review,abstract,1103,1122,conflict resolution,DESIGN:systematic_review;REL:MOR,0.3.1,6.7638,false
+BLD-0313,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,4,MET;PHY,0,3,0,0,false,title,137,154,Systematic Review,abstract,1277,1293,Chair stand test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,10.3976,false
+BLD-0314,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,1,0,1,false,title,72,89,systematic review,title,11,28,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.6247,false
+BLD-0315,MET,MET,include,INC_MEAS,validation,measurement,human,7,MET,0,1,1,0,false,title,16,26,validation,abstract,1060,1082,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,7.2487,false
+BLD-0316,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,3,0,0,false,title,102,116,study protocol,abstract,80,88,exercise,DESIGN:protocol,0.3.1,8.4782,false
+BLD-0317,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,0,false,title,76,93,Systematic Review,abstract,1810,1827,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,9.1170,false
+BLD-0318,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,2,0,0,false,title,0,12,Psychometric,title,54,76,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.8223,false
+BLD-0319,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,0,false,title,88,105,systematic review,title,11,28,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.7880,false
+BLD-0320,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,3,0,1,false,title,156,181,randomized clinical trial,abstract,706,717,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,7.1819,false
+BLD-0321,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,3,0,1,false,abstract,391,412,Randomized controlled,abstract,154,164,stretching,REL:none,0.3.1,7.4657,false
+BLD-0322,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,3,PSY,0,2,0,2,false,,,,,title,12,23,mindfulness,DEFAULT:none,0.3.1,9.0069,false
+BLD-0323,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,4,0,1,false,title,146,171,Randomized Clinical Trial,abstract,1896,1907,mindfulness,DESIGN:rct;REL:PSY,0.3.1,10.0687,false
+BLD-0324,PHY,CH;PHY;PSY,include,INC_SR,systematic_review,core,human,7,CH;PHY;PSY,0,1,0,0,false,title,106,123,Systematic Review,abstract,981,1001,cold water immersion,"DESIGN:systematic_review;REL:CH,PHY,PSY",0.3.1,9.8372,false
+BLD-0325,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,2,PHY,0,2,2,1,false,title,41,68,randomized controlled trial,abstract,354,371,strength training,DESIGN:rct;REL:PHY,0.3.1,4.1533,false
+BLD-0326,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,3,MET;PHY,0,2,0,2,false,title,76,93,systematic review,abstract,1098,1118,six-minute walk test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,7.0006,false
+BLD-0327,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,1,0,0,false,title,68,85,systematic review,abstract,926,937,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,4.7893,false
+BLD-0328,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,1,0,1,false,title,111,138,randomized controlled trial,abstract,352,378,stress management training,DESIGN:rct;REL:CH,0.3.1,4.6394,false
+BLD-0329,INT,INT,uncertain,UNC_DESIGN,qualitative,uncertain,human,2,INT,0,2,0,0,false,title,87,104,qualitative study,abstract,1283,1300,critical thinking,DEFAULT:qualitative,0.3.1,5.2260,false
+BLD-0330,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,3,0,1,false,title,44,61,Systematic Review,abstract,529,540,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.0339,false
+BLD-0331,PHY,PHY,include,INC_RCT,rct,core,unclear,4,PHY,0,0,0,1,false,title,117,144,randomised controlled trial,abstract,32,49,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.4540,false
+BLD-0332,MET,MET,include,INC_MEAS,validation,measurement,unclear,3,MET,0,0,0,1,false,title,23,31,validity,abstract,431,453,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,4.7923,false
+BLD-0333,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,1,0,0,false,,,,,abstract,295,312,language learning,DEFAULT:none,0.3.1,4.2035,false
+BLD-0334,PHY,PHY;PSY,include,INC_RCT,rct,core,human,5,PSY,0,3,0,0,false,title,163,190,randomised controlled trial,title,135,146,mindfulness,DESIGN:rct;REL:PSY,0.3.1,12.9237,false
+BLD-0335,MET,MET,include,INC_SR,systematic_review,core,human,2,MET,0,1,0,0,false,title,85,102,systematic review,abstract,672,692,Six-Minute Walk Test,DESIGN:systematic_review;REL:MET,0.3.1,5.7241,false
+BLD-0336,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,1,false,abstract,310,322,cohort study,abstract,1427,1434,walking,REL:none,0.3.1,9.8735,false
+BLD-0337,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,4,PHY,0,2,0,3,false,title,94,110,randomized pilot,abstract,71,88,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.1336,false
+BLD-0338,INT,INT,include,INC_OBS,observational,core,human,3,INT,0,1,0,0,false,abstract,1195,1201,Survey,abstract,1328,1345,critical thinking,DESIGN:observational;REL:INT,0.3.1,5.8027,false
+BLD-0339,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,2,0,0,false,title,80,94,Study Protocol,abstract,141,158,physical activity,DESIGN:protocol,0.3.1,5.9969,false
+BLD-0340,PSY,PSY,include,INC_SR,systematic_review,core,human,2,PSY,0,2,0,0,false,title,96,124,systematic literature review,title,26,37,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.5539,false
+BLD-0341,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,3,false,abstract,157,163,cohort,abstract,1746,1763,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.2829,false
+BLD-0342,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,1,0,0,false,abstract,107,124,randomly assigned,title,74,92,stress inoculation,DESIGN:rct;REL:CH,0.3.1,3.3404,false
+BLD-0343,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,human,1,PHY,0,1,0,0,true,title,188,215,randomised controlled trial,title,86,103,physical activity,MISSING_ABSTRACT,0.3.1,1.3923,false
+BLD-0344,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,3,0,0,false,abstract,59,76,systematic review,title,0,9,Mentoring,REL:none,0.3.1,10.2013,false
+BLD-0345,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,4,0,0,false,abstract,668,678,validation,abstract,553,569,Chair Stand Test,DESIGN:validation;REL:MET,0.3.1,5.6805,false
+BLD-0346,CH,CH,include,INC_SR,systematic_review,core,human,3,CH,0,2,0,0,false,title,178,195,systematic review,title,30,50,cold water immersion,DESIGN:systematic_review;REL:CH,0.3.1,4.6964,false
+BLD-0347,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,3,0,0,false,,,,,abstract,90,107,critical thinking,DEFAULT:none,0.3.1,6.1602,false
+BLD-0348,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,2,0,2,false,title,0,12,Psychometric,abstract,426,446,Six Minute Walk Test,DESIGN:validation;REL:MET,0.3.1,6.8066,false
+BLD-0349,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,2,0,1,false,abstract,182,207,randomized clinical trial,abstract,662,683,feedback intervention,DESIGN:rct;REL:MOR,0.3.1,4.5662,false
+BLD-0350,PHY,PHY,uncertain,UNC_DESIGN,scoping_review,uncertain,human,1,PHY,0,4,0,1,false,title,75,89,scoping review,abstract,83,100,physical activity,DEFAULT:scoping_review,0.3.1,7.8421,false
+BLD-0351,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,4,PSY,0,1,0,0,false,,,,,title,49,60,Mindfulness,DEFAULT:none,0.3.1,5.7488,false
+BLD-0352,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,1,false,title,125,137,Cohort Study,title,55,72,Physical Activity,DESIGN:observational;REL:PHY,0.3.1,7.2007,false
+BLD-0353,MOR,MOR,include,INC_SR,systematic_review,core,unclear,2,MOR,0,0,0,0,false,title,50,67,systematic review,abstract,183,196,moral dilemma,DESIGN:systematic_review;REL:MOR,0.3.1,5.1309,false
+BLD-0354,INT,INT,uncertain,UNC_RELEVANCE,validation,uncertain,human,0,,0,3,0,0,false,abstract,942,951,validated,title,163,171,learning,REL:none,0.3.1,10.1353,false
+BLD-0355,PSY,PSY,include,INC_SR,systematic_review,core,human,4,PSY,0,3,0,0,false,title,149,166,systematic review,title,44,55,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.4223,false
+BLD-0356,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,2,2,0,false,,,,,abstract,1255,1262,walking,DEFAULT:none,0.3.1,8.5445,false
+BLD-0357,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PSY,0,3,0,1,false,title,157,171,study protocol,title,0,11,Mindfulness,DESIGN:protocol,0.3.1,6.6366,false
+BLD-0358,INT,INT,include,INC_RCT,rct,core,human,2,INT,0,2,0,1,false,title,92,117,Randomized Clinical Trial,abstract,348,365,language learning,DESIGN:rct;REL:INT,0.3.1,7.6933,false
+BLD-0359,PSY,PSY,uncertain,UNC_DESIGN,qualitative,uncertain,human,2,PSY,0,3,0,1,false,title,78,89,Focus Group,abstract,531,542,mindfulness,DEFAULT:qualitative,0.3.1,7.5312,false
+BLD-0360,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,unclear,0,,0,0,0,0,false,abstract,778,784,cohort,title,112,120,swimming,REL:none,0.3.1,6.5197,false
+BLD-0361,INT,INT,uncertain,UNC_DESIGN,qualitative,uncertain,human,2,INT,0,2,0,0,false,abstract,500,511,focus group,abstract,1506,1523,Critical Thinking,DEFAULT:qualitative,0.3.1,6.6548,false
+BLD-0362,INT,INT,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,3,INT,0,2,1,0,false,abstract,1202,1208,survey,abstract,2199,2214,spaced learning,DESIGN:observational;REL:INT,0.3.1,8.5126,false
+BLD-0363,MOR,MOR,uncertain,UNC_RELEVANCE,validation,uncertain,human,0,,0,1,0,1,false,title,98,108,Validation,abstract,2470,2478,fairness,REL:none,0.3.1,10.2201,false
+BLD-0364,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,1,0,0,false,title,135,152,Systematic Review,abstract,1997,2014,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,10.7223,false
+BLD-0365,PSY,PSY,include,INC_RCT,rct,core,unclear,1,PSY,0,0,0,0,false,title,19,46,Randomized Controlled Trial,title,71,82,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,7.8524,false
+BLD-0366,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,3,0,0,false,title,79,96,Systematic Review,abstract,1606,1615,mentoring,REL:none,0.3.1,7.7374,false
+BLD-0367,PSY,PSY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,1,PSY,0,5,1,0,false,abstract,2604,2610,cohort,abstract,1379,1389,debriefing,DESIGN:observational;REL:PSY,0.3.1,9.3491,false
+BLD-0368,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,2,0,1,false,title,95,109,study protocol,abstract,131,140,mentoring,DESIGN:protocol,0.3.1,8.0005,false
+BLD-0369,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,MET,0,2,1,2,false,title,155,172,Systematic Review,abstract,2008,2028,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,8.9749,false
+BLD-0370,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,0,false,abstract,150,156,cohort,title,45,52,walking,REL:none,0.3.1,5.9539,false
+BLD-0371,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,1,MOR,0,1,0,1,false,,,,,abstract,374,390,active listening,DEFAULT:none,0.3.1,6.9521,false
+BLD-0372,PHY,PHY,include,INC_SR,systematic_review,core,unclear,1,PHY,0,0,0,1,false,title,0,17,Systematic Review,title,33,50,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.6561,false
+BLD-0373,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,3,0,1,false,title,81,106,Randomized Clinical Trial,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,9.8750,false
+BLD-0374,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,title,92,104,cohort study,abstract,1370,1387,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.5188,false
+BLD-0375,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,3,0,0,false,,,,,title,87,94,walking,DEFAULT:none,0.3.1,7.9188,false
+BLD-0376,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,1,0,2,false,title,136,152,randomized trial,title,57,74,physical activity,DESIGN:rct;REL:PHY,0.3.1,8.3292,false
+BLD-0377,MET,MET,include,INC_MEAS,validation,measurement,unclear,3,MET,0,0,0,0,false,abstract,268,280,psychometric,title,55,77,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,2.7822,false
+BLD-0378,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,1,false,abstract,479,491,psychometric,title,4,26,brief resilience scale,DESIGN:validation;REL:MET,0.3.1,4.5479,false
+BLD-0379,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,1,INT,0,4,0,0,false,,,,,abstract,409,423,music training,DEFAULT:none,0.3.1,7.8517,false
+BLD-0380,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,human,1,INT,0,1,0,0,false,abstract,533,550,literature review,abstract,138,155,critical thinking,DEFAULT:narrative_review,0.3.1,3.7018,false
+BLD-0381,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,2,false,abstract,578,590,Psychometric,abstract,711,733,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,7.3869,false
+BLD-0382,INT,INT,include,INC_NRCT,nrct,core,human,2,INT,0,1,0,0,false,abstract,301,319,quasi-experimental,abstract,1678,1695,critical thinking,DESIGN:nrct;REL:INT,0.3.1,7.2948,false
+BLD-0383,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,2,0,3,false,abstract,874,891,randomly assigned,abstract,127,144,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.2402,false
+BLD-0384,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,1,0,2,false,abstract,2539,2549,validation,abstract,1936,1958,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,8.0836,false
+BLD-0385,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,4,0,0,false,title,126,143,Systematic Review,abstract,1917,1934,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,10.9719,false
+BLD-0386,INT,INT,include,INC_SR,systematic_review,core,human,3,INT,0,2,0,0,false,title,81,98,systematic review,abstract,1038,1056,retrieval practice,DESIGN:systematic_review;REL:INT,0.3.1,6.0255,false
+BLD-0387,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,2,0,0,false,title,176,197,randomised controlled,abstract,1512,1529,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.5633,false
+BLD-0388,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,2,0,0,false,title,90,106,Randomized pilot,title,10,31,feedback intervention,DESIGN:rct;REL:MOR,0.3.1,5.2880,false
+BLD-0389,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,3,0,2,false,title,130,155,randomized clinical trial,title,36,53,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.2739,false
+BLD-0390,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PSY,0,1,0,1,false,title,2,16,Protocol for a,abstract,655,666,mindfulness,DESIGN:protocol,0.3.1,5.5764,false
+BLD-0391,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,2,0,0,false,abstract,581,608,randomized controlled trial,abstract,258,265,walking,REL:none,0.3.1,7.4509,false
+BLD-0392,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PHY,0,4,0,0,false,title,87,101,Protocol for a,abstract,11,28,Physical activity,DESIGN:protocol,0.3.1,6.9875,false
+BLD-0393,PHY,PHY,include,INC_SAFETY_CONTEXT,nrct,clinical_safety,human,4,PHY,0,1,1,0,false,title,132,146,non-randomized,title,52,60,exercise,DESIGN:nrct;REL:PHY,0.3.1,6.4137,false
+BLD-0394,PSY,PSY,uncertain,UNC_DESIGN,scoping_review,uncertain,human,1,PSY,0,2,0,0,false,title,60,74,scoping review,title,20,30,debriefing,DEFAULT:scoping_review,0.3.1,6.9805,false
+BLD-0395,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,0,false,,,,,abstract,464,472,fairness,DEFAULT:none,0.3.1,7.7833,false
+BLD-0396,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,0,false,abstract,279,285,cohort,abstract,191,208,physical activity,DESIGN:observational;REL:PHY,0.3.1,6.3678,false
+BLD-0397,PSY,PSY,include,INC_SR,systematic_review,core,human,5,PSY,0,2,0,1,false,title,84,101,systematic review,abstract,616,627,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.2192,false
+BLD-0398,PHY,PHY,include,INC_SR,systematic_review,core,unclear,2,PHY,0,0,0,0,false,title,96,113,Systematic Review,title,66,83,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,4.3246,false
+BLD-0399,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,5,PSY,0,4,0,1,false,title,93,107,protocol for a,title,0,11,Mindfulness,DESIGN:protocol,0.3.1,5.6191,false
+BLD-0400,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,1,false,abstract,513,521,validity,abstract,252,274,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,3.1702,false
+BLD-0401,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,4,INT,0,1,0,0,false,title,71,85,scoping review,abstract,1269,1277,learning,DEFAULT:scoping_review,0.3.1,10.0010,false
+BLD-0402,MOR,MOR,include,INC_RCT,rct,core,human,2,MOR,0,1,0,0,false,abstract,793,820,randomized controlled trial,abstract,1170,1179,prosocial,DESIGN:rct;REL:MOR,0.3.1,6.8514,false
+BLD-0403,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,3,PSY,0,2,0,0,false,,,,,title,13,34,cognitive reappraisal,DEFAULT:none,0.3.1,6.0949,false
+BLD-0404,PSY,PSY,include,INC_NRCT,nrct,core,human,3,PSY,0,2,0,0,false,abstract,327,341,non-randomized,title,62,73,mindfulness,DESIGN:nrct;REL:PSY,0.3.1,5.7994,false
+BLD-0405,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,2,false,title,80,97,systematic review,abstract,586,599,Physiotherapy,DESIGN:systematic_review;REL:PHY,0.3.1,4.9717,false
+BLD-0406,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,2,0,0,false,,,,,abstract,501,521,cold water immersion,DEFAULT:none,0.3.1,5.5345,false
+BLD-0407,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,abstract,102,108,survey,abstract,534,551,physical activity,DESIGN:observational;REL:PHY,0.3.1,3.8767,false
+BLD-0408,CH,CH,include,INC_OBS,observational,core,human,1,CH,0,3,0,1,false,abstract,540,552,cohort study,abstract,28,46,stress inoculation,DESIGN:observational;REL:CH,0.3.1,6.0478,false
+BLD-0409,INT,INT,include,INC_OBS,observational,core,human,2,INT,0,1,0,1,false,title,0,6,Cohort,abstract,337,354,critical thinking,DESIGN:observational;REL:INT,0.3.1,3.1071,false
+BLD-0410,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,3,1,0,false,abstract,727,754,randomized controlled trial,title,16,27,mindfulness,DESIGN:rct;REL:PSY,0.3.1,8.8117,false
+BLD-0411,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,45,62,systematic review,abstract,1155,1163,fairness,REL:none,0.3.1,8.3215,false
+BLD-0412,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,1,0,1,false,,,,,abstract,284,301,physical activity,DEFAULT:none,0.3.1,4.4700,false
+BLD-0413,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,3,0,0,false,title,51,63,psychometric,title,26,48,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.3156,false
+BLD-0414,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,1,0,0,false,abstract,594,612,quasi-experimental,abstract,888,905,critical thinking,DESIGN:nrct;REL:INT,0.3.1,6.4761,false
+BLD-0415,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,2,false,abstract,40,51,reliability,title,26,46,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,6.2170,false
+BLD-0416,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,2,0,1,false,abstract,369,375,cohort,abstract,92,109,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.5683,false
+BLD-0417,INT,INT,include,INC_MEAS,validation,measurement,human,3,INT,0,2,0,0,false,abstract,701,710,validated,title,47,63,Self-explanation,DESIGN:validation;REL:INT,0.3.1,6.6035,false
+BLD-0418,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,4,0,0,false,title,34,50,Randomized Trial,abstract,569,586,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.0589,false
+BLD-0419,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,0,false,abstract,587,599,cohort study,abstract,704,721,physical activity,DESIGN:observational;REL:PHY,0.3.1,11.9332,false
+BLD-0420,PHY,PHY,include,INC_SR,systematic_review,core,unclear,1,PHY,0,0,0,0,false,title,47,60,meta-analysis,title,26,43,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.7240,false
+BLD-0421,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,0,false,title,16,24,Validity,abstract,684,700,chair stand test,DESIGN:validation;REL:MET,0.3.1,6.0316,false
+BLD-0422,PSY,PSY,include,INC_OBS,observational,core,human,1,PSY,0,1,0,0,false,abstract,595,601,cohort,abstract,1065,1075,debriefing,DESIGN:observational;REL:PSY,0.3.1,8.0351,false
+BLD-0423,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,2,0,2,false,title,175,189,study protocol,title,60,69,mentoring,DESIGN:protocol,0.3.1,10.5953,false
+BLD-0424,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,3,0,0,false,title,119,136,systematic review,title,11,28,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,9.7512,false
+BLD-0425,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,0,,0,0,0,0,false,,,,,title,123,133,Stretching,DEFAULT:none,0.3.1,1.9965,false
+BLD-0426,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,0,false,title,73,83,Validation,abstract,746,768,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,5.2828,false
+BLD-0427,MOR,MOR,include,INC_RCT,rct,core,unclear,1,MOR,0,0,0,1,false,abstract,483,501,cluster randomized,title,54,66,Volunteering,DESIGN:rct;REL:MOR,0.3.1,5.2955,false
+BLD-0428,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,1,1,2,false,title,25,39,study protocol,abstract,136,153,physical activity,DESIGN:protocol,0.3.1,7.8268,false
+BLD-0429,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,0,,0,2,0,0,false,title,123,140,Qualitative Study,abstract,25,34,mentoring,DEFAULT:qualitative,0.3.1,8.6722,false
+BLD-0430,PSY,PSY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,unclear,1,PSY,0,0,0,0,true,title,0,13,Correction to,title,15,26,Mindfulness,MISSING_ABSTRACT,0.3.1,1.0848,false
+BLD-0431,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,0,false,abstract,66,74,validity,abstract,292,314,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.4936,false
+BLD-0432,PHY,PHY,include,INC_SR,systematic_review,core,human,4,PHY,0,4,0,0,false,title,127,144,systematic review,abstract,1352,1366,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,5.7290,false
+BLD-0433,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,2,PSY,0,2,0,0,false,,,,,title,103,114,mindfulness,DEFAULT:none,0.3.1,6.3007,false
+BLD-0434,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,1,0,1,false,title,96,124,systematic literature review,abstract,1337,1357,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,5.7906,false
+BLD-0435,PSY,MOR;PSY,include,INC_SR,systematic_review,core,human,2,MOR;PSY,0,2,0,0,false,title,96,113,systematic review,title,22,30,kindness,"DESIGN:systematic_review;REL:MOR,PSY",0.3.1,8.6569,false
+BLD-0436,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,3,false,abstract,760,772,cohort study,abstract,2557,2565,fairness,REL:none,0.3.1,14.3679,false
+BLD-0437,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,1,false,title,108,125,systematic review,abstract,1960,1974,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,6.7832,false
+BLD-0438,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,title,88,105,systematic review,abstract,150,167,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.1677,false
+BLD-0439,INT,INT,include,INC_MEAS,validation,measurement,human,3,INT,0,1,0,0,false,abstract,2144,2153,validated,abstract,169,191,project-based learning,DESIGN:validation;REL:INT,0.3.1,8.3317,false
+BLD-0440,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PSY,0,2,0,2,false,title,63,77,Study Protocol,abstract,337,347,meditation,DESIGN:protocol,0.3.1,7.2300,false
+BLD-0441,INT,INT;PSY,include,INC_SR,systematic_review,core,human,5,INT;PSY,0,1,0,0,false,title,48,61,meta-analytic,abstract,225,242,language learning,"DESIGN:systematic_review;REL:INT,PSY",0.3.1,8.0906,false
+BLD-0442,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,0,false,title,109,126,systematic review,title,59,76,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.6713,false
+BLD-0443,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,42,62,cold water immersion,DEFAULT:none,0.3.1,4.1545,false
+BLD-0444,CH,CH,include,INC_OBS,observational,core,human,2,CH,0,2,0,0,false,title,129,135,cohort,abstract,1595,1621,stress management training,DESIGN:observational;REL:CH,0.3.1,6.1862,false
+BLD-0445,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,2,false,abstract,1484,1490,cohort,abstract,819,826,walking,REL:none,0.3.1,6.4621,false
+BLD-0446,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,1,0,0,false,,,,,abstract,440,460,cold-water immersion,DEFAULT:none,0.3.1,6.6806,false
+BLD-0447,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,observational,clinical_safety,human,3,PHY,0,1,2,1,false,abstract,1364,1370,cohort,abstract,37,54,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.6893,false
+BLD-0448,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,1,0,0,false,abstract,22,34,cohort study,abstract,327,336,prosocial,DESIGN:observational;REL:MOR,0.3.1,6.9343,false
+BLD-0449,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,PSY,0,2,1,0,false,title,109,126,systematic review,abstract,984,995,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.4681,false
+BLD-0450,MOR,MOR,include,INC_SR,systematic_review,core,human,4,MOR,0,3,0,1,false,title,59,76,Systematic Review,abstract,590,605,moral reasoning,DESIGN:systematic_review;REL:MOR,0.3.1,7.4414,false
+BLD-0451,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,2,false,title,104,121,systematic review,abstract,1389,1403,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,5.8645,false
+BLD-0452,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,3,INT,0,5,0,1,false,,,,,abstract,628,646,retrieval practice,DEFAULT:none,0.3.1,8.2685,false
+BLD-0453,PHY,MOR;PHY,include,INC_RCT,rct,core,human,1,PHY,0,3,0,0,false,title,180,207,randomised controlled trial,title,29,46,physical activity,DESIGN:rct;REL:PHY,0.3.1,8.1159,false
+BLD-0454,INT,INT,include,INC_SR,systematic_review,core,human,2,INT,0,2,0,0,false,title,90,103,Meta-Analysis,abstract,736,753,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,5.6152,false
+BLD-0455,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,unclear,0,,0,0,0,1,false,,,,,abstract,1815,1823,fairness,DEFAULT:none,0.3.1,8.1454,false
+BLD-0456,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,4,PHY,0,2,2,1,false,abstract,1716,1743,randomized controlled trial,title,10,26,aerobic exercise,DESIGN:rct;REL:PHY,0.3.1,6.7505,false
+BLD-0457,PHY,PHY,include,INC_SR,systematic_review,core,human,4,PHY,0,1,0,1,false,title,80,93,meta-analysis,abstract,1084,1103,resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,5.4858,false
+BLD-0458,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,4,INT,0,1,0,0,false,title,54,68,Scoping review,abstract,1702,1719,critical thinking,DEFAULT:scoping_review,0.3.1,7.2932,false
+BLD-0459,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,2,1,0,false,,,,,abstract,686,693,walking,DEFAULT:none,0.3.1,9.6372,false
+BLD-0460,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,3,INT,0,2,0,0,false,,,,,abstract,65,82,critical thinking,DEFAULT:none,0.3.1,6.8067,false
+BLD-0461,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,2,PHY,0,2,1,0,false,abstract,139,151,Cohort study,abstract,406,421,muscle strength,DESIGN:observational;REL:PHY,0.3.1,5.3244,false
+BLD-0462,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,1,0,0,false,abstract,555,561,cohort,abstract,109,117,exercise,DESIGN:observational;REL:PHY,0.3.1,6.2370,false
+BLD-0463,CH,CH,include,INC_SR,systematic_review,core,human,1,CH,0,1,0,1,false,title,107,120,meta-analysis,abstract,654,674,cold-water immersion,DESIGN:systematic_review;REL:CH,0.3.1,4.7532,false
+BLD-0464,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,5,0,0,false,abstract,255,261,cohort,abstract,1248,1265,physical activity,DESIGN:observational;REL:PHY,0.3.1,9.6605,false
+BLD-0465,PSY,MET;PSY,include,INC_SR,systematic_review,core,human,3,MET;PSY,0,4,0,1,false,abstract,259,276,systematic review,abstract,988,1010,Perceived Stress Scale,"DESIGN:systematic_review;REL:MET,PSY",0.3.1,9.7359,false
+BLD-0466,MET,MET,uncertain,UNC_INSUFFICIENT,validation,uncertain,human,3,MET,0,1,0,0,true,title,58,68,Validation,title,76,98,Brief Resilience Scale,MISSING_ABSTRACT,0.3.1,0.9926,false
+BLD-0467,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,2,0,1,false,title,45,57,Cohort Study,abstract,1851,1868,physical activity,DESIGN:observational;REL:PHY,0.3.1,8.0209,false
+BLD-0468,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,1,1,false,title,49,76,randomized controlled trial,abstract,784,791,walking,REL:none,0.3.1,6.6081,false
+BLD-0469,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,4,MET,0,1,0,0,false,title,115,132,systematic review,abstract,596,616,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,5.3935,false
+BLD-0470,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,37,57,Cold Water Immersion,DEFAULT:none,0.3.1,5.2977,false
+BLD-0471,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,0,,0,2,0,0,false,title,97,114,Qualitative Study,abstract,905,913,fairness,DEFAULT:qualitative,0.3.1,10.0481,false
+BLD-0472,PHY,PHY,include,INC_SR,systematic_review,core,human,4,PHY,0,1,0,1,false,title,89,106,Systematic Review,abstract,1254,1271,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.2129,false
+BLD-0473,INT,INT,include,INC_OBS,observational,core,human,3,INT,0,1,0,0,false,abstract,367,373,cohort,abstract,1192,1209,critical thinking,DESIGN:observational;REL:INT,0.3.1,6.1531,false
+BLD-0474,PHY,PHY;PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PHY;PSY,0,1,1,2,false,title,86,100,Protocol for a,abstract,266,283,physical activity,DESIGN:protocol,0.3.1,10.9467,false
+BLD-0475,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,MET,0,1,2,1,false,title,71,88,Systematic Review,abstract,1986,2006,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,8.0179,false
+BLD-0476,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,2,0,0,false,title,81,92,Reliability,abstract,79,95,Chair Stand test,DESIGN:validation;REL:MET,0.3.1,5.7245,false
+BLD-0477,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,1,INT,0,2,1,1,false,,,,,abstract,1734,1751,critical thinking,DEFAULT:none,0.3.1,6.9465,false
+BLD-0478,MET,MET,include,INC_SR,systematic_review,core,human,2,MET,0,1,0,0,false,title,90,107,Systematic Review,abstract,745,767,Brief Resilience Scale,DESIGN:systematic_review;REL:MET,0.3.1,5.9994,false
+BLD-0479,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,0,false,,,,,title,7,16,Mentoring,DEFAULT:none,0.3.1,5.2557,false
+BLD-0480,INT,INT,include,INC_RCT,rct,core,human,2,INT,0,2,0,0,false,title,173,200,randomized controlled trial,abstract,2198,2215,critical thinking,DESIGN:rct;REL:INT,0.3.1,8.7487,false
+BLD-0481,PHY,MOR;PHY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,human,1,PHY,0,1,0,1,true,title,73,90,systematic review,title,28,45,physical activity,MISSING_ABSTRACT,0.3.1,1.2912,false
+BLD-0482,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,1,0,1,false,title,65,82,systematic review,abstract,620,631,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.4973,false
+BLD-0483,PHY,PHY,uncertain,UNC_DESIGN,scoping_review,uncertain,human,0,,0,2,0,1,false,title,2,16,Scoping Review,abstract,1136,1143,walking,DEFAULT:scoping_review,0.3.1,9.6344,false
+BLD-0484,PSY,CH;PSY,uncertain,UNC_DESIGN,scoping_review,uncertain,unclear,4,CH;PSY,0,0,0,0,false,title,40,54,scoping review,abstract,898,924,stress management training,DEFAULT:scoping_review,0.3.1,8.0739,false
+BLD-0485,CH,CH,include,INC_SR,systematic_review,core,human,1,CH,0,1,0,0,false,title,93,106,meta analysis,title,11,31,cold water immersion,DESIGN:systematic_review;REL:CH,0.3.1,5.6286,false
+BLD-0486,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,title,128,141,Meta-Analysis,title,23,30,Walking,REL:none,0.3.1,8.2556,false
+BLD-0487,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,5,PHY,0,2,0,1,false,title,237,251,trial protocol,abstract,289,303,rehabilitation,DESIGN:protocol,0.3.1,11.8994,false
+BLD-0488,INT,INT,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,INT,0,3,0,0,false,title,88,102,Protocol for a,abstract,1141,1156,spaced learning,DESIGN:protocol,0.3.1,8.1535,false
+BLD-0489,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,0,false,abstract,485,491,cohort,abstract,1208,1225,physical activity,DESIGN:observational;REL:PHY,0.3.1,11.6485,false
+BLD-0490,PHY,PHY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,unclear,2,PHY,0,0,0,0,true,title,0,13,Correction to,title,42,58,Aerobic Exercise,MISSING_ABSTRACT,0.3.1,0.9465,false
+BLD-0491,PHY,PHY,uncertain,UNC_POPULATION,none,uncertain,mixed_or_ambiguous,0,,1,1,3,4,false,,,,,abstract,1374,1381,cycling,POP:mixed,0.3.1,6.5635,false
+BLD-0492,PSY,MOR;PSY,include,INC_RCT,rct,core,human,4,MOR;PSY,0,1,0,0,false,title,165,181,Randomized Trial,abstract,725,733,kindness,"DESIGN:rct;REL:MOR,PSY",0.3.1,9.2201,false
+BLD-0493,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,4,0,0,false,title,155,182,randomized controlled trial,title,42,61,resistance training,DESIGN:rct;REL:PHY,0.3.1,5.7107,false
+BLD-0494,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,2,0,0,false,title,16,24,Validity,title,54,76,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,4.1128,false
+BLD-0495,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,MOR,0,2,0,1,false,title,142,155,Protocol of a,title,23,44,Feedback Intervention,DESIGN:protocol,0.3.1,6.2313,false
+BLD-0496,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,1,0,1,false,abstract,815,833,quasi-experimental,abstract,1179,1196,critical thinking,DESIGN:nrct;REL:INT,0.3.1,7.4467,false
+BLD-0497,PSY,PSY,include,INC_RCT,rct,core,unclear,2,PSY,0,0,0,0,false,title,73,89,randomized trial,title,15,26,mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.2490,false
+BLD-0498,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,3,0,1,false,title,81,98,systematic review,abstract,543,560,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,10.7833,false
+BLD-0499,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,3,0,1,false,title,118,131,meta-analysis,title,17,34,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,10.1627,false
+BLD-0500,PHY,PHY,include,INC_NRCT,nrct,core,human,1,PHY,0,2,0,0,false,title,145,158,nonrandomized,abstract,668,687,resistance training,DESIGN:nrct;REL:PHY,0.3.1,8.2172,false
+BLD-0501,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,2,false,title,85,110,randomized clinical trial,,,,,REL:none,0.3.1,3.8269,false
+BLD-0502,PSY,PSY,uncertain,UNC_DESIGN,qualitative,uncertain,unclear,1,PSY,0,0,0,0,false,title,11,31,qualitative research,abstract,1011,1021,debriefing,DEFAULT:qualitative,0.3.1,3.9930,false
+BLD-0503,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,2,0,0,false,,,,,abstract,1170,1178,exercise,DEFAULT:none,0.3.1,10.2098,false
+BLD-0504,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,1,false,abstract,466,472,cohort,title,94,101,walking,REL:none,0.3.1,6.6869,false
+BLD-0505,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,3,0,1,false,abstract,349,361,cohort study,,,,,REL:none,0.3.1,4.8157,false
+BLD-0506,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,73,90,systematic review,abstract,1685,1693,fairness,REL:none,0.3.1,10.0898,false
+BLD-0507,PHY,PHY,include,INC_OBS,observational,core,human,3,PHY,0,2,0,0,false,abstract,322,334,cohort study,abstract,1581,1598,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.6282,false
+BLD-0508,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,1,0,0,false,,,,,abstract,899,916,language learning,DEFAULT:none,0.3.1,3.7865,false
+BLD-0509,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,2,0,0,false,title,136,154,quasi-experimental,abstract,1263,1280,critical thinking,DESIGN:nrct;REL:INT,0.3.1,9.7041,false
+BLD-0510,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,1,0,3,false,title,122,134,COHORT STUDY,abstract,1331,1347,balance training,DESIGN:observational;REL:PHY,0.3.1,6.3244,false
+BLD-0511,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,1,0,false,title,67,80,meta-analysis,abstract,616,623,walking,REL:none,0.3.1,7.5058,false
+BLD-0512,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,1,PHY,0,4,0,1,false,,,,,abstract,898,915,physical activity,DEFAULT:none,0.3.1,6.4039,false
+BLD-0513,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,3,0,1,false,title,172,186,Trial Protocol,abstract,53,70,physical activity,DESIGN:protocol,0.3.1,10.6035,false
+BLD-0514,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,0,0,false,,,,,title,0,17,Physical activity,DEFAULT:none,0.3.1,4.5242,false
+BLD-0515,CH,CH,include,INC_SR,systematic_review,core,unclear,1,CH,0,0,0,0,false,title,120,137,Systematic Review,abstract,148,168,cold-water immersion,DESIGN:systematic_review;REL:CH,0.3.1,7.4345,false
+BLD-0516,CH,CH,include,INC_MEAS,validation,measurement,human,1,CH,0,2,0,0,false,abstract,2003,2012,validated,abstract,151,171,cold-water immersion,DESIGN:validation;REL:CH,0.3.1,8.2732,false
+BLD-0517,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,1,1,false,title,102,119,Systematic Review,abstract,1236,1243,walking,REL:none,0.3.1,8.4865,false
+BLD-0518,INT,INT,include,INC_RCT,rct,core,human,3,INT,0,2,1,0,false,title,124,145,randomized controlled,title,90,107,critical thinking,DESIGN:rct;REL:INT,0.3.1,8.6521,false
+BLD-0519,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,2,0,0,false,title,0,10,Validation,abstract,427,449,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,4.9311,false
+BLD-0520,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,1,false,,,,,title,20,40,cold-water immersion,DEFAULT:none,0.3.1,3.9092,false
+BLD-0521,CH,CH,uncertain,UNC_POPULATION,none,uncertain,mixed_or_ambiguous,1,CH,2,3,0,0,false,,,,,title,0,18,Stress inoculation,POP:mixed,0.3.1,4.8921,false
+BLD-0522,PHY,PHY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,human,1,PHY,0,2,0,0,true,title,0,13,Correction to,title,66,83,physical activity,MISSING_ABSTRACT,0.3.1,1.3293,false
+BLD-0523,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,0,false,title,80,107,randomised controlled trial,title,10,19,mentoring,REL:none,0.3.1,10.4802,false
+BLD-0524,PHY,PHY,exclude,EXC_NONHUMAN,none,exclude,nonhuman,0,,1,0,0,0,false,,,,,title,102,109,cycling,POP:nonhuman,0.3.1,5.8298,false
+BLD-0525,MET,MET,uncertain,UNC_POPULATION,validation,uncertain,mixed_or_ambiguous,3,MET,1,2,0,0,false,abstract,659,671,Psychometric,abstract,705,727,Perceived Stress Scale,POP:mixed,0.3.1,7.4118,false
+BLD-0526,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,1,0,false,title,56,73,Systematic Review,abstract,1678,1687,mentoring,REL:none,0.3.1,9.9369,false
+BLD-0527,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,0,false,title,0,10,Validation,abstract,906,928,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,7.1497,false
+BLD-0528,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,2,2,false,,,,,abstract,676,691,Muscle strength,DEFAULT:none,0.3.1,6.1172,false
+BLD-0529,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,2,0,0,false,title,95,122,Randomized Controlled Trial,abstract,956,973,physical activity,DESIGN:rct;REL:PHY,0.3.1,9.2820,false
+BLD-0530,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,3,0,0,false,title,113,119,Cohort,abstract,163,184,feedback intervention,DESIGN:observational;REL:MOR,0.3.1,5.1537,false
+BLD-0531,PHY,PHY,include,INC_MEAS,validation,measurement,human,1,PHY,0,1,0,2,false,title,0,22,Measurement properties,title,70,87,physical activity,DESIGN:validation;REL:PHY,0.3.1,7.0278,false
+BLD-0532,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,1,false,abstract,281,297,randomised trial,abstract,528,535,walking,REL:none,0.3.1,5.3947,false
+BLD-0533,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,title,91,108,systematic review,abstract,738,745,walking,REL:none,0.3.1,7.6853,false
+BLD-0534,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,3,INT,0,2,0,0,false,title,55,69,scoping review,abstract,490,507,critical thinking,DEFAULT:scoping_review,0.3.1,6.4112,false
+BLD-0535,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,1,0,false,abstract,1615,1632,systematic review,abstract,701,710,mentoring,REL:none,0.3.1,7.5263,false
+BLD-0536,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,1,0,0,false,,,,,title,22,42,Cold Water Immersion,DEFAULT:none,0.3.1,9.0387,false
+BLD-0537,PSY,PSY,uncertain,UNC_DESIGN,narrative_review,uncertain,human,5,PSY,0,2,1,1,false,title,151,168,Literature Review,abstract,1875,1886,mindfulness,DEFAULT:narrative_review,0.3.1,10.2620,false
+BLD-0538,CH,CH,include,INC_CLINICAL_FEASIBILITY,observational,clinical_safety,human,2,CH,0,1,0,1,false,abstract,363,369,Cohort,abstract,1333,1359,stress management training,DESIGN:observational;REL:CH,0.3.1,4.9088,false
+BLD-0539,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,4,0,1,false,abstract,223,244,randomized controlled,abstract,672,683,mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.7762,false
+BLD-0540,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,2,0,0,false,title,83,97,Protocol for a,title,40,47,Walking,DESIGN:protocol,0.3.1,8.2902,false
+BLD-0541,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,2,2,0,false,abstract,1306,1320,study protocol,,,,,DESIGN:protocol,0.3.1,12.2721,false
+BLD-0542,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,3,0,0,false,abstract,874,884,validation,abstract,330,350,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,6.0339,false
+BLD-0543,PHY,PHY,include,INC_RCT,rct,core,human,5,PHY,0,2,0,0,false,title,143,164,Randomized Controlled,abstract,392,408,balance training,DESIGN:rct;REL:PHY,0.3.1,8.0379,false
+BLD-0544,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,5,0,0,false,title,84,105,randomized controlled,abstract,470,496,stress management training,DESIGN:rct;REL:CH,0.3.1,5.9829,false
+BLD-0545,PSY,PSY,include,INC_SAFETY_CONTEXT,nrct,clinical_safety,human,2,PSY,0,3,1,1,false,title,115,133,quasi-experimental,abstract,908,918,debriefing,DESIGN:nrct;REL:PSY,0.3.1,7.6616,false
+BLD-0546,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,1,MOR,0,1,0,0,false,,,,,abstract,192,213,feedback intervention,DEFAULT:none,0.3.1,6.9083,false
+BLD-0547,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,2,1,0,false,,,,,title,0,7,Walking,DEFAULT:none,0.3.1,7.9123,false
+BLD-0548,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,0,0,false,title,136,150,protocol for a,title,97,114,physical activity,DESIGN:protocol,0.3.1,6.1674,false
+BLD-0549,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,1,0,1,false,title,115,142,randomized controlled trial,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.2144,false
+BLD-0550,PHY,PHY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,unclear,2,PHY,0,0,0,0,true,title,152,169,systematic review,title,77,93,aerobic exercise,MISSING_ABSTRACT,0.3.1,1.2239,false
+BLD-0551,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,unclear,0,,0,0,1,0,false,title,166,172,cohort,abstract,979,987,fairness,REL:none,0.3.1,5.3014,false
+BLD-0552,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,1,PHY,0,1,1,0,false,title,82,103,randomised controlled,abstract,867,884,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.9609,false
+BLD-0553,PSY,CH;PSY,include,INC_NRCT,nrct,core,human,7,CH;PSY,0,2,0,0,false,title,121,139,quasi-experimental,abstract,325,351,Stress management Training,"DESIGN:nrct;REL:CH,PSY",0.3.1,7.5464,false
+BLD-0554,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,1,0,2,false,title,69,77,validity,title,4,26,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.9087,false
+BLD-0555,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PSY,0,2,2,1,false,title,54,68,study protocol,abstract,1134,1145,mindfulness,DESIGN:protocol,0.3.1,6.5914,false
+BLD-0556,INT,INT,include,INC_OBS,observational,core,unclear,1,INT,0,0,0,0,false,abstract,1096,1102,cohort,abstract,456,473,critical thinking,DESIGN:observational;REL:INT,0.3.1,5.1394,false
+BLD-0557,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,2,1,false,,,,,abstract,1080,1087,walking,DEFAULT:none,0.3.1,10.8340,false
+BLD-0558,PHY,PHY,include,INC_RCT,rct,core,human,7,PHY,0,3,0,1,false,title,96,123,randomized controlled trial,abstract,898,915,physical activity,DESIGN:rct;REL:PHY,0.3.1,5.5214,false
+BLD-0559,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,5,0,0,false,abstract,642,654,Cohort study,abstract,1126,1134,exercise,DESIGN:observational;REL:PHY,0.3.1,8.2204,false
+BLD-0560,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,1,0,0,false,abstract,1008,1019,reliability,abstract,767,789,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.5226,false
+BLD-0561,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,1,false,title,39,56,Systematic Review,abstract,1434,1442,fairness,REL:none,0.3.1,8.0120,false
+BLD-0562,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,1,0,0,false,abstract,1287,1314,randomized controlled trial,abstract,1211,1220,prosocial,DESIGN:rct;REL:MOR,0.3.1,5.5964,false
+BLD-0563,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,3,0,0,false,abstract,470,486,randomized trial,title,20,37,physical activity,DESIGN:rct;REL:PHY,0.3.1,5.1003,false
+BLD-0564,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,96,113,Systematic Review,abstract,59,76,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.1213,false
+BLD-0565,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,5,PSY,0,2,0,4,false,title,236,250,Study Protocol,title,107,118,Mindfulness,DESIGN:protocol,0.3.1,6.6936,false
+BLD-0566,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,1,0,0,false,title,84,101,systematic review,abstract,845,856,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,7.6638,false
+BLD-0567,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,2,0,0,false,abstract,1665,1676,reliability,abstract,77,99,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,7.1799,false
+BLD-0568,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,43,60,Systematic Review,abstract,326,334,fairness,REL:none,0.3.1,9.4814,false
+BLD-0569,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,PSY,0,2,1,0,false,title,68,81,meta-analysis,title,17,28,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,4.9369,false
+BLD-0570,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,0,false,abstract,851,857,cohort,title,23,30,walking,REL:none,0.3.1,8.5082,false
+BLD-0571,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,3,0,1,false,title,151,178,randomised controlled trial,abstract,1080,1097,physical activity,DESIGN:rct;REL:PHY,0.3.1,9.8245,false
+BLD-0572,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,3,1,0,false,title,92,106,protocol for a,title,14,31,physical activity,DESIGN:protocol,0.3.1,5.6962,false
+BLD-0573,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,2,19,systematic review,abstract,1380,1390,stretching,REL:none,0.3.1,6.8505,false
+BLD-0574,PHY,PHY,include,INC_MEAS,validation,measurement,unclear,1,PHY,0,0,0,0,false,abstract,1150,1158,validity,title,81,98,physical activity,DESIGN:validation;REL:PHY,0.3.1,5.5011,false
+BLD-0575,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,1,false,title,0,12,Psychometric,abstract,827,849,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,4.2410,false
+BLD-0576,PHY,PHY,include,INC_OBS,observational,core,human,6,PHY,0,1,0,3,false,title,131,150,retrospective study,abstract,1004,1023,resistance training,DESIGN:observational;REL:PHY,0.3.1,6.3838,false
+BLD-0577,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,title,87,104,systematic review,abstract,1479,1496,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.0313,false
+BLD-0578,PSY,MOR;PSY,include,INC_RCT,rct,core,unclear,5,MOR;PSY,0,0,0,1,false,abstract,527,545,cluster-randomized,abstract,1269,1277,kindness,"DESIGN:rct;REL:MOR,PSY",0.3.1,11.5630,false
+BLD-0579,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,2,0,0,false,title,70,97,randomised controlled trial,abstract,408,425,physical activity,DESIGN:rct;REL:PHY,0.3.1,4.6748,false
+BLD-0580,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,2,0,3,false,title,117,138,randomized controlled,abstract,873,890,physical activity,DESIGN:rct;REL:PHY,0.3.1,5.4279,false
+BLD-0581,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,2,0,0,false,title,88,109,Randomized Controlled,title,15,32,Physical Activity,DESIGN:rct;REL:PHY,0.3.1,5.8414,false
+BLD-0582,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,1,0,0,false,title,176,203,randomized controlled trial,title,48,67,Resilience Training,DESIGN:rct;REL:PSY,0.3.1,1.5361,false
+BLD-0583,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,5,PSY,0,1,1,0,false,title,136,153,systematic review,abstract,1110,1121,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,12.1348,false
+BLD-0584,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,0,false,abstract,429,441,cohort study,abstract,169,178,mentoring,REL:none,0.3.1,8.9947,false
+BLD-0585,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,title,80,93,meta-analysis,abstract,1018,1032,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,5.5361,false
+BLD-0586,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,5,PHY,0,2,1,3,false,title,140,157,Systematic Review,abstract,1874,1893,functional capacity,DESIGN:systematic_review;REL:PHY,0.3.1,7.9474,false
+BLD-0587,CH,CH,include,INC_SR,systematic_review,core,unclear,1,CH,0,0,0,0,false,title,153,166,meta-analysis,title,29,49,cold water immersion,DESIGN:systematic_review;REL:CH,0.3.1,5.8808,false
+BLD-0588,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,unclear,0,,0,0,1,0,true,title,137,164,randomized controlled trial,title,107,114,walking,MISSING_ABSTRACT,0.3.1,1.3839,false
+BLD-0589,PHY,PHY,include,INC_SR,systematic_review,core,unclear,2,PHY,0,0,0,1,false,title,113,130,systematic review,abstract,891,907,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,5.2188,false
+BLD-0590,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,4,PSY,0,3,3,2,false,abstract,1122,1139,systematic review,abstract,4131,4142,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,31.4450,false
+BLD-0591,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,5,MET;PHY,0,2,0,0,false,title,68,85,systematic review,abstract,813,833,six-minute walk test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,7.4546,false
+BLD-0592,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,4,0,0,false,title,74,88,Protocol for a,abstract,709,726,physical activity,DESIGN:protocol,0.3.1,9.1816,false
+BLD-0593,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,0,0,false,title,64,81,Systematic Review,abstract,1485,1494,mentoring,REL:none,0.3.1,7.1442,false
+BLD-0594,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,5,PHY,0,2,1,2,false,title,135,152,systematic review,abstract,328,344,aerobic exercise,DESIGN:systematic_review;REL:PHY,0.3.1,11.2465,false
+BLD-0595,PHY,PHY,include,INC_OBS,observational,core,unclear,2,PHY,0,0,0,0,false,title,99,105,cohort,abstract,1012,1029,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.5258,false
+BLD-0596,CH,CH,include,INC_OBS,observational,core,human,2,CH,0,3,0,0,false,title,49,55,cohort,title,71,91,cold-water immersion,DESIGN:observational;REL:CH,0.3.1,5.6554,false
+BLD-0597,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,5,0,0,false,title,105,122,systematic review,abstract,1593,1610,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,7.7724,false
+BLD-0598,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,1,false,title,128,141,Meta-Analysis,abstract,1293,1312,resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,7.3230,false
+BLD-0599,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,unclear,4,CH;PHY,0,0,0,0,false,,,,,title,82,102,cold water immersion,DEFAULT:none,0.3.1,9.4270,false
+BLD-0600,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,4,0,0,false,title,144,158,Study protocol,abstract,573,590,physical activity,DESIGN:protocol,0.3.1,7.4976,false
+BLD-0601,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,1,0,0,false,title,107,124,Systematic Review,abstract,1177,1188,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,8.1608,false
+BLD-0602,CH,CH,include,INC_SR,systematic_review,core,human,2,CH,0,1,0,0,false,title,74,91,Systematic Review,abstract,794,814,cold water immersion,DESIGN:systematic_review;REL:CH,0.3.1,4.6233,false
+BLD-0603,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PSY,0,3,0,0,false,title,91,105,Protocol for a,title,18,29,mindfulness,DESIGN:protocol,0.3.1,8.3184,false
+BLD-0604,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,1,0,0,false,abstract,229,256,randomized controlled trial,abstract,118,139,cognitive reappraisal,DESIGN:rct;REL:PSY,0.3.1,6.1545,false
+BLD-0605,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,1,0,0,false,abstract,327,347,randomized crossover,title,46,66,Cold-Water Immersion,DESIGN:rct;REL:CH,0.3.1,5.2044,false
+BLD-0606,PSY,PSY,include,INC_RCT,rct,core,human,4,PSY,0,1,0,1,false,title,98,125,Randomized Controlled Trial,abstract,667,678,mindfulness,DESIGN:rct;REL:PSY,0.3.1,4.5563,false
+BLD-0607,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,4,INT,0,1,0,0,false,title,107,121,Scoping Review,abstract,599,616,language learning,DEFAULT:scoping_review,0.3.1,5.4220,false
+BLD-0608,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,0,1,false,,,,,title,55,63,Exercise,DEFAULT:none,0.3.1,5.2980,false
+BLD-0609,PSY,PSY,include,INC_SR,systematic_review,core,human,2,PSY,0,2,0,0,false,title,86,99,meta-analysis,title,11,22,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,8.1375,false
+BLD-0610,PSY,PSY,include,INC_RCT,rct,core,unclear,4,PSY,0,0,0,1,false,abstract,752,777,randomized clinical trial,abstract,603,624,cognitive reappraisal,DESIGN:rct;REL:PSY,0.3.1,4.4008,false
+BLD-0611,PHY,MOR;PHY,include,INC_RCT,rct,core,human,3,MOR;PHY,0,3,0,0,false,title,58,85,Randomized Controlled Trial,title,10,22,Volunteering,"DESIGN:rct;REL:MOR,PHY",0.3.1,7.8494,false
+BLD-0612,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,0,false,title,164,170,cohort,abstract,888,905,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.5399,false
+BLD-0613,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,2,0,0,false,abstract,2272,2299,randomized controlled trial,title,70,81,mindfulness,DESIGN:rct;REL:PSY,0.3.1,8.5886,false
+BLD-0614,MOR,MOR,include,INC_SR,systematic_review,core,unclear,2,MOR,0,0,0,0,false,abstract,1623,1636,meta-analysis,abstract,1015,1034,conflict resolution,DESIGN:systematic_review;REL:MOR,0.3.1,9.2691,false
+BLD-0615,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,0,false,abstract,558,570,cohort study,abstract,870,887,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.9313,false
+BLD-0616,CH,CH,include,INC_MEAS,validation,measurement,human,1,CH,0,3,3,0,false,abstract,2606,2617,reliability,abstract,2950,2970,cold water immersion,DESIGN:validation;REL:CH,0.3.1,14.6328,false
+BLD-0617,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,1,INT,0,2,0,0,false,title,30,44,Scoping review,title,0,17,Critical thinking,DEFAULT:scoping_review,0.3.1,4.2819,false
+BLD-0618,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,2,0,1,false,abstract,628,648,randomized crossover,abstract,106,122,Aerobic exercise,DESIGN:rct;REL:PHY,0.3.1,5.1958,false
+BLD-0619,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,2,0,2,false,abstract,440,461,randomized controlled,title,48,65,Physical Activity,DESIGN:rct;REL:PHY,0.3.1,6.4054,false
+BLD-0620,PSY,MET;PSY,include,INC_RCT,rct,core,human,7,MET;PSY,0,1,0,1,false,title,82,103,Randomized Controlled,abstract,502,524,Perceived Stress Scale,"DESIGN:rct;REL:MET,PSY",0.3.1,9.4563,false
+BLD-0621,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,0,false,,,,,abstract,262,270,learning,DEFAULT:none,0.3.1,4.9137,false
+BLD-0622,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,2,PHY,0,1,2,0,false,abstract,2341,2368,randomized controlled trial,title,64,78,rehabilitation,DESIGN:rct;REL:PHY,0.3.1,11.0779,false
+BLD-0623,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,4,0,0,false,title,134,146,cohort study,abstract,39,56,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.6065,false
+BLD-0624,PHY,CH;PHY,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,0,false,abstract,359,379,randomized crossover,title,27,47,cold-water immersion,DESIGN:rct;REL:CH,0.3.1,8.0320,false
+BLD-0625,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,5,1,1,false,title,170,184,study protocol,abstract,1758,1775,physical activity,DESIGN:protocol,0.3.1,8.2433,false
+BLD-0626,INT,INT,include,INC_SR,systematic_review,core,unclear,4,INT,0,0,0,0,false,title,2,19,systematic review,abstract,1033,1050,language learning,DESIGN:systematic_review;REL:INT,0.3.1,6.3091,false
+BLD-0627,INT,INT;MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,3,INT,0,4,0,0,false,title,61,81,Qualitative Analysis,abstract,2741,2758,critical thinking,DEFAULT:qualitative,0.3.1,15.3916,false
+BLD-0628,PSY,PSY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,3,PSY,0,3,1,0,false,abstract,1439,1460,randomised controlled,title,133,152,resilience training,DESIGN:rct;REL:PSY,0.3.1,7.6894,false
+BLD-0629,PHY,CH;PHY,include,INC_SR,systematic_review,core,human,3,CH;PHY,0,1,0,0,false,title,114,131,systematic review,abstract,1691,1711,cold water immersion,"DESIGN:systematic_review;REL:CH,PHY",0.3.1,14.7332,false
+BLD-0630,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,3,0,0,false,title,127,144,Systematic Review,title,108,125,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.9752,false
+BLD-0631,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,0,false,title,52,69,systematic review,abstract,938,955,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.5065,false
+BLD-0632,MET,MET,include,INC_MEAS,validation,measurement,human,6,MET,0,2,0,0,false,abstract,842,852,validation,abstract,630,652,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,6.9298,false
+BLD-0633,PSY,PSY,include,INC_OBS,observational,core,human,2,PSY,0,3,0,0,false,abstract,519,531,cohort study,abstract,1253,1263,meditation,DESIGN:observational;REL:PSY,0.3.1,6.9523,false
+BLD-0634,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,3,0,0,false,abstract,616,627,reliability,abstract,469,491,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.1933,false
+BLD-0635,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,2,0,0,false,title,0,10,Validation,title,34,56,perceived stress scale,DESIGN:validation;REL:MET,0.3.1,4.8071,false
+BLD-0636,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,1,false,title,100,117,systematic review,abstract,741,748,walking,REL:none,0.3.1,8.5763,false
+BLD-0637,INT,INT,include,INC_NRCT,nrct,core,human,2,INT,0,2,0,0,false,abstract,346,364,quasi-experimental,abstract,1685,1702,critical thinking,DESIGN:nrct;REL:INT,0.3.1,6.7215,false
+BLD-0638,MOR,MOR,include,INC_RCT,rct,core,human,1,MOR,0,5,0,0,false,abstract,446,473,randomized controlled trial,abstract,1592,1613,Feedback Intervention,DESIGN:rct;REL:MOR,0.3.1,6.1517,false
+BLD-0639,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,2,0,0,false,,,,,title,0,20,Cold water immersion,DEFAULT:none,0.3.1,7.7391,false
+BLD-0640,PHY,PHY,include,INC_OBS,observational,core,unclear,2,PHY,0,0,0,0,false,title,90,96,Cohort,title,0,17,Physical Activity,DESIGN:observational;REL:PHY,0.3.1,5.8828,false
+BLD-0641,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,1,INT,0,1,0,0,false,,,,,abstract,1097,1114,critical thinking,DEFAULT:none,0.3.1,4.7914,false
+BLD-0642,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,5,PHY,0,5,0,0,false,title,124,138,Study Protocol,abstract,340,357,physical activity,DESIGN:protocol,0.3.1,10.8218,false
+BLD-0643,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,0,false,title,67,84,Systematic Review,title,1,18,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,7.3097,false
+BLD-0644,INT,INT,include,INC_SR,systematic_review,core,human,2,INT,0,3,0,1,false,title,61,78,systematic review,abstract,111,128,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,13.3000,false
+BLD-0645,PHY,PHY,include,INC_OBS,observational,core,human,4,PHY,0,3,0,2,false,abstract,566,578,cohort study,abstract,624,638,rehabilitation,DESIGN:observational;REL:PHY,0.3.1,8.9835,false
+BLD-0646,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,1,0,1,false,title,121,138,Systematic review,abstract,809,829,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,6.4750,false
+BLD-0647,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,3,0,1,false,title,104,131,Randomized Controlled Trial,title,6,17,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,9.0718,false
+BLD-0648,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,2,0,1,false,title,137,151,trial protocol,title,94,111,physical activity,DESIGN:protocol,0.3.1,8.7450,false
+BLD-0649,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,3,0,1,false,abstract,495,520,randomized clinical trial,,,,,REL:none,0.3.1,12.2111,false
+BLD-0650,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,1,PHY,0,1,2,2,false,abstract,519,525,cohort,abstract,704,721,physical activity,DESIGN:observational;REL:PHY,0.3.1,6.3663,false
+BLD-0651,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,2,PSY,0,3,0,0,false,,,,,abstract,837,848,mindfulness,DEFAULT:none,0.3.1,6.0693,false
+BLD-0652,PSY,PSY,include,INC_NRCT,nrct,core,human,3,PSY,0,2,0,1,false,abstract,570,588,quasi-experimental,abstract,1613,1624,mindfulness,DESIGN:nrct;REL:PSY,0.3.1,6.5473,false
+BLD-0653,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,0,false,title,101,114,meta-analysis,title,10,27,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.0072,false
+BLD-0654,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,1,MOR,0,2,0,1,false,title,108,125,Qualitative Study,abstract,1200,1216,active listening,DEFAULT:qualitative,0.3.1,7.1654,false
+BLD-0655,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,1,0,1,false,abstract,840,867,randomized controlled trial,title,43,54,mindfulness,DESIGN:rct;REL:PSY,0.3.1,12.8947,false
+BLD-0656,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,0,0,false,title,129,143,study protocol,title,33,50,physical activity,DESIGN:protocol,0.3.1,7.5463,false
+BLD-0657,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,0,0,false,title,51,68,Systematic Review,title,37,47,Stretching,REL:none,0.3.1,6.6719,false
+BLD-0658,CH,CH,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,0,false,abstract,261,281,randomised crossover,abstract,421,441,cold water immersion,DESIGN:rct;REL:CH,0.3.1,5.4833,false
+BLD-0659,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,1,0,0,false,abstract,663,683,randomised crossover,title,94,102,exercise,DESIGN:rct;REL:PHY,0.3.1,6.6979,false
+BLD-0660,MOR,MOR,include,INC_SR,systematic_review,core,human,1,MOR,0,2,0,0,false,title,69,86,systematic review,abstract,1265,1277,volunteering,DESIGN:systematic_review;REL:MOR,0.3.1,7.8518,false
+BLD-0661,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,85,102,systematic review,title,0,8,Fairness,REL:none,0.3.1,7.9041,false
+BLD-0662,CH,CH,include,INC_CLINICAL_FEASIBILITY,nrct,clinical_safety,human,1,CH,0,1,1,2,false,abstract,689,707,quasi-experimental,abstract,656,672,graded challenge,DESIGN:nrct;REL:CH,0.3.1,7.0574,false
+BLD-0663,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,abstract,454,460,cohort,abstract,1508,1525,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.8034,false
+BLD-0664,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,1,false,title,126,132,cohort,abstract,1331,1348,physical activity,DESIGN:observational;REL:PHY,0.3.1,7.3214,false
+BLD-0665,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,3,0,0,false,abstract,227,239,cohort study,abstract,717,734,physical activity,DESIGN:observational;REL:PHY,0.3.1,6.6844,false
+BLD-0666,CH,CH,include,INC_SR,systematic_review,core,human,2,CH,0,2,0,0,false,title,133,150,systematic review,abstract,1062,1088,stress management training,DESIGN:systematic_review;REL:CH,0.3.1,5.9608,false
+BLD-0667,PHY,PHY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,PHY,0,1,1,1,false,title,170,187,systematic review,title,49,66,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.7956,false
+BLD-0668,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,1,0,0,false,title,111,128,systematic review,abstract,578,595,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.6580,false
+BLD-0669,PSY,PSY,uncertain,UNC_DESIGN,scoping_review,uncertain,human,4,PSY,0,5,0,4,false,title,89,103,scoping review,abstract,2518,2529,mindfulness,DEFAULT:scoping_review,0.3.1,11.5944,false
+BLD-0670,MOR,MOR,include,INC_NRCT,nrct,core,human,1,MOR,0,1,0,1,false,abstract,367,381,non-randomized,title,0,21,Feedback intervention,DESIGN:nrct;REL:MOR,0.3.1,4.5937,false
+BLD-0671,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,1,0,false,title,65,82,Systematic Review,abstract,763,771,fairness,REL:none,0.3.1,7.9790,false
+BLD-0672,INT,INT,include,INC_RCT,rct,core,human,1,INT,0,2,0,0,false,title,130,151,Randomized Controlled,abstract,2293,2310,critical thinking,DESIGN:rct;REL:INT,0.3.1,11.9681,false
+BLD-0673,CH,CH,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,CH,0,1,0,0,false,title,31,45,Protocol for A,abstract,418,438,cold water immersion,DESIGN:protocol,0.3.1,7.0686,false
+BLD-0674,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,2,PHY,0,4,3,1,false,abstract,1162,1183,randomised controlled,abstract,2768,2785,physical activity,DESIGN:rct;REL:PHY,0.3.1,18.4941,false
+BLD-0675,PHY,PHY,include,INC_RCT,rct,core,unclear,2,PHY,0,0,0,0,false,abstract,625,652,randomized controlled trial,abstract,480,488,exercise,DESIGN:rct;REL:PHY,0.3.1,3.8368,false
+BLD-0676,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,PSY,0,2,1,1,false,title,100,117,systematic review,title,11,22,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.1920,false
+BLD-0677,PHY,PHY,include,INC_OBS,observational,core,human,4,PHY,0,3,0,0,false,abstract,628,645,prospective study,abstract,664,678,rehabilitation,DESIGN:observational;REL:PHY,0.3.1,11.0857,false
+BLD-0678,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,unclear,0,,0,0,0,0,true,title,100,127,randomised controlled trial,title,79,87,swimming,MISSING_ABSTRACT,0.3.1,1.2768,false
+BLD-0679,CH,CH,include,INC_OBS,observational,core,human,1,CH,0,1,0,0,false,abstract,504,510,Cohort,abstract,1577,1595,stress inoculation,DESIGN:observational;REL:CH,0.3.1,6.3163,false
+BLD-0680,PHY,MOR;PHY,include,INC_RCT,rct,core,human,2,MOR;PHY,0,3,0,0,false,title,105,132,randomised controlled trial,abstract,583,595,volunteering,"DESIGN:rct;REL:MOR,PHY",0.3.1,6.8382,false
+BLD-0681,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,2,0,0,false,title,85,102,systematic review,abstract,394,403,mentoring,REL:none,0.3.1,8.3347,false
+BLD-0682,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,2,0,0,false,title,64,91,randomized controlled trial,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.3133,false
+BLD-0683,PSY,PSY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,human,1,PSY,0,1,0,0,true,title,98,115,systematic review,title,43,54,mindfulness,MISSING_ABSTRACT,0.3.1,1.0768,false
+BLD-0684,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,1,0,false,,,,,abstract,1424,1444,cold-water immersion,DEFAULT:none,0.3.1,5.0507,false
+BLD-0685,PSY,PSY,uncertain,UNC_POPULATION,nrct,uncertain,mixed_or_ambiguous,3,PSY,2,1,0,0,false,abstract,228,246,quasi experimental,abstract,354,364,meditation,POP:mixed,0.3.1,5.0171,false
+BLD-0686,PSY,PSY,include,INC_RCT,rct,core,human,6,PSY,0,2,0,0,false,title,82,109,Randomized Controlled Trial,abstract,661,672,mindfulness,DESIGN:rct;REL:PSY,0.3.1,10.7977,false
+BLD-0687,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,3,0,2,false,title,109,117,validity,abstract,561,577,chair stand test,DESIGN:validation;REL:MET,0.3.1,6.0976,false
+BLD-0688,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,1,0,0,false,abstract,134,155,Randomized controlled,abstract,513,530,physical activity,DESIGN:rct;REL:PHY,0.3.1,3.5088,false
+BLD-0689,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,3,0,1,false,title,96,123,Randomized Controlled Trial,abstract,566,592,stress management training,DESIGN:rct;REL:CH,0.3.1,5.1883,false
+BLD-0690,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,2,0,1,false,title,72,99,randomized controlled trial,abstract,843,854,mindfulness,DESIGN:rct;REL:PSY,0.3.1,11.8605,false
+BLD-0691,PSY,PSY,uncertain,UNC_CORRIGENDUM,corrigendum,uncertain,human,1,PSY,0,1,0,0,false,title,122,135,Correction to,title,29,40,mindfulness,DESIGN:corrigendum,0.3.1,9.2446,false
+BLD-0692,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,0,0,false,,,,,abstract,287,306,resistance training,DEFAULT:none,0.3.1,9.8837,false
+BLD-0693,MOR,MOR,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,2,0,0,false,abstract,335,341,cohort,abstract,1029,1038,mentoring,REL:none,0.3.1,5.3755,false
+BLD-0694,INT,INT,include,INC_OBS,observational,core,human,5,INT,0,1,0,0,false,abstract,779,785,survey,abstract,922,939,critical thinking,DESIGN:observational;REL:INT,0.3.1,7.1678,false
+BLD-0695,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,112,129,Systematic Review,title,11,30,Resistance Training,DESIGN:systematic_review;REL:PHY,0.3.1,10.0125,false
+BLD-0696,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,1,0,0,false,abstract,1428,1436,validity,abstract,784,806,perceived stress scale,DESIGN:validation;REL:MET,0.3.1,4.9053,false
+BLD-0697,PSY,PSY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,3,PSY,0,2,2,0,false,abstract,619,636,randomly assigned,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.1070,false
+BLD-0698,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,1,false,abstract,1120,1131,reliability,abstract,792,812,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,5.2253,false
+BLD-0699,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,1,0,0,false,title,0,11,Reliability,title,33,53,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,4.3625,false
+BLD-0700,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,1,0,0,false,title,145,163,Quasi-Experimental,abstract,773,790,critical thinking,DESIGN:nrct;REL:INT,0.3.1,6.1040,false
+BLD-0701,PSY,PSY,include,INC_SR,systematic_review,core,human,3,PSY,0,2,0,0,false,title,160,177,Systematic Review,title,11,22,Mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,4.8340,false
+BLD-0702,PSY,PSY,uncertain,UNC_INSUFFICIENT,nrct,uncertain,human,1,PSY,0,1,0,0,true,title,127,145,Quasi-Experimental,title,21,31,Debriefing,MISSING_ABSTRACT,0.3.1,1.2172,false
+BLD-0703,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,90,107,SYSTEMATIC REVIEW,title,25,42,PHYSICAL ACTIVITY,DESIGN:systematic_review;REL:PHY,0.3.1,4.8752,false
+BLD-0704,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,1,false,title,73,90,systematic review,title,54,71,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,12.4217,false
+BLD-0705,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,human,4,PHY,0,2,1,0,false,abstract,814,841,randomised controlled trial,abstract,47,64,physical activity,DESIGN:rct;REL:PHY,0.3.1,9.0176,false
+BLD-0706,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,2,0,0,false,title,0,11,Reliability,abstract,1219,1237,6-minute walk test,DESIGN:validation;REL:MET,0.3.1,5.6495,false
+BLD-0707,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,2,CH,0,2,0,1,false,,,,,abstract,1406,1426,cold-water immersion,DEFAULT:none,0.3.1,6.8476,false
+BLD-0708,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,1,0,0,false,title,14,26,Psychometric,title,66,88,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,6.0741,false
+BLD-0709,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,2,CH,0,2,0,2,false,,,,,abstract,579,605,stress management training,DEFAULT:none,0.3.1,5.6088,false
+BLD-0710,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,3,INT,0,1,0,0,false,,,,,abstract,550,568,retrieval practice,DEFAULT:none,0.3.1,5.1153,false
+BLD-0711,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,human,2,INT,0,1,0,0,false,abstract,301,317,narrative review,title,43,60,Critical Thinking,DEFAULT:narrative_review,0.3.1,5.2986,false
+BLD-0712,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,1,0,0,false,title,27,54,randomized controlled trial,abstract,237,263,stress management training,DESIGN:rct;REL:CH,0.3.1,3.9827,false
+BLD-0713,MOR,MOR,include,INC_NRCT,nrct,core,human,1,MOR,0,2,0,0,false,abstract,532,550,quasi-experimental,title,152,168,Service-Learning,DESIGN:nrct;REL:MOR,0.3.1,5.3550,false
+BLD-0714,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,2,0,0,false,title,113,140,randomized controlled trial,title,16,33,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.4011,false
+BLD-0715,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,unclear,0,,0,0,0,0,false,title,46,63,Systematic Review,title,0,9,Mentoring,REL:none,0.3.1,2.8666,false
+BLD-0716,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,human,1,PHY,0,1,0,1,true,title,128,155,randomized controlled trial,title,58,75,physical activity,MISSING_ABSTRACT,0.3.1,1.1840,false
+BLD-0717,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,3,0,1,false,title,113,138,Randomized Clinical Trial,abstract,1168,1194,Stress management training,DESIGN:rct;REL:CH,0.3.1,11.3702,false
+BLD-0718,INT,INT,uncertain,UNC_DESIGN,none,uncertain,unclear,2,INT,0,0,0,0,false,,,,,title,12,26,music training,DEFAULT:none,0.3.1,5.0253,false
+BLD-0719,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,1,false,abstract,98,110,cohort study,title,38,45,cycling,REL:none,0.3.1,4.8860,false
+BLD-0720,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,4,0,1,false,abstract,1828,1838,validation,abstract,912,928,chair stand test,DESIGN:validation;REL:MET,0.3.1,9.5535,false
+BLD-0721,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,human,0,,0,1,0,2,true,title,124,140,randomized trial,title,60,67,walking,MISSING_ABSTRACT,0.3.1,1.2537,false
+BLD-0722,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,19,39,cold water immersion,DEFAULT:none,0.3.1,6.4956,false
+BLD-0723,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,2,0,0,false,abstract,847,864,randomly assigned,title,63,74,mindfulness,DESIGN:rct;REL:PSY,0.3.1,8.2249,false
+BLD-0724,MOR,MOR,include,INC_RCT,rct,core,human,2,MOR,0,5,0,0,false,title,99,126,randomised controlled trial,abstract,410,422,volunteering,DESIGN:rct;REL:MOR,0.3.1,6.7825,false
+BLD-0725,CH,CH,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,CH,0,3,0,1,false,title,177,191,study protocol,title,72,90,stress inoculation,DESIGN:protocol,0.3.1,8.1602,false
+BLD-0726,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,2,0,1,false,title,140,157,Systematic Review,abstract,1507,1527,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,5.8096,false
+BLD-0727,INT,INT,include,INC_SR,systematic_review,core,human,1,INT,0,2,0,0,false,title,102,130,systematic literature review,title,81,98,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,8.2637,false
+BLD-0728,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,1,0,0,false,abstract,435,462,randomized controlled trial,abstract,219,236,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.9800,false
+BLD-0729,INT,INT,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,INT,0,2,0,0,false,title,59,73,Protocol for a,abstract,284,301,critical thinking,DESIGN:protocol,0.3.1,6.2622,false
+BLD-0730,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,1,0,2,false,abstract,1299,1319,randomised crossover,abstract,1037,1045,exercise,DESIGN:rct;REL:PHY,0.3.1,5.8522,false
+BLD-0731,PHY,PHY,uncertain,UNC_DESIGN,qualitative,uncertain,human,1,PHY,0,2,0,0,false,title,140,157,Qualitative Study,title,60,77,Physical Activity,DEFAULT:qualitative,0.3.1,6.6642,false
+BLD-0732,PHY,PHY,include,INC_SR,systematic_review,core,human,5,PHY,0,2,0,0,false,title,77,94,systematic review,title,21,38,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.4203,false
+BLD-0733,PHY,PHY,uncertain,UNC_INSUFFICIENT,rct,uncertain,human,4,PHY,0,1,0,0,true,title,162,189,Randomized Controlled Trial,title,22,38,Balance Training,MISSING_ABSTRACT,0.3.1,1.3069,false
+BLD-0734,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,2,0,0,false,title,101,115,Study protocol,abstract,132,149,physical activity,DESIGN:protocol,0.3.1,6.8724,false
+BLD-0735,PHY,PHY,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,1,0,false,title,121,134,meta-analysis,abstract,471,478,walking,REL:none,0.3.1,5.7469,false
+BLD-0736,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,human,1,MOR,0,2,0,0,false,,,,,abstract,199,220,feedback intervention,DEFAULT:none,0.3.1,4.2791,false
+BLD-0737,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,unclear,3,PSY,0,0,0,3,false,title,124,145,randomized controlled,abstract,293,304,mindfulness,DESIGN:rct;REL:PSY,0.3.1,7.0611,false
+BLD-0738,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,unclear,1,INT,0,0,0,0,false,title,36,53,literature review,abstract,1137,1154,critical thinking,DEFAULT:narrative_review,0.3.1,5.0913,false
+BLD-0739,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,3,PHY,0,1,1,0,false,abstract,682,688,Survey,abstract,1656,1671,muscle strength,DESIGN:observational;REL:PHY,0.3.1,6.6784,false
+BLD-0740,MOR,MOR,include,INC_NRCT,nrct,core,human,1,MOR,0,1,0,0,false,abstract,1031,1049,quasi-experimental,abstract,614,635,feedback intervention,DESIGN:nrct;REL:MOR,0.3.1,15.5741,false
+BLD-0741,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,0,,0,1,0,0,false,,,,,title,30,40,Stretching,DEFAULT:none,0.3.1,8.7620,false
+BLD-0742,INT,INT,include,INC_RCT,rct,core,human,1,INT,0,2,0,0,false,title,92,119,randomized controlled trial,title,35,52,critical thinking,DESIGN:rct;REL:INT,0.3.1,7.4645,false
+BLD-0743,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,4,0,1,false,title,8,20,psychometric,abstract,1295,1317,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,6.6592,false
+BLD-0744,PSY,PSY,include,INC_RCT,rct,core,unclear,1,PSY,0,0,0,0,false,abstract,398,425,randomized controlled trial,abstract,51,76,implementation intentions,DESIGN:rct;REL:PSY,0.3.1,6.1116,false
+BLD-0745,PHY,PHY,include,INC_RCT,rct,core,human,3,PHY,0,3,1,0,false,title,154,170,randomized trial,abstract,1200,1217,physical activity,DESIGN:rct;REL:PHY,0.3.1,11.6192,false
+BLD-0746,PHY,PHY,uncertain,UNC_DESIGN,narrative_review,uncertain,human,4,PHY,0,1,0,2,false,title,62,79,literature review,abstract,610,627,physical activity,DEFAULT:narrative_review,0.3.1,7.9869,false
+BLD-0747,PHY,PHY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,human,3,PHY,0,1,2,0,false,title,153,165,cohort study,abstract,599,613,rehabilitation,DESIGN:observational;REL:PHY,0.3.1,8.7201,false
+BLD-0748,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,2,INT,0,4,0,0,false,title,108,122,scoping review,abstract,942,959,critical thinking,DEFAULT:scoping_review,0.3.1,6.1562,false
+BLD-0749,PHY,PHY,include,INC_NRCT,nrct,core,human,4,PHY,0,1,0,2,false,abstract,462,487,controlled clinical trial,abstract,19,36,exercise training,DESIGN:nrct;REL:PHY,0.3.1,6.8233,false
+BLD-0750,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,2,2,2,false,title,100,114,protocol for a,abstract,762,776,rehabilitation,DESIGN:protocol,0.3.1,10.8984,false
+BLD-0751,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,2,0,0,false,title,95,122,randomised controlled trial,abstract,99,114,Public Speaking,DESIGN:rct;REL:PSY,0.3.1,6.3023,false
+BLD-0752,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,3,INT,0,2,0,0,false,title,94,108,scoping review,abstract,1793,1810,critical thinking,DEFAULT:scoping_review,0.3.1,9.1523,false
+BLD-0753,INT,INT,include,INC_MEAS,validation,measurement,human,2,INT,0,2,0,0,false,abstract,2320,2331,reliability,abstract,1944,1961,critical thinking,DESIGN:validation;REL:INT,0.3.1,9.8916,false
+BLD-0754,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,human,0,,0,2,0,1,false,title,72,89,Qualitative Study,abstract,687,696,mentoring,DEFAULT:qualitative,0.3.1,9.9334,false
+BLD-0755,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,4,0,0,false,title,119,131,cohort study,abstract,666,675,prosocial,DESIGN:observational;REL:MOR,0.3.1,6.4495,false
+BLD-0756,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PHY,0,1,0,0,false,title,0,14,Protocol for A,abstract,100,117,physical activity,DESIGN:protocol,0.3.1,6.5492,false
+BLD-0757,CH,CH,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,1,false,abstract,429,454,Randomized clinical trial,abstract,1510,1528,stress inoculation,DESIGN:rct;REL:CH,0.3.1,9.5982,false
+BLD-0758,PHY,PHY,include,INC_SR,systematic_review,core,unclear,2,PHY,0,0,0,0,false,title,73,101,systematic literature review,title,38,55,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.5091,false
+BLD-0759,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,1,false,title,85,98,meta-analysis,abstract,1708,1725,Exercise training,DESIGN:systematic_review;REL:PHY,0.3.1,7.9280,false
+BLD-0760,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,0,false,abstract,44,71,randomized controlled trial,abstract,1181,1190,mentoring,REL:none,0.3.1,7.2338,false
+BLD-0761,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,2,0,1,false,,,,,abstract,516,533,language learning,DEFAULT:none,0.3.1,6.1908,false
+BLD-0762,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,2,1,1,false,title,100,114,trial protocol,abstract,1681,1698,physical activity,DESIGN:protocol,0.3.1,8.1019,false
+BLD-0763,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,1,false,title,73,90,systematic review,abstract,1324,1341,strength training,DESIGN:systematic_review;REL:PHY,0.3.1,7.7928,false
+BLD-0764,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,unclear,1,INT,0,0,1,0,false,title,67,84,literature review,abstract,1424,1441,critical thinking,DEFAULT:narrative_review,0.3.1,6.1828,false
+BLD-0765,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,4,24,Cold Water Immersion,DEFAULT:none,0.3.1,6.1398,false
+BLD-0766,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,4,0,0,false,abstract,870,882,psychometric,abstract,931,937,PSS-10,DESIGN:validation;REL:MET,0.3.1,6.1369,false
+BLD-0767,PHY,PHY;PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,6,PHY;PSY,0,3,0,1,false,title,0,14,Protocol for a,abstract,1542,1559,physical activity,DESIGN:protocol,0.3.1,8.5893,false
+BLD-0768,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,4,0,0,false,title,105,113,validity,abstract,740,762,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,8.4834,false
+BLD-0769,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,15,35,Cold Water Immersion,DEFAULT:none,0.3.1,9.5142,false
+BLD-0770,PHY,PHY,include,INC_SR,systematic_review,core,unclear,2,PHY,0,0,0,1,false,title,119,136,Systematic review,abstract,706,723,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,9.6841,false
+BLD-0771,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,1,false,abstract,327,333,cohort,abstract,1256,1263,cycling,REL:none,0.3.1,7.3174,false
+BLD-0772,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,4,0,0,false,abstract,407,413,cohort,,,,,REL:none,0.3.1,7.9346,false
+BLD-0773,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,1,0,3,false,title,96,123,randomized controlled trial,abstract,579,587,exercise,DESIGN:rct;REL:PHY,0.3.1,6.2236,false
+BLD-0774,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,1,false,title,72,89,systematic review,title,24,43,resistance training,DESIGN:systematic_review;REL:PHY,0.3.1,8.1554,false
+BLD-0775,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,3,false,abstract,888,900,Psychometric,abstract,972,994,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,10.8392,false
+BLD-0776,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,1,0,0,false,,,,,title,0,20,Cold-water immersion,DEFAULT:none,0.3.1,9.2792,false
+BLD-0777,INT,INT,include,INC_SR,systematic_review,core,human,1,INT,0,2,0,0,false,title,129,146,systematic review,title,45,62,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,6.9491,false
+BLD-0778,PSY,PSY,include,INC_NRCT,nrct,core,human,2,PSY,0,2,0,1,false,abstract,363,381,quasi-experimental,abstract,697,707,meditation,DESIGN:nrct;REL:PSY,0.3.1,5.8717,false
+BLD-0779,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,1,0,1,false,title,10,18,validity,abstract,639,659,Six-Minute Walk Test,DESIGN:validation;REL:MET,0.3.1,7.0147,false
+BLD-0780,CH,CH,include,INC_RCT,rct,core,unclear,1,CH,0,0,0,0,false,abstract,199,216,randomly assigned,abstract,746,766,cold water immersion,DESIGN:rct;REL:CH,0.3.1,4.7077,false
+BLD-0781,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,2,0,1,false,abstract,931,958,randomized controlled trial,abstract,1570,1587,physical activity,DESIGN:rct;REL:PHY,0.3.1,7.8359,false
+BLD-0782,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,2,0,0,false,abstract,102,111,validated,abstract,539,561,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.3455,false
+BLD-0783,PHY,PHY,include,INC_NRCT,nrct,core,human,3,PHY,0,2,0,1,false,abstract,346,364,quasi-experimental,abstract,194,211,exercise training,DESIGN:nrct;REL:PHY,0.3.1,6.6626,false
+BLD-0784,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,0,false,title,92,109,systematic review,abstract,948,965,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,5.1281,false
+BLD-0785,PHY,PHY,include,INC_OBS,observational,core,human,2,PHY,0,1,0,1,false,title,187,199,cohort study,abstract,1228,1242,rehabilitation,DESIGN:observational;REL:PHY,0.3.1,5.2638,false
+BLD-0786,PSY,PSY,include,INC_SR,systematic_review,core,human,1,PSY,0,3,0,1,false,title,110,127,systematic review,abstract,1212,1223,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,7.1262,false
+BLD-0787,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,3,0,0,false,title,167,181,Protocol for a,title,24,41,Physical Activity,DESIGN:protocol,0.3.1,7.3802,false
+BLD-0788,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,0,false,abstract,268,284,randomized trial,,,,,REL:none,0.3.1,6.5270,false
+BLD-0789,PHY,CH;PHY,include,INC_NRCT,nrct,core,human,4,CH;PHY,0,1,0,0,false,title,141,159,quasi-experimental,title,26,52,stress management training,"DESIGN:nrct;REL:CH,PHY",0.3.1,7.5095,false
+BLD-0790,CH,CH,include,INC_SR,systematic_review,core,human,2,CH,0,2,0,0,false,title,105,122,systematic review,title,62,82,cold-water immersion,DESIGN:systematic_review;REL:CH,0.3.1,4.7512,false
+BLD-0791,INT,INT,include,INC_NRCT,nrct,core,human,2,INT,0,2,0,0,false,abstract,504,522,quasi-experimental,abstract,1265,1282,critical thinking,DESIGN:nrct;REL:INT,0.3.1,5.2576,false
+BLD-0792,CH,CH,include,INC_NRCT,nrct,core,human,2,CH,0,2,0,0,false,abstract,145,163,quasi-experimental,title,10,36,Stress Management Training,DESIGN:nrct;REL:CH,0.3.1,3.4763,false
+BLD-0793,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,3,0,1,false,title,90,107,systematic review,title,33,50,physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,7.4347,false
+BLD-0794,PHY,PHY,uncertain,UNC_RELEVANCE,observational,uncertain,human,0,,0,1,0,1,false,title,98,104,cohort,,,,,REL:none,0.3.1,5.2403,false
+BLD-0795,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,1,0,2,false,title,150,163,Meta-analysis,abstract,1085,1099,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,6.7205,false
+BLD-0796,PHY,PHY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,3,PHY,0,1,2,3,false,title,113,134,Randomized Controlled,abstract,341,357,aerobic exercise,DESIGN:rct;REL:PHY,0.3.1,7.2966,false
+BLD-0797,INT,INT,include,INC_OBS,observational,core,unclear,3,INT,0,0,0,0,false,abstract,109,115,cohort,abstract,400,417,critical thinking,DESIGN:observational;REL:INT,0.3.1,4.8205,false
+BLD-0798,PHY,PHY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,unclear,1,PHY,0,0,0,0,true,title,54,71,systematic review,title,22,39,physical activity,MISSING_ABSTRACT,0.3.1,0.8953,false
+BLD-0799,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,4,0,1,false,abstract,693,710,randomly assigned,title,49,59,stretching,REL:none,0.3.1,7.9036,false
+BLD-0800,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,PHY,0,2,1,0,false,,,,,abstract,916,933,physical activity,DEFAULT:none,0.3.1,8.6301,false
+BLD-0801,PHY,PHY,include,INC_NRCT,nrct,core,human,3,PHY,0,3,0,1,false,abstract,792,817,controlled clinical trial,abstract,188,205,physical function,DESIGN:nrct;REL:PHY,0.3.1,8.5253,false
+BLD-0802,PSY,PSY,include,INC_SR,systematic_review,core,human,2,PSY,0,1,0,1,false,title,90,107,systematic review,abstract,971,981,debriefing,DESIGN:systematic_review;REL:PSY,0.3.1,4.8353,false
+BLD-0803,CH,CH,include,INC_SR,systematic_review,core,human,1,CH,0,1,0,0,false,abstract,212,225,meta-analysis,title,14,32,stress inoculation,DESIGN:systematic_review;REL:CH,0.3.1,3.4983,false
+BLD-0804,MET,MET,include,INC_CLINICAL_FEASIBILITY,observational,clinical_safety,human,5,MET,0,2,0,2,false,title,117,132,cross-sectional,abstract,308,328,six-minute walk test,DESIGN:observational;REL:MET,0.3.1,5.4001,false
+BLD-0805,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,PSY,0,2,1,1,false,abstract,2488,2501,meta-analysis,title,15,25,meditation,DESIGN:systematic_review;REL:PSY,0.3.1,10.4625,false
+BLD-0806,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,5,0,1,false,title,80,97,systematic review,abstract,1904,1918,rehabilitation,DESIGN:systematic_review;REL:PHY,0.3.1,6.8530,false
+BLD-0807,INT,INT,include,INC_MEAS,validation,measurement,human,1,INT,0,2,0,0,false,abstract,869,878,validated,abstract,746,763,critical thinking,DESIGN:validation;REL:INT,0.3.1,5.7770,false
+BLD-0808,MET,MET,include,INC_SR,systematic_review,core,human,1,MET,0,4,0,1,false,title,36,53,Systematic Review,abstract,1524,1544,six-minute walk test,DESIGN:systematic_review;REL:MET,0.3.1,7.0065,false
+BLD-0809,PHY,PHY;PSY,include,INC_SR,systematic_review,core,human,4,PHY;PSY,0,1,0,0,false,title,78,95,Systematic Review,abstract,434,451,physical activity,"DESIGN:systematic_review;REL:PHY,PSY",0.3.1,9.1996,false
+BLD-0810,PHY,PHY,exclude,EXC_NONHUMAN,none,exclude,nonhuman,0,,2,0,0,0,false,,,,,abstract,503,511,swimming,POP:nonhuman,0.3.1,6.6776,false
+BLD-0811,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,3,0,0,false,abstract,1242,1254,psychometric,abstract,351,373,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.8825,false
+BLD-0812,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,1,PSY,0,1,2,1,false,title,109,122,meta-analysis,abstract,1578,1588,meditation,DESIGN:systematic_review;REL:PSY,0.3.1,7.9538,false
+BLD-0813,INT,INT,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,INT,0,1,0,0,false,title,87,101,Protocol for a,abstract,430,447,critical thinking,DESIGN:protocol,0.3.1,8.6792,false
+BLD-0814,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,2,0,0,false,abstract,406,418,cohort study,abstract,15,32,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.8060,false
+BLD-0815,PSY,MOR;PSY,include,INC_SR,systematic_review,core,unclear,3,PSY,0,0,0,0,false,title,72,89,systematic review,abstract,638,649,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,8.6247,false
+BLD-0816,CH,CH,include,INC_OBS,observational,core,human,1,CH,0,2,0,1,false,abstract,1576,1582,cohort,title,17,37,cold water immersion,DESIGN:observational;REL:CH,0.3.1,5.6959,false
+BLD-0817,PSY,MOR;PSY,include,INC_OBS,observational,core,human,3,MOR;PSY,0,4,0,0,false,abstract,619,625,cohort,abstract,1099,1107,kindness,"DESIGN:observational;REL:MOR,PSY",0.3.1,9.5501,false
+BLD-0818,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,2,0,1,false,abstract,159,186,randomised controlled trial,title,44,60,Balance Training,DESIGN:rct;REL:PHY,0.3.1,7.2208,false
+BLD-0819,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,human,2,INT,0,2,0,0,false,title,59,73,Scoping Review,abstract,894,911,critical thinking,DEFAULT:scoping_review,0.3.1,4.3320,false
+BLD-0820,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,1,1,1,false,title,77,91,study protocol,abstract,965,979,rehabilitation,DESIGN:protocol,0.3.1,7.7323,false
+BLD-0821,PSY,PSY,include,INC_SR,systematic_review,core,human,3,PSY,0,2,0,1,false,title,58,75,systematic review,abstract,815,826,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.6645,false
+BLD-0822,PSY,PSY,include,INC_RCT,rct,core,human,2,PSY,0,1,0,0,false,abstract,1516,1532,randomized trial,title,115,125,meditation,DESIGN:rct;REL:PSY,0.3.1,6.0748,false
+BLD-0823,INT,INT,include,INC_RCT,rct,core,human,1,INT,0,3,0,0,false,title,161,188,Randomized Controlled Trial,abstract,561,575,music training,DESIGN:rct;REL:INT,0.3.1,6.0423,false
+BLD-0824,PHY,PHY,include,INC_RCT,rct,core,human,2,PHY,0,2,0,0,false,abstract,208,235,randomized controlled trial,abstract,588,605,strength training,DESIGN:rct;REL:PHY,0.3.1,5.3959,false
+BLD-0825,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,16,36,cold water immersion,DEFAULT:none,0.3.1,5.5052,false
+BLD-0826,CH,CH,include,INC_RCT,rct,core,human,2,CH,0,3,0,1,false,title,147,174,randomized controlled trial,title,0,26,Stress management training,DESIGN:rct;REL:CH,0.3.1,6.5419,false
+BLD-0827,PHY,MET;PHY,include,INC_SR,systematic_review,core,human,8,MET;PHY,0,2,0,1,false,title,107,124,systematic review,abstract,1443,1459,chair stand test,"DESIGN:systematic_review;REL:MET,PHY",0.3.1,7.9084,false
+BLD-0828,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,2,0,0,false,title,166,183,Systematic Review,title,61,78,Physical Activity,DESIGN:systematic_review;REL:PHY,0.3.1,6.9598,false
+BLD-0829,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,3,0,1,false,title,26,34,validity,abstract,659,681,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,7.4137,false
+BLD-0830,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,0,false,title,76,93,systematic review,abstract,26,43,Physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.2635,false
+BLD-0831,PHY,PHY,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,human,2,PHY,0,1,0,2,true,title,0,11,Corrigendum,title,30,46,aerobic exercise,MISSING_ABSTRACT,0.3.1,1.4628,false
+BLD-0832,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,1,0,0,false,,,,,title,18,38,cold-water immersion,DEFAULT:none,0.3.1,5.7818,false
+BLD-0833,PHY,CH;PHY,include,INC_SR,systematic_review,core,human,4,CH;PHY,0,2,0,0,false,title,73,90,systematic review,title,0,20,Cold water immersion,"DESIGN:systematic_review;REL:CH,PHY",0.3.1,20.7092,false
+BLD-0834,PHY,PHY,include,INC_SR,systematic_review,core,human,2,PHY,0,4,0,0,false,title,61,78,systematic review,abstract,726,734,exercise,DESIGN:systematic_review;REL:PHY,0.3.1,5.5170,false
+BLD-0835,MOR,MOR,include,INC_RCT,rct,core,human,4,MOR,0,3,0,0,false,abstract,447,474,randomised controlled trial,title,78,91,moral dilemma,DESIGN:rct;REL:MOR,0.3.1,5.5412,false
+BLD-0836,CH,CH,include,INC_SR,systematic_review,core,human,2,CH,0,3,0,1,false,abstract,130,143,meta-analysis,abstract,72,92,cold water immersion,DESIGN:systematic_review;REL:CH,0.3.1,8.5735,false
+BLD-0837,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,4,PSY,0,1,0,0,false,title,0,14,Study protocol,title,123,134,mindfulness,DESIGN:protocol,0.3.1,5.9067,false
+BLD-0838,PSY,PSY,include,INC_SR,systematic_review,core,human,4,PSY,0,2,0,0,false,title,68,81,meta-analysis,abstract,938,949,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,6.0604,false
+BLD-0839,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,1,0,2,false,title,21,48,randomized controlled trial,abstract,775,792,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.4845,false
+BLD-0840,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,human,2,PHY,0,1,2,0,false,,,,,abstract,233,248,muscle strength,DEFAULT:none,0.3.1,6.5588,false
+BLD-0841,PHY,PHY,include,INC_SR,systematic_review,core,human,1,PHY,0,2,0,0,false,title,46,63,systematic review,title,0,17,Physical activity,DESIGN:systematic_review;REL:PHY,0.3.1,8.3880,false
+BLD-0842,MET,MET,include,INC_MEAS,validation,measurement,human,2,MET,0,1,0,2,false,abstract,813,825,Psychometric,abstract,885,907,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,6.2609,false
+BLD-0843,MET,MET,include,INC_OBS,observational,core,human,3,MET,0,2,0,0,false,title,83,95,cohort study,abstract,608,630,Perceived Stress Scale,DESIGN:observational;REL:MET,0.3.1,6.0479,false
+BLD-0844,MOR,MOR,include,INC_NRCT,nrct,core,human,1,MOR,0,5,0,0,false,title,52,70,quasi-experimental,title,12,28,empathy training,DESIGN:nrct;REL:MOR,0.3.1,6.8077,false
+BLD-0845,PHY,PHY,include,INC_RCT,rct,core,human,5,PHY,0,2,0,0,false,title,40,67,randomised controlled trial,abstract,645,660,muscle strength,DESIGN:rct;REL:PHY,0.3.1,4.4039,false
+BLD-0846,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,2,PHY,0,3,0,1,false,title,158,172,study protocol,abstract,699,716,physical activity,DESIGN:protocol,0.3.1,9.0288,false
+BLD-0847,PHY,CH;PHY,uncertain,UNC_DESIGN,none,uncertain,human,3,CH;PHY,0,1,0,0,false,,,,,abstract,812,832,cold-water immersion,DEFAULT:none,0.3.1,10.9120,false
+BLD-0848,MET,MET,include,INC_MEAS,validation,measurement,human,5,MET,0,2,0,0,false,title,13,23,validation,title,73,95,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,6.3026,false
+BLD-0849,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,3,0,1,false,title,69,82,protocol of a,title,9,26,physical activity,DESIGN:protocol,0.3.1,5.7164,false
+BLD-0850,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,2,0,0,false,abstract,475,483,validity,abstract,1053,1075,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,8.5127,false
+BLD-0851,PHY,PHY;PSY,include,INC_RCT,rct,core,human,5,PHY;PSY,0,2,0,0,false,title,106,133,Randomized Controlled Trial,abstract,600,613,physiotherapy,"DESIGN:rct;REL:PHY,PSY",0.3.1,9.3502,false
+BLD-0852,PHY,CH;PHY,include,INC_RCT,rct,core,human,4,CH;PHY,0,2,0,0,false,abstract,237,257,randomized crossover,title,0,20,Cold water immersion,"DESIGN:rct;REL:CH,PHY",0.3.1,5.3416,false
+BLD-0853,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,human,0,,0,1,0,0,false,title,65,79,Protocol for a,title,19,28,Mentoring,DESIGN:protocol,0.3.1,8.6211,false
+BLD-0854,MOR,MOR,include,INC_OBS,observational,core,human,1,MOR,0,1,0,0,false,abstract,427,439,cohort study,abstract,71,87,service-learning,DESIGN:observational;REL:MOR,0.3.1,5.8103,false
+BLD-0855,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,1,0,0,false,abstract,362,389,randomized controlled trial,abstract,1204,1213,mentoring,REL:none,0.3.1,6.9909,false
+BLD-0856,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,0,false,abstract,242,251,validated,abstract,641,663,Perceived Stress Scale,DESIGN:validation;REL:MET,0.3.1,5.3067,false
+BLD-0857,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,3,PHY,0,3,0,1,false,title,111,125,study protocol,abstract,1628,1645,physical activity,DESIGN:protocol,0.3.1,9.2298,false
+BLD-0858,INT,INT,include,INC_SR,systematic_review,core,human,1,INT,0,1,0,1,false,abstract,506,523,systematic review,abstract,1564,1581,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,7.5255,false
+BLD-0859,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,1,0,0,false,abstract,191,203,cohort study,abstract,433,450,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.7007,false
+BLD-0860,CH,CH,uncertain,UNC_DESIGN,none,uncertain,unclear,2,CH,0,0,0,0,false,,,,,title,0,26,Stress management training,DEFAULT:none,0.3.1,4.4297,false
+BLD-0861,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,human,3,PSY,0,4,0,1,false,abstract,1518,1539,randomized controlled,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,5.7825,false
+BLD-0862,PHY,MOR;PHY,include,INC_OBS,observational,core,human,2,MOR;PHY,0,2,0,0,false,title,159,177,Longitudinal Study,abstract,887,896,prosocial,"DESIGN:observational;REL:MOR,PHY",0.3.1,8.2214,false
+BLD-0863,INT,INT,include,INC_OBS,observational,core,human,5,INT,0,2,0,0,false,abstract,998,1004,Survey,abstract,217,234,critical thinking,DESIGN:observational;REL:INT,0.3.1,8.7267,false
+BLD-0864,INT,INT,include,INC_RCT,rct,core,human,2,INT,0,1,0,0,false,title,10,37,Randomized Controlled Trial,abstract,2302,2319,language learning,DESIGN:rct;REL:INT,0.3.1,18.9296,false
+BLD-0865,PSY,PSY,include,INC_SR,systematic_review,core,human,3,PSY,0,2,0,0,false,title,77,94,systematic review,abstract,1012,1023,mindfulness,DESIGN:systematic_review;REL:PSY,0.3.1,7.8508,false
+BLD-0866,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,3,1,1,false,abstract,211,227,randomized trial,title,58,65,walking,REL:none,0.3.1,6.0546,false
+BLD-0867,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,97,117,Cold-Water Immersion,DEFAULT:none,0.3.1,3.8843,false
+BLD-0868,MOR,MOR,uncertain,UNC_INSUFFICIENT,rct,uncertain,unclear,0,,0,0,0,0,true,title,137,164,randomized controlled trial,title,53,62,mentoring,MISSING_ABSTRACT,0.3.1,1.3762,false
+BLD-0869,PHY,PHY,uncertain,UNC_INSUFFICIENT,observational,uncertain,human,1,PHY,0,1,0,0,true,title,59,65,cohort,title,15,32,physical activity,MISSING_ABSTRACT,0.3.1,0.9107,false
+BLD-0870,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,human,3,INT,0,2,0,0,false,abstract,122,139,literature review,abstract,428,445,critical thinking,DEFAULT:narrative_review,0.3.1,3.6587,false
+BLD-0871,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,2,0,0,false,title,88,115,randomized controlled trial,title,0,11,Mindfulness,DESIGN:rct;REL:PSY,0.3.1,6.3062,false
+BLD-0872,INT,INT,include,INC_SR,systematic_review,core,human,2,INT,0,1,0,0,false,title,83,100,systematic review,abstract,1492,1509,critical thinking,DESIGN:systematic_review;REL:INT,0.3.1,6.9274,false
+BLD-0873,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,1,0,3,false,title,2,27,Randomized Clinical Trial,abstract,941,962,cognitive reappraisal,DESIGN:rct;REL:PSY,0.3.1,5.8437,false
+BLD-0874,MOR,MOR,uncertain,UNC_RELEVANCE,nrct,uncertain,human,0,,0,6,0,0,false,abstract,258,276,quasi-experimental,abstract,578,587,mentoring,REL:none,0.3.1,6.0833,false
+BLD-0875,PSY,PSY,include,INC_RCT,rct,core,human,3,PSY,0,2,0,1,false,abstract,454,481,randomised controlled trial,abstract,1360,1371,mindfulness,DESIGN:rct;REL:PSY,0.3.1,7.7974,false
+BLD-0876,MET,MET,include,INC_OBS,observational,core,human,4,MET,0,1,0,1,false,title,101,116,Cross-Sectional,abstract,664,686,Perceived Stress Scale,DESIGN:observational;REL:MET,0.3.1,6.2904,false
+BLD-0877,PSY,PSY,include,INC_RCT,rct,core,human,1,PSY,0,1,0,0,false,title,88,115,Randomized Controlled Trial,abstract,700,710,meditation,DESIGN:rct;REL:PSY,0.3.1,8.0519,false
+BLD-0878,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PSY,0,2,0,0,false,title,98,112,Protocol for a,abstract,788,799,mindfulness,DESIGN:protocol,0.3.1,9.3029,false
+BLD-0879,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,human,3,PSY,0,2,0,2,false,,,,,title,58,68,Meditation,DEFAULT:none,0.3.1,4.8202,false
+BLD-0880,MOR,MOR,include,INC_SR,systematic_review,core,human,2,MOR,0,1,0,0,false,title,50,67,Systematic Review,abstract,1126,1145,conflict resolution,DESIGN:systematic_review;REL:MOR,0.3.1,8.1266,false
+BLD-0881,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,0,false,title,0,11,Reliability,title,19,39,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,3.0287,false
+BLD-0882,CH,CH,include,INC_RCT,rct,core,human,1,CH,0,1,0,0,false,title,137,153,Randomized Trial,abstract,190,208,stress inoculation,DESIGN:rct;REL:CH,0.3.1,5.9068,false
+BLD-0883,INT,INT,uncertain,UNC_DESIGN,none,uncertain,human,2,INT,0,3,0,1,false,,,,,abstract,959,976,language learning,DEFAULT:none,0.3.1,5.3970,false
+BLD-0884,INT,INT,include,INC_OBS,observational,core,human,3,INT,0,1,0,0,false,abstract,1237,1243,cohort,abstract,1617,1634,critical thinking,DESIGN:observational;REL:INT,0.3.1,8.2317,false
+BLD-0885,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,2,2,0,false,title,126,153,randomized controlled trial,abstract,580,597,exercise training,DESIGN:rct;REL:PHY,0.3.1,7.7283,false
+BLD-0886,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,human,1,PHY,0,1,0,0,false,title,90,112,design of a randomised,abstract,444,461,physical activity,DESIGN:protocol,0.3.1,7.9216,false
+BLD-0887,INT,INT,include,INC_NRCT,nrct,core,human,3,INT,0,1,0,0,false,title,131,149,Quasi-Experimental,title,43,60,Critical Thinking,DESIGN:nrct;REL:INT,0.3.1,6.9206,false
+BLD-0888,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,human,0,,0,1,0,0,false,title,40,53,meta-analysis,abstract,967,975,fairness,REL:none,0.3.1,5.8740,false
+BLD-0889,PSY,PSY,include,INC_NRCT,nrct,core,human,3,PSY,0,4,0,0,false,abstract,727,741,non-randomized,title,119,130,Mindfulness,DESIGN:nrct;REL:PSY,0.3.1,5.6817,false
+BLD-0890,CH,CH,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,human,2,CH,0,3,2,2,false,abstract,1419,1432,meta-analysis,abstract,2032,2058,stress management training,DESIGN:systematic_review;REL:CH,0.3.1,7.5154,false
+BLD-0891,PHY,PHY,include,INC_OBS,observational,core,human,1,PHY,0,4,0,1,false,abstract,399,411,cohort study,abstract,640,657,physical activity,DESIGN:observational;REL:PHY,0.3.1,5.7968,false
+BLD-0892,MET,MET,include,INC_MEAS,validation,measurement,human,4,MET,0,3,0,1,false,title,40,50,validation,abstract,615,635,six-minute walk test,DESIGN:validation;REL:MET,0.3.1,5.1662,false
+BLD-0893,PHY,PHY,include,INC_RCT,rct,core,human,1,PHY,0,1,0,1,false,title,145,172,randomized controlled trial,abstract,1613,1630,physical activity,DESIGN:rct;REL:PHY,0.3.1,6.2069,false
+BLD-0894,CH,CH,uncertain,UNC_DESIGN,none,uncertain,human,1,CH,0,1,0,0,false,,,,,title,19,39,Cold-Water Immersion,DEFAULT:none,0.3.1,4.5580,false
+BLD-0895,PHY,PHY,include,INC_SR,systematic_review,core,human,3,PHY,0,2,0,0,false,title,77,94,systematic review,abstract,1357,1372,muscle strength,DESIGN:systematic_review;REL:PHY,0.3.1,6.9313,false
+BLD-0896,PHY,PHY,uncertain,UNC_RELEVANCE,rct,uncertain,human,0,,0,3,0,1,false,title,141,162,randomized controlled,abstract,1454,1461,walking,REL:none,0.3.1,6.7641,false
+BLD-0897,PHY,PHY,include,INC_RCT,rct,core,human,4,PHY,0,1,0,1,false,title,104,129,Randomized Clinical Trial,abstract,11,27,Aerobic exercise,DESIGN:rct;REL:PHY,0.3.1,5.5887,false
+BLD-0898,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,3,0,1,false,title,10,18,Validity,abstract,619,635,chair stand test,DESIGN:validation;REL:MET,0.3.1,7.9182,false
+BLD-0899,MET,MET,include,INC_MEAS,validation,measurement,human,3,MET,0,1,0,0,false,abstract,614,625,reliability,abstract,498,520,Brief Resilience Scale,DESIGN:validation;REL:MET,0.3.1,7.0592,false
+BLD-0900,PHY,PHY,uncertain,UNC_INSUFFICIENT,systematic_review,uncertain,human,1,PHY,0,1,0,0,true,title,31,44,meta-analysis,title,122,139,physical activity,MISSING_ABSTRACT,0.3.1,1.2057,false

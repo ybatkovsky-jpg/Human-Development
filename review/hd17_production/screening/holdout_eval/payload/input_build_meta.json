@@ -1,0 +1,44 @@
+{
+  "builder": "build_holdout_input.py",
+  "row_count": 900,
+  "sample_id": "blind_id (BLD-0001..BLD-0900)",
+  "columns": [
+    "sample_id",
+    "domain",
+    "raw_id",
+    "report_id",
+    "source_id",
+    "pmid",
+    "doi",
+    "title",
+    "year",
+    "authors",
+    "journal",
+    "firstPublicationDate",
+    "pubType",
+    "abstract"
+  ],
+  "source_sha256": {
+    "frame": "eb89d3383eebc66f7096a294db621599d299ff3d44dbe27bf5f44232d8543f7d",
+    "key": "e29fcd526c93913770e1c88c6342f131c509b9ebc51f510c1f7bb2a869153602",
+    "blind_form": "05cde6cd3b1d115a9b91af676b973ceb3df1805b94c0f3f72eb67c917dd840b2"
+  },
+  "output_sha256": "f4401273582156d84b5185b6fbac7bdd3354248745112bd17203308bf25a1e1b",
+  "raw_records_scanned": 100889,
+  "raw_selected": 900,
+  "title_checks": "900/900 stripped raw title == stripped blind form title",
+  "abstract_checks": "900/900 stripped raw abstract == blind-form abstract",
+  "pubType_counts": {
+    "": 900
+  },
+  "domain_counts": {
+    "PHY": 386,
+    "MOR": 101,
+    "MET": 93,
+    "PSY": 142,
+    "INT": 103,
+    "CH": 75
+  },
+  "labels_used": false,
+  "note": "No VERA decisions/checkpoints read. Held outside public repo until all 900 decisions are fixed."
+}

@@ -1,0 +1,1336 @@
+{
+  "protocol": "HD-17.17C final HOLDOUT evaluation",
+  "generated_utc": "2026-12-30T21:46:18.038586+00:00",
+  "notes": [
+    "Frozen classifier v0.3.1; rules v0.3.0; no rule changes.",
+    "HOLDOUT-A is stratified/weighted; HOLDOUT-B is a separate quota stress sample and is not pooled.",
+    "Decision audit passed for 900/900; prediction validation passed; evaluation is unblinded at this stage."
+  ],
+  "input_sha256": "f4401273582156d84b5185b6fbac7bdd3354248745112bd17203308bf25a1e1b",
+  "predictions_sha256": "0d7e0c81c5fbc64d3a1f790a11f21f0d035e231d5aca0fadb2ddf708928c7ea7",
+  "decision_sources": [
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_001.csv",
+      "n": 60,
+      "sha256": "34d72368f6c2e4d294c577003cf56217e9b315d7996b445c51591553d25a9af1"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_002.csv",
+      "n": 60,
+      "sha256": "5c9a5424b084d077d3e6e3c6ac6cffc6da37550f268dbab623628a5f12bfd2f8"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_003.csv",
+      "n": 5,
+      "sha256": "f2ce00edff1e3e3ecfa884eed607c3da8f036de61442228203cef3b6ce0e489c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_004.csv",
+      "n": 5,
+      "sha256": "c59235eff1e3b8e0d7242c007f3cdeaefa0b6906dc6952cb37c8dc89ddff6cac"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_005.csv",
+      "n": 5,
+      "sha256": "006f544b4168747a245ca3108dc71593d8c8cc6ad556522dcd802cf92da03504"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_006.csv",
+      "n": 5,
+      "sha256": "d04805708977763d39cee40e91b778bc38a220cc68612aab5849aca3a6c679d0"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_007.csv",
+      "n": 5,
+      "sha256": "41c666b3e77cc5b468db43fb58d7966d397d5b1b2c054656a1c77a9ce2117766"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_008.csv",
+      "n": 5,
+      "sha256": "24e335920e297d3ef8b423d9b9a9557d1e783c1dad4ab2843a36c37e38bae030"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_009.csv",
+      "n": 5,
+      "sha256": "7f853214f01e94c85b2400b90ffef2e47f051332501bac6da95e3b9760fbcdf5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_010.csv",
+      "n": 5,
+      "sha256": "424e66d61a39825d6ba4c796fd00eba92492072179d5faeaee6d856b06d8699a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_011.csv",
+      "n": 5,
+      "sha256": "5690009b0dfd9e9f471f989081b607a086aed57ec511581e81a18a96d7cde81a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_012.csv",
+      "n": 5,
+      "sha256": "dfed0558ed00254c1f348e4b0f6d7097da7fa97e3f4caef796fa461139ca29ab"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_013.csv",
+      "n": 5,
+      "sha256": "dcc5457323fc7ec79b6853c9b6ecb040afa26a0a072307bb72163ad7167e22da"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_014.csv",
+      "n": 5,
+      "sha256": "0a45c55c8fddf357dcd21c6d009b2f9581ace4ec753237fd7e768b11a9e4d1c5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_015.csv",
+      "n": 5,
+      "sha256": "8561c1ce9f1d8f25b34dc69586b9dd65e08ead309bbaa985491997d318b4cad1"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_016.csv",
+      "n": 5,
+      "sha256": "b5f7c0408c1b74f93592bbfefd240b628327a0d00cc017ab9da91d3fee41463c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_017.csv",
+      "n": 5,
+      "sha256": "1600aa056a7a9e0b881c06de8c865033ce1d8dfbb83507a86931d1a92720e478"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_018.csv",
+      "n": 5,
+      "sha256": "ef893443698399dd58aa82eb5378abf598483f9c3bf222489790a2d1ba4a5312"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_019.csv",
+      "n": 5,
+      "sha256": "6154e406be74c1aa7de97caf54460d042ae680e8285906370e2d00a383e90738"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_020.csv",
+      "n": 5,
+      "sha256": "9de8d6e9d4e2dad6d9c0949ecc8dee8fb06a7f76dfa6f84e05967d31bb41918f"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_021.csv",
+      "n": 5,
+      "sha256": "8627c5e5daf6b0413e2e8da94eda5e6e8b60506062ec5769cd20a27deb02b21b"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_022.csv",
+      "n": 5,
+      "sha256": "42a70521093f1703657de8b910f6b3a86b3ad5e3bc4c6dcd98a2fbfb63d4cce4"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_023.csv",
+      "n": 5,
+      "sha256": "cc13f3a097faf40b66b2727e23bf4b560e36c1bc4852a61b5fe279ab0bd03402"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_024.csv",
+      "n": 5,
+      "sha256": "e61e6ddd54cd49519642a73ce45ae224fbe61a01b0793ba151041c1f3ad2a132"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_025.csv",
+      "n": 5,
+      "sha256": "a39bcdd5ee54f6edaa617903d744ef2e136684e909248e08d30b3d259083fce4"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_026.csv",
+      "n": 5,
+      "sha256": "cb476a9171cf30f11114b2a46ef090a021ceecea6a70e07829f4aa5fa2045239"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_027.csv",
+      "n": 5,
+      "sha256": "2b3b6d7021c6b3b65355420b4a88cc365e506eeda54c0064fbdaf5fadb48965f"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_028.csv",
+      "n": 5,
+      "sha256": "b6bea4d191db44ec5e98e18b768bb1340f1f235ef64f631fe2364ecab849c1a3"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_029.csv",
+      "n": 5,
+      "sha256": "4c23497e1f5a12f302103253ac1a5558569cba087cc24f89af85c8e1ebef631d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_030.csv",
+      "n": 5,
+      "sha256": "7bf0a0230d382eb0d1575d70346aecd162273910dba198c578d0d74f10ccbb66"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_031.csv",
+      "n": 5,
+      "sha256": "2c411dddde4e4850c257decdf0669d62a70bead525f0048456a1cbdad4289296"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_032.csv",
+      "n": 5,
+      "sha256": "0af001e0359419f128da819e6a97bc0f10fe04bc97fc7749191ef7c05a28ab06"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_033.csv",
+      "n": 5,
+      "sha256": "341c3a6efc5693c5ddc4aeb49fcc8561cad9c03b8891ff7395fe343bc608c096"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_034.csv",
+      "n": 5,
+      "sha256": "c987be757a902531072be27e60af39ca9a6b047faafdb57c4851506ec6402076"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_035.csv",
+      "n": 5,
+      "sha256": "68e7c30d98624fa12638de44c0ced78883e390d2eab7f642cf165a9d44d01dac"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_036.csv",
+      "n": 5,
+      "sha256": "4ef02b182bb8915ca81dac0d35b1291c0c636e65b321be4e992b304a87baa852"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_037.csv",
+      "n": 5,
+      "sha256": "68f413e2c04510dd1eb95ffab97192d6a971a14e25828ff9056dfdadde1efa8b"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_038.csv",
+      "n": 5,
+      "sha256": "fbddfe1978295277d6e961285acd93a2f37afe911e6c41f4c80b18e1129ad1d9"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_039.csv",
+      "n": 5,
+      "sha256": "cb2c7907677e6b367f6bdd05a65b1ad259eddbf82b168ca3b439fd18a563b703"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_040.csv",
+      "n": 5,
+      "sha256": "391769ac668e62373c7ce6bdb01a8dd173832de29aea96ee3389c2ea31d06e6a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_041.csv",
+      "n": 5,
+      "sha256": "56d3b00ee44532c88cff4413cc6846584ff8893a2e6b911c786d219365d67157"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_042.csv",
+      "n": 5,
+      "sha256": "fe899724a7eb00ac2f2aac3d6493275ec9d26647e9d01cfa5b32f2ddd432b650"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_043.csv",
+      "n": 5,
+      "sha256": "667eadac4ea50fde3e60f79a66c99e950168c2fce47cc5628dcceb3763f14841"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_044.csv",
+      "n": 5,
+      "sha256": "7fa01efb8c85c3e1421d4fafa50907d488b334f558c3c04fa8045d62dd112e7d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_045.csv",
+      "n": 5,
+      "sha256": "37789d14e414eb2aaebbe417f86b1aaa9c4abaf317f6f970de8a0a3e650bd79a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_046.csv",
+      "n": 5,
+      "sha256": "a35f2053c8f8120da49104ac3ec1f4100a12d8b45d9598f0365f3d5286d69258"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_047.csv",
+      "n": 5,
+      "sha256": "acf4eaaeebb6f7e3239757989a3f83fd1550a270040d8afcc90f93d39333b07c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_048.csv",
+      "n": 5,
+      "sha256": "2428a9eb7a3901075dadcb990fe4aa51c859e69107b192ba9dd0c986a74365a8"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_049.csv",
+      "n": 5,
+      "sha256": "a2d41e930c70e9a7753e9b5844b940801193a5244416dbaee4632fd1e476eaea"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_050.csv",
+      "n": 5,
+      "sha256": "689853ba76cd4f347c18af347ab0db9d9ece1d735bc3ef6b3b1e66fdc936f8e7"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_051.csv",
+      "n": 5,
+      "sha256": "746324fc2f1b2de9384b9ea4753ba79bd0f7f3b6847fc9635fdf5277ecc2784f"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_052.csv",
+      "n": 5,
+      "sha256": "f44e729dca43a5420ad0e5d0ca1bef3423e2c46569f34d9349b0af1db58001ee"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_053.csv",
+      "n": 5,
+      "sha256": "ec5326448ee63a242846330a2456dedc6c133e93202cf13d8c4c992c5ceeeb31"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_054.csv",
+      "n": 5,
+      "sha256": "c2d839881bbf3bc9a294085ad4558ace0ea4d457c3c11c13c7918a3e966f15b5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_055.csv",
+      "n": 5,
+      "sha256": "41faf02b9b061e7582fc9375b60859fc4a5031da70f26fda63bb402c9f72749c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_056.csv",
+      "n": 5,
+      "sha256": "c4f752f9031cd6bd13c890f5f0fe18382d1092f4abed826c470437f11005a194"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_057.csv",
+      "n": 5,
+      "sha256": "332d160bce2f66f09b970591528f960508efd27b6c72c8be21415ff4a656fa8c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_058.csv",
+      "n": 5,
+      "sha256": "0513672f98fe8794b9de23b19a76b141e65288f300cbd014cf6b89938c9b8953"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_059.csv",
+      "n": 5,
+      "sha256": "b9db25c0d58780dee530b86bb3cbae763eeecbd701c743f6269ad7289628011e"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_060.csv",
+      "n": 5,
+      "sha256": "d081e9ca106d0be1c9ec663ea704f816cf15a494f7497da1ccb26986edec491c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_061.csv",
+      "n": 5,
+      "sha256": "31072c91e2b23742eac68b831a334398eed2b35cd83e35088eee6ea8dc3b197d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_062.csv",
+      "n": 5,
+      "sha256": "112dd9fa3bde755386fe19d426fe0faceba5ef9b776a454abf4fa59a5c9dcc27"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_063.csv",
+      "n": 5,
+      "sha256": "4527d395169b8d6a5b573150754a1908e6e60bec333937c9b11cbab7212710e5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_064.csv",
+      "n": 5,
+      "sha256": "64b29e42076fe42db2af1e94d0c9b6c73058a89f204f29c07c035b3678e8fe3f"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_065.csv",
+      "n": 5,
+      "sha256": "52718230c97b9d8bf09af5be45b75249fe52245d8c390f118aeaa4542fc3b065"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_066.csv",
+      "n": 5,
+      "sha256": "4a2f0464f95fc7011d9f60fbfefbe9bffeb3999df729a61f6a34bd7176e25c92"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_067.csv",
+      "n": 5,
+      "sha256": "0450e60e1c19ef9bba461d88bf6797fb3668a60739f6e8f20eebcc9fd62c466a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_068.csv",
+      "n": 5,
+      "sha256": "b3e06057f566087734112d242003b0c14988f836ad58012eaf53d41612da4018"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_069.csv",
+      "n": 5,
+      "sha256": "969798aee785a4a11cc9f559436de7e25681fca9af0a7232a2ef7450aa7d4011"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_070.csv",
+      "n": 5,
+      "sha256": "c331c52d102f6508ecb467b7ff43299b2cd1a60f391612dee0da260f7b70298a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_071.csv",
+      "n": 5,
+      "sha256": "11d786c32e3256843e506a1ec23aeede6a4c07c277db6002b7d2d8b6648a00b8"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_072.csv",
+      "n": 5,
+      "sha256": "96ffacde9cf3a49f4c1f893165dbd620cbb19be69e155685a6d640f0f0c908e3"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_073.csv",
+      "n": 5,
+      "sha256": "00d8300fcb17d2ddfc3bf4f0406125bea25c377dffc23eea0fa9bf553938f70c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_074.csv",
+      "n": 5,
+      "sha256": "9a93d3d9448be749aede394e6350c66e8d49d41644a27b917e3c2ae90cfa2088"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_075.csv",
+      "n": 5,
+      "sha256": "6825a9fc1bdf7ccea7b9d23eaac36907199e35094529ff5740ad75aa4afe6461"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_076.csv",
+      "n": 5,
+      "sha256": "03b591ed1b04e432dc60e7648239641411d2fb36fe67e090a5af8fc4e05e2efc"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_077.csv",
+      "n": 5,
+      "sha256": "fe7693d97889cacbb86db0ef2080976c19f2b1decf3e3b58658cab8148e1aa26"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_078.csv",
+      "n": 5,
+      "sha256": "3fba0e545090d4596107e8924a7a14ab8cef9f30a6bc8d4271cc20d054a4cba4"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_079.csv",
+      "n": 5,
+      "sha256": "b6c64eac847beeae46d82179e179a3cea1d065edd9ad47c381c9799c56ad72d5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_080.csv",
+      "n": 5,
+      "sha256": "db04c4f66580778c7ee4ab7fb75ca3da8fbdc3e6fa12913ce8679771abf9c254"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_081.csv",
+      "n": 5,
+      "sha256": "9b4f5550694c8ceada9d4db3b24501617eca4ef468961596d2700a3012003c69"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_082.csv",
+      "n": 5,
+      "sha256": "d8b206051748d0ff9c11567f0425d51ef78bc0ab773a2b228a9944447727a9c1"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_083.csv",
+      "n": 5,
+      "sha256": "a48e656a5c5529d769dbf4099f23ebda3b441098b15ef9264b070cad4af36aea"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_084.csv",
+      "n": 5,
+      "sha256": "f6d7c62944ef5cc29a522372e616510db14962325d7e598aa671a8509f32a8c2"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_085.csv",
+      "n": 5,
+      "sha256": "5a3d1c10544f8f8fc36524c3c5ba7724c9ce67121eb884fe909fe80cec70e3ae"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_086.csv",
+      "n": 5,
+      "sha256": "9abac97c0dd6c1440269ac49da0b6ecde65d1bfc8903cbe0a82f48610f6455ba"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_087.csv",
+      "n": 5,
+      "sha256": "ceab6136bf06ec737d044c37ef9002e00a4734fa6eeb0e307ef4b5673fd7e567"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_088.csv",
+      "n": 5,
+      "sha256": "a75e11a1654e9a14d31a9793f8b1bd73abff8b839c9a02d418b13c28af521034"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_089.csv",
+      "n": 5,
+      "sha256": "65ff7c5d507979be9f4313f3508735a636e7645e0a9274c2e2a9707d3182424a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_090.csv",
+      "n": 5,
+      "sha256": "ebc9ebb36e76ed9031f70611f91c9345cb2e884c1b4f43c31e67e9ff891ea8e2"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_091.csv",
+      "n": 5,
+      "sha256": "b7c62558c86b6076908e99c5b8202ea92d266d3cdf848d92d78ed3a6860864c2"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_092.csv",
+      "n": 5,
+      "sha256": "6943205de0479a952ff9368546346b95d2b3b5824d05cd424dc700bb8957f5ab"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_093.csv",
+      "n": 5,
+      "sha256": "0e38bd488fe976f904cc1c0479ea4e73752ec4fed2de062b786dc8c43c61d323"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_094.csv",
+      "n": 5,
+      "sha256": "c43288a0a7498fdcc4c2aba593095a3ca4e43ce0c9b4232500537ebbfa0f8605"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_095.csv",
+      "n": 5,
+      "sha256": "a1b2b71afb42145558e8238cb505fd22790033d001e5eb257ad0d6fb775d6134"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_096.csv",
+      "n": 5,
+      "sha256": "62b314cb380b7d551ff4a37e5bc2931b572ce157093f29e2e564d0fd20fc17e1"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_097.csv",
+      "n": 5,
+      "sha256": "2a05f6a7891df1d18787953877b14b9c328b990fd6e42fed8ff03875253ab299"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_098.csv",
+      "n": 5,
+      "sha256": "1eb4233ab36f8567f2eaaf1feedf59ba3024e1c3dcb64c0dcd15fd79d6569708"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_099.csv",
+      "n": 5,
+      "sha256": "3d177d6aed4c6609886668fa7d9254f2a839eb63e4252ad62ab02ba6438b2f11"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_100.csv",
+      "n": 5,
+      "sha256": "1dd76d663d28d1d0595a40e32ea3baeeffc914804720ab2c07a0a411d7098eec"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_101.csv",
+      "n": 5,
+      "sha256": "5fdfd297f77b2a9903373bbc79b5fed2eb425d8964d56d0e5d84438e2b2a04f0"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_102.csv",
+      "n": 5,
+      "sha256": "b83f3ea6da0be1bac687fd685ce9a7ff781a4915dd1d13a67788b69685ea9248"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_103.csv",
+      "n": 5,
+      "sha256": "2ee53c9e3bdac4fdd8a940950f1aa1e6b80856b41558141087209db436db3c1c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_104.csv",
+      "n": 5,
+      "sha256": "d78daa41266e0bd43e020ecb37e22bf80f5652ccb3e2bcf264d64241002a283c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_105.csv",
+      "n": 5,
+      "sha256": "c3e6ebd0dc9641feb8ac023f7019f5c06fb9934da760eecf5ed87e1d36837105"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_106.csv",
+      "n": 5,
+      "sha256": "c91fea9be51f0a4020c763186641f501ee6044752fc0578462b3067e43f5b258"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_107.csv",
+      "n": 5,
+      "sha256": "7bcfaf9154df501ae4beeb20a43a8fb7a132803614ae4331ed93d8c58df48bc2"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_108.csv",
+      "n": 5,
+      "sha256": "daa3b28fdca3726d4a180e8bd8f0d401419f38001585c3c3bb44947fa334fc6d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_109.csv",
+      "n": 5,
+      "sha256": "68e64feb41a775399b510b5b3f9ff496b7484d04d4638924b32455f38ad17fdb"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_110.csv",
+      "n": 5,
+      "sha256": "c227d0ebfb14d69bc4360107d036b0ca3a9b2afadaabe8928753c4fe1442a410"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_111.csv",
+      "n": 5,
+      "sha256": "92437eb82624cca5fa62711f82260c754ae5be20033f5618306319fc3e757d9b"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_112.csv",
+      "n": 5,
+      "sha256": "cc0255674bc5d994a82f6da95d0df7b40b8049cbb2acada3b7129fdab2ad6377"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_113.csv",
+      "n": 5,
+      "sha256": "0facdf06d2d8a329adc008889d00aea5cb506c53eb4f688a6b8ebc804963db2e"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_114.csv",
+      "n": 5,
+      "sha256": "80e62d09381e9be0c6e497c864fb4336cbb3d5713bbb0d8e989c514ddc93c120"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_115.csv",
+      "n": 5,
+      "sha256": "c2eae0731d85b158ca52690f5b9386c2e868ff8cfea496596c680cdaefe067f1"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_116.csv",
+      "n": 5,
+      "sha256": "71ca1c58f0bc8d1e0b9abcc2b945286111f2aad666b0bde6928e89aa7e8c2575"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_117.csv",
+      "n": 5,
+      "sha256": "eb8a650a6fff2f87e069d8314e4a273722a372aae7ca0eb28f30ae2df5d978dd"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_118.csv",
+      "n": 5,
+      "sha256": "e4e2705d7165ddfb75c1e1387daa7282771ac93e67a5c8b440aa02afeb629ea3"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_119.csv",
+      "n": 5,
+      "sha256": "536d73f397b52af7df080d996a8ac0f39295ea5fe4bd646ad6b041d8a55bcd6a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_120.csv",
+      "n": 5,
+      "sha256": "936f46ff9e7b565f506975550fe40d46d8dc51c8ee0b6d31c5a1a28f0d22b54e"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_121.csv",
+      "n": 5,
+      "sha256": "e6e927ae96b326a0ac02a0f7076405d844c68aca3ba65c8be25b9991be60379f"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_122.csv",
+      "n": 5,
+      "sha256": "0c44eb1f4867327876ec6227a88e9e237cd16ffbceb83eaf61657b4bc8c6bc05"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_123.csv",
+      "n": 5,
+      "sha256": "8c8748fa6cf57bb8844bd89c13c86e2c08d0a56bc2fc2d5ff42d329e46e72cf5"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_124.csv",
+      "n": 5,
+      "sha256": "0ab36fcbb38d075bff852bf450c0682ec20484f172f8280485e5466ec78b0ab9"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_125.csv",
+      "n": 5,
+      "sha256": "b529d8757780e9ef1b8e9554a8e1ee57831a317f078dac1c976871ba4530e15a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_126.csv",
+      "n": 5,
+      "sha256": "b56584bf31deec42b7d273228e51d86e7d35b532f2852208697f9f5cb963ad2a"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_127.csv",
+      "n": 5,
+      "sha256": "71b91f395007bafbbbaf335d204e44b4b769714974e2b892450c155b47e2d85d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_128.csv",
+      "n": 5,
+      "sha256": "1c209ef4f7fee1b55ff6e6ba14d0505294042401309f739d782ec6195c8adb24"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_129.csv",
+      "n": 5,
+      "sha256": "c340ca5e66e3b57de0dcfec0b32ccc66e6e2b26e45ed3b787e54850ab5f2178d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_130.csv",
+      "n": 5,
+      "sha256": "c17d34c3509f7b8819a5d4818cbac825743f6215fa0483e9541544d7fe15ec57"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_131.csv",
+      "n": 5,
+      "sha256": "1423485b03e21577bb92171e8a3fd452bbf54b742d27576739b00c4e1fe3111e"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_132.csv",
+      "n": 5,
+      "sha256": "c234c9db41ac8a3bfdc95bdde22732750ef21b39aa24e54a1610827b22f35ecb"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_133.csv",
+      "n": 5,
+      "sha256": "9dc9a9af2b832e68091aff1741313c2f60404747e4eeecbe92b6b020875d3330"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_134.csv",
+      "n": 5,
+      "sha256": "10b87986b2ffa57b162f1ff38d6b3b49a2c0878b69aa65a0a5dc2789c83abdd7"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_135.csv",
+      "n": 5,
+      "sha256": "cf49b6a518c6511a3eb5f2670f9a15d4f29ffa966e09c9dc42fa14c37217020c"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_136.csv",
+      "n": 5,
+      "sha256": "f4893f013c7da5c94a56e761d8a373b68428b446de0b095eec8b7beb95519d71"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_137.csv",
+      "n": 5,
+      "sha256": "cf6417c923f30d1854df8a1605bbd6d097e14f5fbb7f6a94754824e68061f2d8"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_138.csv",
+      "n": 5,
+      "sha256": "b2e7a48193c3f82ca037c0ca171b74c8854c92e9441254f5478dab408ac3fd01"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_139.csv",
+      "n": 5,
+      "sha256": "d03a52822939a4e780d56f4d0c63867cdd4382602c7266c57b14cdc4919afe33"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_140.csv",
+      "n": 5,
+      "sha256": "448d9c9adbf1d80461abd9425d539caa775c754b1994777bb28989f7c2833871"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_141.csv",
+      "n": 5,
+      "sha256": "dc7168437645a9ba281046787396c632124e73a706d70dba99323ad2f2a5dc4d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_142.csv",
+      "n": 5,
+      "sha256": "8575acc01985bf9686258c913e6d776a401d47912be3b78221e509995837220e"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_143.csv",
+      "n": 5,
+      "sha256": "7a0c3dbe4407ae2221753a89a053c766978c98330d08bd38c96802365d6acbaf"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_144.csv",
+      "n": 5,
+      "sha256": "3915aed56c0f2e65c7a524a3b4944e230aba163054158062b31f33ed17b11d36"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_145.csv",
+      "n": 5,
+      "sha256": "4160fe9584b6ff327bf43e4faa6fe4a6f54e3d1681c6188dbbf4a5071d9a37c3"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_146.csv",
+      "n": 5,
+      "sha256": "35fd24754afca66208f29ac474bbd4b930fbcabe848e74d5ff34a196a136d4b6"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_147.csv",
+      "n": 5,
+      "sha256": "c33d21b860cb335fe7c620662f477d618393b85957205fb1c31b7786f7ade3d0"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_148.csv",
+      "n": 5,
+      "sha256": "a6ba1745584488f8bd3001890827e5d0c65bee7002c27f17dd70f7d11986100d"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_149.csv",
+      "n": 5,
+      "sha256": "8f6b174b04fb5670f5121ed2b8f1081441040eb51608afadd7d60c5129ca31ea"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_150.csv",
+      "n": 5,
+      "sha256": "cbf48bc789ede6ea10a05c3959365650ad7c0b9db903028154bcc3c79fa63b30"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_151.csv",
+      "n": 5,
+      "sha256": "4df37656bad5b3dd946e8f6dc8bcb3d5d4bff0ac2984634ac41c0419125a3e0b"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_152.csv",
+      "n": 5,
+      "sha256": "6926feb35fa197b3e5d25119255e376d0e8a73df4fe22476380f26fac352c304"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_153.csv",
+      "n": 5,
+      "sha256": "ae6b8f9a8c90d6cd07fe1aff3cd8f13614285257ed9cf9e675e5e8406dca1767"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_154.csv",
+      "n": 5,
+      "sha256": "cf2a88a992bfd0c329a6294730a019f6bcc00942cfda56477bd92cc719877871"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_155.csv",
+      "n": 5,
+      "sha256": "677c01cc26030217347150120e97e97399e33cd8ae1594438574271fc97379f3"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_156.csv",
+      "n": 5,
+      "sha256": "5cb37e2b8e03f06b205e8616d0e3ecd4286fc7dfef0ea7ec3b8cbb9c22a95b9b"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_157.csv",
+      "n": 5,
+      "sha256": "0fe5bf86f4f448f4d8779b356c3302cd92b5d5991d209fe63de242954b419486"
+    },
+    {
+      "path": "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\holdout\\HOLDOUT_blind_decisions_checkpoint_158.csv",
+      "n": 5,
+      "sha256": "f0ba39eddcbebed7e5bd37f84403b06cc557743562c9d16ff56685efb53132ef"
+    }
+  ],
+  "decisions_sha256": "34d72368f6c2e4d294c577003cf56217e9b315d7996b445c51591553d25a9af1;5c9a5424b084d077d3e6e3c6ac6cffc6da37550f268dbab623628a5f12bfd2f8;f2ce00edff1e3e3ecfa884eed607c3da8f036de61442228203cef3b6ce0e489c;c59235eff1e3b8e0d7242c007f3cdeaefa0b6906dc6952cb37c8dc89ddff6cac;006f544b4168747a245ca3108dc71593d8c8cc6ad556522dcd802cf92da03504;d04805708977763d39cee40e91b778bc38a220cc68612aab5849aca3a6c679d0;41c666b3e77cc5b468db43fb58d7966d397d5b1b2c054656a1c77a9ce2117766;24e335920e297d3ef8b423d9b9a9557d1e783c1dad4ab2843a36c37e38bae030;7f853214f01e94c85b2400b90ffef2e47f051332501bac6da95e3b9760fbcdf5;424e66d61a39825d6ba4c796fd00eba92492072179d5faeaee6d856b06d8699a;5690009b0dfd9e9f471f989081b607a086aed57ec511581e81a18a96d7cde81a;dfed0558ed00254c1f348e4b0f6d7097da7fa97e3f4caef796fa461139ca29ab;dcc5457323fc7ec79b6853c9b6ecb040afa26a0a072307bb72163ad7167e22da;0a45c55c8fddf357dcd21c6d009b2f9581ace4ec753237fd7e768b11a9e4d1c5;8561c1ce9f1d8f25b34dc69586b9dd65e08ead309bbaa985491997d318b4cad1;b5f7c0408c1b74f93592bbfefd240b628327a0d00cc017ab9da91d3fee41463c;1600aa056a7a9e0b881c06de8c865033ce1d8dfbb83507a86931d1a92720e478;ef893443698399dd58aa82eb5378abf598483f9c3bf222489790a2d1ba4a5312;6154e406be74c1aa7de97caf54460d042ae680e8285906370e2d00a383e90738;9de8d6e9d4e2dad6d9c0949ecc8dee8fb06a7f76dfa6f84e05967d31bb41918f;8627c5e5daf6b0413e2e8da94eda5e6e8b60506062ec5769cd20a27deb02b21b;42a70521093f1703657de8b910f6b3a86b3ad5e3bc4c6dcd98a2fbfb63d4cce4;cc13f3a097faf40b66b2727e23bf4b560e36c1bc4852a61b5fe279ab0bd03402;e61e6ddd54cd49519642a73ce45ae224fbe61a01b0793ba151041c1f3ad2a132;a39bcdd5ee54f6edaa617903d744ef2e136684e909248e08d30b3d259083fce4;cb476a9171cf30f11114b2a46ef090a021ceecea6a70e07829f4aa5fa2045239;2b3b6d7021c6b3b65355420b4a88cc365e506eeda54c0064fbdaf5fadb48965f;b6bea4d191db44ec5e98e18b768bb1340f1f235ef64f631fe2364ecab849c1a3;4c23497e1f5a12f302103253ac1a5558569cba087cc24f89af85c8e1ebef631d;7bf0a0230d382eb0d1575d70346aecd162273910dba198c578d0d74f10ccbb66;2c411dddde4e4850c257decdf0669d62a70bead525f0048456a1cbdad4289296;0af001e0359419f128da819e6a97bc0f10fe04bc97fc7749191ef7c05a28ab06;341c3a6efc5693c5ddc4aeb49fcc8561cad9c03b8891ff7395fe343bc608c096;c987be757a902531072be27e60af39ca9a6b047faafdb57c4851506ec6402076;68e7c30d98624fa12638de44c0ced78883e390d2eab7f642cf165a9d44d01dac;4ef02b182bb8915ca81dac0d35b1291c0c636e65b321be4e992b304a87baa852;68f413e2c04510dd1eb95ffab97192d6a971a14e25828ff9056dfdadde1efa8b;fbddfe1978295277d6e961285acd93a2f37afe911e6c41f4c80b18e1129ad1d9;cb2c7907677e6b367f6bdd05a65b1ad259eddbf82b168ca3b439fd18a563b703;391769ac668e62373c7ce6bdb01a8dd173832de29aea96ee3389c2ea31d06e6a;56d3b00ee44532c88cff4413cc6846584ff8893a2e6b911c786d219365d67157;fe899724a7eb00ac2f2aac3d6493275ec9d26647e9d01cfa5b32f2ddd432b650;667eadac4ea50fde3e60f79a66c99e950168c2fce47cc5628dcceb3763f14841;7fa01efb8c85c3e1421d4fafa50907d488b334f558c3c04fa8045d62dd112e7d;37789d14e414eb2aaebbe417f86b1aaa9c4abaf317f6f970de8a0a3e650bd79a;a35f2053c8f8120da49104ac3ec1f4100a12d8b45d9598f0365f3d5286d69258;acf4eaaeebb6f7e3239757989a3f83fd1550a270040d8afcc90f93d39333b07c;2428a9eb7a3901075dadcb990fe4aa51c859e69107b192ba9dd0c986a74365a8;a2d41e930c70e9a7753e9b5844b940801193a5244416dbaee4632fd1e476eaea;689853ba76cd4f347c18af347ab0db9d9ece1d735bc3ef6b3b1e66fdc936f8e7;746324fc2f1b2de9384b9ea4753ba79bd0f7f3b6847fc9635fdf5277ecc2784f;f44e729dca43a5420ad0e5d0ca1bef3423e2c46569f34d9349b0af1db58001ee;ec5326448ee63a242846330a2456dedc6c133e93202cf13d8c4c992c5ceeeb31;c2d839881bbf3bc9a294085ad4558ace0ea4d457c3c11c13c7918a3e966f15b5;41faf02b9b061e7582fc9375b60859fc4a5031da70f26fda63bb402c9f72749c;c4f752f9031cd6bd13c890f5f0fe18382d1092f4abed826c470437f11005a194;332d160bce2f66f09b970591528f960508efd27b6c72c8be21415ff4a656fa8c;0513672f98fe8794b9de23b19a76b141e65288f300cbd014cf6b89938c9b8953;b9db25c0d58780dee530b86bb3cbae763eeecbd701c743f6269ad7289628011e;d081e9ca106d0be1c9ec663ea704f816cf15a494f7497da1ccb26986edec491c;31072c91e2b23742eac68b831a334398eed2b35cd83e35088eee6ea8dc3b197d;112dd9fa3bde755386fe19d426fe0faceba5ef9b776a454abf4fa59a5c9dcc27;4527d395169b8d6a5b573150754a1908e6e60bec333937c9b11cbab7212710e5;64b29e42076fe42db2af1e94d0c9b6c73058a89f204f29c07c035b3678e8fe3f;52718230c97b9d8bf09af5be45b75249fe52245d8c390f118aeaa4542fc3b065;4a2f0464f95fc7011d9f60fbfefbe9bffeb3999df729a61f6a34bd7176e25c92;0450e60e1c19ef9bba461d88bf6797fb3668a60739f6e8f20eebcc9fd62c466a;b3e06057f566087734112d242003b0c14988f836ad58012eaf53d41612da4018;969798aee785a4a11cc9f559436de7e25681fca9af0a7232a2ef7450aa7d4011;c331c52d102f6508ecb467b7ff43299b2cd1a60f391612dee0da260f7b70298a;11d786c32e3256843e506a1ec23aeede6a4c07c277db6002b7d2d8b6648a00b8;96ffacde9cf3a49f4c1f893165dbd620cbb19be69e155685a6d640f0f0c908e3;00d8300fcb17d2ddfc3bf4f0406125bea25c377dffc23eea0fa9bf553938f70c;9a93d3d9448be749aede394e6350c66e8d49d41644a27b917e3c2ae90cfa2088;6825a9fc1bdf7ccea7b9d23eaac36907199e35094529ff5740ad75aa4afe6461;03b591ed1b04e432dc60e7648239641411d2fb36fe67e090a5af8fc4e05e2efc;fe7693d97889cacbb86db0ef2080976c19f2b1decf3e3b58658cab8148e1aa26;3fba0e545090d4596107e8924a7a14ab8cef9f30a6bc8d4271cc20d054a4cba4;b6c64eac847beeae46d82179e179a3cea1d065edd9ad47c381c9799c56ad72d5;db04c4f66580778c7ee4ab7fb75ca3da8fbdc3e6fa12913ce8679771abf9c254;9b4f5550694c8ceada9d4db3b24501617eca4ef468961596d2700a3012003c69;d8b206051748d0ff9c11567f0425d51ef78bc0ab773a2b228a9944447727a9c1;a48e656a5c5529d769dbf4099f23ebda3b441098b15ef9264b070cad4af36aea;f6d7c62944ef5cc29a522372e616510db14962325d7e598aa671a8509f32a8c2;5a3d1c10544f8f8fc36524c3c5ba7724c9ce67121eb884fe909fe80cec70e3ae;9abac97c0dd6c1440269ac49da0b6ecde65d1bfc8903cbe0a82f48610f6455ba;ceab6136bf06ec737d044c37ef9002e00a4734fa6eeb0e307ef4b5673fd7e567;a75e11a1654e9a14d31a9793f8b1bd73abff8b839c9a02d418b13c28af521034;65ff7c5d507979be9f4313f3508735a636e7645e0a9274c2e2a9707d3182424a;ebc9ebb36e76ed9031f70611f91c9345cb2e884c1b4f43c31e67e9ff891ea8e2;b7c62558c86b6076908e99c5b8202ea92d266d3cdf848d92d78ed3a6860864c2;6943205de0479a952ff9368546346b95d2b3b5824d05cd424dc700bb8957f5ab;0e38bd488fe976f904cc1c0479ea4e73752ec4fed2de062b786dc8c43c61d323;c43288a0a7498fdcc4c2aba593095a3ca4e43ce0c9b4232500537ebbfa0f8605;a1b2b71afb42145558e8238cb505fd22790033d001e5eb257ad0d6fb775d6134;62b314cb380b7d551ff4a37e5bc2931b572ce157093f29e2e564d0fd20fc17e1;2a05f6a7891df1d18787953877b14b9c328b990fd6e42fed8ff03875253ab299;1eb4233ab36f8567f2eaaf1feedf59ba3024e1c3dcb64c0dcd15fd79d6569708;3d177d6aed4c6609886668fa7d9254f2a839eb63e4252ad62ab02ba6438b2f11;1dd76d663d28d1d0595a40e32ea3baeeffc914804720ab2c07a0a411d7098eec;5fdfd297f77b2a9903373bbc79b5fed2eb425d8964d56d0e5d84438e2b2a04f0;b83f3ea6da0be1bac687fd685ce9a7ff781a4915dd1d13a67788b69685ea9248;2ee53c9e3bdac4fdd8a940950f1aa1e6b80856b41558141087209db436db3c1c;d78daa41266e0bd43e020ecb37e22bf80f5652ccb3e2bcf264d64241002a283c;c3e6ebd0dc9641feb8ac023f7019f5c06fb9934da760eecf5ed87e1d36837105;c91fea9be51f0a4020c763186641f501ee6044752fc0578462b3067e43f5b258;7bcfaf9154df501ae4beeb20a43a8fb7a132803614ae4331ed93d8c58df48bc2;daa3b28fdca3726d4a180e8bd8f0d401419f38001585c3c3bb44947fa334fc6d;68e64feb41a775399b510b5b3f9ff496b7484d04d4638924b32455f38ad17fdb;c227d0ebfb14d69bc4360107d036b0ca3a9b2afadaabe8928753c4fe1442a410;92437eb82624cca5fa62711f82260c754ae5be20033f5618306319fc3e757d9b;cc0255674bc5d994a82f6da95d0df7b40b8049cbb2acada3b7129fdab2ad6377;0facdf06d2d8a329adc008889d00aea5cb506c53eb4f688a6b8ebc804963db2e;80e62d09381e9be0c6e497c864fb4336cbb3d5713bbb0d8e989c514ddc93c120;c2eae0731d85b158ca52690f5b9386c2e868ff8cfea496596c680cdaefe067f1;71ca1c58f0bc8d1e0b9abcc2b945286111f2aad666b0bde6928e89aa7e8c2575;eb8a650a6fff2f87e069d8314e4a273722a372aae7ca0eb28f30ae2df5d978dd;e4e2705d7165ddfb75c1e1387daa7282771ac93e67a5c8b440aa02afeb629ea3;536d73f397b52af7df080d996a8ac0f39295ea5fe4bd646ad6b041d8a55bcd6a;936f46ff9e7b565f506975550fe40d46d8dc51c8ee0b6d31c5a1a28f0d22b54e;e6e927ae96b326a0ac02a0f7076405d844c68aca3ba65c8be25b9991be60379f;0c44eb1f4867327876ec6227a88e9e237cd16ffbceb83eaf61657b4bc8c6bc05;8c8748fa6cf57bb8844bd89c13c86e2c08d0a56bc2fc2d5ff42d329e46e72cf5;0ab36fcbb38d075bff852bf450c0682ec20484f172f8280485e5466ec78b0ab9;b529d8757780e9ef1b8e9554a8e1ee57831a317f078dac1c976871ba4530e15a;b56584bf31deec42b7d273228e51d86e7d35b532f2852208697f9f5cb963ad2a;71b91f395007bafbbbaf335d204e44b4b769714974e2b892450c155b47e2d85d;1c209ef4f7fee1b55ff6e6ba14d0505294042401309f739d782ec6195c8adb24;c340ca5e66e3b57de0dcfec0b32ccc66e6e2b26e45ed3b787e54850ab5f2178d;c17d34c3509f7b8819a5d4818cbac825743f6215fa0483e9541544d7fe15ec57;1423485b03e21577bb92171e8a3fd452bbf54b742d27576739b00c4e1fe3111e;c234c9db41ac8a3bfdc95bdde22732750ef21b39aa24e54a1610827b22f35ecb;9dc9a9af2b832e68091aff1741313c2f60404747e4eeecbe92b6b020875d3330;10b87986b2ffa57b162f1ff38d6b3b49a2c0878b69aa65a0a5dc2789c83abdd7;cf49b6a518c6511a3eb5f2670f9a15d4f29ffa966e09c9dc42fa14c37217020c;f4893f013c7da5c94a56e761d8a373b68428b446de0b095eec8b7beb95519d71;cf6417c923f30d1854df8a1605bbd6d097e14f5fbb7f6a94754824e68061f2d8;b2e7a48193c3f82ca037c0ca171b74c8854c92e9441254f5478dab408ac3fd01;d03a52822939a4e780d56f4d0c63867cdd4382602c7266c57b14cdc4919afe33;448d9c9adbf1d80461abd9425d539caa775c754b1994777bb28989f7c2833871;dc7168437645a9ba281046787396c632124e73a706d70dba99323ad2f2a5dc4d;8575acc01985bf9686258c913e6d776a401d47912be3b78221e509995837220e;7a0c3dbe4407ae2221753a89a053c766978c98330d08bd38c96802365d6acbaf;3915aed56c0f2e65c7a524a3b4944e230aba163054158062b31f33ed17b11d36;4160fe9584b6ff327bf43e4faa6fe4a6f54e3d1681c6188dbbf4a5071d9a37c3;35fd24754afca66208f29ac474bbd4b930fbcabe848e74d5ff34a196a136d4b6;c33d21b860cb335fe7c620662f477d618393b85957205fb1c31b7786f7ade3d0;a6ba1745584488f8bd3001890827e5d0c65bee7002c27f17dd70f7d11986100d;8f6b174b04fb5670f5121ed2b8f1081441040eb51608afadd7d60c5129ca31ea;cbf48bc789ede6ea10a05c3959365650ad7c0b9db903028154bcc3c79fa63b30;4df37656bad5b3dd946e8f6dc8bcb3d5d4bff0ac2984634ac41c0419125a3e0b;6926feb35fa197b3e5d25119255e376d0e8a73df4fe22476380f26fac352c304;ae6b8f9a8c90d6cd07fe1aff3cd8f13614285257ed9cf9e675e5e8406dca1767;cf2a88a992bfd0c329a6294730a019f6bcc00942cfda56477bd92cc719877871;677c01cc26030217347150120e97e97399e33cd8ae1594438574271fc97379f3;5cb37e2b8e03f06b205e8616d0e3ecd4286fc7dfef0ea7ec3b8cbb9c22a95b9b;0fe5bf86f4f448f4d8779b356c3302cd92b5d5991d209fe63de242954b419486;f0ba39eddcbebed7e5bd37f84403b06cc557743562c9d16ff56685efb53132ef",
+  "thresholds": {
+    "advance_sensitivity_lower95": 0.98,
+    "exclude_precision_lower95": 0.95,
+    "false_exclusions_advance": 0,
+    "critical_safety_false_exclusions": 0
+  },
+  "validation": {
+    "decisions": 900,
+    "predictions": 900,
+    "auto_excluded": 0,
+    "format_errors": 0,
+    "evidence_errors": 0,
+    "key_rows": 900,
+    "a_sample_rows": 600,
+    "b_sample_rows": 300,
+    "decision_audit": "PASS",
+    "prediction_audit": "PASS"
+  },
+  "gate": {
+    "advance_sensitivity": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "point": 1.0,
+      "lower95": 0.970459,
+      "threshold": 0.98,
+      "false_exclusions": 0
+    },
+    "exclude_precision": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "point": 1.0,
+      "lower95": 0.206549,
+      "threshold": 0.95,
+      "denominator": 1
+    },
+    "critical_safety": {
+      "status": "PASS",
+      "false_exclusions": 0
+    },
+    "overall": "INSUFFICIENT_EVIDENCE",
+    "policy_note": "VERA-APPROVED 2026-12-30 (before payload reveal; sensitivity clarified after attainability finding): any false exclusion of gold-ADVANCE is FAIL; with zero false exclusions, sensitivity point<0.98 is FAIL, point>=0.98 with lower<0.98 is INSUFFICIENT_EVIDENCE, point>=0.98 with lower>=0.98 is PASS. Critical safety false exclusions zero; precision point/lower>=0.95 is PASS, point>=0.95/lower<0.95 is INSUFFICIENT_EVIDENCE, point<0.95 FAIL."
+  },
+  "gate_alternatives": {
+    "note": "Reference-only diagnostic readings; the primary gate uses the VERA-APPROVED 2026-12-30 weighted design-aware point/lower semantics. Unweighted Wilson is diagnostic only and has no admission authority.",
+    "weighted_sensitivity_weighted_precision": {
+      "advance_sensitivity": "INSUFFICIENT_EVIDENCE",
+      "exclude_precision": "INSUFFICIENT_EVIDENCE",
+      "critical_safety": "PASS",
+      "overall": "INSUFFICIENT_EVIDENCE"
+    },
+    "unweighted_sensitivity_unweighted_precision": {
+      "advance_sensitivity": "PASS",
+      "exclude_precision": "INSUFFICIENT_EVIDENCE",
+      "critical_safety": "PASS",
+      "overall": "INSUFFICIENT_EVIDENCE"
+    },
+    "unweighted_sensitivity_weighted_precision": {
+      "advance_sensitivity": "PASS",
+      "exclude_precision": "INSUFFICIENT_EVIDENCE",
+      "critical_safety": "PASS",
+      "overall": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "A": {
+    "n": 600,
+    "weighted_accuracy": {
+      "estimate": 0.688394,
+      "se": 0.038065,
+      "lower": 0.613789,
+      "upper": 0.763,
+      "method": "stratified weighted proportion; FPC (1-n_h/N_h); Agresti-Coull adjusted per-stratum variance; normal z=1.96"
+    },
+    "confusion": {
+      "include": {
+        "include": 352,
+        "uncertain": 96,
+        "exclude": 0
+      },
+      "uncertain": {
+        "include": 36,
+        "uncertain": 63,
+        "exclude": 0
+      },
+      "exclude": {
+        "include": 17,
+        "uncertain": 35,
+        "exclude": 1
+      }
+    },
+    "advance_sensitivity": {
+      "estimate": 1.0,
+      "se": 0.0,
+      "lower": 0.970459,
+      "upper": 1.0,
+      "method": "stratified weighted ratio; zero-variance boundary -> weighted Wilson with Kish effective n",
+      "denominator": 547,
+      "numerator": 547,
+      "raw_estimate": 1.0,
+      "raw_wilson95": [
+        0.993026,
+        1.0
+      ]
+    },
+    "exclude_precision": {
+      "estimate": 1.0,
+      "se": 0.0,
+      "lower": 0.206549,
+      "upper": 1.0,
+      "method": "stratified weighted ratio; zero-variance boundary -> weighted Wilson with Kish effective n",
+      "denominator": 1,
+      "numerator": 1,
+      "raw_estimate": 1.0,
+      "raw_wilson95": [
+        0.206549,
+        1.0
+      ]
+    },
+    "false_exclusions_of_advance": {
+      "n": 0,
+      "ids": []
+    },
+    "per_stratum": {
+      "CH": {
+        "n": 100,
+        "N": 384,
+        "confusion": {
+          "include": {
+            "include": 57,
+            "uncertain": 35,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 1,
+            "uncertain": 2,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 1,
+            "uncertain": 4,
+            "exclude": 0
+          }
+        },
+        "accuracy": 0.59,
+        "advance_denominator": 95,
+        "advance_retained": 95,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 0,
+        "exclude_correct": 0,
+        "exclude_precision": null,
+        "false_exclusion_of_advance": 0
+      },
+      "INT": {
+        "n": 100,
+        "N": 2557,
+        "confusion": {
+          "include": {
+            "include": 47,
+            "uncertain": 19,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 9,
+            "uncertain": 18,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 2,
+            "uncertain": 5,
+            "exclude": 0
+          }
+        },
+        "accuracy": 0.65,
+        "advance_denominator": 93,
+        "advance_retained": 93,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 0,
+        "exclude_correct": 0,
+        "exclude_precision": null,
+        "false_exclusion_of_advance": 0
+      },
+      "MET": {
+        "n": 100,
+        "N": 1291,
+        "confusion": {
+          "include": {
+            "include": 91,
+            "uncertain": 4,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 2,
+            "uncertain": 0,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 3,
+            "uncertain": 0,
+            "exclude": 0
+          }
+        },
+        "accuracy": 0.91,
+        "advance_denominator": 97,
+        "advance_retained": 97,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 0,
+        "exclude_correct": 0,
+        "exclude_precision": null,
+        "false_exclusion_of_advance": 0
+      },
+      "MOR": {
+        "n": 100,
+        "N": 3593,
+        "confusion": {
+          "include": {
+            "include": 33,
+            "uncertain": 21,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 10,
+            "uncertain": 20,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 3,
+            "uncertain": 13,
+            "exclude": 0
+          }
+        },
+        "accuracy": 0.53,
+        "advance_denominator": 84,
+        "advance_retained": 84,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 0,
+        "exclude_correct": 0,
+        "exclude_precision": null,
+        "false_exclusion_of_advance": 0
+      },
+      "PHY": {
+        "n": 100,
+        "N": 81713,
+        "confusion": {
+          "include": {
+            "include": 56,
+            "uncertain": 11,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 6,
+            "uncertain": 11,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 7,
+            "uncertain": 8,
+            "exclude": 1
+          }
+        },
+        "accuracy": 0.68,
+        "advance_denominator": 84,
+        "advance_retained": 84,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 1,
+        "exclude_correct": 1,
+        "exclude_precision": 1.0,
+        "false_exclusion_of_advance": 0
+      },
+      "PSY": {
+        "n": 100,
+        "N": 9900,
+        "confusion": {
+          "include": {
+            "include": 68,
+            "uncertain": 6,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 8,
+            "uncertain": 12,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 1,
+            "uncertain": 5,
+            "exclude": 0
+          }
+        },
+        "accuracy": 0.8,
+        "advance_denominator": 94,
+        "advance_retained": 94,
+        "advance_sensitivity": 1.0,
+        "predicted_exclude": 0,
+        "exclude_correct": 0,
+        "exclude_precision": null,
+        "false_exclusion_of_advance": 0
+      }
+    },
+    "critical_safety": {
+      "operationalization": "VERA-APPROVED 2026-12-30: gold-ADVANCE records whose title/abstract matches any safety_terms in rules_v0_3.json",
+      "safety_signal_n": 40,
+      "safety_signal_advance_n": 32,
+      "false_exclusions_n": 0,
+      "false_exclusion_ids": [],
+      "status": "PASS"
+    },
+    "unweighted": {
+      "accuracy": 0.693333,
+      "advance_sensitivity": {
+        "numerator": 547,
+        "denominator": 547,
+        "estimate": 1.0,
+        "wilson95": [
+          0.993026,
+          1.0
+        ]
+      },
+      "exclude_precision": {
+        "numerator": 1,
+        "denominator": 1,
+        "estimate": 1.0,
+        "wilson95": [
+          0.206549,
+          1.0
+        ]
+      }
+    }
+  },
+  "B": {
+    "n": 300,
+    "note": "HOLDOUT-B is a quota stress sample; reported separately, unweighted, not pooled with A and not used for the admission thresholds.",
+    "confusion": {
+      "include": {
+        "include": 141,
+        "uncertain": 42,
+        "exclude": 0
+      },
+      "uncertain": {
+        "include": 9,
+        "uncertain": 58,
+        "exclude": 0
+      },
+      "exclude": {
+        "include": 14,
+        "uncertain": 33,
+        "exclude": 3
+      }
+    },
+    "accuracy": 0.673333,
+    "advance_sensitivity": {
+      "numerator": 250,
+      "denominator": 250,
+      "estimate": 1.0,
+      "wilson95": [
+        0.984867,
+        1.0
+      ]
+    },
+    "exclude_precision": {
+      "numerator": 3,
+      "denominator": 3,
+      "estimate": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    },
+    "false_exclusions_of_advance": {
+      "n": 0,
+      "ids": []
+    },
+    "by_category": {
+      "B1": {
+        "n": 60,
+        "confusion": {
+          "include": {
+            "include": 27,
+            "uncertain": 12,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 1,
+            "uncertain": 11,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 3,
+            "uncertain": 4,
+            "exclude": 2
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": 1.0,
+        "false_exclusions_of_advance": 0
+      },
+      "B2": {
+        "n": 50,
+        "confusion": {
+          "include": {
+            "include": 27,
+            "uncertain": 9,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 2,
+            "uncertain": 8,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 4,
+            "uncertain": 0,
+            "exclude": 0
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": null,
+        "false_exclusions_of_advance": 0
+      },
+      "B3": {
+        "n": 50,
+        "confusion": {
+          "include": {
+            "include": 35,
+            "uncertain": 4,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 2,
+            "uncertain": 2,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 3,
+            "uncertain": 4,
+            "exclude": 0
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": null,
+        "false_exclusions_of_advance": 0
+      },
+      "B4": {
+        "n": 50,
+        "confusion": {
+          "include": {
+            "include": 21,
+            "uncertain": 7,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 1,
+            "uncertain": 3,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 2,
+            "uncertain": 16,
+            "exclude": 0
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": null,
+        "false_exclusions_of_advance": 0
+      },
+      "B5": {
+        "n": 40,
+        "confusion": {
+          "include": {
+            "include": 12,
+            "uncertain": 8,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 2,
+            "uncertain": 8,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 1,
+            "uncertain": 8,
+            "exclude": 1
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": 1.0,
+        "false_exclusions_of_advance": 0
+      },
+      "B6": {
+        "n": 50,
+        "confusion": {
+          "include": {
+            "include": 19,
+            "uncertain": 2,
+            "exclude": 0
+          },
+          "uncertain": {
+            "include": 1,
+            "uncertain": 26,
+            "exclude": 0
+          },
+          "exclude": {
+            "include": 1,
+            "uncertain": 1,
+            "exclude": 0
+          }
+        },
+        "advance_sensitivity": 1.0,
+        "exclude_precision": null,
+        "false_exclusions_of_advance": 0
+      }
+    },
+    "b4_safety": {
+      "n": 50,
+      "advance_n": 32,
+      "false_exclusions_n": 0,
+      "false_exclusion_ids": [],
+      "status": "PASS"
+    }
+  },
+  "limits": "Single AI assessor (VERA) also produced calibration gold; no independent credentialed human review; title/abstract screening only; HD-16 OPEN; acceptance 0/39; doses D; mass classification and auto-exclusion HOLD.",
+  "run_meta": {
+    "classifier_version": "0.3.1",
+    "n": 900,
+    "decision_sha256": "2d76387d5b9bc63eeececd9e9842815f488a80c15c20e0b3b5933a9c00989679",
+    "input_sha256_before": {
+      "D:/CLAUDE/Project/Human-development/lev_holdout_private/HOLDOUT_classifier_input_v0_3_1.csv": "f4401273582156d84b5185b6fbac7bdd3354248745112bd17203308bf25a1e1b",
+      "D:/CLAUDE/Project/Human-development/repo/review/hd17_production/dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+      "D:/CLAUDE/Project/Human-development/repo/review/hd17_production/screening/rules_v0_3.json": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6"
+    },
+    "input_sha256_after": {
+      "D:/CLAUDE/Project/Human-development/lev_holdout_private/HOLDOUT_classifier_input_v0_3_1.csv": "f4401273582156d84b5185b6fbac7bdd3354248745112bd17203308bf25a1e1b",
+      "D:/CLAUDE/Project/Human-development/repo/review/hd17_production/dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+      "D:/CLAUDE/Project/Human-development/repo/review/hd17_production/screening/rules_v0_3.json": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6"
+    }
+  }
+}
