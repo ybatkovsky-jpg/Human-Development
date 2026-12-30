@@ -89,3 +89,33 @@ CAL-087,include,I02,"MED:31509180;calibration_sample.csv:88","Clinical observati
 CAL-088,uncertain,U02,"MED:29655859;calibration_sample.csv:89","Prospective youth regulation training trial description; seek results",VERA,2026-12-30
 CAL-089,uncertain,U02,"MED:29896314;calibration_sample.csv:90","Stress and vision loss literature review; systematic methods unclear",VERA,2026-12-30
 CAL-090,exclude,E02,"MED:23074532;calibration_sample.csv:91","Ultraviolet phototherapy for psoriasis rather than eligible development intervention",VERA,2026-12-30
+CAL-091,include,I01-RCT,"MED:42831837;calibration_sample.csv:92","Randomized volunteering intervention; prosocial behavior and well-being",VERA,2026-12-30
+CAL-092,include,I01-SR,"MED:42271273;calibration_sample.csv:93","Systematic review of psychosocial support interventions; caregiver context",VERA,2026-12-30
+CAL-093,exclude,E02,"MED:42979749;calibration_sample.csv:94","Health system reconstruction rather than individual development",VERA,2026-12-30
+CAL-094,exclude,E02,"MED:41239278;calibration_sample.csv:95","Organ allocation algorithms rather than individual moral development",VERA,2026-12-30
+CAL-095,uncertain,U02,"MED:39610450;calibration_sample.csv:96","Systematic review of boardroom emotion and decisions; eligible empirical associations unclear",VERA,2026-12-30
+CAL-096,include,I01-SR,"MED:35749356;calibration_sample.csv:97","SEL intervention meta-analysis; child track; verify designs",VERA,2026-12-30
+CAL-097,exclude,E02,"MED:40550353;calibration_sample.csv:98","Dental service prediction and algorithmic fairness",VERA,2026-12-30
+CAL-098,uncertain,U02,"MED:36726619;calibration_sample.csv:99","Peer mentoring feasibility pilot; comparator unclear",VERA,2026-12-30
+CAL-099,include,I01-RCT,"MED:32720189;calibration_sample.csv:100","Randomized volunteer mentoring; child track",VERA,2026-12-30
+CAL-100,include,I01-SR,"MED:34650462;calibration_sample.csv:101","Explicit search and eligibility for observational prosocial behavior review; child track",VERA,2026-12-30
+CAL-101,include,I01-RCT,"MED:41637473;calibration_sample.csv:102","Randomized VR versus lecture empathy training; self-report outcome",VERA,2026-12-30
+CAL-102,uncertain,U02,"MED:32699128;calibration_sample.csv:103","Parenting trial protocol; seek results",VERA,2026-12-30
+CAL-103,include,I01-RCT,"MED:25349861;calibration_sample.csv:104","Conflict resolution training in couples; child outcomes; null findings retained",VERA,2026-12-30
+CAL-104,exclude,E02,"MED:35973209;calibration_sample.csv:105","Asthma prediction algorithm fairness rather than human development",VERA,2026-12-30
+CAL-105,include,I01-OBS,"MED:29173128;calibration_sample.csv:106","Within-trial association of cognitive conflict resolution and distress; clinical PSY track",VERA,2026-12-30
+CAL-106,uncertain,U02,"MED:32424409;calibration_sample.csv:107","Qualitative feedback intervention acceptability; eligible development outcomes unclear",VERA,2026-12-30
+CAL-107,include,I01-RCT,"MED:21355649;calibration_sample.csv:108","Randomized caregiver video feedback; observed sensitivity null result retained",VERA,2026-12-30
+CAL-108,include,I01-SR,"MED:38356404;calibration_sample.csv:109","Systematic review of school interventions; child track",VERA,2026-12-30
+CAL-109,uncertain,U02,"MED:31563826;calibration_sample.csv:110","Prenatal dietary exposure and child prosocial outcome; intervention scope unclear",VERA,2026-12-30
+CAL-110,include,I01-RCT,"MED:24973083;calibration_sample.csv:111","Randomized cardiac rehabilitation with mentoring and exercise; clinical PHY track",VERA,2026-12-30
+CAL-111,uncertain,U02,"MED:34457985;calibration_sample.csv:112","Simulation needs assessment; no clear intervention outcomes",VERA,2026-12-30
+CAL-112,include,I01-RCT,"MED:22689870;calibration_sample.csv:113","Randomized foster youth mentoring; child track; placement outcomes",VERA,2026-12-30
+CAL-113,uncertain,U02,"MED:34871009;calibration_sample.csv:114","Peer coaching case study; comparator and outcome eligibility unclear",VERA,2026-12-30
+CAL-114,uncertain,U02,"MED:31601228;calibration_sample.csv:115","Clinical mentorship study protocol; seek results",VERA,2026-12-30
+CAL-115,include,I03,"MED:31707253;calibration_sample.csv:116","Psychometric validation of educator competence; verify relevant subscales",VERA,2026-12-30
+CAL-116,include,I01-SR,"MED:18045373;calibration_sample.csv:117","Systematic review of educational portfolios and mentoring; INT track",VERA,2026-12-30
+CAL-117,uncertain,U02,"MED:27585613;calibration_sample.csv:118","Observational research training evaluation; comparator and eligible outcomes unclear",VERA,2026-12-30
+CAL-118,include,I01-RCT,"MED:21709518;calibration_sample.csv:119","Parent mentoring pilot within randomized trial; clinical caregiver context; increased worry retained",VERA,2026-12-30
+CAL-119,uncertain,U02,"MED:16186262;calibration_sample.csv:120","Provider feedback controlled trial; patient glycemic outcome; verify individual development relevance",VERA,2026-12-30
+CAL-120,exclude,E02,"MED:8456750;calibration_sample.csv:121","Lipid lowering drug therapy rather than development intervention",VERA,2026-12-30
