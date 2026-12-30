@@ -1,0 +1,13 @@
+{
+  "page": 72,
+  "cursor": "AoJwgNqkgZkDKDU0MDQxOTYx",
+  "next_cursor": "AoJwgLPEzpkDKDUyOTI0MTEx",
+  "sort": "P_PDATE_D asc",
+  "hitCount": 82689,
+  "returned": 1000,
+  "cumulative": 72000,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22physical+activity%22+OR+ABSTRACT%3A%22physical+activity%22%29+OR+%28TITLE%3A%22aerobic+exercise%22+OR+ABSTRACT%3A%22aerobic+exercise%22%29+OR+%28TITLE%3A%22resistance+training%22+OR+ABSTRACT%3A%22resistance+training%22%29+OR+%28TITLE%3A%22strength+training%22+OR+ABSTRACT%3A%22strength+training%22%29+OR+%28TITLE%3A%22walking%22+OR+ABSTRACT%3A%22walking%22%29+OR+%28TITLE%3A%22cycling%22+OR+ABSTRACT%3A%22cycling%22%29+OR+%28TITLE%3A%22swimming%22+OR+ABSTRACT%3A%22swimming%22%29+OR+%28TITLE%3A%22balance+training%22+OR+ABSTRACT%3A%22balance+training%22%29+OR+%28TITLE%3A%22stretching%22+OR+ABSTRACT%3A%22stretching%22%29+OR+%28TITLE%3A%22mobility+training%22+OR+ABSTRACT%3A%22mobility+training%22%29+OR+%28TITLE%3A%22loaded+carry%22+OR+ABSTRACT%3A%22loaded+carry%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=idlist&pageSize=1000&cursorMark=AoJwgNqkgZkDKDU0MDQxOTYx&sort=P_PDATE_D+asc",
+  "timestamp_utc": "2026-12-30T00:33:10.711Z",
+  "raw_sha256": "484bdae2ce3bcee6f40aadb59e70228f5eb68e1c1a69b6558608308ac629f637",
+  "gzip_sha256": "7dad95ebeec10e7d8f0d5c2ad3c3648caece38303a7c5f3b91a81013c039441e"
+}
