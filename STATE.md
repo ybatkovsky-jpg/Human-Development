@@ -251,3 +251,7 @@ Cursor chain PHY pages 153–173 (Lev, commit 8b98eb6) ended at terminal empty p
 
 ## HD-17.8 — PHY reconciled + checkpoint 014 (2026-12-30)
 VERA approved reconciliation method (ACCEPTED WITH CONDITIONS, review/HD17_8_VERA_VERIFICATION.md) and requested local verification. Lev verified: reconciliation manifest 171/171; chain 82,656 ∪ fill 37 = idlist 82,693 (∩=0, missing/extra 0); replay.py passes; fill 37/37 core records. Checkpoint 014 (commit 83059d0, fill-aware): rows 100,934; duplicates 1,233 (16 boundary + 1,217 cross-domain); unique MED-ID reports 99,701; collision pairs 112 (unadjudicated); PRISMA.csv; manifest 682/682 OK. PHY status COMPLETE_RECONCILED in checkpoint 014 state. Screening 0; study linkage 0; no eligibility decisions. Full acceptance 0/39; HD-16 OPEN; doses D.
+
+
+## HD-17.9 — VERA acceptance (2026-12-30)
+ACCEPTED on Lev's local technical verification (171/171 reconciliation hashes, 682/682 checkpoint manifest, replay and set equality reported PASS); not independently rerun by VERA. Checkpoint 014 at 83059d0: PRISMA and dedup summary read back and consistent. PHY COMPLETE_RECONCILED against updated live index, not historical snapshot. Raw 100934, same-MED-ID duplicates 1233, unique 99701. Candidate CSV contains 112 reason rows representing 98 distinct locator pairs; adjudication pending. Screening 0; no study linkage inferred. G1–G4 CLOSED, HD16 OPEN, acceptance 0/39, doses D.
