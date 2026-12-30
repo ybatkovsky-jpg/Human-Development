@@ -357,3 +357,6 @@ Fresh detached Git worktree at 4caa9e5: full suite 70/70 OK; independent selecti
 
 ## HD-17.17C — pre-reveal byte custody (2026-12-30, Lev)
 Added `.gitattributes` `-text` patterns for the future reveal paths `holdout_eval/payload/**`, `holdout_eval/EVALUATION_RESULTS.json` and `review/HD17_17C_FINAL_EVALUATION_REPORT.md` (bytes preserved; no EOL normalization). Runbook notes this. This prevents CRLF prediction/run-meta files from being normalized at reveal and keeps the 7/7 commitment verifier valid. No payload copied; no labels/rules/thresholds changed; payload withheld.
+
+## HD-17.17C — reveal rehearsal passed (2026-12-30, Lev)
+Disposable Git repository with repository .gitattributes, core.autocrlf=true, actual withheld payload files committed at the planned paths and cloned elsewhere: 7/7 committed blob SHA256 values match PREDICTION_COMMITMENT.json; holdout_commitment_verify.py on the clone returned ok=true, matched=7, expected=7, errors=[]. Prediction files retained CRLF (attr -text). Rehearsal directories removed; public repo still contains no payload. No labels/rules/thresholds changed; blinding ACTIVE.

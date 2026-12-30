@@ -415,3 +415,6 @@ Fresh detached worktree at 4caa9e5: full suite 70/70 OK and independent HOLDOUT 
 
 ## HD-17.17C — pre-reveal byte custody (2026-12-30, Lev)
 Added `.gitattributes` `-text` for planned `holdout_eval/payload/**`, `holdout_eval/EVALUATION_RESULTS.json` and final report paths, preserving bytes (CRLF) at reveal and keeping commitment verifier hashes valid. Runbook updated. No payload copied; no data/rules/thresholds changed; payload withheld.
+
+## HD-17.17C — reveal rehearsal passed (2026-12-30, Lev)
+Disposable Git commit with actual withheld payload under planned paths, core.autocrlf=true + .gitattributes: 7/7 blob SHA256 matches; clone verifier ok=true, matched=7, expected=7, errors=[]. Rehearsal dirs removed; public repo no payload. No labels/rules/thresholds changed; blinding ACTIVE.

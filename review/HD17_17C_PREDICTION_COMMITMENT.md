@@ -60,4 +60,6 @@ When all 900 decisions are fixed, copy the withheld files into `review/hd17_prod
 
 The verifier checks all 7 file SHA256 values, both run-meta substantive hashes, input-hash before/after equality, and presence of the frozen input/rules/dedup hashes. It has been tested locally against the withheld payload (7/7 match) with a synthetic tamper test; no payload has been copied into the public repository.
 
+Reveal rehearsal (2026-12-30): the actual withheld payload files were copied into a disposable Git repository with the repository `.gitattributes`, committed under `core.autocrlf=true`, and cloned to another path. All 7 committed blob SHA256 values matched this commitment, and `holdout_commitment_verify.py` on the clone returned `ok: true, matched: 7, expected: 7, errors: []`. The rehearsal directories were removed; the public repository still contains no payload files.
+
 HD-16 OPEN; scientific acceptance 0/39; doses D; mass classification and auto-exclusion remain HOLD.
