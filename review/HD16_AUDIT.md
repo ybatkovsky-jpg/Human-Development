@@ -442,3 +442,6 @@ VERA provided CP-006 fields in chat after GitHub publication unavailable; 5 incl
 
 ## HD-17.17C — CP-007 transcribed and accepted (2026-12-30)
 VERA provided BLD-0141–0145 from pasted packet: 4 include/1 uncertain (INC_RCT, INC_SR, INC_SR, INC_SAFETY_CONTEXT, UNC_DESIGN). Lev transcribed exact fields; all quotes found; five end offsets corrected from same quotes (0:135, 0:53, 0:127, 0:31, 0:44), no decision/code/notes change. Commit 6977859; canonical blob SHA 41c666b3…; audit PASS; cumulative 145/900 (84/43/18). Next BLD-0146–0150; 755 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-008 transcribed and accepted (2026-12-30)
+VERA provided BLD-0146–0150 from pasted packet: 2 include/3 exclude (INC_SAFETY_CONTEXT, EXC_DESIGN, INC_SR, EXC_INTERVENTION, EXC_INTERVENTION). Lev transcribed exact fields; all quotes found; four end offsets corrected (0147 0:53, 0148 0:66, 0149 0:74, 0150 0:67), no decision/code/notes change. Commit f0d9301; canonical blob SHA 24e33592…; audit PASS; cumulative 150/900 (86/43/21). Next BLD-0151–0155; 750 remain. No key/predictions read; payload withheld.
