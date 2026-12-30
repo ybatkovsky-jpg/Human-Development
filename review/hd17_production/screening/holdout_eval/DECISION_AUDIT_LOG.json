@@ -1,15 +1,15 @@
 {
   "passed": true,
-  "checked_utc": "2026-12-30T20:20:17.779236+00:00",
-  "head_commit": "9f83c29bd86ac23d14f192c688e3dc3c3be42f4c",
+  "checked_utc": "2026-12-30T20:23:10.962052+00:00",
+  "head_commit": "34ee30c310ecc02e57f5df93007bc0f92608a1e6",
   "cumulative": {
-    "rows": 800,
+    "rows": 805,
     "decisions": {
-      "uncertain": 149,
-      "include": 554,
+      "uncertain": 150,
+      "include": 558,
       "exclude": 97
     },
-    "ids": "BLD-0001..BLD-0800"
+    "ids": "BLD-0001..BLD-0805"
   },
   "checkpoints": [
     {
@@ -1541,6 +1541,17 @@
         "include": 3,
         "uncertain": 1,
         "exclude": 1
+      }
+    },
+    {
+      "file": "HOLDOUT_blind_decisions_checkpoint_139.csv",
+      "rows": 5,
+      "commit": "34ee30c310ecc02e57f5df93007bc0f92608a1e6",
+      "sha256_git_blob": "d03a52822939a4e780d56f4d0c63867cdd4382602c7266c57b14cdc4919afe33",
+      "sha256_working_fallback": "",
+      "decisions": {
+        "uncertain": 1,
+        "include": 4
       }
     }
   ],
