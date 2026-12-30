@@ -1,0 +1,11 @@
+pair_id,decision,reason,evidence_locator,assessor,date
+001,uncertain,"Same title authors year and similar abstract; different journals and DOIs; version relationship unverified","MED:27820438;MED:21631768",VERA,2026-12-30
+002,uncertain,"Same title and substantially same authors; different journals and DOIs; version relationship unverified","MED:27819835;MED:21631826",VERA,2026-12-30
+003,uncertain,"English edition and original journal; same authors title and year; translation identity needs confirmation","MED:34974883;MED:36157839",VERA,2026-12-30
+004,merge,"Identical DOI title authors journal abstract head and length; publication dates differ consistent with indexing versions","MED:41078067;MED:43171328",VERA,2026-12-30
+005,keep_separate,"Different authors and DOIs despite same title; distinct publications","MED:31037732;MED:31037727",VERA,2026-12-30
+006,keep_separate,"Distinct author groups and DOIs for separate comments","MED:42484554;MED:42703190",VERA,2026-12-30
+007,keep_separate,"Distinct authors and DOIs; one lacks abstract; separate bibliographic publications","MED:43104155;MED:42900248",VERA,2026-12-30
+008,uncertain,"Different DOIs; one lacks authors and abstract; possible correction","MED:42566711;MED:42458788",VERA,2026-12-30
+009,uncertain,"Same authors title and abstract head/length but distinct DOIs; version identity unverified","MED:39911123;MED:39973439",VERA,2026-12-30
+010,uncertain,"Same authors title journal but different DOIs and one missing abstract; possible correction","MED:40383009;MED:40122719",VERA,2026-12-30
