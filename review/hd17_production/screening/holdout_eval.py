@@ -70,9 +70,9 @@ def merge_decision_files(paths):
     return merged, sources, errors
 
 
-def audit_decisions(rows_by_id, form_by_id, allowed_codes):
+def audit_decisions(rows_by_id, form_by_id, allowed_codes, expected_ids=None):
     errors = []
-    expected = {f'BLD-{i:04}' for i in range(1, 901)}
+    expected = expected_ids or {f'BLD-{i:04}' for i in range(1, 901)}
     if set(rows_by_id) != expected:
         errors.append('decision blind_id set is not exactly BLD-0001..BLD-0900')
     for bid in sorted(rows_by_id):

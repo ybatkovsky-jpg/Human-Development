@@ -427,3 +427,6 @@ Aligned stale general threshold sentence with VERA-approved sensitivity/precisio
 
 ## HD-17.17C — checkpoint 003 (partial, 5 decisions) accepted (2026-12-30)
 Commit 45013da: CP-003 BLD-0121–0125, canonical blob SHA 9fbba551…; include 3/uncertain 2; all codes, decision-code prefixes, 5/5 evidence spans and required fields valid. Cumulative 125 sequential (70 include/38 uncertain/17 exclude); technical acceptance PASS; partial only, evaluation still blocked until 900. Next BLD-0126–0135; 775 remain. Blinding ACTIVE; payload withheld.
+
+## HD-17.17C — checkpoint 004 accepted + rolling ledger (2026-12-30)
+Commit 965c8bd CP-004 BLD-0126–0130; canonical blob SHA d20981f0…; 2 include/2 uncertain/1 exclude; codes/evidence/fields valid. Cumulative 130/900 (72/40/18), contiguous BLD-0001–0130; technical PASS. Reusable audit_holdout_decisions.py writes DECISION_AUDIT_LOG.json and HD17_17C_CHECKPOINT_AUDIT_LOG.md (CP001–004). Next BLD-0131–0135; 770 remain. No predictions/key read; payload withheld.

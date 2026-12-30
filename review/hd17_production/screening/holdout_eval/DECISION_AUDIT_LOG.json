@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-30T11:30:11.116694+00:00",
+  "head_commit": "965c8bd65e9cd7b67d17d3eefe335886bca2e3aa",
+  "cumulative": {
+    "rows": 130,
+    "decisions": {
+      "uncertain": 40,
+      "include": 72,
+      "exclude": 18
+    },
+    "ids": "BLD-0001..BLD-0130"
+  },
+  "checkpoints": [
+    {
+      "file": "HOLDOUT_blind_decisions_checkpoint_001.csv",
+      "rows": 60,
+      "commit": "14183888c9aa155a54b2f056d144d397e3ab8d92",
+      "sha256_git_blob": "f3218041369276db44e3ccf8af3e9bfa27b275ee6ead69810f2d0bfa5d706f94",
+      "sha256_working_fallback": "",
+      "decisions": {
+        "uncertain": 16,
+        "include": 35,
+        "exclude": 9
+      }
+    },
+    {
+      "file": "HOLDOUT_blind_decisions_checkpoint_002.csv",
+      "rows": 60,
+      "commit": "11da01608c925a7dc45c408c941221e886912abe",
+      "sha256_git_blob": "da0699bec3e1206ff000a59a69515f1c3969defe30796360edd2e96c9b1dcf54",
+      "sha256_working_fallback": "",
+      "decisions": {
+        "include": 32,
+        "exclude": 8,
+        "uncertain": 20
+      }
+    },
+    {
+      "file": "HOLDOUT_blind_decisions_checkpoint_003.csv",
+      "rows": 5,
+      "commit": "45013daf0d8f4c850c264fb34339aa92bc6618b8",
+      "sha256_git_blob": "9fbba551239429068896c08043eba327dab55ca20e4cfb5082d2f259563464a9",
+      "sha256_working_fallback": "",
+      "decisions": {
+        "include": 3,
+        "uncertain": 2
+      }
+    },
+    {
+      "file": "HOLDOUT_blind_decisions_checkpoint_004.csv",
+      "rows": 5,
+      "commit": "965c8bd65e9cd7b67d17d3eefe335886bca2e3aa",
+      "sha256_git_blob": "d20981f077d9129ac2c79cb088c1ca70bc59f5c462f1328916ba40cadd2ffbda",
+      "sha256_working_fallback": "",
+      "decisions": {
+        "include": 2,
+        "uncertain": 2,
+        "exclude": 1
+      }
+    }
+  ],
+  "errors": [],
+  "note": "No classifier predictions or blind key read; technical audit only. Final evaluation still requires all 900 decisions."
+}
