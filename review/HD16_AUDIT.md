@@ -421,3 +421,6 @@ Disposable Git commit with actual withheld payload under planned paths, core.aut
 
 ## HD-17.17C — protocol wording cleanup (2026-12-30, Lev)
 Aligned stale general threshold sentence with VERA-approved sensitivity/precision tables: point<0.98 or violated zero-error requirement FAIL; point>=0.98 with lower<0.98 INSUFFICIENT_EVIDENCE. No threshold/rule change. No labels/predictions read; payload withheld.
+
+## HD-17.17C — actual-shape dry run with synthetic labels (2026-12-30, Lev)
+900 synthetic all-include decisions (notes clearly mark NOT VERA) with valid evidence spans, no VERA checkpoint used; ran holdout_eval.py on actual holdout/input/predictions (private): exit 0, validation passed; report renderer exit 0. No real metrics/verdict recorded; temp files deleted. Integration/schema test only; payload withheld; blinding ACTIVE.

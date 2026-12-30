@@ -363,3 +363,6 @@ Disposable Git repository with repository .gitattributes, core.autocrlf=true, ac
 
 ## HD-17.17C — protocol wording cleanup (2026-12-30, Lev)
 Removed a stale general sentence that implied lower<0.98 was always FAIL; it now defers to the approved sensitivity/precision tables and explicitly distinguishes point<0.98/violated zero-error (FAIL) from point>=0.98 with lower<0.98 (INSUFFICIENT_EVIDENCE). No threshold or rule changed; documentation matches VERA's 2026-12-30 clarification. No labels/predictions read; payload withheld.
+
+## HD-17.17C — actual-shape dry run with synthetic labels (2026-12-30, Lev)
+Built 900 clearly marked synthetic decisions (all include, notes "SYNTHETIC DRY-RUN LABEL - NOT VERA", valid title/abstract evidence spans from the blind form) in a temporary directory; did not use any VERA checkpoint decisions. Ran holdout_eval.py on the actual frozen holdout key/form/A/B/manifest and the withheld classifier input/predictions (private): exit 0; decision/prediction/key/sample validation passed. Ran holdout_report.py on the result: exit 0. No real metrics or verdict were recorded or used; temporary fake decisions/results/report were deleted. This is an integration/schema dry run only, not an evaluation; payload not published; blinding ACTIVE.
