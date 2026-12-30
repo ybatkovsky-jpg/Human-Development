@@ -351,3 +351,6 @@ holdout_report.py now prints only run-meta classifier_version, n, decision_sha25
 
 ## HD-17.17C — reveal/evaluation runbook (2026-12-30, Lev)
 Added review/HD17_17C_REVEAL_AND_EVALUATION_RUNBOOK.md with the exact sequence after all 900 decisions: assemble/audit decisions, copy the exact withheld payload into the documented layout, run holdout_commitment_verify.py (expected ok=true, 7/7), run holdout_eval.py, render with holdout_report.py, commit results and record exact verdicts. It restates no threshold changes, no B pooling, and separate approval for any further independent sample if underpowered. No payload revealed; blinding ACTIVE.
+
+## HD-17.17C — clean-worktree verification (2026-12-30, Lev)
+Fresh detached Git worktree at 4caa9e5: full suite 70/70 OK; independent selection audit also PASS (A 600 exact, B 300 exact RNG reselection, no shortfalls, rule/key/overlap checks). Confirms the evaluator/test/audit path is reproducible outside the working copy. No files, rules, thresholds or predictions changed; payload withheld; blinding ACTIVE.

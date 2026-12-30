@@ -409,3 +409,6 @@ Final Markdown renderer now emits run-meta summary only (version, n, decision ha
 
 ## HD-17.17C — reveal/evaluation runbook (2026-12-30, Lev)
 Added HD17_17C_REVEAL_AND_EVALUATION_RUNBOOK.md: after all 900 decisions, copy exact withheld payload, verify commitment 7/7, run holdout_eval.py, render report, commit results. No threshold changes/B pooling; underpowered error-free case needs separately approved independent sample. No payload revealed; blinding ACTIVE.
+
+## HD-17.17C — clean-worktree verification (2026-12-30, Lev)
+Fresh detached worktree at 4caa9e5: full suite 70/70 OK and independent HOLDOUT selection audit PASS (A 600 exact, B 300 exact RNG reselection, quotas/overlaps/key checks). Reproducible outside working copy; no data/rules/thresholds/predictions changes; payload withheld.
