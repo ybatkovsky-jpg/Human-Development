@@ -376,3 +376,6 @@ Evaluator now emits reference-only gate_alternatives for weighted/unweighted int
 
 ## HD-17.17C — committed E2E test (2026-12-30, Lev)
 Added screening/test_holdout_eval_e2e.py (synthetic 900 rows, no real labels/predictions). Covers CLI, schemas, joins, B by category_id, safety/B4, metrics and gate_alternatives. Full suite 67/67 OK (11 evaluator-related tests). Payload withheld; no rules/thresholds/predictions changed; blinding intact.
+
+## HD-17.17C — evaluator input-integrity gates (2026-12-30, Lev)
+Evaluator validates key/sample integrity (900 unique keys/report IDs, 600 A/300 B, matching unique samples) and refuses any excluded_from_dataset=true prediction. Added key/sample mismatch unit test; full suite 68/68 OK (12 evaluator-related tests). No labels/rules/thresholds/weights/predictions changed; payload withheld; blinding intact.

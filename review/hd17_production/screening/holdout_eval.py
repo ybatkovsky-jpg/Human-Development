@@ -111,6 +111,24 @@ def validate_predictions(input_rows, prediction_path, rules):
     return preds, fmt, ev
 
 
+def validate_key_and_samples(key_rows, a_rows, b_rows):
+    errs = []
+    expected = {f'BLD-{i:04}' for i in range(1, 901)}
+    if len(key_rows) != 900: errs.append(f'key rows {len(key_rows)} != 900')
+    if set(k.get('blind_id') for k in key_rows) != expected: errs.append('key blind_id set is not BLD-0001..BLD-0900')
+    if len(set(k.get('report_id') for k in key_rows)) != 900: errs.append('key report_id values are not 900 unique')
+    if sum(1 for k in key_rows if k.get('set') == 'A') != 600: errs.append('key set A count != 600')
+    if sum(1 for k in key_rows if k.get('set') == 'B') != 300: errs.append('key set B count != 300')
+    if len(a_rows) != 600 or len(set(r.get('report_id') for r in a_rows)) != 600: errs.append('A sample is not 600 unique rows')
+    if len(b_rows) != 300 or len(set(r.get('report_id') for r in b_rows)) != 300: errs.append('B sample is not 300 unique rows')
+    kA = {k.get('report_id') for k in key_rows if k.get('set') == 'A'}
+    kB = {k.get('report_id') for k in key_rows if k.get('set') == 'B'}
+    if {r.get('report_id') for r in a_rows} != kA: errs.append('A sample report_ids differ from key A')
+    if {r.get('report_id') for r in b_rows} != kB: errs.append('B sample report_ids differ from key B')
+    if kA & kB: errs.append('key A/B report_id sets overlap')
+    return errs
+
+
 def weighted_ratio_and_raw(rows, usable, stratum_sizes):
     """rows: list of dicts with stratum; usable(row)->bool; returns weighted + raw."""
     by = collections.defaultdict(list)
@@ -334,9 +352,17 @@ def main():
     p_by = {p['sample_id']: p for p in preds}
     if len(preds) != 900 or len(p_by) != 900:
         raise SystemExit('prediction rows/IDs not 900 unique')
+    auto_excluded = sum(1 for p in preds if p.get('excluded_from_dataset', '').strip().lower() == 'true')
+    if auto_excluded:
+        raise SystemExit(f'PREDICTION VALIDATION FAILED: {auto_excluded} auto-excluded records')
 
-    A_samp = {r['report_id']: r for r in read_rows(a.a_sample)}
-    B_samp = {r['report_id']: r for r in read_rows(a.b_sample)}
+    A_samp_rows = read_rows(a.a_sample)
+    B_samp_rows = read_rows(a.b_sample)
+    key_errs = validate_key_and_samples(key, A_samp_rows, B_samp_rows)
+    if key_errs:
+        raise SystemExit('KEY/SAMPLE VALIDATION FAILED: ' + '; '.join(key_errs))
+    A_samp = {r['report_id']: r for r in A_samp_rows}
+    B_samp = {r['report_id']: r for r in B_samp_rows}
     manifest = json.load(open(a.manifest, encoding='utf-8'))
     A_rows = []; B_rows = []
     for k in key:
@@ -375,6 +401,10 @@ def main():
         input_sha256=sha256_file(a.input), predictions_sha256=sha256_file(a.predictions),
         decision_sources=sources, decisions_sha256=';'.join(s['sha256'] for s in sources),
         thresholds=dict(advance_sensitivity_lower95=SENS_THRESHOLD, exclude_precision_lower95=PREC_THRESHOLD, false_exclusions_advance=0, critical_safety_false_exclusions=0),
+        validation=dict(decisions=900, predictions=900, auto_excluded=auto_excluded,
+                        format_errors=len(fmt_errs), evidence_errors=len(ev_errs),
+                        key_rows=len(key), a_sample_rows=len(A_samp_rows), b_sample_rows=len(B_samp_rows),
+                        decision_audit='PASS', prediction_audit='PASS'),
         gate=gate, gate_alternatives=gate_alternatives(A), A=A, B=B,
         limits='Single AI assessor (VERA) also produced calibration gold; no independent credentialed human review; title/abstract screening only; HD-16 OPEN; acceptance 0/39; doses D; mass classification and auto-exclusion HOLD.'
     )

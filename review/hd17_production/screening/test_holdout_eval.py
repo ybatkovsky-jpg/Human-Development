@@ -136,6 +136,14 @@ class TestHoldoutEval(unittest.TestCase):
         errs = HE.audit_decisions(rows, form, {'INC_SR'})
         self.assertTrue(any('exactly BLD-0001' in e for e in errs))
 
+    def test_validate_key_and_samples_catches_mismatch(self):
+        key = [dict(blind_id=f'BLD-{i:04}', set=('A' if i <= 600 else 'B'), report_id=f'R{i:04}') for i in range(1, 901)]
+        a = [dict(report_id=k['report_id']) for k in key if k['set'] == 'A']
+        b = [dict(report_id=k['report_id']) for k in key if k['set'] == 'B']
+        self.assertEqual(HE.validate_key_and_samples(key, a, b), [])
+        a[0]['report_id'] = 'WRONG'
+        self.assertTrue(any('A sample report_ids differ' in e for e in HE.validate_key_and_samples(key, a, b)))
+
     def test_safety_signal(self):
         self.assertTrue(HE.safety_signal('Safety of exercise', '', ['safety']))
         self.assertTrue(HE.safety_signal('', 'Adverse events were reported', ['adverse event', 'adverse events']))
