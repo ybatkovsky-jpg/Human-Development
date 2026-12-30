@@ -1,5 +1,5 @@
-"""Evaluator library for HD-17 classifier evaluation (EVAL-01..08 and EVAL-C01..05 fixes)."""
-import csv, hashlib, json, math, pathlib, re
+"""Evaluator library for HD-17 classifier evaluation (EVAL-01..08, EVAL-C01..05, FREEZE-03..06)."""
+import csv, hashlib, html, json, math, pathlib, re
 
 DEF_DECISIONS = ('include', 'uncertain', 'exclude')
 DESIGN_SYN = {
@@ -55,7 +55,10 @@ def validate_schema(header, required):
 def is_known_design(d):
     return norm_design(d) in KNOWN_DESIGNS
 
-def validate_predictions(header, rows, required, decisions=DEF_DECISIONS, id_col='sample_id', decision_col='decision_pred'):
+def strip_html(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
+
+def validate_predictions(header, rows, required, decisions=DEF_DECISIONS, id_col='sample_id', decision_col='decision_pred', allowed_reasons=None):
     errors = validate_schema(header, required)
     if errors: return errors
     idx = {c: header.index(c) for c in header}
@@ -68,8 +71,12 @@ def validate_predictions(header, rows, required, decisions=DEF_DECISIONS, id_col
         if sid in ids: dup += 1; errors.append(f'row {i}: duplicate id {sid}')
         ids.add(sid)
         if dec not in decisions: errors.append(f'row {i}: invalid decision {dec!r}')
-        if 'reason_code_pred' in idx and not REASON_RE.match(g('reason_code_pred')):
-            errors.append(f'row {i}: invalid reason_code {g("reason_code_pred")!r}')
+        if 'reason_code_pred' in idx:
+            rc = g('reason_code_pred')
+            if allowed_reasons is not None:
+                if rc not in allowed_reasons: errors.append(f'row {i}: reason_code not in approved list {rc!r}')
+            elif not REASON_RE.match(rc):
+                errors.append(f'row {i}: invalid reason_code {rc!r}')
         if 'design_pred' in idx and not is_known_design(g('design_pred')):
             errors.append(f'row {i}: unknown design {g("design_pred")!r}')
         if 'track_pred' in idx and g('track_pred') not in KNOWN_TRACKS:
@@ -85,7 +92,9 @@ def validate_predictions(header, rows, required, decisions=DEF_DECISIONS, id_col
                     except ValueError: errors.append(f'row {i}: non-integer {c}')
             if fld and not quote: errors.append(f'row {i}: empty evidence_quote with field {fld}')
         if 'elapsed_ms' in idx:
-            try: float(g('elapsed_ms'))
+            try:
+                ev = float(g('elapsed_ms'))
+                if not math.isfinite(ev) or ev < 0: errors.append(f'row {i}: elapsed_ms not finite/non-negative')
             except ValueError: errors.append(f'row {i}: non-numeric elapsed_ms')
     if dup: errors.append(f'duplicates: {dup}')
     return errors
@@ -138,6 +147,7 @@ def verify_manifest(base_dir, manifest_path, expected=None):
     for ln in lines:
         try: h, rel = ln.split('  ', 1)
         except ValueError: ok = False; details.append('malformed: ' + ln[:80]); continue
+        if rel in listed: ok = False; details.append('duplicate manifest entry: ' + rel)
         listed.add(rel)
         p = (base / rel).resolve()
         if not p.exists(): ok = False; details.append('missing: ' + rel); continue
@@ -156,3 +166,25 @@ def build_manifest(base_dir, files, out_path):
         lines.append(sha256_file(p) + '  ' + rel)
     pathlib.Path(out_path).write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return len(lines)
+
+def verify_evidence_spans(sample_rows, pred_rows):
+    """FREEZE-04: verify evidence/relevance evidence offsets & quotes against stripped title/abstract."""
+    errors = []
+    texts = {}
+    for r in sample_rows:
+        texts[r['sample_id']] = {'title': strip_html(r.get('title', '')), 'abstract': strip_html(r.get('abstract', ''))}
+    for p in pred_rows:
+        sid = p.get('sample_id', '')
+        if sid not in texts: continue
+        for prefix in ('evidence', 'relevance_evidence'):
+            fld = (p.get(prefix + '_field') or '').strip(); q = p.get(prefix + '_quote') or ''
+            if fld in ('title', 'abstract'):
+                try: s = int(p.get(prefix + '_start')); e = int(p.get(prefix + '_end'))
+                except (TypeError, ValueError):
+                    errors.append(f'{sid}: {prefix} non-integer offsets'); continue
+                src = texts[sid][fld]
+                if s < 0 or e > len(src) or e < s:
+                    errors.append(f'{sid}: {prefix} offsets out of range'); continue
+                if src[s:e] != q:
+                    errors.append(f'{sid}: {prefix} quote does not match span')
+    return errors

@@ -1,0 +1,40 @@
+{
+  "date_utc": "2026-12-30T01:45:52.471859+00:00",
+  "source": "review/hd17_production/dedup_checkpoint.csv",
+  "source_sha256": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+  "calibration_sha256": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+  "pilot_sha256": "7ecf69127e56d00ef14a372678b3dd520b7975915519bdf281f9507cfe3fb458",
+  "unique_reports": 99701,
+  "exclusions_total": 2369,
+  "exclusions_by_reason": {
+    "calibration_180": 180,
+    "pilot_90": 90,
+    "linked_version_calibration_or_pilot": 2099
+  },
+  "eligible_reports": 97422,
+  "domain_counts_eligible": {
+    "PHY": 80934,
+    "MET": 1276,
+    "PSY": 9981,
+    "INT": 2489,
+    "CH": 375,
+    "MOR": 3555
+  },
+  "stratum_sizes": {
+    "CH": 375,
+    "INT": 2488,
+    "MET": 1276,
+    "MOR": 3537,
+    "PHY": 80016,
+    "PSY": 9730
+  },
+  "seed": 20261230,
+  "eligible_unique_inclusion_probability": {
+    "CH": 0.26666666666666666,
+    "INT": 0.04019292604501608,
+    "MET": 0.07836990595611286,
+    "MOR": 0.02827254735651682,
+    "PHY": 0.001249750049990002,
+    "PSY": 0.010277492291880781
+  }
+}

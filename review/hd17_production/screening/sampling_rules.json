@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "seed": 20261230,
+  "source": "review/hd17_production/dedup_checkpoint.csv (checkpoint 014 unique MED-ID reports)",
+  "holdout_a": {
+    "total": 600,
+    "domain_quotas": {"PHY": 100, "INT": 100, "PSY": 100, "MOR": 100, "CH": 100, "MET": 100},
+    "domain_assignment": "rarest_domain_first_alphabetical_tiebreak",
+    "sampling": "without_replacement_within_stratum; strata formed BEFORE random draw; rng = random.Random(seed); stratum order alphabetical; pool sorted by report_id",
+    "record_inclusion_probability": "n_stratum_quota / N_stratum; weight = 1 / inclusion_probability (N_stratum / n_quota); shortfall documented",
+    "exclusions": ["calibration_180", "pilot_90", "linked_version_with_calibration_or_pilot"]
+  },
+  "holdout_b": {
+    "total": 300,
+    "categories": [
+      {"id": "B1", "name": "potentially_irrelevant_publications", "quota": 60,
+       "rule": "title contains at least one ambiguous/homonym domain term (rules ambiguous_terms) and no strong phrase (strong_terms) in title"},
+      {"id": "B2", "name": "protocols_corrections_reviews", "quota": 50,
+       "rule": "title matches design patterns protocol|corrigendum|scoping_review|narrative_review|qualitative or contains review/protocol/corrigendum/erratum keywords"},
+      {"id": "B3", "name": "clinical_studies", "quota": 50,
+       "rule": "title matches clinical_terms (patients with / clinical trial / disease / disorder / syndrome ...)"},
+      {"id": "B4", "name": "safety_and_contraindications", "quota": 50,
+       "rule": "title matches safety_terms (safety / adverse event(s) / harms / side effect(s) / tolerability / contraindication(s))"},
+      {"id": "B5", "name": "incomplete_abstracts_or_other_languages", "quota": 40,
+       "rule": "abstract missing or shorter than 50 chars, OR language reported and not 'eng' (missing language is NOT treated as non-English; such records are not selected by the language criterion)"},
+      {"id": "B6", "name": "mixed_designs_or_multiple_domains", "quota": 50,
+       "rule": "report belongs to >=2 domain memberships OR title matches design patterns of >=2 distinct designs"}
+    ],
+    "selection": "categories in fixed order B1..B6; from eligible frame excluding HOLDOUT-A and earlier B selections; pool sorted by report_id; rng=random.Random(seed) continues deterministic sequence; shortfall documented",
+    "not_pooled_with_holdout_a": true
+  },
+  "owner_confirmation_gate": "holdout/OWNER_CONFIRMATION.json with {\"gold_v21_confirmed\": true, \"confirmed_by\": \"owner\"} required before form_samples"
+}

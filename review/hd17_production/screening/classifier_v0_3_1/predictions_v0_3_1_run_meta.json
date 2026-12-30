@@ -1,0 +1,19 @@
+{
+  "classifier_version": "0.3.1",
+  "n": 180,
+  "decision_sha256": "900f88d330285120505aebe1c7fad34936acc72da3dee3ab1f9c9160f1c49259",
+  "total_ms": 1360.15,
+  "mean_ms_per_record": 7.5564,
+  "max_ms": 28.6596,
+  "input_sha256_before": {
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\calibration_sample.csv": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\rules_v0_3.json": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6"
+  },
+  "input_sha256_after": {
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\calibration_sample.csv": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\rules_v0_3.json": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6"
+  },
+  "rules_version": "0.3.0"
+}
