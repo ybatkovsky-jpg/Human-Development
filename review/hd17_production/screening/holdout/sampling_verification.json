@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "a_n": 600,
+  "b_n": 300,
+  "overlap": 0,
+  "a_strata": {
+    "CH": 100,
+    "MET": 100,
+    "INT": 100,
+    "PSY": 100,
+    "PHY": 100,
+    "MOR": 100
+  },
+  "exclusions_overlap": 0,
+  "shortfalls": {
+    "a": [],
+    "b": []
+  },
+  "seed": 20261230,
+  "extraction_coverage": {
+    "selected": 900,
+    "extracted": 900,
+    "missing": 0,
+    "missing_ids": []
+  },
+  "owner_confirmation_sha256": "5e976168506e7c447fd135292988a57d9a4e21487a3f87238cf4e9a2665add10",
+  "written_csv_errors": [],
+  "blind_form_errors": [],
+  "sha256": {
+    "HOLDOUT_A_sample.csv": "048e3c991e60ab8d2181dec4cd785f7e251497f8070cfc4689efe9c55dfacb84",
+    "HOLDOUT_B_sample.csv": "34cd235efab965f1a3ddd4724c636b5a1bfa4acf40881b0486f7f436f456ca58",
+    "HOLDOUT_decisions_template.csv": "b24e2928b389925a287fb13d50b5f9462f0654e4d4b1296b6f5991ddc6331527",
+    "HOLDOUT_blind_form.csv": "05cde6cd3b1d115a9b91af676b973ceb3df1805b94c0f3f72eb67c917dd840b2",
+    "HOLDOUT_blind_key.csv": "e29fcd526c93913770e1c88c6342f131c509b9ebc51f510c1f7bb2a869153602"
+  }
+}

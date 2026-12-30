@@ -1,7 +1,8 @@
-"""HD-17.17B.1 deterministic HOLDOUT sampling script (Lev, technical). SMP-08..15 fixed.
+"""HD-17.17B.2 deterministic HOLDOUT sampling script (Lev, technical). SMP-08..15 + blind form checks.
 prepare-frame: pilot identity mapping (PMID/DOI), distinct exclusions, exact canonical-exclusions=eligible, integrity verification.
 form-samples: requires OWNER_CONFIRMATION bound to approved gold SHA256; checks frozen frame SHA256; draws A then B with
-one RNG; extracts abstracts/language; verifies counts, quotas, categories, coverage; writes CSVs ONLY after verification.
+one RNG; extracts abstracts/language; verifies counts, quotas, categories, coverage; writes CSVs ONLY after verification;
+post-write verification covers A/B CSVs and the blinded 900-record form (no set/category/report-id/decision columns).
 """
 import argparse, csv, gzip, hashlib, html, json, pathlib, random, re, unicodedata
 
@@ -294,6 +295,45 @@ def verify_written_csvs(path_a, path_b, expected_a, expected_b):
         if len(sids) != len(set(sids)): errs.append(name + ' duplicate sample_id')
     return errs
 
+def verify_blind_csvs(form_path, key_path, expected_a, expected_b, b_expected):
+    """SMP-07: re-read blinded form/key and verify 900 rows, bijection, blank decisions, no leakage, quotas."""
+    errs = []
+    for name, path in (('blind form', form_path), ('blind key', key_path)):
+        if not pathlib.Path(path).exists(): errs.append(name + ' missing')
+    if errs: return errs
+    with open(form_path, encoding='utf-8', newline='') as f:
+        reader = csv.DictReader(f); form = list(reader); form_header = reader.fieldnames or []
+    with open(key_path, encoding='utf-8', newline='') as f:
+        key = list(csv.DictReader(f))
+    forbidden = {'set', 'stratum', 'category', 'category_id', 'report_id', 'domain', 'prediction',
+                 'predicted_decision', 'weight', 'inclusion_probability'}
+    extra = sorted(set(form_header) & forbidden)
+    if extra: errs.append('blind form contains unblinding columns: ' + ', '.join(extra))
+    if len(form) != 900: errs.append(f'blind form rows {len(form)} != 900')
+    if len(key) != 900: errs.append(f'blind key rows {len(key)} != 900')
+    fids = [r.get('blind_id', '') for r in form]; kids = [r.get('blind_id', '') for r in key]
+    if len(fids) != len(set(fids)): errs.append('duplicate blind_id in form')
+    if len(kids) != len(set(kids)): errs.append('duplicate blind_id in key')
+    if set(fids) != set(kids): errs.append('blind form/key blind_id sets differ')
+    if any(not x for x in fids) or any(not x for x in kids): errs.append('empty blind_id')
+    if any(not all(str(r.get(k, '') or '').strip() == '' for k in ('decision', 'reason_code', 'evidence_locator', 'notes', 'assessor', 'date')) for r in form):
+        errs.append('blind form decision fields are not blank')
+    sets = [r.get('set', '') for r in key]
+    if sets.count('A') != len(expected_a): errs.append(f"blind key A count {sets.count('A')} != {len(expected_a)}")
+    if sets.count('B') != len(expected_b): errs.append(f"blind key B count {sets.count('B')} != {len(expected_b)}")
+    kids_set = {r.get('report_id') for r in key if r.get('set') == 'A'}
+    if kids_set != set(expected_a): errs.append('blind key A report_ids differ from selection')
+    kids_b = {r.get('report_id') for r in key if r.get('set') == 'B'}
+    if kids_b != set(expected_b): errs.append('blind key B report_ids differ from selection')
+    b_categories = {}
+    for r in key:
+        if r.get('set') == 'B':
+            c = r.get('category_id', ''); b_categories[c] = b_categories.get(c, 0) + 1
+    for cid, exp in b_expected.items():
+        if b_categories.get(cid, 0) != exp:
+            errs.append(f'blind key category {cid}: got {b_categories.get(cid, 0)} expected {exp}')
+    return errs
+
 def write_samples_csv(a_list, b_list, frame, abstracts):
     fa = {r['report_id']: r for r in frame}
     HOLDOUT.mkdir(exist_ok=True)
@@ -316,6 +356,23 @@ def write_samples_csv(a_list, b_list, frame, abstracts):
                             source_id=r['source_id'], pmid=r['pmid'], doi=r['doi'], title=r['title'], year=r['year'], language=ab.get('language', ''), abstract=ab.get('abstract', '')))
     with open(HOLDOUT / 'HOLDOUT_decisions_template.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['sample_id', 'set', 'sample_report_id', 'decision', 'reason_code', 'evidence_locator', 'notes', 'assessor', 'date'])
+
+def write_blind_form(a_list, b_list, frame, abstracts):
+    """SMP-07/HD-17.17B.2: blinded evaluation form: one random order across all 900, no set/category/predictions."""
+    fa = {r['report_id']: r for r in frame}
+    entries = [('A', x['report_id'], x.get('stratum', ''), '') for x in a_list if 'report_id' in x]
+    entries += [('B', x['report_id'], '', x.get('category_id', '')) for x in b_list if 'report_id' in x]
+    rng = random.Random(RULES['seed'] + 1); rng.shuffle(entries)
+    with open(HOLDOUT / 'HOLDOUT_blind_form.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f); w.writerow(['blind_id', 'title', 'abstract', 'language', 'decision', 'reason_code', 'evidence_locator', 'notes', 'assessor', 'date'])
+        for i, (s, rid, stratum, cid) in enumerate(entries, 1):
+            r = fa[rid]; ab = abstracts.get(rid, {})
+            w.writerow([f'BLD-{i:04}', r['title'], ab.get('abstract', ''), ab.get('language', ''), '', '', '', '', '', ''])
+    with open(HOLDOUT / 'HOLDOUT_blind_key.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f); w.writerow(['blind_id', 'set', 'report_id', 'stratum', 'category_id'])
+        for i, (s, rid, stratum, cid) in enumerate(entries, 1):
+            w.writerow([f'BLD-{i:04}', s, rid, stratum, cid])
+    return len(entries)
 
 def form_samples():
     ok, msg = owner_confirmed()
@@ -361,13 +418,16 @@ def form_samples():
         raise SystemExit('VERIFICATION FAILED: ' + '; '.join(ver['errors']))
     # SMP-14: write final CSVs only after successful verification
     write_samples_csv(a, b, frame, abstracts)
+    write_blind_form(a, b, frame, abstracts)
     werr = verify_written_csvs(HOLDOUT / 'HOLDOUT_A_sample.csv', HOLDOUT / 'HOLDOUT_B_sample.csv', a_list, b_list)
+    berr = verify_blind_csvs(HOLDOUT / 'HOLDOUT_blind_form.csv', HOLDOUT / 'HOLDOUT_blind_key.csv', a_list, b_list, b_expected)
     ver['written_csv_errors'] = werr
-    ver['errors'] += werr
+    ver['blind_form_errors'] = berr
+    ver['errors'] += werr + berr
     if ver['errors']:
         (HOLDOUT / 'sampling_verification.json').write_text(json.dumps(ver, indent=2) + '\n')
         raise SystemExit('WRITTEN CSV VERIFICATION FAILED: ' + '; '.join(ver['errors']))
-    ver['sha256'] = {n: sha256_file(HOLDOUT / n) for n in ['HOLDOUT_A_sample.csv', 'HOLDOUT_B_sample.csv', 'HOLDOUT_decisions_template.csv']}
+    ver['sha256'] = {n: sha256_file(HOLDOUT / n) for n in ['HOLDOUT_A_sample.csv', 'HOLDOUT_B_sample.csv', 'HOLDOUT_decisions_template.csv', 'HOLDOUT_blind_form.csv', 'HOLDOUT_blind_key.csv']}
     (HOLDOUT / 'sampling_verification.json').write_text(json.dumps(ver, indent=2) + '\n')
     print(json.dumps(ver))
 

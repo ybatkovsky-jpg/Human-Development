@@ -1,5 +1,5 @@
 """Synthetic tests for sampling_script (HD-17.17B; SMP-01..07)."""
-import copy, json, pathlib, random, tempfile, unittest
+import copy, csv, json, pathlib, random, tempfile, unittest
 import sampling_script as S
 
 class TestSampling(unittest.TestCase):
@@ -113,6 +113,27 @@ class TestSampling(unittest.TestCase):
             pb.write_text('sample_id,report_id\nHB-001,R2\n', encoding='utf-8')
             errs = S.verify_written_csvs(pa, pb, ['R1', 'R2'], ['R2'])
             self.assertTrue(any('duplicate report_id' in e for e in errs) or any('row count' in e for e in errs))
+
+    def test_blind_csvs_bijection_blank_and_no_leak(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td); fp = d / 'form.csv'; kp = d / 'key.csv'
+            a_ids = [f'A{i:03}' for i in range(600)]
+            b_ids = [f'B{i:03}' for i in range(300)]
+            cats = [c['id'] for c in S.RULES['holdout_b']['categories'] for _ in range(c['quota'])]
+            with open(fp, 'w', encoding='utf-8', newline='') as f:
+                w = csv.writer(f); w.writerow(['blind_id', 'title', 'abstract', 'language', 'decision', 'reason_code', 'evidence_locator', 'notes', 'assessor', 'date'])
+                for i in range(900): w.writerow([f'BLD-{i+1:04}', 'Title', 'Abstract', 'eng', '', '', '', '', '', ''])
+            with open(kp, 'w', encoding='utf-8', newline='') as f:
+                w = csv.writer(f); w.writerow(['blind_id', 'set', 'report_id', 'stratum', 'category_id'])
+                for i, rid in enumerate(a_ids): w.writerow([f'BLD-{i+1:04}', 'A', rid, 'PHY', ''])
+                for j, (rid, cid) in enumerate(zip(b_ids, cats)): w.writerow([f'BLD-{600+j+1:04}', 'B', rid, '', cid])
+            expected = {c['id']: c['quota'] for c in S.RULES['holdout_b']['categories']}
+            self.assertEqual(S.verify_blind_csvs(fp, kp, a_ids, b_ids, expected), [])
+            # non-blank decision is a blinding failure
+            rows = list(csv.reader(open(fp, encoding='utf-8')))
+            rows[1][4] = 'include'
+            with open(fp, 'w', encoding='utf-8', newline='') as f: csv.writer(f).writerows(rows)
+            self.assertTrue(any('not blank' in e for e in S.verify_blind_csvs(fp, kp, a_ids, b_ids, expected)))
 
     def test_seed_and_quota_constants(self):
         self.assertEqual(S.RULES['seed'], 20261230)

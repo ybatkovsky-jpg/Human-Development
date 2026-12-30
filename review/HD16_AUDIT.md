@@ -340,3 +340,6 @@ Pilot mapping 90/90 MATCHED; distinct exclusions 263 (180+83) → eligible 99,43
 
 ## HD-17.17B.2 prep — SMP-12 final fix (2026-12-30, Lev)
 Duplicate check before set conversion; frozen exclusions loaded; written CSV verification added; tests 55/55 OK. HOLDOUT not formed (owner confirmation pending); HOLD; acceptance 0/39; HD-16 OPEN.
+
+## HD-17.17B.2 — owner confirmation + HOLDOUT formed (2026-12-30, Lev)
+Owner confirmed gold v2.1 (SHA 0c93a014…; 180 records; 0 changes). Formation PASS: A 600 (100/domain), B 300 (60/50/50/50/40/50), shortfalls none, A/B overlap 0, exclusions overlap 0, extraction 900/900 (0 missing), blind form 900 rows with no set/category/report_id/prediction columns and blank decisions, separate 900-row key bijective; verification errors/written_csv_errors/blind_form_errors all []; deterministic rerun identical; tests 56/56 OK. Outputs and SHA256 manifest in review/hd17_production/screening/holdout/; record review/HD17_17B2_HOLDOUT_FORMED.md. Next HD-17.17C VERA blinded assessment. Rules frozen; thresholds unchanged; mass screening/auto-exclusion HOLD; acceptance 0/39; HD-16 OPEN; doses D.

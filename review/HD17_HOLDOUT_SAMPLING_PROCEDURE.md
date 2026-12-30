@@ -39,7 +39,8 @@ sampling_verification.json must confirm: no overlap A/B/calibration/pilot; count
 
 ## Blinding and roles
 - Lev: builds sample, hashes, technical checks; does not see VERA's decisions before submission.
-- VERA (assessor): evaluates titles/abstracts without classifier predictions; records include/exclude/uncertain + reason_code + evidence locator (HOLDOUT_decisions_template.csv).
+- VERA (assessor): evaluates titles/abstracts without classifier predictions; records include/exclude/uncertain + reason_code + evidence locator in the blinded form (HOLDOUT_blind_form.csv).
+- Blinded form: 900 rows in one random order, keyed only by blind_id (BLD-0001..BLD-0900), containing title/abstract/language and empty decision fields. It contains no set, stratum, category, report_id, weight, inclusion probability, classifier prediction or predicted decision. The correspondence is in the separate HOLDOUT_blind_key.csv; the assessor must not open the key until their decisions are completed and sealed. This is procedural blinding, not cryptographic concealment: the key is published for reproducibility/audit.
 - Owner: confirms and adjudicates disputed cases; must confirm calibration gold v2.1 before formation.
 - Independent specialist recommended for external review; without one, sample is independent of rule development but not of assessor systematic error.
 
@@ -47,7 +48,12 @@ sampling_verification.json must confirm: no overlap A/B/calibration/pilot; count
 Formation of 900 records (--form-samples) is BLOCKED until owner confirms calibration gold v2.1: screening/holdout/OWNER_CONFIRMATION.json with {"gold_v21_confirmed": true, "confirmed_by": "owner"}. Without it the script exits with HOLD.
 
 ## Outputs when formed
-screening/holdout/HOLDOUT_A_sample.csv (600), HOLDOUT_B_sample.csv (300), HOLDOUT_decisions_template.csv (empty), sampling_verification.json, SHA256SUMS.txt.
+screening/holdout/HOLDOUT_A_sample.csv (600), HOLDOUT_B_sample.csv (300), HOLDOUT_decisions_template.csv (header only; internal template), HOLDOUT_blind_form.csv (900, blinded evaluation sheet), HOLDOUT_blind_key.csv (900, separate key), extraction_coverage_report.json, sampling_verification.json, SHA256SUMS.txt.
+
+## Formation record (2026-12-30)
+Owner confirmed gold v2.1 (SHA256 0c93a014e29f9d9c07a96583bc2ac89be9f6d11f04455b942d54c46800fe9a31; 180 records; 0 decision changes); holdout/OWNER_CONFIRMATION.json is bound to that SHA. The owner was shown the 180 decisions in review/HD17_GOLD_V21_OWNER_REVIEW.md before confirming.
+
+Formation result: HOLDOUT-A 600 (100 in each of CH/INT/MET/MOR/PHY/PSY); HOLDOUT-B 300 (B1 60, B2 50, B3 50, B4 50, B5 40, B6 50); no shortfalls; A/B overlap 0; sample/exclusion overlap 0; 900/900 abstracts and language metadata extracted; 0 missing. Two deterministic runs produced identical sample and blind-form hashes. Sampling verification: errors [], written_csv_errors [], blind_form_errors []. Tests: 56/56 OK. Full record: review/HD17_17B2_HOLDOUT_FORMED.md. Next stage: HD-17.17C independent blinded assessment by VERA.
 
 ## Weighted CI method (pre-specified, frozen before holdout labels)
 For HOLDOUT-A stratified proportion estimates (module screening/holdout_stats.py, tests test_holdout_stats.py):
