@@ -315,3 +315,6 @@ Private synthetic 900-row E2E test (no real labels) exercised holdout_eval.py CL
 
 ## HD-17.17C — gate alternatives and reproducibility recheck (2026-12-30, Lev)
 holdout_eval.py now emits `gate_alternatives` as reference-only combinations (weighted sensitivity+precision, unweighted sensitivity+precision, unweighted sensitivity+weighted precision); the primary `gate` remains marked provisional and is not selected by the code. Synthetic E2E passes. Repeated private input build reproduced input SHA f4401273… exactly; all 7/7 prediction-commitment file hashes verified (input, meta, builder, predictions, run-meta, repeat predictions, repeat run-meta). Full suite 66/66 OK (10 evaluator tests). No labels, rules, thresholds, weights or predictions changed; payload still withheld; blinding intact.
+
+## HD-17.17C — committed E2E test (2026-12-30, Lev)
+Added review/hd17_production/screening/test_holdout_eval_e2e.py: synthetic 900-row CLI test with no real labels/predictions. It covers schemas, key/form/decision/prediction joins, A weights, separate B categories (by category_id), safety/B4, output JSON and gate alternatives. A private copy previously caught the B-category bug; the repository version passes. Full suite 67/67 OK (11 evaluator-related tests). No holdout decisions, predictions, weights, rules or thresholds changed; payload withheld; blinding intact.

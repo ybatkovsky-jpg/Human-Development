@@ -373,3 +373,6 @@ Private synthetic 900-row E2E test (no real labels) found B categories grouped b
 
 ## HD-17.17C — gate alternatives and reproducibility recheck (2026-12-30, Lev)
 Evaluator now emits reference-only gate_alternatives for weighted/unweighted interval readings; primary gate remains provisional; no selection made by code. E2E synthetic passes. Repeat input build is byte-identical (SHA f4401273…); 7/7 commitment hashes match. Full suite 66/66 OK (10 evaluator tests). No labels/rules/thresholds/weights/predictions changed; payload withheld.
+
+## HD-17.17C — committed E2E test (2026-12-30, Lev)
+Added screening/test_holdout_eval_e2e.py (synthetic 900 rows, no real labels/predictions). Covers CLI, schemas, joins, B by category_id, safety/B4, metrics and gate_alternatives. Full suite 67/67 OK (11 evaluator-related tests). Payload withheld; no rules/thresholds/predictions changed; blinding intact.
