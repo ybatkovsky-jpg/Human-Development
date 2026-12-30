@@ -412,3 +412,6 @@ Added HD17_17C_REVEAL_AND_EVALUATION_RUNBOOK.md: after all 900 decisions, copy e
 
 ## HD-17.17C — clean-worktree verification (2026-12-30, Lev)
 Fresh detached worktree at 4caa9e5: full suite 70/70 OK and independent HOLDOUT selection audit PASS (A 600 exact, B 300 exact RNG reselection, quotas/overlaps/key checks). Reproducible outside working copy; no data/rules/thresholds/predictions changes; payload withheld.
+
+## HD-17.17C — pre-reveal byte custody (2026-12-30, Lev)
+Added `.gitattributes` `-text` for planned `holdout_eval/payload/**`, `holdout_eval/EVALUATION_RESULTS.json` and final report paths, preserving bytes (CRLF) at reveal and keeping commitment verifier hashes valid. Runbook updated. No payload copied; no data/rules/thresholds changed; payload withheld.

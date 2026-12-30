@@ -29,6 +29,8 @@ review/hd17_production/screening/holdout_eval/payload/
 
 Do **not** regenerate predictions at reveal time; use the exact committed-before-reveal files. The reveal-time verifier checks all 7 file SHA256 values, both run-meta substantive hashes, input hashes before/after, and presence of the frozen input/rules/dedup hashes.
 
+The root `.gitattributes` already marks `holdout_eval/payload/**`, the final result JSON and the final report `-text`, so copying these exact files into Git will not normalize CRLF to LF and will not break the commitment hashes.
+
 From `review/hd17_production/screening/`:
 
 ```text

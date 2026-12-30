@@ -354,3 +354,6 @@ Added review/HD17_17C_REVEAL_AND_EVALUATION_RUNBOOK.md with the exact sequence a
 
 ## HD-17.17C — clean-worktree verification (2026-12-30, Lev)
 Fresh detached Git worktree at 4caa9e5: full suite 70/70 OK; independent selection audit also PASS (A 600 exact, B 300 exact RNG reselection, no shortfalls, rule/key/overlap checks). Confirms the evaluator/test/audit path is reproducible outside the working copy. No files, rules, thresholds or predictions changed; payload withheld; blinding ACTIVE.
+
+## HD-17.17C — pre-reveal byte custody (2026-12-30, Lev)
+Added `.gitattributes` `-text` patterns for the future reveal paths `holdout_eval/payload/**`, `holdout_eval/EVALUATION_RESULTS.json` and `review/HD17_17C_FINAL_EVALUATION_REPORT.md` (bytes preserved; no EOL normalization). Runbook notes this. This prevents CRLF prediction/run-meta files from being normalized at reveal and keeps the 7/7 commitment verifier valid. No payload copied; no labels/rules/thresholds changed; payload withheld.

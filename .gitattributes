@@ -45,3 +45,6 @@ review/hd17_production/screening/test_holdout_stats.py -text
 review/hd17_production/screening/test_sampling.py -text
 review/hd17_production/screening/calibration_sample.csv -text
 review/hd17_production/dedup_checkpoint.csv -text
+review/hd17_production/screening/holdout_eval/payload/** -text
+review/hd17_production/screening/holdout_eval/EVALUATION_RESULTS.json -text
+review/HD17_17C_FINAL_EVALUATION_REPORT.md -text
