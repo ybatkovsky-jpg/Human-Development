@@ -1,0 +1,4 @@
+sample_id,field,old,new,reason
+CAL-008,design_v21/allocation_v21,controlled_crossover/,controlled_crossover/unknown,GOLD-01: randomization not established
+CAL-033,reason_code_v21,UNC_RELEVANCE,UNC_DESIGN,GOLD-02: comparator unknown -> design/methods uncertainty
+CAL-131,reason_code_v21/design_v21,UNC_DESIGN/design_or_methods_unclear,UNC_RELEVANCE/scoping_review,GOLD-03: design known (scoping review); uncertainty concerns outcomes

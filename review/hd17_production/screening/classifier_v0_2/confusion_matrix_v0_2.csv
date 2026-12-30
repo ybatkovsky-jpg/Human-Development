@@ -1,0 +1,5 @@
+gold \ pred,include,uncertain,exclude,total
+include,104,13,0,117
+uncertain,19,24,0,43
+exclude,12,6,2,20
+total,135,43,2,180

@@ -1,0 +1,181 @@
+sample_id,domain,domains_all,decision_pred,reason_code_pred,design_pred,track_pred,relevance_hits,rel_domains,nonhuman_hits,human_hits,safety_hits,clinical_hits,missing_abstract,evidence_field,evidence_start,evidence_end,evidence_quote,rule_ids,classifier_version,elapsed_ms,excluded_from_dataset
+CAL-001,PHY,PHY,include,INC_SR,systematic_review,core,4,PHY,0,1,0,0,false,title,83,96,Meta-Analysis,DESIGN:systematic_review;REL:PHY,0.2.0,13.7712,false
+CAL-002,PHY,PHY,include,INC_OBS,observational,core,3,PHY,0,1,0,2,false,abstract,391,397,cohort,DESIGN:observational;REL:PHY,0.2.0,4.2390,false
+CAL-003,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,2,PHY,0,4,2,2,false,,,,,DEFAULT:none,0.2.0,7.5460,false
+CAL-004,PHY,PHY,include,INC_RCT,rct,core,5,PHY,0,2,0,0,false,title,151,178,randomized controlled trial,DESIGN:rct;REL:PHY,0.2.0,6.0232,false
+CAL-005,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,2,PHY,0,3,0,0,false,abstract,406,420,trial protocol,DESIGN:protocol,0.2.0,8.5229,false
+CAL-006,PHY,PHY,include,INC_SR,systematic_review,core,2,PHY,1,1,0,1,false,title,136,149,meta-analysis,DESIGN:systematic_review;REL:PHY,0.2.0,9.9902,false
+CAL-007,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,0,,0,1,0,2,false,title,52,66,protocol for a,DESIGN:protocol,0.2.0,6.8661,false
+CAL-008,PHY,PHY,include,INC_NRCT,nrct,core,1,PHY,0,1,0,1,false,abstract,532,550,quasi-experimental,DESIGN:nrct;REL:PHY,0.2.0,5.9834,false
+CAL-009,PHY,PHY,uncertain,UNC_DESIGN,qualitative,uncertain,1,PHY,0,5,0,0,false,title,92,109,qualitative study,DEFAULT:qualitative,0.2.0,7.8058,false
+CAL-010,PHY,PHY,include,INC_RCT,rct,core,1,PHY,0,1,0,1,false,title,102,118,Randomized Trial,DESIGN:rct;REL:PHY,0.2.0,4.5888,false
+CAL-011,PHY,PHY,include,INC_OBS,observational,core,2,PHY,0,4,0,0,false,title,157,169,cohort study,DESIGN:observational;REL:PHY,0.2.0,8.5484,false
+CAL-012,PHY,PHY,include,INC_OBS,observational,core,1,PHY,0,2,0,4,false,abstract,1860,1866,cohort,DESIGN:observational;REL:PHY,0.2.0,8.2525,false
+CAL-013,PHY,PHY,include,INC_RCT,rct,core,1,PHY,0,1,0,0,false,title,123,150,randomized controlled trial,DESIGN:rct;REL:PHY,0.2.0,4.4991,false
+CAL-014,PHY,PHY,include,INC_OBS,observational,core,2,PHY,0,4,0,0,false,abstract,313,319,cohort,DESIGN:observational;REL:PHY,0.2.0,6.1241,false
+CAL-015,PHY,PHY,include,INC_SR,systematic_review,core,1,PHY,0,1,0,0,false,title,111,128,systematic review,DESIGN:systematic_review;REL:PHY,0.2.0,10.6653,false
+CAL-016,PHY,PHY,include,INC_RCT,rct,core,6,PHY,0,4,0,0,false,abstract,875,902,randomized controlled trial,DESIGN:rct;REL:PHY,0.2.0,6.5620,false
+CAL-017,PHY,PHY,include,INC_OBS,observational,core,1,PHY,0,1,0,2,false,abstract,884,890,cohort,DESIGN:observational;REL:PHY,0.2.0,11.9504,false
+CAL-018,PHY,PHY,include,INC_OBS,observational,core,1,PHY,0,2,0,0,false,title,70,85,cross-sectional,DESIGN:observational;REL:PHY,0.2.0,6.4791,false
+CAL-019,PHY,PHY,include,INC_MEAS,validation,measurement,3,PHY,0,1,0,1,false,title,0,22,Measurement properties,DESIGN:validation;REL:PHY,0.2.0,7.0865,false
+CAL-020,PHY,PHY,include,INC_RCT,rct,core,1,PHY,0,2,0,0,false,title,141,162,randomized controlled,DESIGN:rct;REL:PHY,0.2.0,5.7805,false
+CAL-021,PHY,PHY,include,INC_SAFETY_CONTEXT,rct,clinical_safety,2,PHY,0,1,1,2,false,title,67,94,randomized controlled trial,DESIGN:rct;REL:PHY,0.2.0,6.9254,false
+CAL-022,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,1,PHY,0,2,0,3,false,title,0,22,Design of a randomized,DESIGN:protocol,0.2.0,6.6232,false
+CAL-023,PHY,PHY,include,INC_SR,systematic_review,core,1,PHY,0,4,0,1,false,title,54,71,systematic review,DESIGN:systematic_review;REL:PHY,0.2.0,7.0929,false
+CAL-024,PHY,PHY,include,INC_OBS,observational,core,1,PHY,0,5,0,1,false,title,137,149,cohort study,DESIGN:observational;REL:PHY,0.2.0,6.7890,false
+CAL-025,PHY,PHY,uncertain,UNC_PROTOCOL,protocol,uncertain,1,PHY,0,1,0,0,false,title,117,131,study protocol,DESIGN:protocol,0.2.0,6.9899,false
+CAL-026,PHY,PHY,include,INC_RCT,rct,core,2,PHY,0,1,0,3,false,abstract,562,578,randomised trial,DESIGN:rct;REL:PHY,0.2.0,6.1858,false
+CAL-027,PHY,PHY,include,INC_OBS,observational,core,1,PHY,0,5,0,2,false,abstract,103,109,cohort,DESIGN:observational;REL:PHY,0.2.0,4.5415,false
+CAL-028,PHY,PHY,uncertain,UNC_DESIGN,none,uncertain,3,PHY,0,1,0,2,false,,,,,DEFAULT:none,0.2.0,4.3754,false
+CAL-029,PHY,PHY,include,INC_MEAS,validation,measurement,1,PHY,0,3,0,3,false,abstract,533,542,validated,DESIGN:validation;REL:PHY,0.2.0,10.2874,false
+CAL-030,PHY,PHY,include,INC_SR,systematic_review,core,3,PHY,0,3,0,0,false,title,56,69,Meta-analysis,DESIGN:systematic_review;REL:PHY,0.2.0,4.5436,false
+CAL-031,INT,INT,include,INC_SR,systematic_review,core,3,INT,0,1,0,0,false,title,138,155,systematic review,DESIGN:systematic_review;REL:INT,0.2.0,11.2983,false
+CAL-032,INT,INT,include,INC_SR,systematic_review,core,1,INT,0,1,0,1,false,title,95,112,Systematic Review,DESIGN:systematic_review;REL:INT,0.2.0,6.7446,false
+CAL-033,INT,INT,include,INC_RCT,rct,core,4,INT,0,2,0,0,false,abstract,2080,2096,randomized trial,DESIGN:rct;REL:INT,0.2.0,7.7000,false
+CAL-034,INT,INT,include,INC_SR,systematic_review,core,3,INT,0,2,0,0,false,title,75,92,Systematic Review,DESIGN:systematic_review;REL:INT,0.2.0,5.6794,false
+CAL-035,INT,INT,include,INC_SR,systematic_review,core,2,INT,0,2,0,0,false,title,115,132,systematic review,DESIGN:systematic_review;REL:INT,0.2.0,5.1228,false
+CAL-036,INT,INT,uncertain,UNC_DESIGN,scoping_review,uncertain,2,INT,0,1,0,0,false,title,69,83,Scoping Review,DEFAULT:scoping_review,0.2.0,5.2894,false
+CAL-037,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,1,INT,0,0,0,0,false,abstract,201,218,literature review,DEFAULT:narrative_review,0.2.0,6.5043,false
+CAL-038,INT,INT;PSY,include,INC_RCT,rct,core,2,INT;PSY,0,3,0,0,false,abstract,424,442,cluster-randomized,"DESIGN:rct;REL:INT,PSY",0.2.0,9.7821,false
+CAL-039,INT,INT,include,INC_RCT,rct,core,3,INT,0,2,0,0,false,abstract,947,974,randomized controlled trial,DESIGN:rct;REL:INT,0.2.0,4.4013,false
+CAL-040,INT,INT,include,INC_RCT,rct,core,3,INT,0,3,0,3,false,title,93,120,Randomized Controlled Trial,DESIGN:rct;REL:INT,0.2.0,6.9110,false
+CAL-041,INT,INT,uncertain,UNC_DESIGN,none,uncertain,2,INT,0,2,1,0,false,,,,,DEFAULT:none,0.2.0,7.6972,false
+CAL-042,INT,INT,include,INC_OBS,observational,core,5,INT,0,1,0,1,false,title,82,94,cohort study,DESIGN:observational;REL:INT,0.2.0,7.7142,false
+CAL-043,INT,INT,include,INC_RCT,rct,core,1,INT,0,1,0,4,false,abstract,0,27,Randomized controlled trial,DESIGN:rct;REL:INT,0.2.0,7.7025,false
+CAL-044,INT,INT,include,INC_SAFETY_CONTEXT,observational,clinical_safety,1,INT,0,1,3,1,false,abstract,629,641,cohort study,DESIGN:observational;REL:INT,0.2.0,9.2841,false
+CAL-045,INT,INT,include,INC_MEAS,validation,measurement,3,INT,0,2,1,3,false,abstract,1544,1553,validated,DESIGN:validation;REL:INT,0.2.0,10.2817,false
+CAL-046,INT,INT,include,INC_MEAS,validation,measurement,2,INT,0,2,0,0,false,abstract,66,74,validity,DESIGN:validation;REL:INT,0.2.0,6.1967,false
+CAL-047,INT,INT,include,INC_MEAS,validation,measurement,1,INT,0,2,0,0,false,title,24,34,Validation,DESIGN:validation;REL:INT,0.2.0,3.6844,false
+CAL-048,INT,INT,uncertain,UNC_RELEVANCE,observational,uncertain,0,,0,3,0,3,false,,,,,REL:none,0.2.0,5.9713,false
+CAL-049,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,2,INT,0,0,0,1,false,abstract,852,869,literature review,DEFAULT:narrative_review,0.2.0,4.7956,false
+CAL-050,INT,INT,uncertain,UNC_DESIGN,none,uncertain,5,INT,0,4,0,0,false,,,,,DEFAULT:none,0.2.0,4.8545,false
+CAL-051,INT,INT,include,INC_SR,systematic_review,core,2,INT,0,2,0,1,false,title,77,90,Meta-Analysis,DESIGN:systematic_review;REL:INT,0.2.0,3.9213,false
+CAL-052,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,1,INT,0,0,0,0,false,title,62,75,Special Issue,DEFAULT:narrative_review,0.2.0,5.2749,false
+CAL-053,INT,INT,uncertain,UNC_DESIGN,none,uncertain,3,INT,0,2,0,2,false,,,,,DEFAULT:none,0.2.0,6.3815,false
+CAL-054,INT,INT,include,INC_OBS,observational,core,2,INT,0,1,0,0,false,title,65,83,longitudinal study,DESIGN:observational;REL:INT,0.2.0,3.6555,false
+CAL-055,INT,INT,uncertain,UNC_DESIGN,none,uncertain,2,INT,0,2,0,0,false,,,,,DEFAULT:none,0.2.0,4.8013,false
+CAL-056,INT,INT,include,INC_OBS,observational,core,1,INT,0,0,0,0,false,abstract,1339,1345,cohort,DESIGN:observational;REL:INT,0.2.0,7.7295,false
+CAL-057,INT,INT,uncertain,UNC_DESIGN,narrative_review,uncertain,2,INT,0,0,0,0,false,title,34,49,critical review,DEFAULT:narrative_review,0.2.0,3.9409,false
+CAL-058,INT,INT,uncertain,UNC_DESIGN,none,uncertain,2,INT,0,1,0,1,false,,,,,DEFAULT:none,0.2.0,2.2479,false
+CAL-059,INT,INT,uncertain,UNC_DESIGN,none,uncertain,2,INT,0,2,0,0,false,,,,,DEFAULT:none,0.2.0,4.5421,false
+CAL-060,INT,INT,uncertain,UNC_DESIGN,none,uncertain,2,INT,0,1,0,0,false,,,,,DEFAULT:none,0.2.0,7.9273,false
+CAL-061,PSY,PSY,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,3,PSY,0,3,4,1,false,title,100,117,systematic review,DESIGN:systematic_review;REL:PSY,0.2.0,8.1750,false
+CAL-062,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,2,PSY,0,4,1,2,false,title,112,139,Randomized Controlled Trial,DESIGN:rct;REL:PSY,0.2.0,7.7201,false
+CAL-063,PSY,PSY,include,INC_SR,systematic_review,core,2,PSY,0,3,0,1,false,title,103,120,systematic review,DESIGN:systematic_review;REL:PSY,0.2.0,7.3174,false
+CAL-064,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,5,PSY,0,3,0,4,false,title,188,202,study protocol,DESIGN:protocol,0.2.0,7.7151,false
+CAL-065,PSY,PSY,include,INC_RCT,rct,core,5,PSY,0,1,0,1,false,title,128,155,randomized controlled trial,DESIGN:rct;REL:PSY,0.2.0,5.6992,false
+CAL-066,PSY,PSY,include,INC_RCT,rct,core,4,PSY,0,2,0,1,false,title,78,99,randomised controlled,DESIGN:rct;REL:PSY,0.2.0,6.4824,false
+CAL-067,PSY,PSY,include,INC_SR,systematic_review,core,3,PSY,0,1,0,1,false,title,151,164,meta-analysis,DESIGN:systematic_review;REL:PSY,0.2.0,7.0829,false
+CAL-068,PSY,PSY,include,INC_RCT,rct,core,2,PSY,0,2,0,2,false,abstract,189,214,randomized clinical trial,DESIGN:rct;REL:PSY,0.2.0,5.6034,false
+CAL-069,PSY,PSY,include,INC_RCT,rct,core,2,PSY,0,4,0,2,false,abstract,624,642,randomly allocated,DESIGN:rct;REL:PSY,0.2.0,8.5474,false
+CAL-070,PSY,PSY,uncertain,UNC_DESIGN,scoping_review,uncertain,2,PSY,0,1,0,1,false,title,42,56,scoping review,DEFAULT:scoping_review,0.2.0,7.6938,false
+CAL-071,PSY,PSY,include,INC_SR,systematic_review,core,1,PSY,0,3,0,1,false,title,115,132,systematic review,DESIGN:systematic_review;REL:PSY,0.2.0,4.6002,false
+CAL-072,PSY,PSY,uncertain,UNC_PROTOCOL,protocol,uncertain,5,PSY,0,4,0,1,false,title,101,115,study protocol,DESIGN:protocol,0.2.0,7.0462,false
+CAL-073,PSY,PSY,include,INC_NRCT,nrct,core,1,PSY,0,3,0,0,false,abstract,405,423,quasi-experimental,DESIGN:nrct;REL:PSY,0.2.0,4.5198,false
+CAL-074,PSY,PSY,include,INC_RCT,rct,core,3,PSY,0,2,0,5,false,title,106,133,Randomized Controlled Trial,DESIGN:rct;REL:PSY,0.2.0,4.6302,false
+CAL-075,PSY,PSY,include,INC_RCT,rct,core,4,PSY,0,2,0,0,false,title,151,178,randomized controlled trial,DESIGN:rct;REL:PSY,0.2.0,5.7872,false
+CAL-076,PSY,PSY,include,INC_RCT,rct,core,3,PSY,0,1,0,0,false,title,146,173,randomized controlled trial,DESIGN:rct;REL:PSY,0.2.0,4.9547,false
+CAL-077,PSY,PSY,include,INC_RCT,rct,core,3,PSY,0,2,0,0,false,title,0,27,Randomized Controlled Trial,DESIGN:rct;REL:PSY,0.2.0,5.9277,false
+CAL-078,PSY,PSY,uncertain,UNC_DESIGN,none,uncertain,1,PSY,0,1,1,3,false,,,,,DEFAULT:none,0.2.0,5.3240,false
+CAL-079,PSY,PSY,include,INC_RCT,rct,core,3,PSY,0,1,0,0,false,abstract,473,493,randomized crossover,DESIGN:rct;REL:PSY,0.2.0,6.8936,false
+CAL-080,PSY,PSY,include,INC_RCT,rct,core,4,PSY,0,3,0,0,false,abstract,391,407,randomized trial,DESIGN:rct;REL:PSY,0.2.0,6.5810,false
+CAL-081,PSY,PSY,include,INC_RCT,rct,core,2,PSY,0,0,0,1,false,title,0,16,Randomized trial,DESIGN:rct;REL:PSY,0.2.0,3.9567,false
+CAL-082,PSY,PSY,include,INC_RCT,rct,core,2,PSY,0,1,1,0,false,title,158,185,randomized controlled trial,DESIGN:rct;REL:PSY,0.2.0,4.2718,false
+CAL-083,PSY,PSY,include,INC_OBS,observational,core,1,PSY,0,2,0,0,false,abstract,325,331,cohort,DESIGN:observational;REL:PSY,0.2.0,4.7591,false
+CAL-084,PSY,MOR;PSY,uncertain,UNC_DESIGN,none,uncertain,3,MOR;PSY,0,2,0,1,false,,,,,DEFAULT:none,0.2.0,8.2966,false
+CAL-085,PSY,PSY,include,INC_MEAS,validation,measurement,1,PSY,0,1,0,0,false,abstract,367,377,validation,DESIGN:validation;REL:PSY,0.2.0,4.5496,false
+CAL-086,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,2,PSY,0,3,0,3,false,abstract,0,27,Randomized controlled trial,DESIGN:rct;REL:PSY,0.2.0,6.5869,false
+CAL-087,PSY,PSY,include,INC_SAFETY_CONTEXT,observational,clinical_safety,3,PSY,0,5,2,2,false,abstract,444,456,cohort study,DESIGN:observational;REL:PSY,0.2.0,8.1882,false
+CAL-088,PSY,PSY,include,INC_RCT,rct,core,1,PSY,0,3,0,1,false,title,97,113,randomized trial,DESIGN:rct;REL:PSY,0.2.0,4.3547,false
+CAL-089,PSY,CH;PSY,include,INC_RCT,rct,core,6,CH;PSY,0,1,0,2,false,abstract,2209,2225,randomized trial,"DESIGN:rct;REL:CH,PSY",0.2.0,10.0973,false
+CAL-090,PSY,PSY,include,INC_CLINICAL_FEASIBILITY,systematic_review,clinical_safety,3,PSY,0,2,2,7,false,abstract,4600,4617,systematic review,DESIGN:systematic_review;REL:PSY,0.2.0,27.5945,false
+CAL-091,MOR,MOR,include,INC_RCT,rct,core,1,MOR,0,2,0,0,false,title,75,102,randomized controlled trial,DESIGN:rct;REL:MOR,0.2.0,6.9743,false
+CAL-092,MOR,MOR,include,INC_CLINICAL_FEASIBILITY,systematic_review,clinical_safety,1,MOR,0,1,1,1,false,title,115,132,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,6.0838,false
+CAL-093,MOR,MOR,include,INC_SR,systematic_review,core,3,MOR,0,1,0,0,false,title,52,69,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,7.3369,false
+CAL-094,MOR,MOR,include,INC_SR,systematic_review,core,2,MOR,0,0,0,4,false,title,56,73,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,6.7796,false
+CAL-095,MOR,MOR,include,INC_SR,systematic_review,core,2,MOR,0,0,0,0,false,title,45,62,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,4.4927,false
+CAL-096,MOR,MOR,uncertain,UNC_RELEVANCE,systematic_review,uncertain,0,,0,1,0,0,false,,,,,REL:none,0.2.0,5.8472,false
+CAL-097,MOR,MOR,include,INC_MEAS,validation,measurement,1,MOR,0,3,0,1,false,abstract,694,704,validation,DESIGN:validation;REL:MOR,0.2.0,7.3845,false
+CAL-098,MOR,MOR,include,INC_CLINICAL_FEASIBILITY,rct,clinical_safety,2,MOR,0,3,1,1,false,abstract,1544,1560,randomized trial,DESIGN:rct;REL:MOR,0.2.0,5.4151,false
+CAL-099,MOR,MOR,include,INC_RCT,rct,core,2,MOR,0,2,0,0,false,title,102,129,Randomized Controlled Trial,DESIGN:rct;REL:MOR,0.2.0,6.6120,false
+CAL-100,MOR,MOR,include,INC_SR,systematic_review,core,1,MOR,0,2,0,0,false,abstract,858,875,Systematic Review,DESIGN:systematic_review;REL:MOR,0.2.0,5.2202,false
+CAL-101,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,1,MOR,0,1,0,1,false,,,,,DEFAULT:none,0.2.0,5.7610,false
+CAL-102,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,1,MOR,0,3,2,0,false,title,114,128,study protocol,DESIGN:protocol,0.2.0,7.7559,false
+CAL-103,MOR,MOR,include,INC_RCT,rct,core,2,MOR,0,2,0,0,false,title,105,132,Randomized Controlled Trial,DESIGN:rct;REL:MOR,0.2.0,5.9491,false
+CAL-104,MOR,MOR,include,INC_OBS,observational,core,1,MOR,0,1,0,0,false,abstract,361,367,cohort,DESIGN:observational;REL:MOR,0.2.0,5.2153,false
+CAL-105,MOR,MOR,include,INC_RCT,rct,core,2,MOR,0,2,0,4,false,abstract,99,126,randomized controlled trial,DESIGN:rct;REL:MOR,0.2.0,4.8808,false
+CAL-106,MOR,MOR,uncertain,UNC_DESIGN,qualitative,uncertain,1,MOR,0,2,1,3,false,title,163,180,qualitative study,DEFAULT:qualitative,0.2.0,6.3143,false
+CAL-107,MOR,MOR,include,INC_RCT,rct,core,1,MOR,0,1,0,0,false,title,79,106,randomized controlled trial,DESIGN:rct;REL:MOR,0.2.0,3.3596,false
+CAL-108,MOR,MOR,include,INC_SR,systematic_review,core,1,MOR,0,3,0,0,false,title,143,160,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,13.9306,false
+CAL-109,MOR,MOR,include,INC_OBS,observational,core,1,MOR,0,2,0,0,false,abstract,36,48,cohort study,DESIGN:observational;REL:MOR,0.2.0,6.4058,false
+CAL-110,MOR,MOR,include,INC_RCT,rct,core,1,MOR,0,2,0,2,false,title,126,153,randomised controlled trial,DESIGN:rct;REL:MOR,0.2.0,5.9402,false
+CAL-111,MOR,MOR,include,INC_SR,systematic_review,core,1,MOR,0,3,0,3,false,abstract,726,743,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,6.4615,false
+CAL-112,MOR,MOR,include,INC_RCT,rct,core,1,MOR,0,2,0,1,false,abstract,195,222,randomized controlled trial,DESIGN:rct;REL:MOR,0.2.0,7.6270,false
+CAL-113,MOR,MOR,include,INC_OBS,observational,core,1,MOR,0,2,0,0,false,abstract,732,738,cohort,DESIGN:observational;REL:MOR,0.2.0,5.4570,false
+CAL-114,MOR,MOR,uncertain,UNC_PROTOCOL,protocol,uncertain,2,MOR,0,0,0,1,false,title,141,155,study protocol,DESIGN:protocol,0.2.0,7.8918,false
+CAL-115,MOR,MOR,include,INC_SR,systematic_review,core,1,MOR,0,2,0,0,false,abstract,735,752,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,7.4413,false
+CAL-116,MOR,MOR,include,INC_SR,systematic_review,core,2,MOR,0,0,1,0,false,title,72,89,systematic review,DESIGN:systematic_review;REL:MOR,0.2.0,6.2990,false
+CAL-117,MOR,MOR,include,INC_OBS,observational,core,1,MOR,0,1,0,1,false,abstract,660,666,cohort,DESIGN:observational;REL:MOR,0.2.0,5.1037,false
+CAL-118,MOR,MOR,include,INC_CLINICAL_FEASIBILITY,nrct,clinical_safety,1,MOR,0,5,0,3,false,abstract,144,169,controlled clinical trial,DESIGN:nrct;REL:MOR,0.2.0,5.4329,false
+CAL-119,MOR,MOR,uncertain,UNC_DESIGN,none,uncertain,0,,0,2,0,3,false,,,,,DEFAULT:none,0.2.0,5.3770,false
+CAL-120,MOR,MOR,uncertain,UNC_RELEVANCE,rct,uncertain,0,,0,2,1,3,false,,,,,REL:none,0.2.0,6.1702,false
+CAL-121,CH,CH,include,INC_SR,systematic_review,core,1,CH,0,0,0,2,false,title,83,100,systematic review,DESIGN:systematic_review;REL:CH,0.2.0,8.3623,false
+CAL-122,CH,CH,include,INC_NRCT,nrct,core,1,CH,0,1,0,0,false,abstract,323,341,quasi-experimental,DESIGN:nrct;REL:CH,0.2.0,5.0658,false
+CAL-123,CH,CH,include,INC_RCT,rct,core,2,CH,0,3,0,1,false,abstract,600,616,randomised trial,DESIGN:rct;REL:CH,0.2.0,6.3411,false
+CAL-124,CH,CH,include,INC_SR,systematic_review,core,2,CH,0,1,0,5,false,title,133,150,Systematic Review,DESIGN:systematic_review;REL:CH,0.2.0,7.4071,false
+CAL-125,CH,CH,exclude,EXC_NONHUMAN,systematic_review,exclude,0,,9,0,2,0,false,title,32,37,crops,POP:nonhuman,0.2.0,5.7042,false
+CAL-126,CH,CH,include,INC_SR,systematic_review,core,2,CH,0,0,0,1,false,title,96,113,systematic review,DESIGN:systematic_review;REL:CH,0.2.0,4.1458,false
+CAL-127,CH,CH,include,INC_SR,systematic_review,core,1,CH,0,0,0,0,false,title,88,105,systematic review,DESIGN:systematic_review;REL:CH,0.2.0,5.9046,false
+CAL-128,CH,CH,include,INC_RCT,rct,core,2,CH,0,2,0,0,false,title,107,127,Randomized Crossover,DESIGN:rct;REL:CH,0.2.0,8.0373,false
+CAL-129,CH,CH,include,INC_RCT,rct,core,1,CH,0,3,0,1,false,abstract,317,333,randomized trial,DESIGN:rct;REL:CH,0.2.0,5.1251,false
+CAL-130,CH,CH,include,INC_RCT,rct,core,2,CH,0,1,0,2,false,title,106,133,randomized controlled trial,DESIGN:rct;REL:CH,0.2.0,6.7475,false
+CAL-131,CH,CH,uncertain,UNC_DESIGN,scoping_review,uncertain,2,CH,0,4,0,5,false,title,100,114,scoping review,DEFAULT:scoping_review,0.2.0,6.8760,false
+CAL-132,CH,CH,include,INC_RCT,rct,core,1,CH,0,0,0,2,false,title,86,107,Randomized Controlled,DESIGN:rct;REL:CH,0.2.0,4.6331,false
+CAL-133,CH,CH,include,INC_RCT,rct,core,1,CH,0,0,0,3,false,abstract,356,376,randomized crossover,DESIGN:rct;REL:CH,0.2.0,7.3256,false
+CAL-134,CH,CH,uncertain,UNC_PROTOCOL,protocol,uncertain,0,,0,1,1,0,false,title,33,47,study protocol,DESIGN:protocol,0.2.0,4.3791,false
+CAL-135,CH,CH,uncertain,UNC_DESIGN,none,uncertain,1,CH,0,3,0,1,false,,,,,DEFAULT:none,0.2.0,9.7057,false
+CAL-136,CH,CH,uncertain,UNC_DESIGN,none,uncertain,2,CH,0,4,0,4,false,,,,,DEFAULT:none,0.2.0,5.9218,false
+CAL-137,CH,CH,uncertain,UNC_INSUFFICIENT,corrigendum,uncertain,1,CH,0,1,0,0,true,,,,,MISSING_ABSTRACT,0.2.0,0.9553,false
+CAL-138,CH,CH,include,INC_RCT,rct,core,2,CH,0,2,0,0,false,title,135,162,randomized controlled trial,DESIGN:rct;REL:CH,0.2.0,4.2916,false
+CAL-139,CH,CH,uncertain,UNC_DESIGN,none,uncertain,1,CH,0,0,0,0,false,,,,,DEFAULT:none,0.2.0,6.8281,false
+CAL-140,CH,CH,exclude,EXC_NONHUMAN,none,exclude,0,,9,0,1,0,false,title,61,72,mycorrhizal,POP:nonhuman,0.2.0,5.6563,false
+CAL-141,CH,CH,uncertain,UNC_DESIGN,none,uncertain,2,CH,0,1,0,0,false,,,,,DEFAULT:none,0.2.0,5.2749,false
+CAL-142,CH,CH,include,INC_NRCT,nrct,core,2,CH,0,1,0,0,false,abstract,236,254,quasi-experimental,DESIGN:nrct;REL:CH,0.2.0,4.9586,false
+CAL-143,CH,CH,uncertain,UNC_DESIGN,none,uncertain,1,CH,0,2,0,0,false,,,,,DEFAULT:none,0.2.0,7.0159,false
+CAL-144,CH,CH,include,INC_RCT,rct,core,2,CH,0,1,0,4,false,abstract,311,338,randomized controlled trial,DESIGN:rct;REL:CH,0.2.0,6.2796,false
+CAL-145,CH,CH;MET,include,INC_MEAS,validation,measurement,8,CH;MET,0,3,0,0,false,title,89,97,Validity,"DESIGN:validation;REL:CH,MET",0.2.0,7.0729,false
+CAL-146,CH,CH,uncertain,UNC_DESIGN,none,uncertain,2,CH,0,2,0,1,false,,,,,DEFAULT:none,0.2.0,3.2474,false
+CAL-147,CH,CH,include,INC_SR,systematic_review,core,1,CH,0,1,0,0,false,title,56,69,meta-analytic,DESIGN:systematic_review;REL:CH,0.2.0,5.4970,false
+CAL-148,CH,CH,include,INC_OBS,observational,core,1,CH,0,2,0,1,false,abstract,747,759,cohort study,DESIGN:observational;REL:CH,0.2.0,5.1096,false
+CAL-149,CH,CH,uncertain,UNC_DESIGN,none,uncertain,2,CH,0,2,0,3,false,,,,,DEFAULT:none,0.2.0,4.9679,false
+CAL-150,CH,CH,include,INC_OBS,observational,core,2,CH,0,5,0,2,false,abstract,1728,1740,cohort study,DESIGN:observational;REL:CH,0.2.0,17.4491,false
+CAL-151,MET,MET,include,INC_MEAS,validation,measurement,7,MET,0,4,0,0,false,title,0,12,Psychometric,DESIGN:validation;REL:MET,0.2.0,9.0554,false
+CAL-152,MET,MET,include,INC_MEAS,validation,measurement,5,MET,0,2,0,1,false,title,0,12,Psychometric,DESIGN:validation;REL:MET,0.2.0,7.3160,false
+CAL-153,MET,MET,include,INC_MEAS,validation,measurement,7,MET,0,3,0,0,false,title,0,10,Validation,DESIGN:validation;REL:MET,0.2.0,6.0258,false
+CAL-154,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,3,false,title,69,77,validity,DESIGN:validation;REL:MET,0.2.0,10.4839,false
+CAL-155,MET,MET,include,INC_MEAS,validation,measurement,6,MET,0,1,0,1,false,abstract,832,840,validity,DESIGN:validation;REL:MET,0.2.0,3.8921,false
+CAL-156,MET,MET,include,INC_OBS,observational,core,4,MET,0,3,0,1,false,title,114,129,Cross-Sectional,DESIGN:observational;REL:MET,0.2.0,11.0672,false
+CAL-157,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,3,0,2,false,title,87,97,Validation,DESIGN:validation;REL:MET,0.2.0,8.4261,false
+CAL-158,MET,MET,include,INC_SR,systematic_review,core,1,MET,0,2,0,0,false,title,2,19,systematic review,DESIGN:systematic_review;REL:MET,0.2.0,3.3785,false
+CAL-159,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,2,MET,0,2,2,2,false,title,44,61,Systematic Review,DESIGN:systematic_review;REL:MET,0.2.0,4.8225,false
+CAL-160,MET,MET,include,INC_MEAS,validation,measurement,6,MET,0,2,0,0,false,title,0,10,Validation,DESIGN:validation;REL:MET,0.2.0,3.8074,false
+CAL-161,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,2,MET,0,2,1,0,false,title,107,124,Systematic Review,DESIGN:systematic_review;REL:MET,0.2.0,5.5143,false
+CAL-162,MET,MET,include,INC_SAFETY_CONTEXT,systematic_review,clinical_safety,1,MET,0,1,1,2,false,title,101,118,Systematic Review,DESIGN:systematic_review;REL:MET,0.2.0,5.2699,false
+CAL-163,MET,MET,include,INC_MEAS,validation,measurement,2,MET,0,1,0,4,false,abstract,411,419,validity,DESIGN:validation;REL:MET,0.2.0,4.5177,false
+CAL-164,MET,MET,include,INC_OBS,observational,core,3,MET,0,0,0,0,false,title,124,139,Cross-Sectional,DESIGN:observational;REL:MET,0.2.0,8.5051,false
+CAL-165,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,1,2,false,abstract,1306,1314,validity,DESIGN:validation;REL:MET,0.2.0,6.0093,false
+CAL-166,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,0,false,abstract,214,222,validity,DESIGN:validation;REL:MET,0.2.0,5.9168,false
+CAL-167,MET,MET,include,INC_MEAS,validation,measurement,5,MET,0,3,0,1,false,title,0,12,Psychometric,DESIGN:validation;REL:MET,0.2.0,4.4441,false
+CAL-168,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,1,false,title,0,10,Validation,DESIGN:validation;REL:MET,0.2.0,6.7158,false
+CAL-169,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,2,false,title,18,29,reliability,DESIGN:validation;REL:MET,0.2.0,6.0843,false
+CAL-170,MET,MET,include,INC_MEAS,validation,measurement,4,MET,0,1,0,1,false,abstract,72,80,validity,DESIGN:validation;REL:MET,0.2.0,4.5808,false
+CAL-171,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,2,0,2,false,title,53,63,Validation,DESIGN:validation;REL:MET,0.2.0,6.3100,false
+CAL-172,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,3,0,2,false,abstract,1071,1082,reliability,DESIGN:validation;REL:MET,0.2.0,4.7135,false
+CAL-173,MET,MET,include,INC_MEAS,validation,measurement,4,MET,0,2,0,0,false,title,62,70,validity,DESIGN:validation;REL:MET,0.2.0,4.4470,false
+CAL-174,MET,MET,uncertain,UNC_DESIGN,scoping_review,uncertain,4,MET,0,3,1,1,false,title,56,70,Scoping Review,DEFAULT:scoping_review,0.2.0,5.5369,false
+CAL-175,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,0,0,0,false,abstract,637,648,reliability,DESIGN:validation;REL:MET,0.2.0,3.7796,false
+CAL-176,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,2,false,title,61,69,validity,DESIGN:validation;REL:MET,0.2.0,8.2583,false
+CAL-177,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,3,0,1,false,abstract,384,392,validity,DESIGN:validation;REL:MET,0.2.0,5.8898,false
+CAL-178,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,5,0,1,false,abstract,232,240,validity,DESIGN:validation;REL:MET,0.2.0,5.4690,false
+CAL-179,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,1,0,1,false,abstract,768,780,psychometric,DESIGN:validation;REL:MET,0.2.0,9.2849,false
+CAL-180,MET,MET,include,INC_MEAS,validation,measurement,3,MET,0,2,0,4,false,abstract,1380,1388,validity,DESIGN:validation;REL:MET,0.2.0,6.3001,false

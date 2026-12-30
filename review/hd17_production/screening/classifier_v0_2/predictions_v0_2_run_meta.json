@@ -1,0 +1,21 @@
+{
+  "classifier_version": "0.2.0",
+  "n": 180,
+  "decision_sha256": "9ace65dc508637ed87cdd9f0b83b66207a5c7b8faeec220a393f217929b5a5da",
+  "total_ms": 1294.07,
+  "mean_ms_per_record": 7.1893,
+  "max_ms": 27.5945,
+  "input_sha256_before": {
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\calibration_sample.csv": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e"
+  },
+  "input_sha256_after": {
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\calibration_sample.csv": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+    "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e"
+  },
+  "input_names": {
+    "input": "calibration_sample.csv",
+    "dedup": "dedup_checkpoint.csv"
+  },
+  "rules_version": "0.2.0"
+}

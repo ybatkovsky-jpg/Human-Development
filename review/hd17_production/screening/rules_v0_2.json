@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "name": "HD-17 rule-based screening assistant v0.2.0 (conservative, context-aware)",
+  "date": "2026-12-30",
+  "policy": "Conservative: EXCLUDE only on explicit nonhuman population evidence; UNCERTAIN when missing abstract, protocol, corrigendum, scoping/qualitative/narrative/unclear design, or no domain relevance; INCLUDE when eligible report design and at least one domain relevance term. No automatic exclusion; canonical dataset untouched; no gold/notes as inputs.",
+  "design_order": ["corrigendum", "protocol", "systematic_review", "scoping_review", "validation", "rct", "nrct", "observational", "qualitative", "narrative_review"],
+  "design_patterns": {
+    "corrigendum": ["corrigendum", "erratum", "correction to", "retraction", "retracted"],
+    "protocol": ["study protocol", "trial protocol", "protocol for a", "protocol for an", "protocol paper", "protocol:", "design of a randomized", "design of a randomised", "this is a protocol", "this protocol describes", "we describe the protocol", "we describe a protocol", "protocol of a"],
+    "systematic_review": ["systematic review", "meta-analysis", "meta analysis", "metaanalysis", "meta-analytic", "network meta-analysis", "umbrella review", "systematic literature review"],
+    "scoping_review": ["scoping review", "scoping review of"],
+    "validation": ["validation", "validated", "validity", "reliability", "psychometric", "measurement properties", "scale development", "questionnaire development", "diagnostic accuracy", "measurement invariance"],
+    "rct": ["randomized controlled trial", "randomised controlled trial", "randomized clinical trial", "randomised clinical trial", "randomly assigned", "randomly allocated", "randomized trial", "randomised trial", "cluster-randomized", "cluster randomized", "cluster-randomised", "cluster randomised", "randomized crossover", "randomised crossover", "randomized controlled", "randomised controlled", "randomized pilot", "randomised pilot"],
+    "nrct": ["quasi-experimental", "quasi experimental", "non-randomized", "nonrandomized", "non-randomised", "nonrandomised", "controlled before-after", "controlled clinical trial", "pragmatic trial"],
+    "observational": ["cohort study", "cohort", "cross-sectional", "cross sectional", "case-control", "case control", "longitudinal study", "prospective study", "retrospective study", "survey", "observational study", "register-based", "case series", "register study"],
+    "qualitative": ["qualitative study", "qualitative research", "qualitative interviews", "focus group", "focus groups", "thematic analysis", "qualitative analysis"],
+    "narrative_review": ["narrative review", "critical review", "literature review", "theoretical review", "special issue", "commentary", "editorial", "position paper"]
+  },
+  "abstract_only_designs": ["systematic_review", "scoping_review", "rct", "nrct", "observational", "validation", "protocol"],
+  "nonhuman_terms": ["mice", "mouse", "murine", "rats", "rat", "porcine", "pig", "pigs", "sheep", "cattle", "cows", "chicken", "broiler", "zebrafish", "drosophila", "caenorhabditis", "nematode", "plants", "plant", "crop", "crops", "mycorrhizal", "inoculant", "inoculants", "bacteria", "bacterial", "microbial", "microorganism", "soil", "fungi", "fungal", "algae", "fish", "in vitro", "cell culture", "moldavian balm"],
+  "human_terms": ["patients", "participants", "adults", "children", "human", "humans", "students", "women", "men", "people", "volunteers", "athletes", "older adults", "adolescents", "nurses", "physicians", "teachers", "workers", "employees", "individuals", "residents", "caregivers", "mothers", "infants", "youth", "teenagers", "college", "schoolchildren", "pupils", "survivors", "veterans", "professionals", "trainees"],
+  "safety_terms": ["safety", "adverse", "adverse event", "adverse events", "harm", "harms", "side effect", "side-effect", "feasibility", "tolerability", "contraindication"],
+  "clinical_terms": ["patients", "clinical", "hospitalized", "inpatient", "outpatient", "disorder", "disease", "syndrome", "treatment", "therapy", "clinical trial"],
+  "domain_relevance_terms": {
+    "PHY": ["physical activity", "exercise", "aerobic", "resistance training", "strength training", "walking", "cycling", "swimming", "stretching", "mobility", "balance training", "fitness", "sarcopenia", "rehabilitation", "sedentary", "occupational activity", "physical function", "muscle strength", "functional capacity", "locomotor", "postural", "physiotherapy", "cardiorespiratory"],
+    "INT": ["learning", "memory", "retrieval practice", "spaced", "distributed practice", "interleaving", "interleaved", "self-explanation", "self explanation", "critical thinking", "tutoring", "ai tutoring", "tutor", "mathematics", "language learning", "foreign language", "music training", "project-based", "problem-based", "cognitive training", "achievement", "reasoning", "metacognit", "spaced repetition", "testing effect", "instruction", "curriculum"],
+    "PSY": ["mindfulness", "meditation", "resilience", "stress", "implementation intention", "procrastination", "public speaking", "digital detox", "micro-break", "microbreak", "debriefing", "cognitive reappraisal", "reappraisal", "self-regulation", "self regulation", "well-being", "wellbeing", "self-efficacy", "self efficacy", "emotion regulation", "coping", "anxiety", "depression"],
+    "MOR": ["prosocial", "pro-social", "kindness", "empathy", "volunteer", "service learning", "service-learning", "moral", "dilemma", "fairness", "conflict resolution", "conflict", "apology", "trust repair", "trust", "mentoring", "mentor", "diversity training", "feedback intervention", "active listening", "moral reasoning", "ethical", "cooperation", "social skills"],
+    "CH": ["stress inoculation", "graded challenge", "challenge-based learning", "challenge based learning", "cold water", "cold-water", "cold immersion", "cold exposure", "discomfort", "stress management training", "stress management", "resilience training", "exposure therapy", "voluntary discomfort", "graded exposure"],
+    "MET": ["brief resilience scale", "resilience scale", "perceived stress scale", "pss-10", "pss", "six minute walk", "six-minute walk", "6-minute walk", "6mwt", "chair stand", "validation", "validity", "reliability", "psychometric", "measurement properties", "questionnaire", "instrument development", "measurement invariance"]
+  },
+  "thresholds": {"min_relevance_hits": 1, "min_abstract_chars": 50, "nonhuman_min_terms_in_abstract": 2},
+  "code_by_design": {"systematic_review": "INC_SR", "rct": "INC_RCT", "nrct": "INC_NRCT", "observational": "INC_OBS", "validation": "INC_MEAS"},
+  "uncertain_code_by_design": {"protocol": "UNC_PROTOCOL", "corrigendum": "UNC_CORRIGENDUM", "scoping_review": "UNC_DESIGN", "qualitative": "UNC_DESIGN", "narrative_review": "UNC_DESIGN", "none": "UNC_DESIGN"},
+  "safety_code": "INC_SAFETY_CONTEXT",
+  "clinical_code": "INC_CLINICAL_FEASIBILITY",
+  "clinical_feasibility_terms": ["feasibility", "pilot study", "pilot trial", "single-arm", "single arm"],
+  "unknown_code": "UNC_INSUFFICIENT"
+}
