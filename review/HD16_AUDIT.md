@@ -433,3 +433,6 @@ Commit 965c8bd CP-004 BLD-0126–0130; canonical blob SHA d20981f0…; 2 include
 
 ## HD-17.17C — checkpoint 005 accepted (2026-12-30)
 Commit 1b2d236 CP-005 BLD-0131–0135; canonical blob SHA 552763ef…; 3 include/2 uncertain/0 exclude; codes/evidence/fields valid. Cumulative 135/900 (75/42/18), contiguous BLD-0001–0135; technical PASS. Ledger updated; 765 remain. No predictions/key read; payload withheld.
+
+## HD-17.17C — blinded packets for remaining 765 (2026-12-30, Lev)
+VERA could not read next range from full blind form. Added make_blind_packets.py; 153 five-row packets BLD-0136–0900 under holdout_eval/blind_packets, 765 rows verified identical to source blind form with blank decisions; SHA256SUMS.txt; source SHA 05cde6cd…. No key/predictions/categories/labels read. Next BLD-0136–0140.
