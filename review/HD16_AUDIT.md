@@ -457,3 +457,6 @@ VERA provided BLD-0161–0165 from pasted packet: 4 include/0 uncertain/1 exclud
 
 ## HD-17.17C — CP-012 transcribed and accepted (2026-12-30)
 VERA provided BLD-0166–0170 from pasted packet: 3 include/1 uncertain/1 exclude (INC_SR, INC_SAFETY_CONTEXT, UNC_PROTOCOL, INC_SR, EXC_INTERVENTION). Lev transcribed exact fields; all quotes found; four end offsets corrected from same quotes (0167 0:95, 0168 0:129, 0169 0:97, 0170 0:154), no decision/code/notes change. BLD-0168 remains UNC_PROTOCOL per VERA's explicit justification. Commit 4726a28; canonical blob SHA dfed0558…; audit PASS; cumulative 170/900 (99/47/24). Next BLD-0171–0175; 730 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-013 transcribed and accepted (2026-12-30)
+VERA provided BLD-0171–0175 from pasted packet: 5 include/0 uncertain/0 exclude. Lev transcribed exact fields; all quotes found; three end offsets corrected from same quotes (0171 0:35, 0172 0:26, 0175 0:53), no decision/code/notes change. One purely technical CSV repair added the missing closing quote for BLD-0175's evidence_locator so notes were restored as a separate field; notes and all scientific text unchanged. Commit cee1533; canonical blob SHA dcc54573…; audit PASS; cumulative 175/900 (104/47/24). Next BLD-0176–0180; 725 remain. No key/predictions read; payload withheld.
