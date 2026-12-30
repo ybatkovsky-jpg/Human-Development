@@ -29,3 +29,33 @@ CAL-027,uncertain,U02,"MED:28426535;calibration_sample.csv:28","Frailty composit
 CAL-028,include,I01,"MED:10079417;calibration_sample.csv:29","Clinical randomized exercise frequency; psychological outcomes and deterioration",VERA,2026-12-30
 CAL-029,include,I01,"MED:23130170;calibration_sample.csv:30","Clinical observational depression and activity mediation; separate track",VERA,2026-12-30
 CAL-030,include,I01,"MED:30808464;calibration_sample.csv:31","Child separate track; controlled resistance training meta-analysis; null result retained",VERA,2026-12-30
+CAL-031,include,I01-SR,"MED:42468294;calibration_sample.csv:32","Spaced learning RCT review; retention and anxiety",VERA,2026-12-30
+CAL-032,include,I01-SR,"MED:40423210;calibration_sample.csv:33","Systematic review of critical thinking associations; observational synthesis separate",VERA,2026-12-30
+CAL-033,uncertain,U02,"MED:43005291;calibration_sample.csv:34","PBL pre-post observational study; comparator unclear",VERA,2026-12-30
+CAL-034,include,I01-SR,"MED:38758475;calibration_sample.csv:35","Systematic review of foreign language learning in older adults",VERA,2026-12-30
+CAL-035,include,I01-SR,"MED:37675174;calibration_sample.csv:36","Systematic review of reflective case discussion and critical thinking",VERA,2026-12-30
+CAL-036,uncertain,U02,"MED:43152895;calibration_sample.csv:37","Scoping review; verify eligible controlled evidence",VERA,2026-12-30
+CAL-037,exclude,E04,"MED:42072989;calibration_sample.csv:38","Narrative review without explicit systematic methods",VERA,2026-12-30
+CAL-038,include,I01-RCT,"MED:42005035;calibration_sample.csv:39","Cluster randomized board game intervention; child track",VERA,2026-12-30
+CAL-039,include,I01-NRCT,"MED:39212782;calibration_sample.csv:40","Controlled numeracy intervention; child track; verify allocation",VERA,2026-12-30
+CAL-040,include,I01-RCT,"MED:35134913;calibration_sample.csv:41","Randomized piano training with cognitive outcomes",VERA,2026-12-30
+CAL-041,uncertain,U02,"MED:42856827;calibration_sample.csv:42","Qualitative teacher perspectives; no clear controlled learner outcomes",VERA,2026-12-30
+CAL-042,include,I01-NRCT,"MED:37482907;calibration_sample.csv:43","Retrospective comparative curriculum cohorts; verify confounding",VERA,2026-12-30
+CAL-043,exclude,E02,"MED:35349051;calibration_sample.csv:44","Thrombectomy rather than critical thinking training",VERA,2026-12-30
+CAL-044,exclude,E02,"MED:41487750;calibration_sample.csv:45","Neonatal clinical handoffs rather than learning intervention",VERA,2026-12-30
+CAL-045,uncertain,U02,"MED:42472671;calibration_sample.csv:46","Curriculum framework; empirical evaluation unclear",VERA,2026-12-30
+CAL-046,include,I03,"MED:30173186;calibration_sample.csv:47","Construct validity of reasoning test",VERA,2026-12-30
+CAL-047,include,I03,"MED:28395706;calibration_sample.csv:48","Content validity of critical thinking self-assessment",VERA,2026-12-30
+CAL-048,exclude,E02,"MED:39915015;calibration_sample.csv:49","Cancer testing pathway consensus",VERA,2026-12-30
+CAL-049,uncertain,U02,"MED:31060743;calibration_sample.csv:50","Case report education review; systematic methods and learner outcomes unclear",VERA,2026-12-30
+CAL-050,uncertain,U02,"MED:33584410;calibration_sample.csv:51","Mini-review with database search; eligibility and appraisal unclear",VERA,2026-12-30
+CAL-051,include,I01-SR,"MED:26334336;calibration_sample.csv:52","Meta-analysis of controlled simulation learning trials",VERA,2026-12-30
+CAL-052,exclude,E04,"MED:35235475;calibration_sample.csv:53","Special issue introduction rather than eligible review",VERA,2026-12-30
+CAL-053,uncertain,U02,"MED:30104969;calibration_sample.csv:54","Language learning review; systematic methodology unclear",VERA,2026-12-30
+CAL-054,include,I01-NRCT,"MED:12120107;calibration_sample.csv:55","Historical comparison of curriculum cohorts; critical thinking outcomes",VERA,2026-12-30
+CAL-055,uncertain,U02,"MED:18303984;calibration_sample.csv:56","Randomized stimulation adjunct to language learning; scope and safety require review",VERA,2026-12-30
+CAL-056,exclude,E02,"MED:31567729;calibration_sample.csv:57","Examination content analysis rather than learner intervention or validation",VERA,2026-12-30
+CAL-057,exclude,E04,"MED:20676387;calibration_sample.csv:58","Theoretical response without systematic review methods",VERA,2026-12-30
+CAL-058,uncertain,U02,"MED:17363843;calibration_sample.csv:59","Training evaluation by trainees; comparator unclear",VERA,2026-12-30
+CAL-059,uncertain,U02,"MED:17021150;calibration_sample.csv:60","Course evaluation by self-report and observation; comparator unclear",VERA,2026-12-30
+CAL-060,exclude,E02,"MED:8131377;calibration_sample.csv:61","Computational model of language acquisition rather than human intervention",VERA,2026-12-30
