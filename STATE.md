@@ -348,3 +348,6 @@ Clean detached worktree at main: classifier v0.3.1 reproduced n=180 decision_sha
 
 ## HD-17.17C — report renderer hygiene (2026-12-30, Lev)
 holdout_report.py now prints only run-meta classifier_version, n, decision_sha256 and input-before==after status in the public report, instead of embedding absolute local input path keys. E2E and full suite 70/70 OK. No data/labels/rules/thresholds/predictions changed; payload withheld.
+
+## HD-17.17C — reveal/evaluation runbook (2026-12-30, Lev)
+Added review/HD17_17C_REVEAL_AND_EVALUATION_RUNBOOK.md with the exact sequence after all 900 decisions: assemble/audit decisions, copy the exact withheld payload into the documented layout, run holdout_commitment_verify.py (expected ok=true, 7/7), run holdout_eval.py, render with holdout_report.py, commit results and record exact verdicts. It restates no threshold changes, no B pooling, and separate approval for any further independent sample if underpowered. No payload revealed; blinding ACTIVE.
