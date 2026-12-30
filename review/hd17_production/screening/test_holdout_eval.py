@@ -1,0 +1,98 @@
+"""Synthetic tests for the HD-17.17C HOLDOUT evaluator (no real holdout labels/predictions)."""
+import copy
+import tempfile
+import pathlib
+import unittest
+
+import holdout_eval as HE
+
+
+def make_rows(n_per=10, correct=True):
+    rows = []
+    i = 0
+    for h in ('CH', 'INT', 'MET', 'MOR', 'PHY', 'PSY'):
+        for j in range(n_per):
+            i += 1
+            if j < n_per // 2:
+                gold = 'include'
+            elif j < n_per - max(1, n_per // 5):
+                gold = 'uncertain'
+            else:
+                gold = 'exclude'
+            pred = gold if correct else ('exclude' if gold == 'include' and j == 0 else gold)
+            rows.append(dict(blind_id=f'BLD-{i:04}', stratum=h, gold=gold, pred=pred,
+                             title='Adverse events of an exercise program' if j == 0 and h == 'PHY' else 'Neutral title',
+                             abstract='Randomized study of adults.'))
+    return rows
+
+
+class TestHoldoutEval(unittest.TestCase):
+    def test_precision_status_semantics(self):
+        self.assertEqual(HE.precision_status(dict(estimate=None, lower=None)), 'INSUFFICIENT_EVIDENCE')
+        self.assertEqual(HE.precision_status(dict(estimate=0.94, lower=0.80)), 'FAIL')
+        self.assertEqual(HE.precision_status(dict(estimate=1.0, lower=0.80)), 'INSUFFICIENT_EVIDENCE')
+        self.assertEqual(HE.precision_status(dict(estimate=0.97, lower=0.96)), 'PASS')
+
+    def test_compute_A_perfect_synthetic(self):
+        rows = make_rows()
+        sizes = {'CH': 384, 'INT': 2557, 'MET': 1291, 'MOR': 3593, 'PHY': 81713, 'PSY': 9900}
+        a = HE.compute_A(rows, sizes, ['adverse event', 'adverse events', 'safety'])
+        self.assertEqual(a['n'], 60)
+        self.assertEqual(a['weighted_accuracy']['estimate'], 1.0)
+        self.assertEqual(a['advance_sensitivity']['estimate'], 1.0)
+        self.assertEqual(a['exclude_precision']['estimate'], 1.0)
+        self.assertEqual(a['false_exclusions_of_advance']['n'], 0)
+        self.assertEqual(a['critical_safety']['status'], 'PASS')
+        self.assertEqual(a['critical_safety']['false_exclusions_n'], 0)
+        self.assertTrue(0 <= a['weighted_accuracy']['lower'] <= 1)
+
+    def test_compute_A_false_exclusion_detected(self):
+        rows = make_rows()
+        for r in rows:
+            if r['stratum'] == 'PHY' and r['gold'] == 'include':
+                r['pred'] = 'exclude'; break
+        sizes = {h: 1000 for h in ('CH', 'INT', 'MET', 'MOR', 'PHY', 'PSY')}
+        a = HE.compute_A(rows, sizes, ['adverse event'])
+        self.assertGreaterEqual(a['false_exclusions_of_advance']['n'], 1)
+        self.assertLess(a['advance_sensitivity']['estimate'], 1.0)
+        self.assertGreaterEqual(a['critical_safety']['false_exclusions_n'], 0)
+
+    def test_overall_gate_statuses(self):
+        perfect_sens = dict(lower=0.995, denominator=100)
+        def a(prec_point, prec_lower, safety='PASS'):
+            return dict(
+                advance_sensitivity=perfect_sens,
+                exclude_precision=dict(estimate=prec_point, lower=prec_lower, denominator=100),
+                false_exclusions_of_advance=dict(n=0),
+                critical_safety=dict(status=safety, false_exclusions_n=0 if safety == 'PASS' else 1))
+        self.assertEqual(HE.overall_gate(a(0.97, 0.96))['overall'], 'PASS')
+        self.assertEqual(HE.overall_gate(a(1.0, 0.80))['overall'], 'INSUFFICIENT_EVIDENCE')
+        self.assertEqual(HE.overall_gate(a(0.90, 0.80))['overall'], 'FAIL')
+        self.assertEqual(HE.overall_gate(a(0.97, 0.96, safety='FAIL'))['overall'], 'FAIL')
+
+    def test_merge_decision_files_duplicate_conflict(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td)
+            one = d / 'a.csv'; two = d / 'b.csv'; three = d / 'c.csv'
+            one.write_text('blind_id,decision\nBLD-0001,include\n', encoding='utf-8')
+            two.write_text('blind_id,decision\nBLD-0001,include\nBLD-0002,exclude\n', encoding='utf-8')
+            rows, src, errs = HE.merge_decision_files([one, two])
+            self.assertEqual(errs, []); self.assertEqual(len(rows), 2)
+            three.write_text('blind_id,decision\nBLD-0001,exclude\n', encoding='utf-8')
+            rows, src, errs = HE.merge_decision_files([one, three])
+            self.assertTrue(any('conflicting duplicate' in e for e in errs))
+
+    def test_audit_decisions_partial_blocked(self):
+        form = {f'BLD-{i:04}': dict(title='T', abstract='A', decision='', reason_code='', evidence_locator='', notes='', assessor='', date='') for i in range(1, 10)}
+        rows = {f'BLD-{i:04}': dict(blind_id=f'BLD-{i:04}', decision='include', reason_code='INC_SR', evidence_locator='title[0:1] "T"', notes='n', assessor='VERA', date='2026-12-30') for i in range(1, 10)}
+        errs = HE.audit_decisions(rows, form, {'INC_SR'})
+        self.assertTrue(any('exactly BLD-0001' in e for e in errs))
+
+    def test_safety_signal(self):
+        self.assertTrue(HE.safety_signal('Safety of exercise', '', ['safety']))
+        self.assertTrue(HE.safety_signal('', 'Adverse events were reported', ['adverse event', 'adverse events']))
+        self.assertFalse(HE.safety_signal('A safe exercise?', '', ['safety']))
+
+
+if __name__ == '__main__':
+    unittest.main()
