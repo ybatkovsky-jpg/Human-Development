@@ -1,9 +1,9 @@
 # HD-17.17C — checkpoint decision audit ledger
 
-Last audit (UTC): 2026-12-30T14:49:53.495416+00:00  
-HEAD commit: `759a8ee340222e7aa4898accc6743fe40bedf1e3`  
+Last audit (UTC): 2026-12-30T14:54:14.882571+00:00  
+HEAD commit: `1dc608b07dca002c4dc745db2db3f9294b1013b5`  
 Status: **PASS**  
-Cumulative: **310/900**; include 200 / uncertain 59 / exclude 51.
+Cumulative: **315/900**; include 205 / uncertain 59 / exclude 51.
 
 | checkpoint file | rows | decisions (inc/unc/exc) | canonical Git-blob SHA256 | commit |
 |---|---:|---|---|---|
@@ -47,7 +47,8 @@ Cumulative: **310/900**; include 200 / uncertain 59 / exclude 51.
 | HOLDOUT_blind_decisions_checkpoint_038.csv | 5 | 3/1/1 | `fbddfe1978295277d6e961285acd93a2f37afe911e6c41f4c80b18e1129ad1d9` | `d966e45a3cdd79cd365719c43289c581cfb3df9b` |
 | HOLDOUT_blind_decisions_checkpoint_039.csv | 5 | 2/0/3 | `cb2c7907677e6b367f6bdd05a65b1ad259eddbf82b168ca3b439fd18a563b703` | `129ee31b10ea4b4204e5a175f4a90c38d33e77aa` |
 | HOLDOUT_blind_decisions_checkpoint_040.csv | 5 | 5/0/0 | `391769ac668e62373c7ce6bdb01a8dd173832de29aea96ee3389c2ea31d06e6a` | `759a8ee340222e7aa4898accc6743fe40bedf1e3` |
+| HOLDOUT_blind_decisions_checkpoint_041.csv | 5 | 5/0/0 | `56d3b00ee44532c88cff4413cc6846584ff8893a2e6b911c786d219365d67157` | `1dc608b07dca002c4dc745db2db3f9294b1013b5` |
 
-All listed checkpoints were audited for unique sequential IDs (contiguous prefix BLD-0001..BLD-0310), decision/code taxonomy and consistency, evidence spans against the blinded form, and populated required fields.
+All listed checkpoints were audited for unique sequential IDs (contiguous prefix BLD-0001..BLD-0315), decision/code taxonomy and consistency, evidence spans against the blinded form, and populated required fields.
 
 This is a technical audit, not scientific acceptance. Blinding remains ACTIVE; classifier predictions and the blind key are not read. Final evaluation is blocked until all 900 decisions are present. HD-16 OPEN; scientific acceptance 0/39; doses D.
