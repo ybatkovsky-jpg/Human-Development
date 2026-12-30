@@ -57,6 +57,29 @@ class TestHoldoutEval(unittest.TestCase):
         self.assertLess(a['advance_sensitivity']['estimate'], 1.0)
         self.assertGreaterEqual(a['critical_safety']['false_exclusions_n'], 0)
 
+    def test_compute_A_weighted_ratio_manual(self):
+        # X: n=4, N=1000; Y: n=4, N=2000. Weights N/n are 250 and 500.
+        rows = [
+            dict(blind_id='BLD-0001', stratum='X', gold='include', pred='include', title='', abstract=''),
+            dict(blind_id='BLD-0002', stratum='X', gold='uncertain', pred='include', title='', abstract=''),
+            dict(blind_id='BLD-0003', stratum='X', gold='exclude', pred='exclude', title='', abstract=''),
+            dict(blind_id='BLD-0004', stratum='X', gold='include', pred='include', title='', abstract=''),
+            dict(blind_id='BLD-0005', stratum='Y', gold='include', pred='exclude', title='', abstract=''),
+            dict(blind_id='BLD-0006', stratum='Y', gold='uncertain', pred='uncertain', title='', abstract=''),
+            dict(blind_id='BLD-0007', stratum='Y', gold='exclude', pred='exclude', title='', abstract=''),
+            dict(blind_id='BLD-0008', stratum='Y', gold='exclude', pred='exclude', title='', abstract=''),
+        ]
+        a = HE.compute_A(rows, {'X': 1000, 'Y': 2000}, [])
+        # sensitivity: (250*3 + 500*1) / (250*3 + 500*2) = 1250/1750
+        self.assertAlmostEqual(a['advance_sensitivity']['estimate'], 1250 / 1750, places=6)
+        # precision: (250*1 + 500*2) / (250*1 + 500*3) = 1250/1750
+        self.assertAlmostEqual(a['exclude_precision']['estimate'], 1250 / 1750, places=6)
+        self.assertEqual(a['advance_sensitivity']['numerator'], 4)
+        self.assertEqual(a['advance_sensitivity']['denominator'], 5)
+        self.assertAlmostEqual(a['advance_sensitivity']['raw_estimate'], 0.8, places=6)
+        self.assertAlmostEqual(a['exclude_precision']['raw_estimate'], 0.75, places=6)
+        self.assertEqual(a['confusion']['include']['exclude'], 1)
+
     def test_overall_gate_statuses(self):
         perfect_sens = dict(lower=0.995, denominator=100)
         def a(prec_point, prec_lower, safety='PASS'):
