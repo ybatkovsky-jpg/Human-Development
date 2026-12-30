@@ -22,7 +22,7 @@ Estimators from the frozen `holdout_stats.py`:
 - EXCLUDE precision (gold exclude among prediction exclude): the same pre-specified weighted ratio method.
 - Unweighted counts and Wilson intervals are reported as descriptive secondary quantities, not substituted for the weighted primary intervals.
 
-The frozen thresholds remain: ADVANCE sensitivity lower 95% bound >= 0.98; EXCLUDE precision lower 95% bound >= 0.95 **with adequacy**, otherwise `INSUFFICIENT_EVIDENCE`; zero false exclusions of gold-ADVANCE records; zero false exclusions of critical safety records. `FAIL` means the observed point estimate is below the relevant threshold (or a zero-error requirement is violated). `INSUFFICIENT_EVIDENCE` means the point estimate is at/above threshold but the lower 95% bound is below threshold (including too few proposed exclusions); it is not a pass.
+The frozen thresholds remain **0.98 for ADVANCE sensitivity** and **0.95 for EXCLUDE precision**, evaluated on design-aware weighted estimates with the verdict boundary defined in the approved tables below. Zero false exclusions of gold-ADVANCE records and zero false exclusions of critical-safety records are mandatory. In general, a point estimate below its threshold or a violated zero-error requirement is `FAIL`; a point estimate at/above threshold whose lower 95% bound is below threshold (or with insufficient effective n / no proposed exclusions) is `INSUFFICIENT_EVIDENCE`, not PASS. The approved tables below are authoritative for each decision boundary.
 
 ### VERA-APPROVED gate definitions (2026-12-30; before payload reveal)
 

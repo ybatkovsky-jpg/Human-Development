@@ -360,3 +360,6 @@ Added `.gitattributes` `-text` patterns for the future reveal paths `holdout_eva
 
 ## HD-17.17C — reveal rehearsal passed (2026-12-30, Lev)
 Disposable Git repository with repository .gitattributes, core.autocrlf=true, actual withheld payload files committed at the planned paths and cloned elsewhere: 7/7 committed blob SHA256 values match PREDICTION_COMMITMENT.json; holdout_commitment_verify.py on the clone returned ok=true, matched=7, expected=7, errors=[]. Prediction files retained CRLF (attr -text). Rehearsal directories removed; public repo still contains no payload. No labels/rules/thresholds changed; blinding ACTIVE.
+
+## HD-17.17C — protocol wording cleanup (2026-12-30, Lev)
+Removed a stale general sentence that implied lower<0.98 was always FAIL; it now defers to the approved sensitivity/precision tables and explicitly distinguishes point<0.98/violated zero-error (FAIL) from point>=0.98 with lower<0.98 (INSUFFICIENT_EVIDENCE). No threshold or rule changed; documentation matches VERA's 2026-12-30 clarification. No labels/predictions read; payload withheld.

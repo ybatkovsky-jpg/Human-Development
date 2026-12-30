@@ -418,3 +418,6 @@ Added `.gitattributes` `-text` for planned `holdout_eval/payload/**`, `holdout_e
 
 ## HD-17.17C — reveal rehearsal passed (2026-12-30, Lev)
 Disposable Git commit with actual withheld payload under planned paths, core.autocrlf=true + .gitattributes: 7/7 blob SHA256 matches; clone verifier ok=true, matched=7, expected=7, errors=[]. Rehearsal dirs removed; public repo no payload. No labels/rules/thresholds changed; blinding ACTIVE.
+
+## HD-17.17C — protocol wording cleanup (2026-12-30, Lev)
+Aligned stale general threshold sentence with VERA-approved sensitivity/precision tables: point<0.98 or violated zero-error requirement FAIL; point>=0.98 with lower<0.98 INSUFFICIENT_EVIDENCE. No threshold/rule change. No labels/predictions read; payload withheld.
