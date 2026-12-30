@@ -306,3 +306,6 @@ Continued same cursor chain at pageSize=500; PHY pages 138–152 retained, hitCo
 
 ## HD-17.6 — PHY terminal reconciliation (2026-12-30)
 PHY cursor chain terminal empty page (page 173): raw 82,672, unique 82,656, boundary overlaps 16, hitCount 82,689, missing 33 → RECONCILIATION_REQUIRED. Lev executed independent idlist pass (sort P_PDATE_D asc, pageSize 1000, 84 pages) + EXT_ID fill: idlist unique 82,693; drift 82,689→82,693 at page 80; missing 37 (33+4), fill 37/37; union 82,693 = hitCount; still_missing 0. Evidence review/hd17_production/reconciliation/PHY; doc review/HD17_PHY_RECONCILIATION.md. Pending VERA verification/recording. No eligibility/dose change; screening 0; full acceptance 0/39; HD-16 OPEN.
+
+## HD-17.8 — PHY reconciled + checkpoint 014 (2026-12-30)
+VERA accepted reconciliation method with conditions. Lev local verification PASS: reconciliation manifest 171/171; chain 82,656 ∪ fill 37 = idlist 82,693; replay.py clean; fill 37/37. Checkpoint 014 (83059d0): 100,934 rows → 1,233 duplicates (16 boundary + 1,217 cross-domain) → 99,701 unique MED-ID reports; 112 collision pairs (unadjudicated); manifest 682/682. PHY COMPLETE_RECONCILED. Screening 0; study linkage 0; no scientific acceptance change (0/39), HD-16 OPEN, doses D.
