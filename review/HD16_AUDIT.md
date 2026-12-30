@@ -436,3 +436,6 @@ Commit 1b2d236 CP-005 BLD-0131–0135; canonical blob SHA 552763ef…; 3 include
 
 ## HD-17.17C — blinded packets for remaining 765 (2026-12-30, Lev)
 VERA could not read next range from full blind form. Added make_blind_packets.py; 153 five-row packets BLD-0136–0900 under holdout_eval/blind_packets, 765 rows verified identical to source blind form with blank decisions; SHA256SUMS.txt; source SHA 05cde6cd…. No key/predictions/categories/labels read. Next BLD-0136–0140.
+
+## HD-17.17C — CP-006 transcribed and accepted (2026-12-30)
+VERA provided CP-006 fields in chat after GitHub publication unavailable; 5 include (INC_SR/INC_OBS/INC_OBS/INC_RCT/INC_OBS). Lev transcribed exact fields; all quotes found in abstracts; three offsets corrected from same quotes (0136→0:83, 0138→0:68, 0140→0:56), no decision/code/notes change. File committed 489f33c; canonical blob SHA d0480570…; audit PASS; cumulative 140/900 (80/42/18); report HD17_17C_CHECKPOINT_006_AUDIT.md. Next BLD-0141–0145; 760 remain. No key/predictions read; payload withheld.
