@@ -448,3 +448,6 @@ VERA provided BLD-0146–0150 from pasted packet: 2 include/3 exclude (INC_SAFET
 
 ## HD-17.17C — CP-009 transcribed and accepted (2026-12-30)
 VERA provided BLD-0151–0155 from pasted packet: 2 include/2 uncertain/1 exclude. Lev transcribed exact fields; all quotes found; four end offsets corrected from same quotes (0151 0:98, 0152 0:148, 0153 0:77, 0155 0:85), no decision/code/notes change. Commit 381c2ca; canonical blob SHA 7f853214…; audit PASS; cumulative 155/900 (88/45/22). Next BLD-0156–0160; 745 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-010 transcribed and accepted (2026-12-30)
+VERA provided BLD-0156–0160 from pasted packet: 4 include/1 uncertain/0 exclude. Lev transcribed exact fields; all quotes found; one end offset corrected from the same quote (0156 0:78), no decision/code/notes change. Commit 80c4761; canonical blob SHA 424e66d6…; audit PASS; cumulative 160/900 (92/46/22). Next BLD-0161–0165; 740 remain. No key/predictions read; payload withheld.
