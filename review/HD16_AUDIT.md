@@ -364,3 +364,6 @@ Added holdout_eval.py + test_holdout_eval.py. Refuses partial decisions (120/900
 
 ## HD-17.17C — external blocker (2026-12-30, Lev)
 VERA ChatGPT rate limit ("Вы исчерпали свой лимит. Повторите попытку позже") after checkpoint 002 / methodology message. No checkpoint 003, no new VERA commits; progress 120/900 (67/36/17), 780 remain (next BLD-0121). Persisted across goal rounds 10–12; remote e957560. Evaluator ready (64/64); predictions withheld; gate interpretation pending VERA. Mass HOLD; HD-16 OPEN; acceptance 0/39; doses D.
+
+## HD-17.17C — gate attainability finding (2026-12-30, Lev, no labels used)
+Frozen frame/holdout_stats local test: weighted ratio lower for perfect 600/600 ADVANCE sensitivity = 0.974276 <0.98; with other strata at 100, any positive PHY count fails (max 0.979636 at k=1; min 0.953975 at k=18). Unweighted Wilson 600/600 = [0.993638,1.0]. Procedure line 34 also names the unweighted actual-count Wilson bound; SMP-11 names weighted ratio CI. Open methodological interpretation for VERA/owner before final gate; no labels/rules/thresholds changed. Memo review/HD17_17C_GATE_ATTAINABILITY.md. Goal reactivated; local work continues.
