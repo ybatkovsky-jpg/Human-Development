@@ -1,0 +1,276 @@
+{
+  "classifier_version": "0.3.0",
+  "n": 180,
+  "accuracy": 0.6944,
+  "confusion": {
+    "include": {
+      "include": 96,
+      "uncertain": 21,
+      "exclude": 0
+    },
+    "uncertain": {
+      "include": 16,
+      "uncertain": 27,
+      "exclude": 0
+    },
+    "exclude": {
+      "include": 7,
+      "uncertain": 11,
+      "exclude": 2
+    }
+  },
+  "per_class_one_vs_rest": {
+    "include": {
+      "support": 117,
+      "tp": 96,
+      "fp": 23,
+      "fn": 21,
+      "tn": 40,
+      "precision": 0.8067,
+      "recall_sensitivity": 0.8205,
+      "specificity": 0.6349,
+      "f1": 0.8135,
+      "recall_ci95": [
+        0.7411,
+        0.8795
+      ],
+      "precision_ci95": [
+        0.7266,
+        0.8676
+      ],
+      "specificity_ci95": [
+        0.5115,
+        0.7428
+      ]
+    },
+    "uncertain": {
+      "support": 43,
+      "tp": 27,
+      "fp": 32,
+      "fn": 16,
+      "tn": 105,
+      "precision": 0.4576,
+      "recall_sensitivity": 0.6279,
+      "specificity": 0.7664,
+      "f1": 0.5294,
+      "recall_ci95": [
+        0.4786,
+        0.7562
+      ],
+      "precision_ci95": [
+        0.337,
+        0.5834
+      ],
+      "specificity_ci95": [
+        0.6889,
+        0.8294
+      ]
+    },
+    "exclude": {
+      "support": 20,
+      "tp": 2,
+      "fp": 0,
+      "fn": 18,
+      "tn": 160,
+      "precision": 1.0,
+      "recall_sensitivity": 0.1,
+      "specificity": 1.0,
+      "f1": 0.1818,
+      "recall_ci95": [
+        0.0279,
+        0.301
+      ],
+      "precision_ci95": [
+        0.3424,
+        1.0
+      ],
+      "specificity_ci95": [
+        0.9766,
+        1.0
+      ]
+    }
+  },
+  "advance": {
+    "gold_advance": 160,
+    "pred_advance": 178,
+    "intersection": 160,
+    "advance_sensitivity": 1.0,
+    "advance_sensitivity_ci95": [
+      0.9766,
+      1.0
+    ],
+    "false_exclusion_of_advance": 0,
+    "false_exclusion_ids": []
+  },
+  "by_domain": {
+    "CH": {
+      "n": 30,
+      "accuracy": 0.7667,
+      "confusion": {
+        "include": {
+          "include": 17,
+          "uncertain": 6,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 1,
+          "uncertain": 4,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 0,
+          "uncertain": 0,
+          "exclude": 2
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "INT": {
+      "n": 30,
+      "accuracy": 0.6667,
+      "confusion": {
+        "include": {
+          "include": 12,
+          "uncertain": 0,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 2,
+          "uncertain": 8,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 3,
+          "uncertain": 5,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "MET": {
+      "n": 30,
+      "accuracy": 0.7333,
+      "confusion": {
+        "include": {
+          "include": 22,
+          "uncertain": 2,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 5,
+          "uncertain": 0,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 1,
+          "uncertain": 0,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "MOR": {
+      "n": 30,
+      "accuracy": 0.4667,
+      "confusion": {
+        "include": {
+          "include": 7,
+          "uncertain": 8,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 3,
+          "uncertain": 7,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 2,
+          "uncertain": 3,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "PHY": {
+      "n": 30,
+      "accuracy": 0.7,
+      "confusion": {
+        "include": {
+          "include": 17,
+          "uncertain": 4,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 2,
+          "uncertain": 4,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 0,
+          "uncertain": 3,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    },
+    "PSY": {
+      "n": 30,
+      "accuracy": 0.8333,
+      "confusion": {
+        "include": {
+          "include": 21,
+          "uncertain": 1,
+          "exclude": 0
+        },
+        "uncertain": {
+          "include": 3,
+          "uncertain": 4,
+          "exclude": 0
+        },
+        "exclude": {
+          "include": 1,
+          "uncertain": 0,
+          "exclude": 0
+        }
+      },
+      "advance_recall": 1.0,
+      "false_exclusions_advance": 0
+    }
+  },
+  "consistency": {
+    "reason_code_track_consistent": 1.0,
+    "reason_code_exact_agreement_gold_v2_1": 0.5444,
+    "design_exact_agreement": 0.4111,
+    "design_family_agreement": 0.4833
+  },
+  "timing": {
+    "total_ms": 1388.31,
+    "mean_ms_per_record": 7.7128,
+    "max_ms": 29.5884
+  },
+  "reproducibility": {
+    "decision_sha256": "900f88d330285120505aebe1c7fad34936acc72da3dee3ab1f9c9160f1c49259"
+  },
+  "validation": {
+    "format_errors": [],
+    "format_valid": true,
+    "duplicates": 0,
+    "duplicate_rows": [],
+    "missing": [],
+    "extra": [],
+    "lost": 0,
+    "auto_excluded": 0,
+    "canonical_unchanged": true,
+    "input_hashes_current": {
+      "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\calibration_sample.csv": "51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9",
+      "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\dedup_checkpoint.csv": "a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e",
+      "D:\\CLAUDE\\Project\\Human-development\\repo\\review\\hd17_production\\screening\\rules_v0_3.json": "797b4d9cd1a2449c116c432119c28f0115e3b0b2756f474cd88df892185164d6"
+    }
+  },
+  "notes": "Internal calibration on 180 records (gold v2.1). Not independent validation. No gold/notes as inputs."
+}

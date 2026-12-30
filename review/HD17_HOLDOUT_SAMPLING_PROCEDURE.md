@@ -34,3 +34,12 @@ Non-overlapping with HOLDOUT-A and calibration; categories (target counts, from 
 
 ## Outputs (proposed)
 screening/holdout/HOLDOUT_A_sample.csv, HOLDOUT_B_sample.csv, sampling_script.py, selection manifest SHA256, HOLDOUT_decisions_template.csv (empty), HOLDOUT_A_evaluation.json/csv after labels.
+
+## HD-17.16D/HD-17.16E amendments (VERA-approved conditions, 2026-12-30)
+- HOLDOUT-A (600): 100 per domain. First construct non-overlapping strata (one domain per report by deterministic rule: rarest domain by global count; tie-break alphabetically), then random sample within each stratum with Python random.Random(seed) / numpy default_rng(seed) documented, seed = 20261230. Freeze the domain-assignment algorithm before sampling; do not choose between algorithms at selection time.
+- Exclusions from sampling: the 180 calibration reports (calibration_sample.csv) AND the 90 earlier pilot reports (hd17_g4_pilot/records.csv), plus any report linked by same normalized DOI or same normalized title+year to a calibration/pilot report (linked versions); document excluded counts.
+- Record stratum sizes, inclusion probabilities, and statistical weights (sampling fraction per domain); overall metrics must be design-aware / weighted, explicitly reporting strata sizes and weights; shortfall if a stratum has <100 eligible reports.
+- HOLDOUT-B (300): category 1 is named "потенциально нерелевантные публикации" (irrelevance is established only after assessment), NOT "нерелевантные". Criteria for each category formalized before sampling; missing language must NOT be equated to non-English (language missing -> separate 'unknown' category or excluded from the language criterion).
+- HOLDOUT formation was HOLD until P0 remarks are resolved; after VERA review/acceptance of v0.3.0 and owner confirmation, freeze a sampling script that implements the above (seed 20261230), write sample manifests with SHA256, and only then form the samples.
+- Labels: VERA evaluates without seeing classifier predictions; predictions withheld; holdout labels never used to tune rules; if rules change after holdout, a new independent sample is required.
+- Statistical acceptance: report Wilson 95% CI for ADVANCE sensitivity; check lower bound >=98% on the actual number of ADVANCE records; 0 false exclusions of critical safety records; EXCLUDE precision >=95% only with adequate statistical power (e.g., >=189 proposed exclusions for the lower bound with zero errors); undefined precision if no exclusions proposed.

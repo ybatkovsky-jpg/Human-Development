@@ -1,0 +1,47 @@
+{
+  "n": 180,
+  "errors": [],
+  "decisions": {
+    "include": 117,
+    "exclude": 20,
+    "uncertain": 43
+  },
+  "raw_codes": {
+    "I01": 19,
+    "I02": 13,
+    "E02": 15,
+    "U02": 42,
+    "I03": 26,
+    "I01-SR": 21,
+    "E04": 3,
+    "I01-RCT": 29,
+    "I01-NRCT": 6,
+    "I01-OBS": 3,
+    "E01": 2,
+    "U03": 1
+  },
+  "v21_codes": {
+    "INC_SR": 24,
+    "INC_OBS": 12,
+    "INC_CLINICAL_FEASIBILITY": 2,
+    "INC_RCT": 35,
+    "EXC_INTERVENTION": 15,
+    "UNC_PROTOCOL": 9,
+    "INC_NRCT": 7,
+    "UNC_RELEVANCE": 18,
+    "INC_MEAS": 26,
+    "UNC_DESIGN": 15,
+    "EXC_DESIGN": 3,
+    "INC_SAFETY_CONTEXT": 11,
+    "EXC_NONHUMAN": 2,
+    "UNC_CORRIGENDUM": 1
+  },
+  "changes_logged": 3,
+  "change_ids": [
+    "CAL-008",
+    "CAL-033",
+    "CAL-131"
+  ],
+  "v1_v2_decision_changes": 0,
+  "v2_v21_decision_changes": 0
+}
