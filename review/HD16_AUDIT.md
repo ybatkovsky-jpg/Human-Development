@@ -391,3 +391,6 @@ Added holdout_commitment_verify.py + test_holdout_commitment_verify.py. Verifies
 
 ## HD-17.17C — final report renderer prepared (2026-12-30, Lev)
 Added holdout_report.py; synthetic 900-row E2E test exercises it. Renders gates, weighted A + unweighted diagnostics, confusion, critical-safety A, per-stratum, separate B/categories/B4, validation/provenance/limits. Full suite 70/70 OK. No payload/labels/rules/thresholds changed; payload withheld.
+
+## HD-17.17C — evaluator CLI robustness (2026-12-30, Lev)
+Evaluator defaults resolve relative to script; rejects classifier input not 900 unique rows. Full suite 70/70 OK. No labels/rules/thresholds/predictions changed; payload withheld.

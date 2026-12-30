@@ -19,6 +19,7 @@ import re
 import evaluator_lib as E
 import holdout_stats as H
 
+HERE = pathlib.Path(__file__).resolve().parent
 ADVANCE = {'include', 'uncertain'}
 DECISIONS = ('include', 'uncertain', 'exclude')
 SENS_THRESHOLD = 0.98
@@ -335,13 +336,13 @@ def main():
     ap.add_argument('--predictions', required=True)
     ap.add_argument('--run-meta', default='')
     ap.add_argument('--decisions', nargs='+', required=True)
-    ap.add_argument('--key', default='holdout/HOLDOUT_blind_key.csv')
-    ap.add_argument('--form', default='holdout/HOLDOUT_blind_form.csv')
-    ap.add_argument('--a-sample', default='holdout/HOLDOUT_A_sample.csv')
-    ap.add_argument('--b-sample', default='holdout/HOLDOUT_B_sample.csv')
-    ap.add_argument('--manifest', default='holdout/sampling_frame_manifest.json')
-    ap.add_argument('--rules', default='rules_v0_3.json')
-    ap.add_argument('--gold', default='calibration_gold_v2.1.csv')
+    ap.add_argument('--key', default=str(HERE / 'holdout' / 'HOLDOUT_blind_key.csv'))
+    ap.add_argument('--form', default=str(HERE / 'holdout' / 'HOLDOUT_blind_form.csv'))
+    ap.add_argument('--a-sample', default=str(HERE / 'holdout' / 'HOLDOUT_A_sample.csv'))
+    ap.add_argument('--b-sample', default=str(HERE / 'holdout' / 'HOLDOUT_B_sample.csv'))
+    ap.add_argument('--manifest', default=str(HERE / 'holdout' / 'sampling_frame_manifest.json'))
+    ap.add_argument('--rules', default=str(HERE / 'rules_v0_3.json'))
+    ap.add_argument('--gold', default=str(HERE / 'calibration_gold_v2.1.csv'))
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
@@ -360,6 +361,8 @@ def main():
     rules = json.load(open(a.rules, encoding='utf-8'))
     input_rows = read_rows(a.input)
     input_by = {r['sample_id']: r for r in input_rows}
+    if len(input_rows) != 900 or len(input_by) != 900:
+        raise SystemExit('classifier input is not 900 unique sample rows')
     preds, fmt_errs, ev_errs = validate_predictions(input_rows, a.predictions, rules)
     if fmt_errs or ev_errs:
         raise SystemExit('PREDICTION VALIDATION FAILED: ' + '; '.join((fmt_errs + ev_errs)[:20]))

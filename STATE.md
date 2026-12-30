@@ -333,3 +333,6 @@ Added holdout_commitment_verify.py + test_holdout_commitment_verify.py. It verif
 
 ## HD-17.17C — final report renderer prepared (2026-12-30, Lev)
 Added holdout_report.py (Markdown renderer from evaluation JSON) and exercised it in the synthetic 900-row E2E test. It renders approved gate verdicts, weighted A metrics plus unweighted diagnostics, confusion matrix, critical-safety A, per-stratum tables, separate B metrics/categories/B4, validation/provenance and limits; it explicitly notes no thresholds/rules/samples/labels changed. Full suite 70/70 OK. No payload, labels, rules or thresholds changed; payload still withheld.
+
+## HD-17.17C — evaluator CLI robustness (2026-12-30, Lev)
+holdout_eval.py defaults for key/form/A/B/manifest/rules/gold now resolve relative to the script (no cwd dependence), and it refuses a classifier input that is not 900 unique sample rows. Full suite 70/70 OK. No labels/rules/thresholds/predictions changed; payload withheld.
