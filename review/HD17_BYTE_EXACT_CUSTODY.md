@@ -22,6 +22,15 @@ A root `.gitattributes` now marks every file covered by the frozen manifest as `
 
 This note is part of the manifest; it is not itself hashed by any other manifest.
 
+### Addendum: classifier input files (same date)
+
+The classifier run-meta and evaluator also record SHA256 for two inputs that were not in the initial manifest:
+
+- `calibration_sample.csv`: working CRLF SHA256 `51cfab197af5c79f01dd9746a1b1389b07f456ee273b952650141595b63254d9`; its committed blob was LF (`9bfc24ee…`) and differed only by EOL;
+- `dedup_checkpoint.csv`: SHA256 `a4f97c979f2fe7083f5b69655b5ed39880a67eed17e30462905b3d5d05602a9e`; the blob already matched the working bytes, but the file had no explicit `-text` protection.
+
+Both paths were added to `.gitattributes` (`-text`) and to `holdout/SHA256SUMS.txt`; `calibration_sample.csv` was re-staged with its CRLF bytes. The manifest therefore has **46 entries** (43 original frozen artifacts + this note + these two classifier inputs). Staged-blob verification: **46/46 match**; a fresh worktree checkout reproduces the same 46/46 and keeps the classifier run-meta input hashes valid.
+
 ## Consequence for blinding
 
 The field values of `HOLDOUT_blind_form.csv`, key, samples and rules are unchanged. Only the repository byte representation of the affected files is now byte-exact with the hashes in the published manifest and in `sampling_verification.json`. The blinded form hash reported in `HD17_17B2_HOLDOUT_FORMED.md` (`05cde6cd…`) therefore now matches the Git blob; previously GitHub's LF-normalized view differed (`5fc8064d…`) despite identical CSV fields.
@@ -30,8 +39,8 @@ VERA's checkpoint 001 file was left untouched. Its published SHA256 `f3218041369
 
 ## Verification summary
 
-- Manifest entries compared: 44 (43 prior + this note).
+- Manifest entries compared: 46 (43 original + this note + two classifier inputs).
 - EOL-only mismatches before fix: 21; substantive mismatches: 0.
-- Entries matching staged Git blobs after fix: 44/44.
+- Entries matching staged Git blobs after fix: 46/46.
 - Gold v2.1 preserved: owner-confirmed SHA `0c93a014…`.
 - No classifier rules, thresholds, HOLDOUT membership, categories, or VERA decisions changed by this remediation.

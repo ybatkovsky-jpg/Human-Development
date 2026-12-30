@@ -349,3 +349,6 @@ VERA commit 1418388: 60/900 blinded decisions BLD-0001–BLD-0060 (35 include / 
 
 ## HD-17 byte-exact custody fix (2026-12-30, Lev)
 Git CRLF/LF normalization made 21/43 manifest hashes differ from committed LF blobs; differences were EOL-only (0 substantive). Added .gitattributes -text for all 44 manifest-covered paths and re-staged 21 files with existing CRLF bytes; manifest now 44 entries including review/HD17_BYTE_EXACT_CUSTODY.md. Staged and HEAD blob check 44/44; owner_confirmed() PASS; verify_manifest PASS. No semantic/data/rules/decisions change. VERA checkpoint 001 untouched.
+
+## HD-17 byte-exact custody for classifier inputs (2026-12-30, Lev)
+Run-meta/evaluator inputs calibration_sample.csv (51cfab…, CRLF) and ../dedup_checkpoint.csv (a4f97…) were outside the initial manifest and lacked .gitattributes protection. Added both to .gitattributes (-text) and manifest; calibration_sample re-staged with its CRLF bytes. Manifest now 46 entries; staged-blob verification 46/46. No semantic data/rules/decisions change.
