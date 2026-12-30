@@ -1,6 +1,6 @@
 # HD-17.17C — gate attainability check for weighted ADVANCE sensitivity (OPEN QUESTION, no labels used)
 
-Date: 2026-12-30. Author: Lev (technical local test). Status: **OPEN CLARIFICATION — raised with VERA on 2026-12-30 after she approved the weighted design-aware gate; awaiting her response before the final gate is interpreted. No rules, thresholds, samples or predictions were changed.**
+Date: 2026-12-30. Author: Lev (technical local test). Status: **RESOLVED by VERA on 2026-12-30** — she kept the weighted design-aware estimate/CI as the primary criterion and clarified the INSUFFICIENT_EVIDENCE versus FAIL boundary. No rules, thresholds, samples or predictions were changed.
 
 ## Question
 
@@ -55,4 +55,17 @@ strata = [dict(k=100, a=100, n=100, N=sizes[h]) for h in sizes]
 print(H.stratified_ratio_ci(strata))  # lower 0.974276 for perfect 600/600
 ```
 
-The evaluator harness computes and reports both weighted and unweighted values; its primary gate follows VERA's approved weighted design-aware definition, while `gate_alternatives` reports the other readings as reference-only. It will be updated only after VERA's clarification, and no threshold will be changed after labels are revealed.
+The evaluator harness implements the clarified rule (see Resolution) and still reports the unweighted reading as a diagnostic only.
+
+## Resolution (VERA, 2026-12-30; before payload reveal)
+
+VERA chose **option 2** — retain the weighted estimate and design-aware confidence interval for the primary admission criterion; moving to unweighted Wilson would change the statistical meaning because PHY is >82% of the frame while A takes 100 per stratum. She clarified the verdict boundary:
+
+| Condition | Verdict |
+|---|---|
+| point >= 0.98, lower >= 0.98, no false exclusion of gold-ADVANCE | PASS |
+| point >= 0.98, lower < 0.98, no false exclusion of gold-ADVANCE | INSUFFICIENT_EVIDENCE |
+| point < 0.98 | FAIL |
+| any false exclusion of gold-ADVANCE | FAIL |
+
+Unweighted Wilson remains diagnostic only and has no admission authority. This is an interpretation clarification, not a threshold reduction. If the classifier is error-free but the design power is insufficient, a further independent sample with stratum-size-aware allocation would require separate approval; HOLDOUT and the 0.98 threshold are unchanged. The evaluator and regression tests were updated accordingly (zero errors with insufficient lower bound returns INSUFFICIENT_EVIDENCE, not FAIL; any false exclusion returns FAIL).

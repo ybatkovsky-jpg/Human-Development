@@ -268,6 +268,23 @@ def _combine_statuses(s_status, p_status, safety_status):
     return 'PASS'
 
 
+def weighted_sensitivity_status(a):
+    """VERA clarification 2026-12-30: separate insufficient precision from classifier error.
+
+    Any false exclusion of gold-ADVANCE is FAIL. With zero false exclusions, a point
+    estimate below 0.98 is FAIL; a point at/above 0.98 with lower bound below 0.98 is
+    INSUFFICIENT_EVIDENCE (not PASS and not FAIL); lower bound at/above 0.98 is PASS.
+    """
+    ws = a['advance_sensitivity']
+    if ws.get('denominator', 0) == 0: return 'INSUFFICIENT_EVIDENCE'
+    if a['false_exclusions_of_advance']['n'] > 0: return 'FAIL'
+    est = ws.get('estimate')
+    if est is None: return 'INSUFFICIENT_EVIDENCE'
+    if est < SENS_THRESHOLD: return 'FAIL'
+    if ws.get('lower') is not None and ws['lower'] >= SENS_THRESHOLD: return 'PASS'
+    return 'INSUFFICIENT_EVIDENCE'
+
+
 def unweighted_sensitivity_status(a):
     u = a['advance_sensitivity']['unweighted'] if 'unweighted' in a['advance_sensitivity'] else a.get('unweighted', {}).get('advance_sensitivity', {})
     den = u.get('denominator', 0)
@@ -284,13 +301,13 @@ def unweighted_precision_status(a):
 def gate_alternatives(a):
     """Report all pre-specified-interval readings without choosing the final reading."""
     ws = a['advance_sensitivity']
-    sv_w = 'INSUFFICIENT_EVIDENCE' if ws.get('denominator', 0) == 0 else ('PASS' if ws.get('lower') is not None and ws['lower'] >= SENS_THRESHOLD and a['false_exclusions_of_advance']['n'] == 0 else 'FAIL')
+    sv_w = weighted_sensitivity_status(a)
     pv_w = precision_status(a['exclude_precision'])
     sv_u = unweighted_sensitivity_status(a)
     pv_u = unweighted_precision_status(a)
     safety = a['critical_safety']['status']
     return dict(
-        note='Reference-only sensitivity checks; the primary gate uses the VERA-APPROVED 2026-12-30 weighted design-aware intervals. Alternatives are not a post-hoc choice.',
+        note='Reference-only diagnostic readings; the primary gate uses the VERA-APPROVED 2026-12-30 weighted design-aware point/lower semantics. Unweighted Wilson is diagnostic only and has no admission authority.',
         weighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_w, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_w, pv_w, safety)),
         unweighted_sensitivity_unweighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_u, critical_safety=safety, overall=_combine_statuses(sv_u, pv_u, safety)),
         unweighted_sensitivity_weighted_precision=dict(advance_sensitivity=sv_u, exclude_precision=pv_w, critical_safety=safety, overall=_combine_statuses(sv_u, pv_w, safety)),
@@ -299,19 +316,16 @@ def gate_alternatives(a):
 
 def overall_gate(a):
     sv = a['advance_sensitivity']; pv = a['exclude_precision']
-    if sv.get('denominator', 0) == 0: s_status = 'INSUFFICIENT_EVIDENCE'
-    elif sv.get('lower') is not None and sv['lower'] >= SENS_THRESHOLD and a['false_exclusions_of_advance']['n'] == 0:
-        s_status = 'PASS'
-    else: s_status = 'FAIL'
+    s_status = weighted_sensitivity_status(a)
     p_status = precision_status(pv)
     safety_status = a['critical_safety']['status']
     overall = _combine_statuses(s_status, p_status, safety_status)
     return dict(
-        advance_sensitivity=dict(status=s_status, lower95=sv.get('lower'), threshold=SENS_THRESHOLD, false_exclusions=a['false_exclusions_of_advance']['n']),
+        advance_sensitivity=dict(status=s_status, point=sv.get('estimate'), lower95=sv.get('lower'), threshold=SENS_THRESHOLD, false_exclusions=a['false_exclusions_of_advance']['n']),
         exclude_precision=dict(status=p_status, point=pv.get('estimate'), lower95=pv.get('lower'), threshold=PREC_THRESHOLD, denominator=pv.get('denominator')),
         critical_safety=dict(status=safety_status, false_exclusions=a['critical_safety']['false_exclusions_n']),
         overall=overall,
-        policy_note='VERA-APPROVED 2026-12-30 (before payload reveal): PASS requires weighted design-aware sensitivity lower>=0.98, zero false exclusions of gold-ADVANCE, critical safety zero false exclusions, and precision point & lower>=0.95. Precision point>=0.95 with lower<0.95 is INSUFFICIENT_EVIDENCE; point<0.95 is FAIL.'
+        policy_note='VERA-APPROVED 2026-12-30 (before payload reveal; sensitivity clarified after attainability finding): any false exclusion of gold-ADVANCE is FAIL; with zero false exclusions, sensitivity point<0.98 is FAIL, point>=0.98 with lower<0.98 is INSUFFICIENT_EVIDENCE, point>=0.98 with lower>=0.98 is PASS. Critical safety false exclusions zero; precision point/lower>=0.95 is PASS, point>=0.95/lower<0.95 is INSUFFICIENT_EVIDENCE, point<0.95 FAIL.'
     )
 
 

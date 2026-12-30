@@ -81,7 +81,7 @@ class TestHoldoutEval(unittest.TestCase):
         self.assertEqual(a['confusion']['include']['exclude'], 1)
 
     def test_overall_gate_statuses(self):
-        perfect_sens = dict(lower=0.995, denominator=100)
+        perfect_sens = dict(estimate=1.0, lower=0.995, denominator=100)
         def a(prec_point, prec_lower, safety='PASS'):
             return dict(
                 advance_sensitivity=perfect_sens,
@@ -93,6 +93,18 @@ class TestHoldoutEval(unittest.TestCase):
         self.assertEqual(HE.overall_gate(a(0.90, 0.80))['overall'], 'FAIL')
         self.assertEqual(HE.overall_gate(a(0.97, 0.96, safety='FAIL'))['overall'], 'FAIL')
 
+    def test_zero_errors_with_lower_below_098_is_insufficient_not_fail(self):
+        a = dict(
+            advance_sensitivity=dict(denominator=600, estimate=1.0, lower=0.974276),
+            exclude_precision=dict(denominator=100, estimate=0.97, lower=0.96),
+            false_exclusions_of_advance=dict(n=0),
+            critical_safety=dict(status='PASS', false_exclusions_n=0))
+        gate = HE.overall_gate(a)
+        self.assertEqual(gate['advance_sensitivity']['status'], 'INSUFFICIENT_EVIDENCE')
+        self.assertEqual(gate['overall'], 'INSUFFICIENT_EVIDENCE')
+        a2 = copy.deepcopy(a); a2['false_exclusions_of_advance']['n'] = 1
+        self.assertEqual(HE.overall_gate(a2)['advance_sensitivity']['status'], 'FAIL')
+
     def test_gate_alternatives_expose_interval_choice(self):
         a = dict(
             advance_sensitivity=dict(denominator=600, estimate=1.0, lower=0.974276),
@@ -103,7 +115,7 @@ class TestHoldoutEval(unittest.TestCase):
                 advance_sensitivity=dict(denominator=600, estimate=1.0, wilson95=[0.993638, 1.0]),
                 exclude_precision=dict(denominator=100, estimate=1.0, wilson95=[0.963007, 1.0])))
         alt = HE.gate_alternatives(a)
-        self.assertEqual(alt['weighted_sensitivity_weighted_precision']['overall'], 'FAIL')
+        self.assertEqual(alt['weighted_sensitivity_weighted_precision']['overall'], 'INSUFFICIENT_EVIDENCE')
         self.assertEqual(alt['unweighted_sensitivity_unweighted_precision']['overall'], 'PASS')
         self.assertEqual(alt['unweighted_sensitivity_weighted_precision']['overall'], 'PASS')
 

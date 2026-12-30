@@ -2,7 +2,7 @@
 
 Status: **sections below APPROVED by VERA on 2026-12-30 before payload reveal** (EXCLUDE precision, Overall PASS, critical-safety operationalization). VERA also accepted prediction commitment `b3fb1e1` as the claimed fixation of predictions; payload hash verification is to be done after all 900 decisions are fixed. Classifier rules v0.3.0/v0.3.1, predictions, sample design and numeric thresholds are unchanged. This note records the approved definitions; results will not be selected to fit them.
 
-**OPEN CLARIFICATION (added 2026-12-30, after attaining design-based approval):** a local attainability test found that if the >=98% ADVANCE-sensitivity gate uses the frozen weighted ratio lower bound, a perfect classifier on all 600 records (zero false exclusions) gets lower 0.974276 and FAILS; for any positive PHY gold-ADVANCE count in the tested 100-per-other-stratum family the weighted lower bound is below 0.98. The literal procedure wording also refers to the unweighted Wilson lower bound on the actual number of ADVANCE records. This was raised with VERA for clarification; until she resolves it, the approved weighted definition remains recorded here and both readings are reported. No labels were used in the calculation. Details: `HD17_17C_GATE_ATTAINABILITY.md`. Thresholds/rules are unchanged.
+**SENSITIVITY CLARIFICATION — RESOLVED by VERA 2026-12-30:** a local attainability test found that if the >=98% ADVANCE-sensitivity gate uses the frozen weighted ratio lower bound, a perfect classifier on all 600 records (zero false exclusions) gets lower 0.974276 and FAILS. VERA chose to **keep the weighted estimate and design-aware CI as the primary criterion**, and clarified that this situation is `INSUFFICIENT_EVIDENCE`, not `FAIL`: PASS requires point >=0.98 and lower >=0.98 with zero false exclusions; with zero false exclusions and point >=0.98 but lower <0.98 the verdict is `INSUFFICIENT_EVIDENCE`; point <0.98 or any false exclusion of gold-ADVANCE is `FAIL`. Unweighted Wilson is diagnostic only, with no admission authority. If the classifier makes no errors but design power is insufficient, a further independent sample with stratum-size-aware allocation would require separate approval; the HOLDOUT is unchanged and the 0.98 threshold is unchanged. No labels were used in the attainability calculation. Details: `HD17_17C_GATE_ATTAINABILITY.md`.
 
 ## When evaluation is allowed
 
@@ -33,9 +33,18 @@ The frozen thresholds remain: ADVANCE sensitivity lower 95% bound >= 0.98; EXCLU
 | INSUFFICIENT_EVIDENCE | estimate >= 0.95 but lower 95% CI < 0.95, or insufficient effective sample; also when no EXCLUDE was predicted |
 | FAIL | estimate < 0.95 |
 
-**ADVANCE sensitivity** (part of Overall PASS): lower 95% CI for ADVANCE sensitivity >= 0.98, and zero false exclusions among gold-ADVANCE records. For sample A use the stratum weights and design-aware confidence intervals. Sample B is evaluated separately and never pooled with A.
+**ADVANCE sensitivity** (clarified by VERA 2026-12-30 after the attainability test; part of Overall PASS)
 
-**Overall PASS** requires all simultaneously: ADVANCE sensitivity lower 95% CI >= 0.98; zero false exclusions among gold-ADVANCE; EXCLUDE precision = PASS; zero critical-safety false exclusions. If the other criteria pass but precision evidence is insufficient, the overall result is `INSUFFICIENT_EVIDENCE`. Any established violation of a mandatory criterion is `FAIL`.
+| Condition (weighted design-aware estimate/CI) | Verdict |
+|---|---|
+| point >= 0.98, lower 95% CI >= 0.98, no false exclusion of gold-ADVANCE | PASS |
+| point >= 0.98, lower 95% CI < 0.98, no false exclusion of gold-ADVANCE | INSUFFICIENT_EVIDENCE |
+| point < 0.98 | FAIL |
+| at least one false exclusion of gold-ADVANCE | FAIL |
+
+Unweighted Wilson remains a diagnostic metric only and does not determine admission. Sample A uses the stratum weights and design-aware confidence intervals. Sample B is evaluated separately and never pooled with A. If the classifier is error-free but the design lower bound is below 0.98, a further independent sample with allocation reflecting stratum sizes would require separate methodological approval; the HOLDOUT and 0.98 threshold are unchanged.
+
+**Overall PASS** requires all simultaneously: ADVANCE sensitivity = PASS under the table above (including zero false exclusions among gold-ADVANCE); EXCLUDE precision = PASS; zero critical-safety false exclusions. If the remaining criteria pass but statistical evidence is insufficient in sensitivity or precision, the overall result is `INSUFFICIENT_EVIDENCE`. Any established violation of a mandatory criterion is `FAIL`.
 
 **Critical safety records**
 
