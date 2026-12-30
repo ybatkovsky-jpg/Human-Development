@@ -316,3 +316,6 @@ ACCEPTED on Lev's local technical verification (171/171 reconciliation hashes, 6
 
 ## HD-17.10A — adjudication evidence + calibration sample (2026-12-30, Lev)
 Evidence table for 98 collision pairs (196 rows) at review/hd17_production/adjudication/collisions_evidence.csv; calibration sample 180 unique reports (30/domain, deterministic stratified, full abstracts) at review/hd17_production/screening/calibration_sample.csv + empty decisions template. No adjudication/screening decisions made. Mass automatic exclusion HOLD. Adjudication 0/98; screening 0/99,701; full acceptance 0/39; HD-16 OPEN; doses D.
+
+## HD-17.15 — calibration summary + gold v1 + classifier spec (2026-12-30, Lev)
+Calibration 180/180 (include 117 / exclude 20 / uncertain 43); canonical code taxonomy; gold v1 + owner confirmation form in review/hd17_production/screening/; summary review/HD17_CALIBRATION_SUMMARY.md; draft classifier spec review/HD17_SCREENING_CLASSIFIER_SPEC.md. Adjudication 98/98 (uncertain 49, merge 11, keep 38; merges not applied). Screening 0/99,701; mass auto-exclusion HOLD; acceptance 0/39; HD-16 OPEN; doses D.
