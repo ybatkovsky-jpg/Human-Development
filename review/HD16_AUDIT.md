@@ -424,3 +424,6 @@ Aligned stale general threshold sentence with VERA-approved sensitivity/precisio
 
 ## HD-17.17C — actual-shape dry run with synthetic labels (2026-12-30, Lev)
 900 synthetic all-include decisions (notes clearly mark NOT VERA) with valid evidence spans, no VERA checkpoint used; ran holdout_eval.py on actual holdout/input/predictions (private): exit 0, validation passed; report renderer exit 0. No real metrics/verdict recorded; temp files deleted. Integration/schema test only; payload withheld; blinding ACTIVE.
+
+## HD-17.17C — checkpoint 003 (partial, 5 decisions) accepted (2026-12-30)
+Commit 45013da: CP-003 BLD-0121–0125, canonical blob SHA 9fbba551…; include 3/uncertain 2; all codes, decision-code prefixes, 5/5 evidence spans and required fields valid. Cumulative 125 sequential (70 include/38 uncertain/17 exclude); technical acceptance PASS; partial only, evaluation still blocked until 900. Next BLD-0126–0135; 775 remain. Blinding ACTIVE; payload withheld.
