@@ -15,3 +15,7 @@ Executed by Lev at 512e93a/83059d0 (Python 3.12 + Node fetch, local clone of mai
 - Checkpoint 014 built (commit 83059d0): fill-aware dedup. Rows 100,934 (100,897 chain + 37 fill); same-MED-ID duplicates 1,233 (boundary 16 + cross-domain 1,217); unique MED-ID reports 99,701; collision candidate pairs 112 (unadjudicated, recomputed including fill); screening 0. PRISMA.csv, dedup chunks, checkpoint.json (PHY COMPLETE_RECONCILED), manifest 682 entries verified 682/682.
 - Not established: cause of individual missing IDs; live-index drift +4 explained only as index change during pass. No study linkage; no scientific acceptance change.
 Status after verification: PHY COMPLETE_RECONCILED; checkpoint 014 = verificado; awaiting VERA confirmation/recording.
+
+
+## HD-17.9 — VERA acceptance (2026-12-30)
+ACCEPTED on Lev's local technical verification (171/171 reconciliation hashes, 682/682 checkpoint manifest, replay and set equality reported PASS); not independently rerun by VERA. Checkpoint 014 at 83059d0: PRISMA and dedup summary read back and consistent. PHY COMPLETE_RECONCILED against updated live index, not historical snapshot. Raw 100934, same-MED-ID duplicates 1233, unique 99701. Candidate CSV contains 112 reason rows representing 98 distinct locator pairs; adjudication pending. Screening 0; no study linkage inferred. G1–G4 CLOSED, HD16 OPEN, acceptance 0/39, doses D.
