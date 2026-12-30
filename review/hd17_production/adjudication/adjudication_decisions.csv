@@ -29,3 +29,23 @@ pair_id,decision,reason,evidence_locator,assessor,date
 028,merge,"Same DOI title journal date and abstract head/length; minor author name variant","MED:28829716;MED:21918240",VERA,2026-12-30
 029,keep_separate,"Correction-suffix DOI and no abstract versus original article DOI and abstract","MED:35777824;MED:35169050",VERA,2026-12-30
 030,merge,"Same DOI author journal and abstract head/length; translated title and date variant","MED:35724122;MED:32550665",VERA,2026-12-30
+031,keep_separate,"Distinct Cochrane pub2/pub3 versions; retain version history","MED:28087891;MED:28436583",VERA,2026-12-30
+032,uncertain,"Different journals and author order; one DOI missing; possible republication","MED:18037616;MED:18780798",VERA,2026-12-30
+033,keep_separate,"Distinct Cochrane pub3/pub4 versions","MED:29376563;MED:29499084",VERA,2026-12-30
+034,uncertain,"Matching journal date title and similar authors/abstract; one DOI missing","MED:20484758;MED:28872447",VERA,2026-12-30
+035,uncertain,"Matching journal date and abstract head/length; author name variants and missing DOI","MED:28829708;MED:21918243",VERA,2026-12-30
+036,uncertain,"Same DOI and title but different journals and abstract lengths; possible republication","MED:19074218;MED:19204077",VERA,2026-12-30
+037,keep_separate,"Different author groups and DOI; one lacks abstract","MED:28745459;MED:28032933",VERA,2026-12-30
+038,uncertain,"Distinct DOI and one missing author/abstract; possible correction","MED:28835414;MED:28724518",VERA,2026-12-30
+039,merge,"Same DOI title authors journal and abstract head/length; online versus issue date","MED:26248565;MED:26894503",VERA,2026-12-30
+040,uncertain,"DOI suffix differs; author variants and abstract length differ","MED:28585484;MED:19888840",VERA,2026-12-30
+041,keep_separate,"Explicit summary attribution versus full systematic review; distinct DOI","MED:27182987;MED:27182986",VERA,2026-12-30
+042,keep_separate,"Distinct Cochrane pub5/pub6 versions","MED:27339435;MED:27995604",VERA,2026-12-30
+043,keep_separate,"Explicit protocol versus later feasibility report despite same DOI","MED:30720971;MED:27486124",VERA,2026-12-30
+044,keep_separate,"Distinct Cochrane pub4/pub6 versions","MED:26852189;MED:27995604",VERA,2026-12-30
+045,keep_separate,"Distinct Cochrane pub4/pub5 versions","MED:26852189;MED:27339435",VERA,2026-12-30
+046,uncertain,"Same authors title journal but different DOI and abstract length","MED:35999115;MED:37209902",VERA,2026-12-30
+047,keep_separate,"Different years authors title and abstract despite same Cochrane DOI; version history","MED:12076422;MED:11279729",VERA,2026-12-30
+048,keep_separate,"Distinct Cochrane pub2/pub3 versions and abstract lengths","MED:18425918;MED:18646126",VERA,2026-12-30
+049,uncertain,"Same title authors but different journals and DOI; possible republication","MED:19264819;MED:19581403",VERA,2026-12-30
+050,uncertain,"Same DOI and journal but first author surname and abstract length differ","MED:23307435;MED:23166203",VERA,2026-12-30
