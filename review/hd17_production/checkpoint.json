@@ -1,17 +1,17 @@
 [
   {
     "domain": "PHY",
-    "pages": 152,
-    "retrieved": 72740,
+    "pages": 173,
+    "retrieved": 82656,
     "hitCount": 82689,
     "complete": false,
-    "next_cursor": "AoIIPqrdrCgxMTc1NjA2Mg==",
-    "raw_memberships": 72750,
-    "unique_in_domain": 72740,
-    "boundary_overlaps": 10,
-    "missing_unique": 9949,
-    "status": "PARTIAL",
-    "terminal_reason": null
+    "next_cursor": null,
+    "raw_memberships": 82672,
+    "unique_in_domain": 82656,
+    "boundary_overlaps": 16,
+    "missing_unique": 33,
+    "status": "RECONCILIATION_REQUIRED",
+    "terminal_reason": "empty_page"
   },
   {
     "domain": "INT",

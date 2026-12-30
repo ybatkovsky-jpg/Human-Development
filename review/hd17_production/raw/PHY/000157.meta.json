@@ -1,0 +1,36 @@
+{
+  "domain": "PHY",
+  "page": 157,
+  "cursor": "AoIIPpbymygzMTAyMzExNw==",
+  "next_cursor": "AoIIPpIgwigzMzI2NDk0Nw==",
+  "complete": false,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22physical+activity%22+OR+ABSTRACT%3A%22physical+activity%22%29+OR+%28TITLE%3A%22aerobic+exercise%22+OR+ABSTRACT%3A%22aerobic+exercise%22%29+OR+%28TITLE%3A%22resistance+training%22+OR+ABSTRACT%3A%22resistance+training%22%29+OR+%28TITLE%3A%22strength+training%22+OR+ABSTRACT%3A%22strength+training%22%29+OR+%28TITLE%3A%22walking%22+OR+ABSTRACT%3A%22walking%22%29+OR+%28TITLE%3A%22cycling%22+OR+ABSTRACT%3A%22cycling%22%29+OR+%28TITLE%3A%22swimming%22+OR+ABSTRACT%3A%22swimming%22%29+OR+%28TITLE%3A%22balance+training%22+OR+ABSTRACT%3A%22balance+training%22%29+OR+%28TITLE%3A%22stretching%22+OR+ABSTRACT%3A%22stretching%22%29+OR+%28TITLE%3A%22mobility+training%22+OR+ABSTRACT%3A%22mobility+training%22%29+OR+%28TITLE%3A%22loaded+carry%22+OR+ABSTRACT%3A%22loaded+carry%22%29%29+AND+%28%28TITLE%3A%22systematic+review%22+OR+ABSTRACT%3A%22systematic+review%22%29+OR+%28TITLE%3A%22meta-analysis%22+OR+ABSTRACT%3A%22meta-analysis%22%29+OR+%28TITLE%3A%22randomized%22+OR+ABSTRACT%3A%22randomized%22%29+OR+%28TITLE%3A%22randomised%22+OR+ABSTRACT%3A%22randomised%22%29+OR+%28TITLE%3A%22controlled+trial%22+OR+ABSTRACT%3A%22controlled+trial%22%29+OR+%28TITLE%3A%22quasi-experimental%22+OR+ABSTRACT%3A%22quasi-experimental%22%29+OR+%28TITLE%3A%22cohort%22+OR+ABSTRACT%3A%22cohort%22%29%29+AND+SRC%3AMED&format=json&resultType=core&pageSize=500&cursorMark=AoIIPpbymygzMTAyMzExNw%3D%3D",
+  "query": "((TITLE:\"physical activity\" OR ABSTRACT:\"physical activity\") OR (TITLE:\"aerobic exercise\" OR ABSTRACT:\"aerobic exercise\") OR (TITLE:\"resistance training\" OR ABSTRACT:\"resistance training\") OR (TITLE:\"strength training\" OR ABSTRACT:\"strength training\") OR (TITLE:\"walking\" OR ABSTRACT:\"walking\") OR (TITLE:\"cycling\" OR ABSTRACT:\"cycling\") OR (TITLE:\"swimming\" OR ABSTRACT:\"swimming\") OR (TITLE:\"balance training\" OR ABSTRACT:\"balance training\") OR (TITLE:\"stretching\" OR ABSTRACT:\"stretching\") OR (TITLE:\"mobility training\" OR ABSTRACT:\"mobility training\") OR (TITLE:\"loaded carry\" OR ABSTRACT:\"loaded carry\")) AND ((TITLE:\"systematic review\" OR ABSTRACT:\"systematic review\") OR (TITLE:\"meta-analysis\" OR ABSTRACT:\"meta-analysis\") OR (TITLE:\"randomized\" OR ABSTRACT:\"randomized\") OR (TITLE:\"randomised\" OR ABSTRACT:\"randomised\") OR (TITLE:\"controlled trial\" OR ABSTRACT:\"controlled trial\") OR (TITLE:\"quasi-experimental\" OR ABSTRACT:\"quasi-experimental\") OR (TITLE:\"cohort\" OR ABSTRACT:\"cohort\")) AND SRC:MED",
+  "attempts": [
+    {
+      "timestamp_utc": "2026-12-29T23:59:06.088619+00:00",
+      "error": "IncompleteRead(3571986 bytes read)"
+    },
+    {
+      "timestamp_utc": "2026-12-29T23:59:18.921008+00:00",
+      "error": "IncompleteRead(3563618 bytes read)"
+    },
+    {
+      "timestamp_utc": "2026-12-29T23:59:25.148852+00:00",
+      "status": 200
+    }
+  ],
+  "hitCount": 82689,
+  "returned": 500,
+  "cumulative": 75239,
+  "file": "000157.json.gz",
+  "raw_sha256": "95b9e6e24cb7a45a5e3fee81c878149087e5569f4baefda612012f39914da4f1",
+  "gzip_sha256": "de29043c1698cb94fc1a9219a15df3be4165c9b805ac5c4559c74309986c5173",
+  "reconciliation_version": 1,
+  "raw_cumulative": 75250,
+  "unique_cumulative": 75239,
+  "boundary_overlap_cumulative": 11,
+  "overlaps": [],
+  "terminal_reason": null,
+  "status": "PARTIAL"
+}
