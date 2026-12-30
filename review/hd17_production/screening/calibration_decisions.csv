@@ -59,3 +59,33 @@ CAL-057,exclude,E04,"MED:20676387;calibration_sample.csv:58","Theoretical respon
 CAL-058,uncertain,U02,"MED:17363843;calibration_sample.csv:59","Training evaluation by trainees; comparator unclear",VERA,2026-12-30
 CAL-059,uncertain,U02,"MED:17021150;calibration_sample.csv:60","Course evaluation by self-report and observation; comparator unclear",VERA,2026-12-30
 CAL-060,exclude,E02,"MED:8131377;calibration_sample.csv:61","Computational model of language acquisition rather than human intervention",VERA,2026-12-30
+CAL-061,include,I01-SR,"MED:43248092;calibration_sample.csv:62","Systematic review of mindfulness depression trials in nursing homes; older adult clinical track",VERA,2026-12-30
+CAL-062,include,I02,"MED:42114021;calibration_sample.csv:63","Feasibility randomized mindfulness trial; adolescent concussion track",VERA,2026-12-30
+CAL-063,include,I01-SR,"MED:41112661;calibration_sample.csv:64","Systematic review of exercise RCTs for internet addiction; clinical track",VERA,2026-12-30
+CAL-064,uncertain,U02,"MED:37461018;calibration_sample.csv:65","Parkinson mindfulness trial protocol; seek results",VERA,2026-12-30
+CAL-065,include,I01-RCT,"MED:38451716;calibration_sample.csv:66","Cluster randomized resilience training in first responders",VERA,2026-12-30
+CAL-066,include,I01-RCT,"MED:39164043;calibration_sample.csv:67","Randomized mindful breathing versus supportive listening; clinical track",VERA,2026-12-30
+CAL-067,include,I01-SR,"MED:39169332;calibration_sample.csv:68","Network meta-analysis of occupational stress interventions",VERA,2026-12-30
+CAL-068,include,I01-RCT,"MED:40596371;calibration_sample.csv:69","Secondary randomized MBSR analysis in pregnancy; link parent trial; verify outcome relevance",VERA,2026-12-30
+CAL-069,include,I01-RCT,"MED:41088424;calibration_sample.csv:70","Random allocation reported despite quasi-experimental label; adolescent track; verify allocation",VERA,2026-12-30
+CAL-070,uncertain,U02,"MED:42810105;calibration_sample.csv:71","Scoping review of interoception interventions; verify eligible controlled evidence",VERA,2026-12-30
+CAL-071,include,I01-SR,"MED:31464026;calibration_sample.csv:72","Systematic review of mindfulness RCTs in cancer; clinical track",VERA,2026-12-30
+CAL-072,uncertain,U02,"MED:36658596;calibration_sample.csv:73","School stress prevention trial protocol; seek results",VERA,2026-12-30
+CAL-073,include,I01-NRCT,"MED:40098505;calibration_sample.csv:74","Controlled quasi-experimental adolescent experiential learning; multicomponent",VERA,2026-12-30
+CAL-074,include,I01-RCT,"MED:35149638;calibration_sample.csv:75","Randomized psychological support with mindfulness in COPD; clinical track",VERA,2026-12-30
+CAL-075,include,I01-RCT,"MED:29689081;calibration_sample.csv:76","Six-year follow-up of randomized mindfulness course; link parent trial",VERA,2026-12-30
+CAL-076,include,I01-RCT,"MED:33963420;calibration_sample.csv:77","Secondary mediation analysis of randomized MBSR trial; clinical track; link parent",VERA,2026-12-30
+CAL-077,include,I01-RCT,"MED:28702870;calibration_sample.csv:78","Randomized brief mindfulness and hypnosis versus psychoeducation; clinical track",VERA,2026-12-30
+CAL-078,uncertain,U02,"MED:33024493;calibration_sample.csv:79","Randomized meditation pilot with cardiac outcomes; verify eligible safety or psychological outcomes",VERA,2026-12-30
+CAL-079,include,I01-RCT,"MED:33310488;calibration_sample.csv:80","Randomized crossover mindfulness induction; adolescent stress outcomes",VERA,2026-12-30
+CAL-080,include,I01-RCT,"MED:33903804;calibration_sample.csv:81","Randomized teacher mindfulness intervention; adult and child outcomes separate",VERA,2026-12-30
+CAL-081,include,I01-RCT,"MED:24957302;calibration_sample.csv:82","Matched-control mindfulness smoking trial; null primary result retained",VERA,2026-12-30
+CAL-082,include,I01-RCT,"MED:25492049;calibration_sample.csv:83","Randomized adapted MBSR in older retirement community residents",VERA,2026-12-30
+CAL-083,include,I01-OBS,"MED:38259779;calibration_sample.csv:84","Cross-sectional mindfulness and nomophobia associations; not efficacy",VERA,2026-12-30
+CAL-084,include,I01-RCT,"MED:26853501;calibration_sample.csv:85","Randomized meditation and music during biopsy; clinical anxiety outcomes",VERA,2026-12-30
+CAL-085,include,I03,"MED:25386148;calibration_sample.csv:86","Construct validation of behavioral breath counting; training study separately linked",VERA,2026-12-30
+CAL-086,uncertain,U02,"MED:29910759;calibration_sample.csv:87","Open-label uncontrolled MBCT pilot; assess safety/context eligibility",VERA,2026-12-30
+CAL-087,include,I02,"MED:31509180;calibration_sample.csv:88","Clinical observational stress-task cardiovascular risk; safety context not training efficacy",VERA,2026-12-30
+CAL-088,uncertain,U02,"MED:29655859;calibration_sample.csv:89","Prospective youth regulation training trial description; seek results",VERA,2026-12-30
+CAL-089,uncertain,U02,"MED:29896314;calibration_sample.csv:90","Stress and vision loss literature review; systematic methods unclear",VERA,2026-12-30
+CAL-090,exclude,E02,"MED:23074532;calibration_sample.csv:91","Ultraviolet phototherapy for psoriasis rather than eligible development intervention",VERA,2026-12-30
