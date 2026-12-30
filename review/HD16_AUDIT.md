@@ -430,3 +430,6 @@ Commit 45013da: CP-003 BLD-0121–0125, canonical blob SHA 9fbba551…; include 
 
 ## HD-17.17C — checkpoint 004 accepted + rolling ledger (2026-12-30)
 Commit 965c8bd CP-004 BLD-0126–0130; canonical blob SHA d20981f0…; 2 include/2 uncertain/1 exclude; codes/evidence/fields valid. Cumulative 130/900 (72/40/18), contiguous BLD-0001–0130; technical PASS. Reusable audit_holdout_decisions.py writes DECISION_AUDIT_LOG.json and HD17_17C_CHECKPOINT_AUDIT_LOG.md (CP001–004). Next BLD-0131–0135; 770 remain. No predictions/key read; payload withheld.
+
+## HD-17.17C — checkpoint 005 accepted (2026-12-30)
+Commit 1b2d236 CP-005 BLD-0131–0135; canonical blob SHA 552763ef…; 3 include/2 uncertain/0 exclude; codes/evidence/fields valid. Cumulative 135/900 (75/42/18), contiguous BLD-0001–0135; technical PASS. Ledger updated; 765 remain. No predictions/key read; payload withheld.
