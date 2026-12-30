@@ -475,3 +475,6 @@ VERA provided BLD-0191–0195 from pasted packet: 2 include/0 uncertain/3 exclud
 
 ## HD-17.17C — CP-018 transcribed and accepted (2026-12-30)
 VERA provided BLD-0196–0200 from pasted packet: 5 include/0 uncertain/0 exclude (INC_SR, INC_OBS, INC_SR, INC_NRCT, INC_RCT). Lev transcribed exact fields; all five quotes found and all five declared evidence offsets matched exactly; decisions/codes/notes unchanged. VERA's safety/causality notes preserved (0196 safety/version verification; 0199 single-arm INC_NRCT; 0200 mixed adjunct contrast). Commit a8ca5e6; canonical blob SHA ef893443…; audit PASS; cumulative 200/900 (120/48/32). Next BLD-0201–0205; 700 remain. No key/predictions read; payload withheld.
+
+## HD-17.17C — CP-019 transcribed and accepted (2026-12-30)
+VERA provided BLD-0201–0205 from pasted packet: 4 include/0 uncertain/1 exclude (EXC_INTERVENTION, INC_NRCT, INC_NRCT, INC_RCT, INC_SR). Lev transcribed exact fields; all five quotes found and all five declared evidence offsets matched exactly; decisions/codes/notes unchanged. VERA's notes preserved (0202 learning experiment with provisional INC_NRCT; 0205 psychological-safety priority and null between-group effects). Commit 9511a93; canonical blob SHA 6154e406…; audit PASS; cumulative 205/900 (124/48/33). Next BLD-0206–0210; 695 remain. No key/predictions read; payload withheld.
