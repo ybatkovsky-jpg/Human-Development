@@ -4,8 +4,8 @@ This is the single final edition; it supersedes earlier drafts/appendices. Sampl
 
 ## Data and frame
 - Frame: 99,701 unique MED-ID reports (checkpoint 014 dedup_checkpoint.csv; report_id, domains, title/year/doi).
-- Exclusions (HOLD-03): 180 calibration reports + 90 G4 pilot reports + linked versions sharing normalized DOI or normalized title+year with any calibration/pilot report. Recorded per report in screening/holdout/sampling_exclusions.csv (2369 excluded: 180+90+2099 linked).
-- Eligible frame: 97,422 reports. Strata sizes after deterministic assignment: CH 375, INT 2488, MET 1276, MOR 3537, PHY 80016, PSY 9730 (see frame manifest for SHA256 and counts).
+- Exclusions (HOLD-03): 180 calibration reports + 90 G4 pilot reports + linked versions sharing normalized DOI or normalized title+year with any calibration/pilot report. Recorded per report in screening/holdout/sampling_exclusions.csv (353 excluded: 180+90+83 linked; linked-version audit: holdout/linked_exclusion_audit.json — clean valid keys only, sentinels excluded; previous 2099 was a sentinel-key artifact).
+- Eligible frame: 99,438 reports. Strata sizes after deterministic assignment: CH 384, INT 2557, MET 1291, MOR 3593, PHY 81713, PSY 9900 (see frame manifest for SHA256 and counts).
 - Fixed seed 20261230 (HOLD-04). Python random.Random(seed); pools sorted by report_id; stratum order alphabetical.
 
 ## HOLDOUT-A — 600 (100 per domain; HOLD-01/02/05/07)
@@ -48,3 +48,11 @@ Formation of 900 records (--form-samples) is BLOCKED until owner confirms calibr
 
 ## Outputs when formed
 screening/holdout/HOLDOUT_A_sample.csv (600), HOLDOUT_B_sample.csv (300), HOLDOUT_decisions_template.csv (empty), sampling_verification.json, SHA256SUMS.txt.
+
+## Weighted CI method (pre-specified, frozen before holdout labels)
+For HOLDOUT-A stratified proportion estimates (module screening/holdout_stats.py, tests test_holdout_stats.py):
+- Stratum weight W_h = N_h / N (N_h = eligible stratum size, N = 99,438; sample n_h = min(100, N_h)).
+- Point estimate = sum_h W_h * (k_h/n_h).
+- Variance: sum_h W_h^2 * FPC_h * p_adj_h(1-p_adj_h)/n_adj_h, where FPC_h = max(0, 1 - n_h/N_h), n_adj_h = n_h + z^2, p_adj_h = (k_h + z^2/2)/n_adj_h (Agresti-Coull boundary adjustment), z = 1.95996.
+- CI = estimate +- z * sqrt(variance), clipped to [0,1]. Reported with method string.
+- EXCLUDE precision adequacy: lower Wilson 95% bound >=95% requires adequate number of proposed exclusions; otherwise INSUFFICIENT_EVIDENCE (>=73 zero-error unweighted; for stratified design use the weighted interval and adequacy rule).

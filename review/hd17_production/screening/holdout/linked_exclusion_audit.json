@@ -1,0 +1,542 @@
+{
+  "date_utc": "2026-12-30T01:49:15.091510+00:00",
+  "seeds_total": 270,
+  "unique_seed_ids": 270,
+  "calibration_n": 180,
+  "pilot_n": 90,
+  "seed_no_valid_doi": 6,
+  "seed_no_valid_title": 0,
+  "seed_doi_keys": 257,
+  "seed_doi_shared_keys": 7,
+  "seed_ty_keys": 263,
+  "seed_ty_shared_keys": 7,
+  "frame_unique_reports": 99701,
+  "linked_by_doi_total": 83,
+  "linked_by_doi_groups": 83,
+  "linked_by_ty_total": 83,
+  "linked_by_ty_groups": 83,
+  "linked_union": 83,
+  "linked_both": 83,
+  "linked_doi_only": 0,
+  "linked_ty_only": 0,
+  "previous_linked_exclusions": 2099,
+  "top20_doi": [
+    {
+      "key": "10.1002/jad.70040",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-007"
+      ],
+      "sample_report_ids": [
+        "MOR-000001-007"
+      ]
+    },
+    {
+      "key": "10.1002/jad.70186",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-006"
+      ],
+      "sample_report_ids": [
+        "MOR-000001-006"
+      ]
+    },
+    {
+      "key": "10.1002/jgc4.70241",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-008"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-008"
+      ]
+    },
+    {
+      "key": "10.1007/s00520-026-11515-y",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-011"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-011"
+      ]
+    },
+    {
+      "key": "10.1007/s10072-026-09052-x",
+      "hits": 1,
+      "seed_ids": [
+        "MET-007"
+      ],
+      "sample_report_ids": [
+        "MET-000001-007"
+      ]
+    },
+    {
+      "key": "10.1007/s40615-026-03166-w",
+      "hits": 1,
+      "seed_ids": [
+        "MET-004"
+      ],
+      "sample_report_ids": [
+        "MET-000001-004"
+      ]
+    },
+    {
+      "key": "10.1016/j.actpsy.2026.107698",
+      "hits": 1,
+      "seed_ids": [
+        "INT-004"
+      ],
+      "sample_report_ids": [
+        "INT-000001-004"
+      ]
+    },
+    {
+      "key": "10.1016/j.brat.2026.105141",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-007"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-007"
+      ]
+    },
+    {
+      "key": "10.1016/j.ijnurstu.2026.105749",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-010"
+      ],
+      "sample_report_ids": [
+        "MOR-000001-010"
+      ]
+    },
+    {
+      "key": "10.1016/j.jogoh.2026.103249",
+      "hits": 1,
+      "seed_ids": [
+        "MET-005"
+      ],
+      "sample_report_ids": [
+        "MET-000001-005"
+      ]
+    },
+    {
+      "key": "10.1016/j.jpsychores.2026.113067",
+      "hits": 1,
+      "seed_ids": [
+        "MET-009"
+      ],
+      "sample_report_ids": [
+        "MET-000001-009"
+      ]
+    },
+    {
+      "key": "10.1016/j.nedt.2026.107166",
+      "hits": 1,
+      "seed_ids": [
+        "INT-008"
+      ],
+      "sample_report_ids": [
+        "INT-000001-008"
+      ]
+    },
+    {
+      "key": "10.1016/j.nedt.2026.107255",
+      "hits": 1,
+      "seed_ids": [
+        "INT-009"
+      ],
+      "sample_report_ids": [
+        "INT-000001-009"
+      ]
+    },
+    {
+      "key": "10.1016/j.nedt.2026.107322",
+      "hits": 1,
+      "seed_ids": [
+        "INT-012"
+      ],
+      "sample_report_ids": [
+        "INT-000001-012"
+      ]
+    },
+    {
+      "key": "10.1016/j.nedt.2026.107453",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-015"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-015"
+      ]
+    },
+    {
+      "key": "10.1016/j.nedt.2026.107497",
+      "hits": 1,
+      "seed_ids": [
+        "INT-002"
+      ],
+      "sample_report_ids": [
+        "INT-000001-002"
+      ]
+    },
+    {
+      "key": "10.1016/j.sapharm.2025.11.002",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-012"
+      ],
+      "sample_report_ids": [
+        "MOR-000001-012"
+      ]
+    },
+    {
+      "key": "10.1037/amp0001765",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-002"
+      ],
+      "sample_report_ids": [
+        "MOR-000001-002"
+      ]
+    },
+    {
+      "key": "10.1038/s41598-026-63164-0",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-010"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-010"
+      ]
+    },
+    {
+      "key": "10.1044/2026_jslhr-26-00341",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-014"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-014"
+      ]
+    }
+  ],
+  "top20_ty": [
+    {
+      "key": "a systematic review of spaced repetition retrieval practice and academic performance in undergraduate medical students|2026",
+      "hits": 1,
+      "seed_ids": [
+        "INT-013"
+      ],
+      "sample_report_ids": [
+        "INT-000001-013"
+      ]
+    },
+    {
+      "key": "a systematic review of the non english versions of the perceived stress scale pss 10 psychometric analysis|2025",
+      "hits": 1,
+      "seed_ids": [
+        "MET-006"
+      ],
+      "sample_report_ids": [
+        "MET-000001-006"
+      ]
+    },
+    {
+      "key": "acute and chronic arterial stiffness responses to stretching aerobic and resistance exercise a systematic review and meta analysis of randomized controlled tria",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-010"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-010"
+      ]
+    },
+    {
+      "key": "adhd and procrastination associations and intervention effects protocol for a systematic review and meta analysis|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-004"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-004"
+      ]
+    },
+    {
+      "key": "adverse experiences in brief meditation practices randomized controlled trial|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-010"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-010"
+      ]
+    },
+    {
+      "key": "aerobic exercise and sleep related outcomes in children and adolescents a systematic review and meta analysis of randomized controlled trials|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-012"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-012"
+      ]
+    },
+    {
+      "key": "artificial intelligence augmented tutoring vs expert instruction on learning simulated general surgical skills a systematic review and meta analysis|2026",
+      "hits": 1,
+      "seed_ids": [
+        "INT-015"
+      ],
+      "sample_report_ids": [
+        "INT-000001-015"
+      ]
+    },
+    {
+      "key": "assessing the effect of loving kindness meditation on pain and social well being using a randomized controlled trial design|2026",
+      "hits": 1,
+      "seed_ids": [
+        "MOR-014"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-085"
+      ]
+    },
+    {
+      "key": "balance training for fear of falling after stroke a systematic review and meta analysis|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-013"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-013"
+      ]
+    },
+    {
+      "key": "can project based learning improve students mathematics learning outcomes a three level meta analysis|2026",
+      "hits": 1,
+      "seed_ids": [
+        "INT-003"
+      ],
+      "sample_report_ids": [
+        "INT-000001-003"
+      ]
+    },
+    {
+      "key": "challenge based learning in blended education a meta analysis of deep learning outcomes|2026",
+      "hits": 1,
+      "seed_ids": [
+        "CH-006"
+      ],
+      "sample_report_ids": [
+        "CH-000001-006"
+      ]
+    },
+    {
+      "key": "cold water exposure and psychological outcomes in adults a systematic review and meta analysis|2026",
+      "hits": 1,
+      "seed_ids": [
+        "CH-003"
+      ],
+      "sample_report_ids": [
+        "PHY-000003-110"
+      ]
+    },
+    {
+      "key": "cold water immersion for post exercise recovery an overlap aware umbrella review|2026",
+      "hits": 1,
+      "seed_ids": [
+        "CH-010"
+      ],
+      "sample_report_ids": [
+        "CH-000001-010"
+      ]
+    },
+    {
+      "key": "comparative effectiveness of aerobic exercise versus resistance training on cardiometabolic health in patients with diabesity a systematic review and meta analy",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-006"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-006"
+      ]
+    },
+    {
+      "key": "comparative effectiveness of different exercise modalities and doses on cancer related fatigue a systematic review and dose response network meta analysis of 16",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-011"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-011"
+      ]
+    },
+    {
+      "key": "comparative efficacy of neurofeedback and traditional mindfulness meditation on undergraduates stress and mindfulness a randomized controlled trial|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-006"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-006"
+      ]
+    },
+    {
+      "key": "comparison of different debriefing methods in virtual simulation a systematic review|2027",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-015"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-015"
+      ]
+    },
+    {
+      "key": "digital detox and mental health among university students a randomized controlled trial of screen time reduction|2026",
+      "hits": 1,
+      "seed_ids": [
+        "PSY-002"
+      ],
+      "sample_report_ids": [
+        "PSY-000001-002"
+      ]
+    },
+    {
+      "key": "does resistance training make a difference to the quality of life or heart health for older adults compared to aerobic exercise a systematic review protocol fro",
+      "hits": 1,
+      "seed_ids": [
+        "PHY-005"
+      ],
+      "sample_report_ids": [
+        "PHY-000001-005"
+      ]
+    },
+    {
+      "key": "effect of cold water immersion on balance and postural control in young healthy individuals a systematic review|2025",
+      "hits": 1,
+      "seed_ids": [
+        "CH-013"
+      ],
+      "sample_report_ids": [
+        "CH-000001-013"
+      ]
+    }
+  ],
+  "frequent_keys_top10": [
+    {
+      "kind": "doi",
+      "key": "10.1002/14651858.cd000560",
+      "n": 3
+    },
+    {
+      "kind": "doi",
+      "key": "10.1159/crd/absag020",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1159/ort/aecag011",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1159/dig/acmag019",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1159/fdt/acuag020",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.3917/spub.196.0827",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1136/bmjopen-2013-004684",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1123/jpah.8.s2.s267",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1123/jpah.8.s2.s257",
+      "n": 2
+    },
+    {
+      "kind": "doi",
+      "key": "10.1136/bmj.a2509",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "exercise therapy for chronic fatigue syndrome|2016",
+      "n": 3
+    },
+    {
+      "kind": "title_year",
+      "key": "teaching swimming and water safety skills to children with disability a systematic review|2026",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "the effects of stretching in parkinson s disease a systematic review of randomized controlled trials|2025",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "effects of resistance training on subjective sleep quality excessive daytime sleepiness and quality of life in patients with obstructive sleep apnea a secondary",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "comment on effectiveness of high intensity versus low to moderate intensity resistance training in improving muscle strength and bone mineral density in older a",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "effects of resistance training on microcirculation of bone tissue and bone turnover markers in postmenopausal women with osteopenia or osteoporosis a systematic",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "physical activity and the health of wheelchair users a systematic review in multiple sclerosis cerebral palsy and spinal cord injury|2021",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "efficacy of a self managed cooling intervention for pain and physical activity in individuals with recently healed chronic venous leg and diabetic foot ulcers a",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "functional recovery patterns and baseline cardiac power output during impella 5 5 support in heart transplant candidates a descriptive study|2026",
+      "n": 2
+    },
+    {
+      "kind": "title_year",
+      "key": "effect of aerobic exercise on cognition in younger adults a randomized clinical trial|2019",
+      "n": 2
+    }
+  ],
+  "seed_doi_sample_keys": [
+    "10.1080/87565641.2026.2746324",
+    "10.1002/oby.70308",
+    "10.1016/j.jgo.2026.102901",
+    "10.7717/peerj.16360",
+    "10.1001/jamanetworkopen.2026.5177",
+    "10.1016/j.spinee.2025.01.021",
+    "10.3389/fneur.2023.1085662",
+    "10.1111/den.70040",
+    "10.1186/s12889-023-15052-9",
+    "10.1097/jom.0000000000001685"
+  ],
+  "note": "SMP-01: exclusions recomputed with valid keys only (sentinels like not_reported excluded). Previously 2099 linked exclusions included sentinel-key matches (not_reported DOI/title) and must be replaced."
+}

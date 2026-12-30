@@ -1,5 +1,5 @@
-"""Synthetic tests for sampling_script (HD-17.17A)."""
-import copy, json, pathlib, tempfile, unittest
+"""Synthetic tests for sampling_script (HD-17.17B; SMP-01..07)."""
+import copy, json, pathlib, random, tempfile, unittest
 import sampling_script as S
 
 class TestSampling(unittest.TestCase):
@@ -7,14 +7,17 @@ class TestSampling(unittest.TestCase):
         self.assertEqual(S.assign_stratum({'PHY', 'CH'}, {'PHY': 100, 'CH': 50}), 'CH')
         self.assertEqual(S.assign_stratum({'PHY', 'CH'}, {'PHY': 50, 'CH': 50}), 'CH')
 
+    def test_clean_keys_ignore_sentinels(self):
+        self.assertIsNone(S.valid_doi('not_reported'))
+        self.assertIsNone(S.valid_ty('not_reported', '2020'))
+        self.assertEqual(S.valid_doi('https://doi.org/10.1/ABC'), '10.1/abc')
+
     def test_draw_a_deterministic_quota_shortfall_weights(self):
         frame = [dict(report_id=f'PHY-{i:04}', domains={'PHY'}, stratum='PHY') for i in range(120)] + \
                 [dict(report_id=f'CH-{i:04}', domains={'CH'}, stratum='CH') for i in range(50)]
         rules = copy.deepcopy(S.RULES)
         rules['holdout_a']['domain_quotas'] = {'PHY': 100, 'CH': 100}
-        for d in list(rules['holdout_a']['domain_quotas']):
-            if d not in ('PHY', 'CH'): del rules['holdout_a']['domain_quotas'][d]
-        a1 = S.draw_a(frame, rules); a2 = S.draw_a(frame, rules)
+        a1 = S.draw_a(frame, rules, random.Random(rules['seed'])); a2 = S.draw_a(frame, rules, random.Random(rules['seed']))
         self.assertEqual(a1, a2)
         got = [x for x in a1 if 'report_id' in x]; short = [x for x in a1 if '_shortfall' in x]
         phy = [x for x in got if x['stratum'] == 'PHY']; ch = [x for x in got if x['stratum'] == 'CH']
@@ -22,41 +25,68 @@ class TestSampling(unittest.TestCase):
         self.assertEqual(len({x['report_id'] for x in got}), 150)
         self.assertEqual(phy[0]['inclusion_probability'], round(100 / 120, 8))
         self.assertEqual(ch[0]['weight'], 1.0)
-        self.assertEqual(len(short), 1); self.assertEqual(short[0]['_shortfall']['domain'], 'CH')
+        self.assertEqual(short[0]['_shortfall']['domain'], 'CH')
 
-    def test_draw_b_categories_and_no_overlap(self):
+    def test_draw_b_categories_rng_continuation(self):
         rules = copy.deepcopy(S.RULES)
+        rules['holdout_a']['domain_quotas'] = {'MOR': 0}
         rules['holdout_b']['categories'] = [
             {'id': 'B1', 'name': 'potentially_irrelevant_publications', 'quota': 2},
             {'id': 'B5', 'name': 'incomplete_abstracts_or_other_languages', 'quota': 2},
         ]
-        frame = [dict(report_id='R1', title='Fairness in machine learning', domains={'MOR'}),
-                 dict(report_id='R2', title='Trust in autonomous systems', domains={'MOR'}),
-                 dict(report_id='R3', title='Kindness and wellbeing', domains={'MOR'}),
-                 dict(report_id='R4', title='Some neutral title', domains={'MOR'})]
-        v03 = json.loads((S.HERE / 'rules_v0_3.json').read_text(encoding='utf-8'))
+        frame = [dict(report_id='R1', title='Fairness in machine learning', domains={'MOR'}, stratum='MOR'),
+                 dict(report_id='R2', title='Trust in autonomous systems', domains={'MOR'}, stratum='MOR'),
+                 dict(report_id='R3', title='Kindness and wellbeing', domains={'MOR'}, stratum='MOR'),
+                 dict(report_id='R4', title='Some neutral title', domains={'MOR'}, stratum='MOR')]
         features = {'R4': {'incomplete_or_language': True}, 'R3': {'incomplete_or_language': True}}
-        already = set()
-        b = S.draw_b(frame, rules, v03, features, already)
-        got = [(x['category_id'], x['report_id']) for x in b if 'report_id' in x]
-        self.assertTrue(all(c == 'B1' for c, _ in got if _ in ('R1', 'R2') and any(c == 'B1' for c, r in got if r == _)))
+        def run():
+            rng = random.Random(rules['seed']); a = S.draw_a(frame, rules, rng); rng_after = rng.getstate()
+            already = {x['report_id'] for x in a if 'report_id' in x}
+            b = S.draw_b(frame, rules, features, already, rng)
+            return already, rng_after, b
+        al1, st1, b1 = run(); al2, st2, b2 = run()
+        self.assertEqual(st1, st2); self.assertEqual(b1, b2)
+        got = [(x['category_id'], x['report_id']) for x in b1 if 'report_id' in x]
         self.assertEqual(sum(1 for c, _ in got if c == 'B1'), 2)
         self.assertEqual(sum(1 for c, _ in got if c == 'B5'), 2)
         self.assertEqual(len({rid for _, rid in got}), len(got))
 
-    def test_owner_confirmation_gate(self):
+    def test_b2_title_patterns(self):
+        flags = S.title_flags('A review of mindful parenting')
+        tl = 'a review of mindful parenting'
+        pats = next(c for c in S.RULES['holdout_b']['categories'] if c['id'] == 'B2').get('title_patterns', [])
+        self.assertTrue(S._b2(flags, tl, pats))
+
+    def test_incomplete_or_language(self):
+        self.assertTrue(S.is_incomplete_or_language('short', 'eng'))
+        self.assertFalse(S.is_incomplete_or_language('x' * 200, 'eng'))
+        self.assertTrue(S.is_incomplete_or_language('x' * 200, 'rus'))
+        self.assertFalse(S.is_incomplete_or_language('x' * 200, ''))  # missing language is NOT non-English
+
+    def test_verify_samples_catches_overlap(self):
+        frame = [dict(report_id='R1', stratum='PHY', domains={'PHY'}), dict(report_id='R2', stratum='PHY', domains={'PHY'})]
+        rules = copy.deepcopy(S.RULES); rules['holdout_a']['domain_quotas'] = {'PHY': 1}
+        ex = {'R1': 'calibration_180'}
+        v = S.verify_samples({'R1'}, {'R1'}, frame, ex, rules)
+        self.assertTrue(v['errors'])
+        self.assertGreaterEqual(v['overlap'], 1)
+
+    def test_owner_confirmation_sha_bound(self):
         with tempfile.TemporaryDirectory() as td:
             old = S.HOLDOUT; S.HOLDOUT = pathlib.Path(td)
             try:
-                ok, msg = S.owner_confirmed(); self.assertFalse(ok)
-                (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps({'gold_v21_confirmed': False, 'confirmed_by': 'owner'}))
-                ok, msg = S.owner_confirmed(); self.assertFalse(ok)
-                (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps({'gold_v21_confirmed': True, 'confirmed_by': 'owner'}))
-                ok, msg = S.owner_confirmed(); self.assertTrue(ok)
+                ok, _ = S.owner_confirmed(); self.assertFalse(ok)
+                good = dict(gold_v21_confirmed=True, confirmed_by='owner', confirmed_at_utc='2026-12-30T00:00:00Z',
+                            gold_sha256=S.sha256_file(S.HERE / 'calibration_gold_v2.1.csv'), confirmed_records=180, decision_changes=0)
+                (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps(good)); ok, _ = S.owner_confirmed(); self.assertTrue(ok)
+                bad = dict(good); bad['gold_sha256'] = '0' * 64
+                (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps(bad)); ok, _ = S.owner_confirmed(); self.assertFalse(ok)
+                bad2 = dict(good); bad2['confirmed_records'] = 179
+                (S.HOLDOUT / 'OWNER_CONFIRMATION.json').write_text(json.dumps(bad2)); ok, _ = S.owner_confirmed(); self.assertFalse(ok)
             finally:
                 S.HOLDOUT = old
 
-    def test_seed_constant(self):
+    def test_seed_and_quota_constants(self):
         self.assertEqual(S.RULES['seed'], 20261230)
         self.assertEqual(sum(S.RULES['holdout_a']['domain_quotas'].values()), 600)
         self.assertEqual(sum(c['quota'] for c in S.RULES['holdout_b']['categories']), 300)
