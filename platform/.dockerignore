@@ -1,0 +1,27 @@
+# Local/runtime artifacts that must not enter the build context.
+node_modules
+dist
+coverage
+backups
+test-results
+playwright-report
+
+# Documentation and tests are not needed to build or run the image.
+docs
+tests
+scripts
+playwright.config.ts
+vitest.config.ts
+
+# Secrets and local databases.
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-*
+data/*.sqlite*
+data/e2e*
+
+# NOTE: src/web, index.html, vite.config.ts and tsconfig*.json are build
+# inputs (vite build + tsc -p tsconfig.server.json) and must stay in the
+# build context. The seed JSON files in data/ are also required.
