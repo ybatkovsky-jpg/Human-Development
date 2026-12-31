@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env or the host secret store}
+      ALLOW_DEV_AUTH: "false"
+      SEED_DIR: /app/seed
+      DATABASE_PATH: /app/var/human2.db
+      MIGRATIONS_DIR: /app/migrations
+      WEB_DIST_DIR: /app/dist/web
+      SCHEDULER_ENABLED: "true"
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      AI_PROVIDER: ${AI_PROVIDER:-none}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - human2_data:/app/var
+    restart: unless-stopped
+
+volumes:
+  human2_data:

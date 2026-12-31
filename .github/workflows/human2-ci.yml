@@ -1,0 +1,56 @@
+name: HUMAN DEVELOPMENT 2.0 CI
+
+on:
+  push:
+    branches:
+      - feature/human2-platform
+    paths:
+      - 'platform/**'
+      - '.github/workflows/human2-ci.yml'
+  pull_request:
+    paths:
+      - 'platform/**'
+      - '.github/workflows/human2-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform
+    env:
+      PLAYWRIGHT_CHANNEL: bundled
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit, API, security, protocol and backup tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: E2E, responsive and accessibility tests
+        run: npx playwright test
+      - name: Upload Playwright report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: human2-playwright-results
+          path: |
+            platform/playwright-report
+            platform/test-results
+          if-no-files-found: ignore
+          retention-days: 14
