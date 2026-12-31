@@ -79,7 +79,7 @@ export async function buildApp(overrides: Partial<AppConfig> = {}, options: Buil
     await app.register(cors, {
       origin: config.corsOrigin,
       methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['content-type', 'authorization'],
+      allowedHeaders: ['content-type', 'authorization', 'x-telegram-init-data'],
     });
   }
   await app.register(helmet, {

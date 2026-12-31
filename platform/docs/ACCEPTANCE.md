@@ -37,6 +37,8 @@
 
 ## Что именно осталось для полного PASS
 
+Локальный production-mode preflight уже выполнен: `npm run preflight:staging` (после `npm run build`) — 28 проверок (health/config/CSP/static, отключённый dev-вход, legacy-JWT, date-only дубли, logout/отзыв), плюс автоматический тест миграции заполненной БД `001 → 003`, backup `VACUUM INTO` + integrity_check и статическая проверка Docker build context (`.dockerignore` исправлен: `src/web`, `tsconfig*.json`, `vite.config.ts` снова входят в контекст). Это **локальная** проверка; подробности и границы — [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md). Для полного PASS по-прежнему нужны реальные внешние доступы:
+
 1. **Telegram**: создать бота, выдать `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME`, задать HTTPS `APP_URL` и `TELEGRAM_WEBHOOK_SECRET`, настроить webhook/menu button, пройти `/start`, Mini App, `/today`, уведомления и deep links в реальном Telegram.
 2. **AI**: выдать ключ OpenAI-совместимого провайдера или установить модель Ollama, выполнить реальный запрос и проверить, что UI не маскирует отсутствие/ошибку.
 3. **Staging**: HTTPS/reverse proxy, production секреты, внешний backup, фактическая проверка в браузере и Telegram; после этого обновить статусы на `STAGING VERIFIED`.

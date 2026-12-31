@@ -44,6 +44,7 @@ npm run typecheck       # strict TypeScript server + web
 npm run lint            # ESLint, 0 warnings
 npm test                # Vitest: API, security, Telegram/AI protocol, scheduler, adaptation, safety matrix, replan, client/session, CloudStorage, backup
 npm run test:e2e        # build + Playwright (full-cycle, все 17 экранов × 4 ширины и состояния onboarding, тёмная тема, axe, offline, 401, Telegram identity, AI-черновик, выход с ошибкой CloudStorage)
+npm run preflight:staging # production-mode локальный preflight после build: health/CSP/static, dev-auth off, legacy JWT, дубли, logout (НЕ staging)
 npm run seed:research   # пересобрать data/research-seed.json из research/evidence
 npm run db:migrate      # применить миграции SQLite
 npm run seed:catalog    # импортировать каталог в SQLite
@@ -96,6 +97,7 @@ npm run db:backup       # VACUUM INTO копия в backups/
 - [Повторное ревью H2-UX-08](docs/vera/H2-UX-08-REVIEW.md)
 - [H2-UX-09 — закрытие R35 и H2-OBS-01](docs/H2-UX-09-ACCEPTANCE.md)
 - [Финальная приёмка H2-UX-09 Верой](docs/vera/H2-UX-09-REVIEW.md)
+- [H2-STG-01 — локальный preflight и оставшиеся staging-проверки](docs/H2-STG-01-PREFLIGHT.md)
 - [Скриншоты проверенных экранов](docs/screenshots/)
 
 ## Данные и этика

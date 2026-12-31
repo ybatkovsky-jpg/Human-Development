@@ -39,6 +39,8 @@ node dist/server/server/index.js
 
 Проверьте `GET /api/health`. Статика отдаётся из `dist/web`; `GET /api/auth/dev` должен вернуть 404.
 
+Локальный production-mode preflight (не заменяет staging): после `npm run build` выполните `npm run preflight:staging`. Скрипт поднимает собранный сервер на локальном порту с файловой SQLite, production CSP, отключённым dev-входом и подписанной сессией, проверяет `/api/health`, `/api/config`, `/`, `/privacy`, статический ассет, отказ legacy-JWT, date-only дубль, выход и отзыв токена. Подробности и границы применимости — в [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md).
+
 Обязательные production-переменные:
 
 | Переменная | Назначение |
@@ -90,7 +92,7 @@ AI доступен пользователю только после отдел�
 
 ## 6. Docker
 
-Docker установлен в среде, но daemon не работает; образ и compose **не проверялись**. Артефакты подготовлены:
+Docker daemon в среде не работает; образ и compose **не проверялись**. Артефакты подготовлены:
 
 ```powershell
 cd platform
@@ -98,6 +100,8 @@ docker compose up --build
 ```
 
 Перед запуском задайте `SESSION_SECRET` и корректный `APP_URL`; не используйте dev-вход. Образ монтирует `human2_data` в `/app/var`, seed-данные лежат отдельно в `/app/seed`. Это не заменяет staging-проверку.
+
+При статическом разборе .dockerignore найден и исправлен дефект: из build context исключались `src/web`, `tsconfig*.json` и `vite.config.ts`, необходимые для `npm run build` внутри образа. Теперь эти build-входы остаются в контексте; тест `tests/h2-stg-preflight.spec.ts` закрепляет это. Реальный `docker build`/`docker compose up` всё ещё нужно выполнить на машине с daemon.
 
 ## 7. Backup и восстановление
 
@@ -121,6 +125,7 @@ npm run db:backup
 ## 8. Staging-чеклист (ещё не выполнен)
 
 - [ ] HTTPS-домен и reverse proxy/WSGI-эквивалент для Node.
+- [ ] Миграция `001 → 003` на копии реальной заполненной БД staging и backup → restore на отдельном стенде (локальный синтетический тест есть).
 - [ ] Production `SESSION_SECRET` в секрет-хранилище, не в Git.
 - [ ] `NODE_ENV=production`, `ALLOW_DEV_AUTH=false`.
 - [ ] Реальный Telegram-бот, webhook secret, Mini App menu button.
@@ -129,3 +134,5 @@ npm run db:backup
 - [ ] Backup + restore на отдельном стенде.
 - [ ] Production browser check с CSP и HTTPS.
 - [ ] Независимое code/security review.
+
+Локальный production-mode preflight (`npm run preflight:staging`) уже пройден: 28 проверок, включая health/config/CSP/static, отключённый dev-вход, legacy-JWT, date-only дубли и отзыв сессии. Он **не** проверяет реальный Telegram, HTTPS, AI-провайдера, Docker и мобильный WebView; см. [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md).

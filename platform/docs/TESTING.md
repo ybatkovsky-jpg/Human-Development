@@ -9,6 +9,7 @@ npm run lint
 npm test
 npm run build
 npm run test:e2e
+npm run preflight:staging   # после npm run build; локальный production-mode preflight, не staging
 npm run perf:smoke
 ```
 
@@ -20,7 +21,7 @@ TypeScript закреплён на `6.0.3`: `typescript-eslint` 8.79.0 подд�
 
 | Уровень | Где | Проверяет |
 |---|---|---|
-| Unit/service | `tests/integrations.spec.ts` (scheduler, adaptation), `tests/h2-ux-06.spec.ts`, `tests/h2-ux-07.spec.ts`, `tests/h2-ux-08.spec.ts`, `tests/h2-ux-09.spec.ts`, `tests/backup.spec.ts`, `tests/web-telegram.spec.ts` | Идемпотентность, бюджет/версии, достаточность данных адаптации, бэкап, integrity, подтверждённый результат CloudStorage |
+| Unit/service | `tests/integrations.spec.ts` (scheduler, adaptation), `tests/h2-ux-06.spec.ts`, `tests/h2-ux-07.spec.ts`, `tests/h2-ux-08.spec.ts`, `tests/h2-ux-09.spec.ts`, `tests/h2-stg-preflight.spec.ts`, `tests/backup.spec.ts`, `tests/web-telegram.spec.ts` | Идемпотентность, бюджет/версии, достаточность данных адаптации, миграция заполненной БД 001→003, Docker build inputs, бэкап, integrity, подтверждённый результат CloudStorage |
 | API/integration | `tests/api.smoke.test.ts` | Полный API-цикл: обследование, программа, задания, измерения, аналитика, испытания, экспорт, удаление |
 | Safety matrix | `tests/ux-remediation.spec.ts` | 58 практик × все 127 комбинаций ограничений × 13 недель/90 дней; запрет сокращения протокола; регенерация и адаптация с ограничениями; null-самооценки; replan |
 | Client/session | `tests/api-client.spec.ts`, `tests/web-telegram.spec.ts` | Поколения сессии, поздние ответы A после входа B, 401 текущей/старой сессии, ошибка чтения тела как неподтверждённая запись, таймауты CloudStorage |
@@ -31,6 +32,7 @@ TypeScript закреплён на `6.0.3`: `typescript-eslint` 8.79.0 подд�
 | H2-UX-07 regressions | `tests/h2-ux-07.spec.ts` | R24 строгие claims JWT и обновление БД 001→002; R25 recipient key + версия во всех путях AI-согласия и безусловный отзыв; R26 приостановка уже принятого будущего увеличения при тревожном измерении; R27 все тревожные значения, будущие timestamp, даты в UTC+14/UTC+10/UTC−12; R28 единый расчёт бюджета replan и API `plannedBudgetMinutes`; R29 неделя по дням, актуальные ограничения сразу, пометка paused |
 | H2-UX-08 regressions | `tests/h2-ux-08.spec.ts` | R31 принятое увеличение → replan → тревожное измерение → пауза с переносом связи рекомендации; R32 date-only в 08:00/12:00/23:00 в UTC+14/UTC+10/UTC−12 на фиксированных часах, немедленный учёт утреннего замера; R33 API трёх бюджетов 60/50/30; R34 `plannedTotalMinutes`/`pausedMinutes`/`totalMinutes` и исключение приостановленных из активной длительности |
 | H2-UX-09 regressions | `tests/h2-ux-09.spec.ts` | R35 стабильная календарная дата `measured_on`: одинаковый date-only ввод в тот же день и на следующий → 409 в четырёх поясах; DST-кейсы New_York/Santiago; явные разные timestamp допускаются, точный дубль 409; исторические строки без `measured_on` сопоставляются по timestamp. R31/R26 используют предыдущие календарные дни вместо сегодняшних 09:00 |
+| H2-STG-01 local preflight | `tests/h2-stg-preflight.spec.ts`, `scripts/staging-preflight.ts` | Заполненная БД только с миграцией 001 → применяются 002/003 без перезаписи данных; legacy date-only дубль по timestamp; новые date-only дубли между днями; backup `VACUUM INTO` + integrity_check; `.dockerignore` сохраняет build-входы. Скрипт: собранный production-сервер на файловой SQLite — health/config/CSP/static/dev-auth off/legacy JWT/дубли/logout |
 | E2E | `tests/e2e/full-cycle.spec.ts`, `tests/e2e/acceptance.spec.ts` | Полный цикл, 17 экранов на 360/390/768/1440, состояния/ошибки всех шагов onboarding, светлая/тёмная темы 390, axe WCAG 2.0–2.2 AA, цели ≥44 px, focus trap, `/privacy`, черновик, replan ограничений (действующая/будущая версии и бюджет), offline/reconnect, 401 A→B, Telegram identity mismatch, AI-согласие черновика при смене получателя, payload согласия в настройках и AI-помощнике, выход с ошибкой CloudStorage и офлайн-выход |
 | Visual/layout | `tests/e2e/visual.spec.ts`, `tests/e2e/acceptance.spec.ts` | Ширины 360/390/768/1440, отсутствие горизонтальной прокрутки, темы |
 | Accessibility | `tests/e2e/visual.spec.ts`, `tests/e2e/acceptance.spec.ts` | `@axe-core/playwright`, теги `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`; все 17 экранов × 4 ширины + тёмная тема 390 |
@@ -40,11 +42,12 @@ TypeScript закреплён на `6.0.3`: `typescript-eslint` 8.79.0 подд�
 
 Фактический прогон перед подготовкой H2-UX-06:
 
-- Vitest: **63 теста пройдено** в 11 файлах (API 7, security 6, integrations 7, UX remediation 6, h2-ux-06 14, h2-ux-07 10, h2-ux-08 5, h2-ux-09 2, api-client 3, web-telegram 2, backup 1).
+- Vitest: **65 тестов пройдено** в 12 файлах (API 7, security 6, integrations 7, UX remediation 6, h2-ux-06 14, h2-ux-07 10, h2-ux-08 5, h2-ux-09 2, h2-stg-preflight 2, api-client 3, web-telegram 2, backup 1).
 - Playwright: **19 тестов пройдено** (15 acceptance H2-UX-04/05/06/07, 2 полных E2E, 2 visual/a11y); итоговый полный прогон — 7.0 минуты. Детали — в [H2-UX-09-ACCEPTANCE.md](H2-UX-09-ACCEPTANCE.md).
 - Typecheck: сервер и web без ошибок.
 - ESLint 10 + `typescript-eslint` 8: **0 ошибок, 0 предупреждений** (`npm run lint`).
 - Production build: успешно; Vite предупреждает о размере JS-бандла (~1 005 kB до gzip) — ограничение производительности, не ошибка сборки.
+- `npm run preflight:staging` (после build) — **ok: true, 28 проверок** production-mode на локальном сервере с файловой SQLite; это локальный preflight, не staging. Детали и ограничения — в [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md).
 - `npm ci --no-audit --no-fund` на чистом `node_modules` — успешно.
 - `npm audit --omit=dev` — **0 уязвимостей**.
 - `npm run db:backup`: `VACUUM INTO` + `PRAGMA integrity_check=ok` (тест).

@@ -31,6 +31,7 @@
     "test:e2e": "npm run build && playwright test",
     "test:visual": "playwright test tests/e2e/visual.spec.ts",
     "perf:smoke": "tsx scripts/perf-smoke.ts",
+    "preflight:staging": "tsx scripts/staging-preflight.ts",
     "test:all": "npm run typecheck && npm run lint && npm run test && npm run test:e2e"
   },
   "dependencies": {

@@ -29,12 +29,14 @@
 - Вера провела статическое ревью H2-UX-08 (HEAD `a4678e9`) и выставила `CHANGES_REQUIRED` по H2-R35 и LOW H2-OBS-01; текст: `docs/vera/H2-UX-08-REVIEW.md`.
 - H2-UX-09 (код и тесты, `a01a2ec625e9`): миграция `003_measured_on.sql` — стабильная локальная календарная дата `measured_on` для date-only ввода; дубль одинакового date-only обнаруживается и в тот же день, и на следующий (legacy-строки — по сохранённому timestamp); явные timestamp остаются отдельными измерениями, исторические данные не переписываются; DST-кейсы New_York/Santiago и три часовых пояса проверены; R31/R26 больше не зависят от системного времени (три предыдущих календарных дня). Evidence: `docs/H2-UX-09-ACCEPTANCE.md`.
 - Вера провела финальное независимое статическое ревью H2-UX-09 (HEAD `d419a14`) и выставила **ACCEPTED**; `H2-UX-01–09: CLOSED`; текст: `docs/vera/H2-UX-09-REVIEW.md`. Следующий гейт — H2-STG-01 (staging, реальные Telegram/AI, HTTPS, SQLite-миграция на заполненной БД, mobile UAT, security); merge HOLD, production NO-GO.
+- H2-STG-01 local production-mode preflight (без внешних доступов): `npm run preflight:staging` на собранном production-сервере с файловой SQLite — 28 проверок PASS (health/config/CSP/static, dev-auth off, signed session, legacy JWT 401, date-only duplicate, logout/SESSION_REVOKED); заполненная БД 001→003 без перезаписи данных и backup integrity_check — автoтест; статически исправлен `.dockerignore` (build-входы возвращены в контекст). Это не staging: реальные Telegram/AI/HTTPS/Docker/mobile UAT/security не проверены. Evidence: `docs/H2-STG-01-PREFLIGHT.md`.
 
 ## Проверки
 
 - `npm run typecheck` — PASS (TypeScript 6.0.3, закреплён для совместимости с ESLint parser).
 - `npm run lint` — PASS, 0 предупреждений (ESLint 10 + typescript-eslint 8).
-- `npm test` — **63/63** в 11 файлах (API 7, security 6, integrations 7, UX remediation 6, h2-ux-06 14, h2-ux-07 10, h2-ux-08 5, h2-ux-09 2, api-client 3, web-telegram 2, backup 1).
+- `npm run preflight:staging` (после `npm run build`) — **ok: true, 28 проверок** production-mode на локальном сервере; не staging, см. `docs/H2-STG-01-PREFLIGHT.md`.
+- `npm test` — **65/65** в 12 файлах (API 7, security 6, integrations 7, UX remediation 6, h2-ux-06 14, h2-ux-07 10, h2-ux-08 5, h2-ux-09 2, h2-stg-preflight 2, api-client 3, web-telegram 2, backup 1).
 - Playwright — **19/19** (15 acceptance H2-UX-04/05/06/07 + 2 полных E2E + 2 visual/a11y); сборка production проходит. Итоговый прогон — 7.0 минуты.
 - Ширины 360/390/768/1440 — без горизонтальной прокрутки.
 - Axe: все 17 экранов проверены на 360/390/768/1440 px в светлой теме и на 390 px в тёмной; нарушения по WCAG 2.0–2.2 A/AA отсутствуют. Видимые целевые области — ≥44×44 px.
@@ -54,7 +56,7 @@
 2. Реальный AI: ключ OpenAI-совместимого API или установленная модель Ollama.
 3. Staging: HTTPS/reverse proxy, production-секреты, реальный browser+Telegram check, внешний backup.
 4. Docker: daemon недоступен, образ/compose не запускались.
-5. UX/UI-приёмка H2-UX-01–09 закрыта Верой (ACCEPTED). Открыты: H2-STG-01 — staging на HTTPS, реальный Telegram Mini App, реальный AI-провайдер, миграция 001–003 на заполненной БД и backup/restore, мобильный UAT Android/iOS; независимый security-аудит; отдельное разрешение владельца на merge и запуск.
+5. UX/UI-приёмка H2-UX-01–09 закрыта Верой (ACCEPTED). Локальный production-mode preflight выполнен (28 проверок) и миграция 001→003 проверена на синтетической заполненной БД; открыты реальные внешние условия H2-STG-01: HTTPS staging, реальный Telegram Mini App, реальный AI-провайдер, миграция/backup-restore на реальной staging-БД, Docker build/run, мобильный UAT Android/iOS, независимый security-аудит и разрешение владельца на merge/запуск.
 
 ## Что дальше после доступов
 
