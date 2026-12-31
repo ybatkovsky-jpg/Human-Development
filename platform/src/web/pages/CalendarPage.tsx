@@ -6,7 +6,7 @@ import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { addDays, dateInTimeZone, dayNumber, monthGrid, monthTitle, startOfMonth, weekdayShort } from '../lib/date';
 import { useToast } from '../lib/toast';
-import { Badge, Button, Card, EmptyState, ErrorState, Field, LoadingState, Modal, PageHeader, SectionHeader, taskStatusLabels } from '../components/ui';
+import { Button, Card, EmptyState, ErrorState, Field, LoadingState, Modal, PageHeader, SectionHeader, taskStatusLabels } from '../components/ui';
 import { TaskMiniRow } from '../components/TaskRow';
 import type { Task } from '../lib/types';
 
@@ -110,7 +110,6 @@ export function CalendarPage() {
 
   if (tasksQuery.isLoading) return <LoadingState text="Собираем календарь…" />;
   if (tasksQuery.isError) return <ErrorState message={errorMessage(tasksQuery.error)} onRetry={() => void tasksQuery.refetch()} />;
-  const tasks = tasksQuery.data?.tasks ?? [];
   const selectedTasks = tasksByDate.get(selectedDate) ?? [];
 
   return (
@@ -143,7 +142,7 @@ export function CalendarPage() {
               const selected = date === selectedDate;
               return (
                 <div key={date} className={`calendar-cell ${outside ? 'is-outside' : ''} ${isToday ? 'is-today' : ''}`} style={selected ? { boxShadow: 'inset 0 0 0 2px var(--primary)' } : undefined}>
-                  <button type="button" className="calendar-day-num" onClick={() => setSelectedDate(date)} aria-label={`Выбрать ${date}`} style={{ border: 0, cursor: 'pointer', background: isToday ? undefined : 'transparent', color: isToday ? undefined : 'inherit' }}>{dayNumber(date)}</button>
+                  <button type="button" className="calendar-day-num" onClick={() => setSelectedDate(date)} aria-label={`${dayNumber(date)} — выбрать ${date}`} style={{ border: 0, cursor: 'pointer', background: isToday ? undefined : 'transparent', color: isToday ? undefined : 'inherit' }}>{dayNumber(date)}</button>
                   <div className="calendar-events">
                     {dateTasks.slice(0, 3).map((task) => (
                       <Link

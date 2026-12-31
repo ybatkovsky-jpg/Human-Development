@@ -52,7 +52,7 @@ async function startStub(handler: (request: StubRequest, response: ServerRespons
     let raw = '';
     req.on('data', (chunk) => { raw += chunk; });
     req.on('end', () => {
-      let body: any = null;
+      let body: any;
       try { body = raw ? JSON.parse(raw) : null; } catch { body = raw; }
       const entry: StubRequest = { method: req.method ?? 'GET', url: req.url ?? '/', headers: req.headers, body };
       requests.push(entry);
@@ -106,6 +106,7 @@ describe('Telegram Mini App and bot protocol', () => {
         primaryGoal: 'Проверить Telegram-протокол',
         priorities: ['intellectual'],
         selfRatings: { physical: 5, intellectual: 5, psychological: 5, moral: 5, social: 5, creative: 5, practical: 5 },
+        limitations: ['none'],
         constraintsText: '',
         opportunitiesText: '',
         interests: [],
@@ -165,6 +166,7 @@ describe('AI provider adapter and consent', () => {
   let app: FastifyInstance;
   let stub: StubServer;
   let token: string;
+  let failModels = false;
 
   beforeAll(async () => {
     stub = await startStub((request, response) => {
@@ -175,6 +177,11 @@ describe('AI provider adapter and consent', () => {
           object: 'chat.completion',
           choices: [{ index: 0, message: { role: 'assistant', content: 'Проверенный локальный ответ AI.' }, finish_reason: 'stop' }],
         }));
+        return;
+      }
+      if (request.url === '/models') {
+        response.writeHead(failModels ? 503 : 200, { 'content-type': 'application/json' });
+        response.end(JSON.stringify({ data: [{ id: 'local-test-model' }] }));
         return;
       }
       response.writeHead(404).end();
@@ -221,8 +228,9 @@ describe('AI provider adapter and consent', () => {
         timezone: 'UTC',
         dailyMinutes: 30,
         primaryGoal: 'Проверить AI-протокол',
-        priorities: ['intellectual'],
-        selfRatings: { physical: 5, intellectual: 5, psychological: 5, moral: 5, social: 5, creative: 5, practical: 5 },
+          priorities: ['intellectual'],
+          selfRatings: { physical: 5, intellectual: 5, psychological: 5, moral: 5, social: 5, creative: 5, practical: 5 },
+          limitations: ['none'],
         constraintsText: '',
         opportunitiesText: '',
         interests: [],
@@ -234,6 +242,22 @@ describe('AI provider adapter and consent', () => {
     const status = await app.inject({ method: 'GET', url: '/api/ai/status', headers: { authorization: `Bearer ${token}` } });
     expect(status.json().configured).toBe(true);
     expect(status.json().hasConsent).toBe(true);
+    expect(status.json().connection.state).toBe('unverified');
+    expect(status.json().processingLocation).toBe('local');
+    expect(status.json().dataCategories.length).toBeGreaterThan(4);
+
+    const measurement = await app.inject({
+      method: 'POST',
+      url: '/api/measurements',
+      headers: { authorization: `Bearer ${token}` },
+      payload: {
+        metricId: 'X03',
+        value: 7,
+        measuredAt: new Date().toISOString().slice(0, 10),
+        note: 'PRIVATE_AI_NOTE',
+      },
+    });
+    expect(measurement.statusCode, JSON.stringify(measurement.json())).toBe(201);
 
     const chat = await app.inject({
       method: 'POST',
@@ -253,6 +277,29 @@ describe('AI provider adapter and consent', () => {
     expect(stub.requests[0].body.messages[0].role).toBe('system');
     expect(JSON.stringify(stub.requests[0].body.messages)).toContain('Не меняй программу');
     expect(JSON.stringify(stub.requests[0].body.messages)).toContain('taskStatsLast14Days');
+    const outbound = JSON.stringify(stub.requests[0].body.messages);
+    expect(outbound).not.toContain('PRIVATE_AI_NOTE');
+    expect(outbound).not.toContain('AI Test');
+    expect(outbound).not.toContain('valueText');
+    expect(outbound).not.toContain('"note"');
+
+    const afterChat = await app.inject({ method: 'GET', url: '/api/ai/status', headers: { authorization: `Bearer ${token}` } });
+    expect(afterChat.json().connection.state).toBe('available');
+    failModels = true;
+    const failedCheck = await app.inject({
+      method: 'POST',
+      url: '/api/ai/check',
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(failedCheck.statusCode).toBe(200);
+    expect(failedCheck.json().connection.state).toBe('error');
+    failModels = false;
+    const successfulCheck = await app.inject({
+      method: 'POST',
+      url: '/api/ai/check',
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(successfulCheck.json().connection.state).toBe('available');
 
     const history = await app.inject({ method: 'GET', url: '/api/ai/history', headers: { authorization: `Bearer ${token}` } });
     expect(history.statusCode).toBe(200);

@@ -64,7 +64,7 @@ function ProtectedRoute() {
           <h1 className="page-title" style={{ fontSize: '1.4rem' }}>Не удалось открыть профиль</h1>
           <p className="page-lede muted">Сессия могла истечь, а сервер — быть временно недоступен. Войдите снова; введённые ранее личные данные не пострадали.</p>
           <div className="form-actions">
-            <button type="button" className="btn btn-primary" onClick={() => { logout(); navigate('/login', { replace: true }); }}>Войти снова</button>
+            <button type="button" className="btn btn-primary" onClick={() => { void logout().then(() => navigate('/login', { replace: true })); }}>Войти снова</button>
             <button type="button" className="btn btn-ghost" onClick={() => window.location.reload()}>Обновить</button>
           </div>
         </div>

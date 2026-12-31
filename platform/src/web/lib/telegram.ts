@@ -65,23 +65,48 @@ export function readTelegramCloudToken(): Promise<string | null> {
     const tg = getTelegramWebApp();
     if (!cloudStorageAvailable(tg)) return resolve(null);
     const cloud = tg.CloudStorage;
+    let settled = false;
+    const finish = (value: string | null) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const timer = window.setTimeout(() => finish(null), 1500);
     try {
-      cloud.getItem('hd2_token', (error, value) => resolve(!error && value ? value : null));
+      cloud.getItem('hd2_token', (error, value) => {
+        window.clearTimeout(timer);
+        finish(!error && value ? value : null);
+      });
     } catch {
-      resolve(null);
+      window.clearTimeout(timer);
+      finish(null);
     }
   });
 }
 
-export function writeTelegramCloudToken(token: string | null): void {
-  if (!getTelegramInitData()) return;
+export function writeTelegramCloudToken(token: string | null): Promise<void> {
+  if (!getTelegramInitData()) return Promise.resolve();
   const tg = getTelegramWebApp();
-  if (!cloudStorageAvailable(tg)) return;
+  if (!cloudStorageAvailable(tg)) return Promise.resolve();
   const cloud = tg.CloudStorage;
-  try {
-    if (token) cloud.setItem('hd2_token', token, () => undefined);
-    else cloud.removeItem('hd2_token', () => undefined);
-  } catch {
-    // Session still remains in localStorage.
-  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    const timer = window.setTimeout(finish, 1500);
+    const callback = () => {
+      window.clearTimeout(timer);
+      finish();
+    };
+    try {
+      if (token) cloud.setItem('hd2_token', token, callback);
+      else cloud.removeItem('hd2_token', callback);
+    } catch {
+      window.clearTimeout(timer);
+      finish();
+    }
+  });
 }

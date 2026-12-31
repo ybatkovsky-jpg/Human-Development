@@ -226,10 +226,13 @@ export async function runSchedulerTick(
       const weekEnd = time.date;
       const weekStart = addDays(weekEnd, -6);
       const stats = getTaskStats(db, user.id, weekStart, weekEnd);
+      const adherenceText = stats.evaluated > 0
+        ? `${(stats.adherence * 100).toFixed(0)}% по ${stats.evaluated} итоговым заданиям`
+        : 'пока нет данных: запланированные задания ещё не стали итоговыми';
       const result = enqueueNotification(db, config, user.id, {
         type: 'weekly_report',
         title: 'Недельный обзор',
-        body: `Соблюдение: ${(stats.adherence * 100).toFixed(0)}%. Выполнено: ${stats.completed} из ${stats.total} заданий; частично: ${stats.partial}; пропущено: ${stats.skipped}.`,
+        body: `Соблюдение: ${adherenceText}. Выполнено: ${stats.completed} из ${stats.total} заданий; частично: ${stats.partial}; пропущено: ${stats.skipped}.`,
         link: '/app/analytics',
         dedupeKey: `weekly:${startOfWeek(weekEnd)}`,
       });

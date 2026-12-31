@@ -4,9 +4,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarDays, LineChart, Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
-import { formatDate, percent } from '../lib/date';
+import { dateInTimeZone, formatDate, percent } from '../lib/date';
 import { useToast } from '../lib/toast';
-import { Badge, Button, Card, EmptyState, ErrorState, LoadingState, PageHeader, SectionHeader } from '../components/ui';
+import { Badge, Card, EmptyState, ErrorState, LoadingState, PageHeader, SectionHeader } from '../components/ui';
 import { TaskRow } from '../components/TaskRow';
 import type { HistoryResponse, Measurement } from '../lib/types';
 
@@ -58,13 +58,16 @@ export function HistoryPage() {
   const tasks = historyQuery.data?.tasks ?? [];
   const measurements = measurementsQuery.data?.measurements ?? [];
   const filteredTasks = status === 'all' ? tasks : tasks.filter((task) => task.status === status);
+  const today = dateInTimeZone(new Date(), me?.profile.timezone);
+  const evaluatedTasks = tasks.filter((task) => task.status !== 'cancelled' && (task.status !== 'scheduled' || task.dueDate < today));
   const counts = {
     total: tasks.length,
     completed: tasks.filter((task) => task.status === 'completed').length,
     skipped: tasks.filter((task) => task.status === 'skipped').length,
-    adherence: tasks.filter((task) => task.status !== 'cancelled').length
-      ? tasks.filter((task) => task.status !== 'cancelled').reduce((sum, task) => sum + (task.status === 'completed' ? 1 : task.status === 'partial' ? 0.5 : 0), 0) /
-        tasks.filter((task) => task.status !== 'cancelled').length
+    evaluated: evaluatedTasks.length,
+    adherence: evaluatedTasks.length
+      ? evaluatedTasks.reduce((sum, task) => sum + (task.status === 'completed' ? 1 : task.status === 'partial' ? 0.5 : 0), 0) /
+        evaluatedTasks.length
       : 0,
   };
 
@@ -81,7 +84,7 @@ export function HistoryPage() {
         <Card className="kpi-card"><span className="kpi-label">Заданий в окне</span><span className="kpi-value">{counts.total}</span><span className="kpi-note">за последние {days} дней</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Выполнено</span><span className="kpi-value">{counts.completed}</span><span className="kpi-note">полностью</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Пропущено</span><span className="kpi-value">{counts.skipped}</span><span className="kpi-note">без осуждения и долга</span></Card>
-        <Card className="kpi-card"><span className="kpi-label">Соблюдение</span><span className="kpi-value">{percent(counts.adherence)}</span><span className="kpi-note">частичные — половина вклада</span></Card>
+        <Card className="kpi-card"><span className="kpi-label">Соблюдение</span><span className="kpi-value">{counts.evaluated > 0 ? percent(counts.adherence) : 'Нет данных'}</span><span className="kpi-note">{counts.evaluated > 0 ? `${counts.evaluated} итоговых заданий; частичные — половина вклада` : 'Запланированные на сегодня и будущее ещё не считаются невыполнением'}</span></Card>
       </div>
 
       <Card>

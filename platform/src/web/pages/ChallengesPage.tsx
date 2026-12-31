@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Clock3, ExternalLink, ShieldAlert, Trophy } from 'lucide-react';
+import { Check, Clock3, ExternalLink, ShieldAlert } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { formatDate } from '../lib/date';
 import { useToast } from '../lib/toast';
-import { Badge, Button, Card, EmptyState, ErrorState, Field, LoadingState, Modal, PageHeader, SectionHeader } from '../components/ui';
+import { Badge, Button, Card, ErrorState, Field, LoadingState, Modal, PageHeader, SectionHeader } from '../components/ui';
 import type { Challenge, ChallengeAttempt } from '../lib/types';
 
 export function ChallengesPage() {

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { get, run, type Db } from '../db/client.js';
 import { newId, nowIso, parseJson } from '../utils.js';
-import { PRIVACY_VERSION, TERMS_VERSION } from '../../shared/legal.js';
+import { AI_CONSENT_VERSION, PRIVACY_VERSION, TERMS_VERSION } from '../../shared/legal.js';
 
 export interface UserRow {
   id: string;
@@ -179,12 +179,12 @@ export function hasPrivacyConsent(profile: ProfileRow): boolean {
 }
 
 export function hasAiConsent(profile: ProfileRow): boolean {
-  const consents = parseJson<{ ai?: { processingAllowed?: boolean } }>(profile.consents_json, {});
-  return Boolean(consents.ai?.processingAllowed);
+  const consents = parseJson<{ ai?: { processingAllowed?: boolean; version?: string } }>(profile.consents_json, {});
+  return Boolean(consents.ai?.processingAllowed && consents.ai.version === AI_CONSENT_VERSION);
 }
 
 export function updateProfile(db: Db, userId: string, patch: Record<string, unknown>): ProfileRow {
-  const current = ensureProfile(db, userId);
+  ensureProfile(db, userId);
   const allowed = new Set([
     'display_name',
     'timezone',

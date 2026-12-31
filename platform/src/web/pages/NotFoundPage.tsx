@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
-import { Button, Card, Logo } from '../components/ui';
+import { Card, Logo } from '../components/ui';
 
 export function NotFoundPage() {
   return (

@@ -12,6 +12,7 @@ import {
   ListChecks,
   LogOut,
   Moon,
+  RefreshCw,
   Settings,
   Sparkles,
   Sun,
@@ -24,7 +25,8 @@ import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 import { useToast } from '../lib/toast';
 import { formatDateTime } from '../lib/date';
-import { Logo } from './ui';
+import { Logo, Spinner } from './ui';
+import { acknowledgeUnconfirmedWrites, checkConnectivity, useNetworkState } from '../lib/network';
 import type { Notification } from '../lib/types';
 
 interface NotificationsResponse {
@@ -78,21 +80,6 @@ const mobilePrimary = [
   { to: '/app/profile', label: 'Профиль', icon: UserRound },
 ];
 
-function useOnline() {
-  const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
-  useEffect(() => {
-    const on = () => setOnline(true);
-    const off = () => setOnline(false);
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
-    return () => {
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
-    };
-  }, []);
-  return online;
-}
-
 function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -109,10 +96,18 @@ export function AppShell() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const online = useOnline();
+  const network = useNetworkState();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [busyNotificationId, setBusyNotificationId] = useState<string | null>(null);
   const notificationsRef = useRef<HTMLDivElement | null>(null);
+  const wasOnline = useRef(network.online);
+
+  useEffect(() => {
+    if (network.online && !wasOnline.current) {
+      void queryClient.invalidateQueries();
+    }
+    wasOnline.current = network.online;
+  }, [network.online, queryClient]);
 
   const notificationsQuery = useQuery({
     queryKey: ['notifications', 'panel'],
@@ -174,15 +169,15 @@ export function AppShell() {
     }
   }
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    await logout();
     navigate('/');
   }
 
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Основная навигация">
-        <NavLink to="/app" className="link-reset" aria-label="HUMAN DEVELOPMENT 2.0 — на главную">
+        <NavLink to="/app" className="link-reset">
           <Logo />
         </NavLink>
         <nav className="sidebar-nav">
@@ -215,7 +210,7 @@ export function AppShell() {
                 <small>{membership}</small>
               </div>
             </NavLink>
-            <button type="button" className="icon-btn" onClick={handleLogout} aria-label="Выйти из аккаунта" title="Выйти">
+            <button type="button" className="icon-btn" onClick={() => void handleLogout()} aria-label="Выйти из аккаунта" title="Выйти">
               <LogOut size={16} />
             </button>
           </div>
@@ -223,7 +218,36 @@ export function AppShell() {
       </aside>
 
       <div className="main-area">
-        {!online ? <div className="offline-banner" role="status">Нет соединения. Показаны последние загруженные данные; изменения не отправятся, пока сеть не вернётся.</div> : null}
+        {!network.online || network.unconfirmedWrites > 0 ? (
+          <div className={`offline-banner ${network.unconfirmedWrites > 0 ? 'offline-banner-warn' : ''}`} role="status" aria-live="polite">
+            <div className="offline-banner-copy">
+              {!network.online ? (
+                <>
+                  <strong>{network.checking ? 'Проверяем соединение…' : 'Нет соединения с сервером.'}</strong>{' '}
+                  Ранее загруженные сохранённые данные доступны для чтения. Новые изменения заблокированы и не отправлены.
+                </>
+              ) : (
+                <><strong>Соединение восстановлено, но есть неподтверждённые изменения.</strong> Не считайте их сохранёнными: обновите данные и проверьте результат.</>
+              )}
+              {network.unconfirmedWrites > 0 ? ` Не подтверждено сервером действий: ${network.unconfirmedWrites}. Повторяйте действие только после проверки, чтобы не создать дубль.` : ''}
+            </div>
+            <div className="cluster">
+              {!network.online ? (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void checkConnectivity()} disabled={network.checking}>
+                  {network.checking ? <Spinner size={15} /> : <RefreshCw size={15} />} Проверить соединение
+                </button>
+              ) : (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
+                  acknowledgeUnconfirmedWrites();
+                  void queryClient.invalidateQueries();
+                  notify('Данные обновляются с сервера. Проверьте, применилось ли ваше действие.', 'info');
+                }}>
+                  <RefreshCw size={15} /> Проверить данные
+                </button>
+              )}
+            </div>
+          </div>
+        ) : null}
         <header className="topbar">
           <div className="topbar-left">
             <NavLink to="/app" className="topbar-mobile-brand link-reset" aria-label="На главную">
@@ -274,7 +298,7 @@ export function AppShell() {
                 </section>
               ) : null}
             </div>
-            <NavLink to="/app/profile" className="avatar link-reset" aria-label="Открыть профиль">
+            <NavLink to="/app/profile" className="avatar link-reset" aria-label={`${initials(displayName)}, открыть профиль`}>
               {initials(displayName)}
             </NavLink>
           </div>

@@ -90,6 +90,7 @@ describe('API smoke', () => {
         dailyMinutes: 60,
         primaryGoal: 'Научиться устойчиво заниматься математикой',
         priorities: ['intellectual', 'physical'],
+        limitations: ['none'],
         selfRatings: {
           physical: 5,
           intellectual: 7,

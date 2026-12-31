@@ -47,7 +47,7 @@ export function localDate(date: Date, timeZone: string): string {
 
 export function localTimeParts(date: Date, timeZone: string): { date: string; hour: number; weekday: number } {
   const dateString = localDate(date, timeZone);
-  let hour = 0;
+  let hour: number;
   try {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone,

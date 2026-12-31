@@ -15,7 +15,8 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { TaskKind, TaskStatus } from '../lib/types';
 
 const directionIcons: Record<string, LucideIcon> = {
@@ -146,10 +147,10 @@ export function Badge({
   );
 }
 
-export function ProgressBar({ value, color }: { value: number; color?: string }) {
+export function ProgressBar({ value, color, label = 'Прогресс' }: { value: number; color?: string; label?: string }) {
   const safe = Math.max(0, Math.min(100, value));
   return (
-    <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(safe)}>
+    <div className="progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(safe)}>
       <span style={{ width: `${safe}%`, background: color }} />
     </div>
   );
@@ -160,18 +161,20 @@ export function ProgressRing({
   size = 68,
   stroke = 6,
   label,
+  ariaLabel,
 }: {
   value: number;
   size?: number;
   stroke?: number;
   label?: ReactNode;
+  ariaLabel?: string;
 }) {
   const safe = Math.max(0, Math.min(100, value));
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (safe / 100) * circumference;
   return (
-    <div className="ring" style={{ width: size, height: size }}>
+    <div className="ring" style={{ width: size, height: size }} role="progressbar" aria-label={ariaLabel ?? 'Индикатор прогресса'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(safe)}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle className="ring-track" cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} fill="none" />
         <circle
@@ -268,34 +271,94 @@ export function Modal({
   footer?: ReactNode;
   wide?: boolean;
 }) {
+  const dialogRef = useRef<HTMLElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+    const dialog = dialogRef.current;
+    const backdrop = backdropRef.current;
+    if (!dialog || !backdrop) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const backgroundElements = Array.from(document.body.children).filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && element !== backdrop,
+    );
+    const previousBackground = backgroundElements.map((element) => ({
+      element,
+      inert: element.inert,
+      ariaHidden: element.getAttribute('aria-hidden'),
+    }));
+    for (const element of backgroundElements) {
+      element.inert = true;
+      element.setAttribute('aria-hidden', 'true');
+    }
+
+    const focusableSelector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusableElements = () => Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+      (element) => element.offsetParent !== null && !element.hasAttribute('hidden'),
+    );
+
     const handler = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = focusableElements();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', handler);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const initial = focusableElements()[0] ?? dialog;
+    initial.focus();
     return () => {
       document.removeEventListener('keydown', handler);
       document.body.style.overflow = previous;
+      for (const item of previousBackground) {
+        item.element.inert = item.inert;
+        if (item.ariaHidden === null) item.element.removeAttribute('aria-hidden');
+        else item.element.setAttribute('aria-hidden', item.ariaHidden);
+      }
+      if (previousFocus && previousFocus.isConnected) previousFocus.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
-  return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className={`modal ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
+  return createPortal(
+    <div ref={backdropRef} className="modal-backdrop" role="presentation" data-modal-root="true" onMouseDown={(event) => { if (event.target === event.currentTarget) onCloseRef.current(); }}>
+      <section ref={dialogRef} className={`modal ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header className="modal-head">
-          <h2>{title}</h2>
-          <button type="button" className="icon-btn" aria-label="Закрыть" onClick={onClose}>
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" className="icon-btn" aria-label="Закрыть" onClick={() => onCloseRef.current()}>
             <X size={18} />
           </button>
         </header>
         <div className="modal-body">{children}</div>
         {footer ? <footer className="modal-foot">{footer}</footer> : null}
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

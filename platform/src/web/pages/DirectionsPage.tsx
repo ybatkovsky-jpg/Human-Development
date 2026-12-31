@@ -41,8 +41,8 @@ export function DirectionsPage() {
             <h3>{direction.name}</h3>
             <p>{direction.description}</p>
             <div className="direction-card-foot">
-              <span>{direction.selfRating !== null ? `самооценка ${direction.selfRating}/10` : 'самооценка не задана'}</span>
-              <span>{direction.recentTaskStats ? percent(direction.recentTaskStats.adherence) : '—'}</span>
+              <span>{direction.selfRating !== null ? `самооценка ${direction.selfRating}/10` : 'Нет измерения'}</span>
+              <span>{direction.recentTaskStats && direction.recentTaskStats.evaluated > 0 ? `ритм ${percent(direction.recentTaskStats.adherence)}` : 'Нет данных о ритме'}</span>
             </div>
           </Link>
         ))}

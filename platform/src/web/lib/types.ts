@@ -234,6 +234,7 @@ export interface TaskStatsByDirection {
   partial: number;
   skipped: number;
   scheduled: number;
+  evaluated: number;
   adherence: number;
 }
 
@@ -244,6 +245,7 @@ export interface TaskStats {
   partial: number;
   skipped: number;
   cancelled: number;
+  evaluated: number;
   adherence: number;
   plannedMinutes: number;
   completedPlannedMinutes: number;
@@ -256,6 +258,7 @@ export interface TaskStats {
     partial: number;
     skipped: number;
     scheduled: number;
+    evaluated: number;
     adherence: number;
   }>;
 }
@@ -409,6 +412,9 @@ export interface ProgramResponse {
   budgetMinutes?: number;
   priorities?: string[];
   notes?: string[];
+  limitations?: string[];
+  excludedExerciseIds?: string[];
+  blockedDirections?: Array<{ directionId: string; reason: string }>;
   versionHistory?: Array<{ version: number; effectiveFrom: string; changeReason: string | null; createdAt: string }>;
 }
 
@@ -473,6 +479,13 @@ export interface AiStatus {
   error: string | null;
   hasConsent: boolean;
   kindOptions: string[];
+  connection: {
+    state: 'not_configured' | 'unverified' | 'available' | 'error';
+    checkedAt: string | null;
+    error: string | null;
+  };
+  processingLocation: 'local' | 'external' | null;
+  dataCategories: string[];
 }
 
 export interface AiChatResponse {

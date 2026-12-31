@@ -5,7 +5,7 @@ import { all, get, run, transaction } from '../db/client.js';
 import { badRequest, conflict, notFound } from '../errors.js';
 import { writeAudit } from '../services/audit.js';
 import { maybeCreateAdaptationSuggestion } from '../services/adaptation.js';
-import { getDirection, getExercise, getMetric } from '../services/catalog.js';
+import { getDirection, getMetric } from '../services/catalog.js';
 import { ensureTaskInstances } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
 import { addDays, daysBetween, isValidDateString, localDate, newId, nowIso, parseJson } from '../utils.js';

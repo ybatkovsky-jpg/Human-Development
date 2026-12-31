@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, BarChart3, CalendarRange, Droplets, Plus, TrendingUp } from 'lucide-react';
+import { Activity, BarChart3, CalendarRange, Droplets, Plus } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatDate, formatNumber, percent } from '../lib/date';
@@ -136,8 +136,8 @@ export function AnalyticsPage() {
       </div>
 
       <div className="grid-4 metrics-grid">
-        <Card className="kpi-card"><span className="kpi-label">Соблюдение</span><span className="kpi-value">{percent(data.taskStats.adherence)}</span><span className="kpi-note">частичные — половина вклада</span></Card>
-        <Card className="kpi-card"><span className="kpi-label">Выполнено заданий</span><span className="kpi-value">{data.taskStats.completed}</span><span className="kpi-note">из {data.taskStats.total}; ещё {data.taskStats.partial} частично</span></Card>
+        <Card className="kpi-card"><span className="kpi-label">Соблюдение</span><span className="kpi-value">{data.taskStats.evaluated > 0 ? percent(data.taskStats.adherence) : 'Нет данных'}</span><span className="kpi-note">{data.taskStats.evaluated > 0 ? `${data.taskStats.evaluated} итоговых заданий; частичные — половина вклада` : 'Ещё нет выполненных, пропущенных или просроченных заданий'}</span></Card>
+        <Card className="kpi-card"><span className="kpi-label">Выполнено заданий</span><span className="kpi-value">{data.taskStats.completed}</span><span className="kpi-note">из {data.taskStats.total} назначенных; ещё {data.taskStats.partial} частично, {data.taskStats.scheduled} запланировано</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Средний сон</span><span className="kpi-value">{data.sleep.average !== null ? formatNumber(data.sleep.average) : '—'}<small style={{ fontSize: '.85rem', fontWeight: 500, letterSpacing: 0 }}> ч</small></span><span className="kpi-note">{data.sleep.points.length} записей · не медицинская норма</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Средняя усталость</span><span className="kpi-value">{data.fatigue.average !== null ? formatNumber(data.fatigue.average) : '—'}<small style={{ fontSize: '.85rem', fontWeight: 500, letterSpacing: 0 }}> /10</small></span><span className="kpi-note">{data.fatigue.points.length} записей · самоотчёт</span></Card>
       </div>
@@ -208,8 +208,8 @@ export function AnalyticsPage() {
           <div className="stack-sm">
             {data.taskStats.byDirection.map((direction) => (
               <div key={direction.directionId}>
-                <div className="between" style={{ marginBottom: 6 }}><span className="cluster"><span className="task-direction-dot" style={{ '--direction-color': direction.color } as React.CSSProperties} /> <strong>{direction.name}</strong></span><span className="muted small">{direction.completed}/{direction.total} · {percent(direction.adherence)}</span></div>
-                <div className="progress"><span style={{ width: `${Math.max(0, Math.min(100, direction.adherence * 100))}%`, background: direction.color }} /></div>
+                <div className="between" style={{ marginBottom: 6 }}><span className="cluster"><span className="task-direction-dot" style={{ '--direction-color': direction.color } as React.CSSProperties} /> <strong>{direction.name}</strong></span><span className="muted small">{direction.evaluated > 0 ? `${direction.completed} из ${direction.evaluated} итоговых · ${percent(direction.adherence)}` : 'Нет данных'}</span></div>
+                <div className="progress" role="progressbar" aria-label={`Соблюдение: ${direction.name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={direction.evaluated > 0 ? Math.round(direction.adherence * 100) : 0} aria-valuetext={direction.evaluated > 0 ? percent(direction.adherence) : 'Нет итоговых данных'}><span style={{ width: `${direction.evaluated > 0 ? Math.max(0, Math.min(100, direction.adherence * 100)) : 0}%`, background: direction.color }} /></div>
               </div>
             ))}
           </div>
@@ -220,8 +220,8 @@ export function AnalyticsPage() {
           <div className="stack-sm">
             {data.selfRatings.map((rating) => (
               <div className="metric-row" key={rating.directionId}>
-                <div><div className="metric-row-name">{rating.directionName}</div><div className="metric-row-meta">первая {rating.firstValue ?? '—'} · изменение {rating.absoluteChange !== null ? `${rating.absoluteChange > 0 ? '+' : ''}${rating.absoluteChange}` : '—'}</div></div>
-                <div className="metric-row-value">{rating.latestValue !== null ? rating.latestValue : '—'}<small>/10, не диагноз</small></div>
+                <div><div className="metric-row-name">{rating.directionName}</div><div className="metric-row-meta">{rating.latestValue === null ? 'Нет измерения' : `первая ${rating.firstValue ?? 'Нет измерения'} · изменение ${rating.absoluteChange !== null ? `${rating.absoluteChange > 0 ? '+' : ''}${rating.absoluteChange}` : 'не рассчитывается без двух точек'}`}</div></div>
+                <div className="metric-row-value">{rating.latestValue !== null ? rating.latestValue : '—'}<small>{rating.latestValue !== null ? '/10, не диагноз' : 'Нет измерения'}</small></div>
               </div>
             ))}
           </div>
@@ -237,7 +237,7 @@ export function AnalyticsPage() {
           <div className="stack-sm">
             <div className="cluster"><Badge tone="primary">{report.label}</Badge><span className="muted small">{report.from} — {report.to} · {report.timezone}</span></div>
             <div className="grid-4 metrics-grid">
-              <div className="card card-soft"><span className="kpi-label">Заданий</span><span className="kpi-value" style={{ fontSize: '1.4rem' }}>{report.tasks.completed}/{report.tasks.total}</span><span className="kpi-note">соблюдение {percent(report.tasks.adherence)}</span></div>
+              <div className="card card-soft"><span className="kpi-label">Заданий</span><span className="kpi-value" style={{ fontSize: '1.4rem' }}>{report.tasks.completed}/{report.tasks.total}</span><span className="kpi-note">{report.tasks.evaluated > 0 ? `соблюдение ${percent(report.tasks.adherence)} по ${report.tasks.evaluated} итоговым` : 'соблюдение: нет данных'}</span></div>
               <div className="card card-soft"><span className="kpi-label">Сон</span><span className="kpi-value" style={{ fontSize: '1.4rem' }}>{report.sleep.average !== null ? formatNumber(report.sleep.average) : '—'}</span><span className="kpi-note">среднее по {report.sleep.points} записям</span></div>
               <div className="card card-soft"><span className="kpi-label">Усталость</span><span className="kpi-value" style={{ fontSize: '1.4rem' }}>{report.fatigue.average !== null ? formatNumber(report.fatigue.average) : '—'}</span><span className="kpi-note">среднее 0–10</span></div>
               <div className="card card-soft"><span className="kpi-label">Испытания</span><span className="kpi-value" style={{ fontSize: '1.4rem' }}>{report.challenges.completed}</span><span className="kpi-note">завершено · {report.challenges.active} активных</span></div>

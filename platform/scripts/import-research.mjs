@@ -14,7 +14,6 @@ import { parse } from 'csv-parse/sync';
 const here = dirname(fileURLToPath(import.meta.url));
 const platformRoot = resolve(here, '..');
 const repoRoot = resolve(platformRoot, '..');
-const evidenceDir = join(repoRoot, 'evidence');
 const outputPath = join(platformRoot, 'data', 'research-seed.json');
 
 const directionByName = {

@@ -36,6 +36,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Typecheck
         run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
       - name: Unit, API, security, protocol and backup tests
         run: npm test
       - name: Build

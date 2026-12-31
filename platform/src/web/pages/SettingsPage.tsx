@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bot, Clock3, Download, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react';
+import { Bot, Download, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 import { useToast } from '../lib/toast';
 import { Badge, Button, Card, ErrorState, Field, LoadingState, Modal, PageHeader, Spinner, Toggle } from '../components/ui';
 import type { AppConfigResponse, Theme } from '../lib/types';
+import { AI_DATA_CATEGORIES } from '../../shared/legal';
 
 function timezoneOptions(): string[] {
   try {
@@ -148,7 +149,7 @@ export function SettingsPage() {
     try {
       await api('/api/me', { method: 'DELETE', body: { confirm: 'DELETE' } });
       setDeleteOpen(false);
-      logout();
+      await logout();
       navigate('/', { replace: true });
       notify('Аккаунт и личные данные удалены. Исследовательский каталог сохранён.', 'info');
     } catch (error) {
@@ -227,11 +228,17 @@ export function SettingsPage() {
       <div className="page-grid-wide">
         <Card>
           <h2 className="card-title" style={{ marginBottom: 6 }}>AI-обработка</h2>
-          <p className="muted small" style={{ marginBottom: 14 }}>Согласие независимо от согласия на обработку данных. Его можно отозвать в любой момент; уже сохранённые заметки и измерения останутся.</p>
+          <p className="muted small" style={{ marginBottom: 14 }}>Согласие независимо от согласия на обработку данных. Это передача персонального контекста, а не полное обезличивание: имя и логин не передаются. Согласие можно отозвать в любой момент; уже сохранённые заметки и измерения останутся.</p>
           {!aiAvailable ? <div className="callout callout-info"><strong>Провайдер не настроен.</strong> В этом окружении AI-функции недоступны; управление согласием всё равно сохраняется. {config?.ai.error ? `Причина: ${config.ai.error}.` : ''}</div> : null}
-          <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить AI-обработку моих данных" hint={aiConsented ? 'Согласие включено. Отзыв возможен в любой момент.' : 'Без согласия AI-помощник не отвечает на запросы.'} disabled={aiPending} />
+          <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить передачу перечисленных данных AI-провайдеру" hint={aiConsented ? 'Согласие включено. Отзыв возможен в любой момент.' : 'Без согласия AI-помощник не отвечает на запросы. Нажмите, только если согласны с перечнем ниже.'} disabled={aiPending} />
+          <details style={{ marginTop: 10 }}>
+            <summary className="small" style={{ cursor: 'pointer', fontWeight: 650 }}>Передаваемые категории данных</summary>
+            <ul className="bulleted small" style={{ marginTop: 8 }}>
+              {AI_DATA_CATEGORIES.map((category) => <li key={category}>{category}</li>)}
+            </ul>
+          </details>
           <div className="divider" />
-          <div className="between"><Link to="/app/privacy" className="link-button"><ShieldCheck size={15} style={{ verticalAlign: '-2px' }} /> Политика данных</Link><Badge tone={me.consents.privacy ? 'good' : 'danger'}>согласие на данные: {me.consents.privacy ? 'да' : 'нет'}</Badge></div>
+          <div className="between"><Link to="/privacy" className="link-button"><ShieldCheck size={15} style={{ verticalAlign: '-2px' }} /> Политика данных</Link><Badge tone={me.consents.privacy ? 'good' : 'danger'}>согласие на данные: {me.consents.privacy ? 'да' : 'нет'}</Badge></div>
         </Card>
         <Card>
           <h2 className="card-title" style={{ marginBottom: 6 }}>Telegram</h2>
@@ -254,7 +261,7 @@ export function SettingsPage() {
         <div className="divider" />
         <div className="cluster" style={{ justifyContent: 'space-between' }}>
           <span className="muted small">{me.user.isDev ? 'Локальный профиль' : 'Telegram-профиль'} · часовой пояс {me.profile.timezone} · бюджет {me.profile.dailyMinutes} мин</span>
-          <Button variant="ghost" size="sm" onClick={() => { logout(); navigate('/', { replace: true }); }}><LogOut size={15} /> Выйти</Button>
+          <Button variant="ghost" size="sm" onClick={() => { void logout().then(() => navigate('/', { replace: true })); }}><LogOut size={15} /> Выйти</Button>
         </div>
       </Card>
 

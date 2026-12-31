@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { AppContext } from '../context.js';
-import { all, get, run, type Db } from '../db/client.js';
+import { all, get, run } from '../db/client.js';
 import { badRequest, notFound } from '../errors.js';
 import { writeAudit } from '../services/audit.js';
 import { getDirection } from '../services/catalog.js';

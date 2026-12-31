@@ -1,11 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { AppContext } from '../context.js';
-import { badRequest, conflict, notFound } from '../errors.js';
-import { all, get, run, type Db } from '../db/client.js';
-import { DEFAULT_NOTIFICATION_PREFS, mergeNotificationPrefs, THEME_VALUES } from '../../shared/preferences.js';
-import { PRIVACY_VERSION } from '../../shared/legal.js';
-import { getDirection, listDirections } from '../services/catalog.js';
+import { badRequest, notFound } from '../errors.js';
+import { all, run, type Db } from '../db/client.js';
+import { mergeNotificationPrefs, THEME_VALUES } from '../../shared/preferences.js';
+import { AI_CONSENT_VERSION, PRIVACY_VERSION } from '../../shared/legal.js';
+import { listDirections } from '../services/catalog.js';
 import { writeAudit } from '../services/audit.js';
 import {
   acceptPrivacy,
@@ -17,7 +17,7 @@ import {
   updateProfile,
   type ProfileRow,
 } from '../services/users.js';
-import { isValidTimeZone, newId, nowIso, parseJson } from '../utils.js';
+import { isValidTimeZone, nowIso, parseJson } from '../utils.js';
 
 function serializeProfile(profile: ProfileRow) {
   return {
@@ -149,7 +149,7 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
     const consents = parseJson<Record<string, unknown>>(profile.consents_json, {});
     consents.ai = {
       processingAllowed: parsed.data.allowed,
-      version: PRIVACY_VERSION,
+      version: AI_CONSENT_VERSION,
       acceptedAt: parsed.data.allowed ? nowIso() : null,
     };
     run(ctx.db, 'UPDATE profiles SET consents_json = ?, updated_at = ? WHERE user_id = ?', [

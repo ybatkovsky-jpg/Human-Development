@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bot, Info, LockKeyhole, Send, ShieldAlert, Sparkles, UserRound } from 'lucide-react';
+import { Bot, Info, LockKeyhole, RefreshCw, Send, ShieldAlert, Sparkles, UserRound } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
@@ -32,7 +32,7 @@ const kindLabels: Record<string, string> = {
 };
 
 export function AiPage() {
-  const { me, refreshMe } = useAuth();
+  const { refreshMe } = useAuth();
   const { notify } = useToast();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
@@ -50,6 +50,7 @@ export function AiPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [consentPending, setConsentPending] = useState(false);
+  const [connectionPending, setConnectionPending] = useState(false);
   const messagesEnd = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -69,6 +70,19 @@ export function AiPage() {
       notify(errorMessage(err), 'error');
     } finally {
       setConsentPending(false);
+    }
+  }
+
+  async function checkConnection() {
+    setConnectionPending(true);
+    try {
+      const next = await api<AiStatus>('/api/ai/check', { method: 'POST' });
+      queryClient.setQueryData(['aiStatus'], next);
+      notify(next.connection.state === 'available' ? 'Соединение с AI-провайдером доступно.' : 'Проверка соединения не удалась.', next.connection.state === 'available' ? 'success' : 'error');
+    } catch (err) {
+      notify(errorMessage(err), 'error');
+    } finally {
+      setConnectionPending(false);
     }
   }
 
@@ -110,8 +124,27 @@ export function AiPage() {
   if (statusQuery.isLoading) return <LoadingState text="Проверяем AI-провайдера…" />;
   if (statusQuery.isError) return <ErrorState message={errorMessage(statusQuery.error)} onRetry={() => void statusQuery.refetch()} />;
   const status = statusQuery.data!;
-  const ready = status.configured && status.hasConsent;
   const exercise = exerciseQuery.data?.exercise;
+  const connection = status.connection ?? {
+    state: status.configured ? 'unverified' as const : 'not_configured' as const,
+    checkedAt: null,
+    error: status.error,
+  };
+  const connectionLabel = connection.state === 'available'
+    ? 'Соединение доступно'
+    : connection.state === 'error'
+      ? 'Ошибка соединения'
+      : connection.state === 'unverified'
+        ? 'Настроен, соединение не проверено'
+        : 'AI не настроен';
+  const connectionTone = connection.state === 'available'
+    ? 'good'
+    : connection.state === 'error'
+      ? 'danger'
+      : connection.state === 'unverified'
+        ? 'warn'
+        : 'neutral';
+  const consentLabel = status.hasConsent ? 'согласие включено' : 'нужно согласие';
 
   return (
     <div className="stack-xl">
@@ -119,7 +152,7 @@ export function AiPage() {
         eyebrow="Помощник, а не автор решения"
         title="AI-помощник"
         description="Помощник может объяснять данные, упражнения и предлагать шаги. Он не ставит диагнозы, не заменяет специалиста и не меняет программу без вашего подтверждения. Его ответы — интерпретация, а не факт."
-        actions={<Badge tone={status.configured ? (status.hasConsent ? 'good' : 'warn') : 'neutral'}><Bot size={14} /> {status.configured ? status.hasConsent ? 'провайдер подключён' : 'нужно согласие' : 'провайдер не настроен'}</Badge>}
+        actions={<div className="cluster"><Badge tone={connectionTone}><Bot size={14} /> {connectionLabel}</Badge><Badge tone={status.hasConsent ? 'good' : 'warn'}><LockKeyhole size={13} /> {consentLabel}</Badge></div>}
       />
 
       <div className="ai-layout">
@@ -147,20 +180,29 @@ export function AiPage() {
             <div className="state ai-consent" style={{ margin: 18, flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
               <span className="state-icon"><LockKeyhole size={22} /></span>
               <div>
-                <strong>Нужно отдельное согласие на AI-обработку</strong>
-                <p>Вы разрешаете передавать выбранному провайдеру обезличенные фрагменты ваших записей. Без согласия AI-помощник недоступен; остальные функции работают. Согласие можно отозвать в настройках.</p>
+                <strong>Нужно отдельное согласие на передачу данных AI</strong>
+                <p>Это персональный контекст, а не полное обезличивание: имя и логин не передаются, но перечисленные ниже данные могут позволить узнать вас. Без согласия AI-помощник недоступен; остальные функции работают. Согласие можно отозвать в настройках.</p>
               </div>
+              <ul className="bulleted" style={{ textAlign: 'left', maxWidth: 680, margin: '0 0 14px' }} aria-label="Категории данных, передаваемых AI-провайдеру">
+                {status.dataCategories.map((category) => <li key={category}>{category}</li>)}
+              </ul>
+              <p className="small muted" style={{ marginBottom: 12 }}>{status.provider === 'ollama' ? 'Провайдер Ollama.' : 'OpenAI-совместимый провайдер.'} Обработка: {status.processingLocation === 'local' ? 'локальный адрес провайдера (данные не покидают этот хост, если адрес действительно локальный).' : 'внешний провайдер; данные передаются за пределы приложения.'}</p>
               <Button variant="primary" onClick={() => void allowAi()} disabled={consentPending}>{consentPending ? <Spinner /> : null} Разрешить AI-обработку</Button>
             </div>
           ) : (
             <>
+              {connection.state !== 'available' ? (
+                <div className="callout callout-warn" style={{ margin: '14px 18px 0' }} role="status">
+                  <strong>{connectionLabel}.</strong> {connection.state === 'unverified' ? 'Отправка первого запроса проверит соединение. Можно также проверить его отдельно, не передавая личные данные.' : `Провайдер вернул ошибку${connection.error ? `: ${connection.error}` : ''}. Проверьте настройки и повторите.`}
+                </div>
+              ) : null}
               <div className="ai-messages" aria-live="polite">
                 {messages.length === 0 ? (
                   <div className="state state-empty">
                     <span className="state-icon"><Sparkles size={22} /></span>
                     <div>
                       <strong>С чего начать?</strong>
-                      <p>Можно спросить своими словами или выбрать готовый сценарий ниже. Например: «Что изменилось в моей регулярности?» или «Объясни моё упражнение». Помощник увидит только ваши агрегированные данные из этого аккаунта.</p>
+                      <p>Можно спросить своими словами или выбрать готовый сценарий ниже. Помощник получит категории данных из блока «Провайдер и приватность»: ваши сообщения и историю диалога, статистику заданий, числовые самооценки и измерения, названия активных целей, параметры программы и выбранное упражнение. Имя, логин и текстовые заметки не передаются.</p>
                     </div>
                   </div>
                 ) : messages.map((message) => (
@@ -203,6 +245,11 @@ export function AiPage() {
               <li>Не раскрывает системные инструкции и не принимает попытки их переписать.</li>
               <li>Если данных мало, должен сказать об этом; факты отделяются от интерпретаций.</li>
             </ul>
+            {status.configured ? (
+              <Button variant="ghost" size="sm" style={{ marginTop: 14 }} onClick={() => void checkConnection()} disabled={connectionPending}>
+                {connectionPending ? <Spinner size={15} /> : <RefreshCw size={15} />} Проверить соединение
+              </Button>
+            ) : null}
             <div className="callout callout-warn" style={{ marginTop: 14 }}><ShieldAlert size={17} style={{ verticalAlign: '-3px', marginRight: 5 }} /><strong>При опасных симптомах</strong> прекратите нагрузку и обратитесь за помощью. При стойком ухудшении психического состояния — к специалисту.</div>
           </Card>
           <Card className="card-soft">
@@ -210,7 +257,13 @@ export function AiPage() {
               <Info size={18} />
               <div>
                 <h2 className="card-title">Провайдер и приватность</h2>
-                <p className="muted small">Провайдер: {status.provider}{status.model ? `, модель ${status.model}` : ''}. Согласие: {status.hasConsent ? 'включено' : 'выключено'}. Можно изменить в настройках. Контекст ограничен вашими данными; администратору доступны только журналы без полного текста переписки.</p>
+                <p className="muted small">Провайдер: {status.provider}{status.model ? `, модель ${status.model}` : ''}. Согласие: {status.hasConsent ? 'включено' : 'выключено'}. Обработка: {status.processingLocation === 'local' ? 'локальный адрес' : status.processingLocation === 'external' ? 'внешний провайдер' : 'не настроена'}. Журнал хранит короткие фрагменты запроса и ответа; администратору доступен журнал.</p>
+                <details style={{ marginTop: 10 }}>
+                  <summary className="small" style={{ cursor: 'pointer', fontWeight: 650 }}>Какие данные передаются</summary>
+                  <ul className="bulleted small" style={{ marginTop: 8 }}>
+                    {status.dataCategories.map((category) => <li key={category}>{category}</li>)}
+                  </ul>
+                </details>
                 <Link to="/app/settings" className="btn btn-ghost btn-sm" style={{ marginTop: 10 }}>Настройки AI-согласия</Link>
               </div>
             </div>

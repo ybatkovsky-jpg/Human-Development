@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, loadStoredToken, setApiToken, setUnauthorizedHandler } from './api';
+import { api, cancelAllApiRequests, loadStoredToken, setApiToken, setUnauthorizedHandler } from './api';
 import { initTelegramWebApp, readTelegramCloudToken, writeTelegramCloudToken, getTelegramInitData } from './telegram';
 import { useTheme } from './theme';
 import type { AuthResponse, MeResponse } from './types';
@@ -26,7 +26,7 @@ interface AuthContextValue {
   isLoading: boolean;
   loginDev: (displayName: string, acceptPrivacy: boolean) => Promise<AuthResponse>;
   loginTelegram: (acceptPrivacy: boolean) => Promise<AuthResponse>;
-  logout: () => void;
+  logout: () => Promise<void>;
   refreshMe: () => Promise<void>;
 }
 
@@ -37,14 +37,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const { setTheme } = useTheme();
   const lastThemeUserId = useRef<string | null>(null);
+  const skipCloudRestore = useRef(false);
+  const cloudWriteQueue = useRef(Promise.resolve());
 
   useEffect(() => {
     initTelegramWebApp();
-    if (token) return;
+    if (token || skipCloudRestore.current) return;
     let cancelled = false;
     const timeout = window.setTimeout(() => {
       void readTelegramCloudToken().then((cloudToken) => {
-        if (!cancelled && cloudToken) {
+        if (!cancelled && cloudToken && !skipCloudRestore.current) {
           setApiToken(cloudToken);
           setTokenState(cloudToken);
         }
@@ -65,14 +67,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refetchOnWindowFocus: false,
   });
 
+  const enqueueCloudWrite = useCallback((nextToken: string | null) => {
+    const operation = cloudWriteQueue.current.catch(() => undefined).then(() => writeTelegramCloudToken(nextToken));
+    cloudWriteQueue.current = operation;
+    return operation;
+  }, []);
+
+  const clearSession = useCallback(async () => {
+    skipCloudRestore.current = true;
+    cancelAllApiRequests();
+    void queryClient.cancelQueries();
+    setApiToken(null);
+    setTokenState(null);
+    lastThemeUserId.current = null;
+    setTheme('system');
+    queryClient.clear();
+    await enqueueCloudWrite(null);
+  }, [enqueueCloudWrite, queryClient, setTheme]);
+
+  const activateSession = useCallback(
+    (nextToken: string) => {
+      skipCloudRestore.current = false;
+      cancelAllApiRequests();
+      void queryClient.cancelQueries();
+      queryClient.clear();
+      lastThemeUserId.current = null;
+      setApiToken(nextToken);
+      setTokenState(nextToken);
+      void enqueueCloudWrite(nextToken);
+    },
+    [enqueueCloudWrite, queryClient],
+  );
+
   useEffect(() => {
     setUnauthorizedHandler(() => {
-      setApiToken(null);
-      setTokenState(null);
-      queryClient.removeQueries({ queryKey: ['me'] });
+      void clearSession();
     });
     return () => setUnauthorizedHandler(null);
-  }, [queryClient]);
+  }, [clearSession]);
 
   useEffect(() => {
     if (!meQuery.data) return;
@@ -89,12 +121,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: 'POST',
         body: { devKey: getOrCreateDevKey(), displayName, acceptPrivacy },
       });
-      setApiToken(response.token);
-      writeTelegramCloudToken(response.token);
-      setTokenState(response.token);
+      activateSession(response.token);
       return response;
     },
-    [],
+    [activateSession],
   );
 
   const loginTelegram = useCallback(async (acceptPrivacy: boolean): Promise<AuthResponse> => {
@@ -106,19 +136,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       method: 'POST',
       body: { initData, acceptPrivacy },
     });
-    setApiToken(response.token);
-    writeTelegramCloudToken(response.token);
-    setTokenState(response.token);
+    activateSession(response.token);
     return response;
-  }, []);
+  }, [activateSession]);
 
-  const logout = useCallback(() => {
-    setApiToken(null);
-    writeTelegramCloudToken(null);
-    setTokenState(null);
-    lastThemeUserId.current = null;
-    queryClient.clear();
-  }, [queryClient]);
+  const logout = useCallback(() => clearSession(), [clearSession]);
 
   const refreshMe = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: ['me'] });

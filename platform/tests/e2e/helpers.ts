@@ -18,6 +18,7 @@ export async function completeOnboarding(
   await expect(page).toHaveURL(/\/onboarding$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Как устроен');
   await page.getByRole('button', { name: `${budget} мин`, exact: true }).click();
+  await page.getByRole('checkbox', { name: /Нет известных ограничений для обычных практик/ }).check();
   await page.getByRole('button', { name: 'Далее' }).click();
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Куда вы хотите двигаться');

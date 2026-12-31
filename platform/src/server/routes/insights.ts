@@ -19,11 +19,10 @@ import {
   getProgramRow,
   getProgramVersion,
   parseProgramContent,
-  programWeekForDate,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
 import { getTaskInstance } from './tasks.js';
-import { addDays, daysBetween, localDate, monthBounds, parseJson, startOfWeek } from '../utils.js';
+import { addDays, localDate, monthBounds, startOfWeek } from '../utils.js';
 
 function profileSelfRatingMap(db: Parameters<typeof all>[0], userId: string) {
   return new Map(

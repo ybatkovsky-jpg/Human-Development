@@ -19,6 +19,7 @@ export interface TaskStats {
   partial: number;
   skipped: number;
   cancelled: number;
+  evaluated: number;
   adherence: number;
   plannedMinutes: number;
   completedPlannedMinutes: number;
@@ -31,6 +32,7 @@ export interface TaskStats {
     partial: number;
     skipped: number;
     scheduled: number;
+    evaluated: number;
     adherence: number;
   }>;
   byKind: Array<{ kind: string; total: number; completed: number; partial: number }>;
@@ -41,6 +43,7 @@ export interface TaskStats {
     partial: number;
     skipped: number;
     scheduled: number;
+    evaluated: number;
     adherence: number;
   }>;
 }
@@ -51,7 +54,11 @@ function weighted(row: TaskStatRow): number {
   return 0;
 }
 
-export function getTaskStats(db: Db, userId: string, from: string, to: string): TaskStats {
+function isEvaluated(row: TaskStatRow, asOf: string): boolean {
+  return row.status !== 'scheduled' || row.due_date < asOf;
+}
+
+export function getTaskStats(db: Db, userId: string, from: string, to: string, asOf: string = to): TaskStats {
   const rows = all<TaskStatRow>(
     db,
     `SELECT ti.id, ti.due_date, ti.status, ti.progress, t.duration_min, t.direction_id, t.kind
@@ -61,7 +68,8 @@ export function getTaskStats(db: Db, userId: string, from: string, to: string): 
   );
   const nonCancelled = rows.filter((row) => row.status !== 'cancelled');
   const count = (status: string) => nonCancelled.filter((row) => row.status === status).length;
-  const doneWeighted = nonCancelled.reduce((sum, row) => sum + weighted(row), 0);
+  const evaluatedRows = nonCancelled.filter((row) => isEvaluated(row, asOf));
+  const doneWeighted = evaluatedRows.reduce((sum, row) => sum + weighted(row), 0);
   const directions = listDirections(db);
   const byDirection = directions.map((direction) => {
     const list = nonCancelled.filter((row) => row.direction_id === direction.id);
@@ -69,7 +77,8 @@ export function getTaskStats(db: Db, userId: string, from: string, to: string): 
     const partial = list.filter((row) => row.status === 'partial').length;
     const skipped = list.filter((row) => row.status === 'skipped').length;
     const scheduled = list.filter((row) => row.status === 'scheduled').length;
-    const weightedCount = list.reduce((sum, row) => sum + weighted(row), 0);
+    const evaluated = list.filter((row) => isEvaluated(row, asOf));
+    const weightedCount = evaluated.reduce((sum, row) => sum + weighted(row), 0);
     return {
       directionId: direction.id,
       name: direction.name,
@@ -79,7 +88,8 @@ export function getTaskStats(db: Db, userId: string, from: string, to: string): 
       partial,
       skipped,
       scheduled,
-      adherence: list.length ? weightedCount / list.length : 0,
+      evaluated: evaluated.length,
+      adherence: evaluated.length ? weightedCount / evaluated.length : 0,
     };
   });
   const kinds = [...new Set(nonCancelled.map((row) => row.kind))].sort();
@@ -107,7 +117,11 @@ export function getTaskStats(db: Db, userId: string, from: string, to: string): 
       partial: list.filter((row) => row.status === 'partial').length,
       skipped: list.filter((row) => row.status === 'skipped').length,
       scheduled: list.filter((row) => row.status === 'scheduled').length,
-      adherence: list.length ? list.reduce((sum, row) => sum + weighted(row), 0) / list.length : 0,
+      evaluated: list.filter((row) => isEvaluated(row, asOf)).length,
+      adherence: (() => {
+        const evaluated = list.filter((row) => isEvaluated(row, asOf));
+        return evaluated.length ? evaluated.reduce((sum, row) => sum + weighted(row), 0) / evaluated.length : 0;
+      })(),
     }));
   return {
     total: rows.length,
@@ -116,7 +130,8 @@ export function getTaskStats(db: Db, userId: string, from: string, to: string): 
     partial: count('partial'),
     skipped: count('skipped'),
     cancelled: rows.filter((row) => row.status === 'cancelled').length,
-    adherence: nonCancelled.length ? doneWeighted / nonCancelled.length : 0,
+    evaluated: evaluatedRows.length,
+    adherence: evaluatedRows.length ? doneWeighted / evaluatedRows.length : 0,
     plannedMinutes: nonCancelled.reduce((sum, row) => sum + row.duration_min, 0),
     completedPlannedMinutes: Math.round(nonCancelled.reduce((sum, row) => sum + row.duration_min * weighted(row), 0)),
     byDirection,

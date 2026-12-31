@@ -1,5 +1,5 @@
 import { all, get, run, type Db } from '../db/client.js';
-import { ApiError, badRequest, notFound } from '../errors.js';
+import { badRequest, notFound } from '../errors.js';
 import { addDays, localDate, newId, nowIso, parseJson, startOfWeek } from '../utils.js';
 import { getProfileByUserId } from './users.js';
 import {
@@ -8,7 +8,6 @@ import {
   getProgramRow,
   getProgramVersion,
   parseProgramContent,
-  type ProgramContent,
 } from './program.js';
 
 interface RecommendationRow {

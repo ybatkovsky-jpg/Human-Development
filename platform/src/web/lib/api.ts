@@ -1,3 +1,5 @@
+import { getNetworkState, reportNetworkFailure, reportRequestSuccess } from './network';
+
 export const TOKEN_KEY = 'hd2_token';
 
 export class ApiClientError extends Error {
@@ -16,6 +18,12 @@ export class ApiClientError extends Error {
 
 let token: string | null = null;
 let unauthorizedHandler: (() => void) | null = null;
+const activeRequests = new Set<AbortController>();
+
+export function cancelAllApiRequests(): void {
+  for (const controller of activeRequests) controller.abort();
+  activeRequests.clear();
+}
 
 export function loadStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
@@ -52,22 +60,42 @@ export function errorMessage(error: unknown): string {
 }
 
 export async function api<T>(path: string, options: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
+  const method = (options.method ?? 'GET').toUpperCase();
+  if (!getNetworkState().online && method !== 'GET' && method !== 'HEAD') {
+    throw new ApiClientError(
+      'Нет соединения с сервером. Изменение не отправлено и не сохранено. После восстановления сети повторите действие.',
+      0,
+      'OFFLINE_WRITE_BLOCKED',
+    );
+  }
   const headers = new Headers();
   headers.set('accept', 'application/json');
   if (options.body !== undefined) headers.set('content-type', 'application/json');
   if (token) headers.set('authorization', `Bearer ${token}`);
+  const controller = new AbortController();
+  activeRequests.add(controller);
+  const forwardAbort = () => controller.abort();
+  if (options.signal) {
+    if (options.signal.aborted) controller.abort();
+    else options.signal.addEventListener('abort', forwardAbort, { once: true });
+  }
   let response: Response;
   try {
     response = await fetch(path, {
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: options.signal,
+      signal: controller.signal,
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    reportNetworkFailure(method);
     throw new ApiClientError('Нет соединения с сервером. Проверьте интернет и попробуйте снова.', 0, 'NETWORK_ERROR');
+  } finally {
+    activeRequests.delete(controller);
+    options.signal?.removeEventListener('abort', forwardAbort);
   }
+  reportRequestSuccess();
   const text = await response.text();
   let payload: unknown = null;
   if (text) {

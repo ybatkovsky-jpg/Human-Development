@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BarChart3, BookOpen, CalendarDays, CircleHelp, Target, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, CircleHelp, Target, Trophy } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { formatDate, formatNumber, percent } from '../lib/date';
 import { Badge, Card, DirectionIcon, EmptyState, ErrorState, LoadingState, ProgressBar, SectionHeader } from '../components/ui';
@@ -109,7 +109,7 @@ export function DirectionPage() {
           <Card>
             <SectionHeader title="Личный профиль" description="Исходная и текущая самооценка." />
             <div className="cluster" style={{ gap: 18 }}>
-              <div className="ring" style={{ width: 86, height: 86 }}>
+              <div className="ring" style={{ width: 86, height: 86 }} role="img" aria-label={data.directionProfile.selfRating !== null ? `Самооценка направления: ${data.directionProfile.selfRating} из 10` : 'Самооценка направления: нет измерения'}>
                 <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
                   <circle cx="43" cy="43" r="34" fill="none" stroke="var(--surface-3)" strokeWidth="7" />
                   <circle cx="43" cy="43" r="34" fill="none" stroke={direction.color} strokeWidth="7" strokeLinecap="round" strokeDasharray={213.6} strokeDashoffset={213.6 - ((data.directionProfile.selfRating ?? 0) / 10) * 213.6} transform="rotate(-90 43 43)" />
@@ -117,8 +117,8 @@ export function DirectionPage() {
                 <span className="ring-label">{data.directionProfile.selfRating ?? '—'}<small>/10</small></span>
               </div>
               <div>
-                <strong>{rating?.latestValue !== null && rating?.latestValue !== undefined ? `${rating.latestValue}/10` : 'нет оценки'}</strong>
-                <p className="muted small">Первая: {rating?.firstValue ?? '—'} · изменение: {rating?.absoluteChange !== null && rating?.absoluteChange !== undefined ? `${rating.absoluteChange > 0 ? '+' : ''}${rating.absoluteChange}` : '—'}</p>
+                <strong>{rating?.latestValue !== null && rating?.latestValue !== undefined ? `${rating.latestValue}/10` : 'Нет измерения'}</strong>
+                <p className="muted small">Первая: {rating?.firstValue ?? 'Нет измерения'} · изменение: {rating?.absoluteChange !== null && rating?.absoluteChange !== undefined ? `${rating.absoluteChange > 0 ? '+' : ''}${rating.absoluteChange}` : 'не рассчитывается'}</p>
               </div>
             </div>
             <p className="field-hint" style={{ marginTop: 12 }}>Это не психологический тест и не диагноз. Динамика самооценки полезна только как личный ориентир.</p>
@@ -135,9 +135,9 @@ export function DirectionPage() {
             <SectionHeader title="Ритм за 30 дней" action={<Link to="/app/calendar" className="btn btn-ghost btn-sm"><CalendarDays size={14} /> Календарь</Link>} />
             {data.recentTaskStats ? (
               <>
-                <div className="between"><span className="muted small">Соблюдение</span><strong>{percent(data.recentTaskStats.adherence)}</strong></div>
-                <ProgressBar value={data.recentTaskStats.adherence * 100} color={direction.color} />
-                <p className="muted small" style={{ marginTop: 10 }}>Выполнено {data.recentTaskStats.completed} из {data.recentTaskStats.total}; частично {data.recentTaskStats.partial}; пропущено {data.recentTaskStats.skipped}.</p>
+                <div className="between"><span className="muted small">Соблюдение</span><strong>{data.recentTaskStats.evaluated > 0 ? percent(data.recentTaskStats.adherence) : 'Нет данных'}</strong></div>
+                <ProgressBar value={data.recentTaskStats.evaluated > 0 ? data.recentTaskStats.adherence * 100 : 0} color={direction.color} label={`Соблюдение: ${direction.name}${data.recentTaskStats.evaluated > 0 ? `, ${percent(data.recentTaskStats.adherence)}` : ', нет итоговых данных'}`} />
+                <p className="muted small" style={{ marginTop: 10 }}>Итоговых заданий: {data.recentTaskStats.evaluated}; выполнено {data.recentTaskStats.completed}; частично {data.recentTaskStats.partial}; пропущено {data.recentTaskStats.skipped}; запланировано {data.recentTaskStats.scheduled}.</p>
               </>
             ) : <p className="empty-line">Заданий этого направления пока не было.</p>}
           </Card>

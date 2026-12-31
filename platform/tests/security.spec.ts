@@ -46,6 +46,7 @@ async function createUser(name: string, devKey: string) {
       primaryGoal: 'Тест изоляции пользовательских данных',
       priorities: ['intellectual'],
       selfRatings: { physical: 5, intellectual: 5, psychological: 5, moral: 5, social: 5, creative: 5, practical: 5 },
+      limitations: ['none'],
       constraintsText: '',
       opportunitiesText: '',
       interests: [],

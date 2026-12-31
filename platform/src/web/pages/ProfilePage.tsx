@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth';
 import { formatDate } from '../lib/date';
 import { Badge, Card, DirectionIcon, ErrorState, LoadingState, PageHeader, SectionHeader } from '../components/ui';
 import type { DirectionPersonal, Goal } from '../lib/types';
+import { LIMITATION_LABELS, normalizeExcludedExerciseIds, normalizeLimitations } from '../../shared/constraints';
 
 function initials(name: string): string {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'У';
@@ -21,6 +22,8 @@ export function ProfilePage() {
   const goals = goalsQuery.data?.goals ?? [];
   const name = me.user.displayName || 'Участник';
   const timezone = me.profile.timezone;
+  const limitationCodes = normalizeLimitations(me.profile.constraints.limitations);
+  const excludedExerciseIds = normalizeExcludedExerciseIds(me.profile.constraints.excludedExerciseIds);
 
   return (
     <div className="stack-xl">
@@ -66,7 +69,7 @@ export function ProfilePage() {
                 <Link key={direction.id} to={`/app/directions/${direction.slug}`} className="list-row link-reset" style={{ alignItems: 'center', '--direction-color': direction.color } as React.CSSProperties}>
                   <span className="direction-icon" style={{ width: 34, height: 34, borderRadius: 10 }}><DirectionIcon name={direction.icon} size={17} /></span>
                   <span className="grow"><strong>{direction.name}</strong><small className="muted" style={{ display: 'block' }}>{direction.description}</small></span>
-                  <span style={{ textAlign: 'right' }}><strong>{direction.selfRating !== null ? `${direction.selfRating}/10` : '—'}</strong>{direction.priority > 0 ? <span className="badge badge-primary" style={{ display: 'block', marginTop: 4 }}>приоритет {direction.priority}</span> : null}</span>
+                  <span style={{ textAlign: 'right' }}>{direction.selfRating !== null ? <strong>{direction.selfRating}/10</strong> : <span className="small muted">Нет измерения</span>}{direction.priority > 0 ? <span className="badge badge-primary" style={{ display: 'block', marginTop: 4 }}>приоритет {direction.priority}</span> : null}</span>
                 </Link>
               ))}
             </div>
@@ -80,8 +83,10 @@ export function ProfilePage() {
           <Card>
             <SectionHeader title="Что вы сообщили о себе" />
             <div className="stack-sm">
+              <div><div className="field-label">Ограничения для автоматического подбора</div><p className="muted small" style={{ marginTop: 4 }}>{limitationCodes.length > 0 ? limitationCodes.map((code) => LIMITATION_LABELS[code]).join(' · ') : 'не заданы'}</p></div>
               <div><div className="field-label">Ограничения и обстоятельства</div><p className="muted small" style={{ marginTop: 4 }}>{typeof me.profile.constraints.constraints === 'string' && me.profile.constraints.constraints ? me.profile.constraints.constraints : 'не указаны'}</p></div>
               <div><div className="field-label">Возможности и поддержка</div><p className="muted small" style={{ marginTop: 4 }}>{typeof me.profile.constraints.opportunities === 'string' && me.profile.constraints.opportunities ? me.profile.constraints.opportunities : 'не указаны'}</p></div>
+              <div><div className="field-label">Исключённые вами практики</div><p className="muted small" style={{ marginTop: 4 }}>{excludedExerciseIds.length > 0 ? `${excludedExerciseIds.length} шт. — не попадут в новые версии программы` : 'нет'}</p></div>
               <div><div className="field-label">Интересы</div><div className="chips" style={{ marginTop: 5 }}>{me.profile.interests.length ? me.profile.interests.map((item) => <span key={item} className="chip">{item}</span>) : <span className="muted small">не указаны</span>}</div></div>
             </div>
             <div className="divider" />

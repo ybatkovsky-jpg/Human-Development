@@ -1,6 +1,14 @@
 import { all, get, run, transaction, type Db } from '../db/client.js';
 import { listDirections, listExercises, getExercise, type ExerciseDto } from './catalog.js';
-import { addDays, daysBetween, hashString, localDate, newId, nowIso } from '../utils.js';
+import { addDays, daysBetween, hashString, localDate, newId, nowIso, parseJson } from '../utils.js';
+import {
+  limitationExclusionReason,
+  limitationsExcludingDirection,
+  normalizeExcludedExerciseIds,
+  normalizeLimitations,
+  readStoredConstraints,
+  type LimitationCode,
+} from '../../shared/constraints.js';
 
 export type TaskKind = 'daily' | 'periodic' | 'one_off' | 'extra' | 'complex' | 'project';
 
@@ -32,6 +40,9 @@ export interface ProgramContent {
   weeks: ProgramWeek[];
   generatedAt: string;
   notes: string[];
+  limitations?: LimitationCode[];
+  excludedExerciseIds?: string[];
+  blockedDirections?: Array<{ directionId: string; reason: string }>;
 }
 
 export interface ProgramRow {
@@ -112,7 +123,15 @@ function pickExercise(
 
 export function buildProgramContent(
   db: Db,
-  params: { userId: string; budgetMinutes: number; priorities: string[]; startDate: string; endDate: string },
+  params: {
+    userId: string;
+    budgetMinutes: number;
+    priorities: string[];
+    startDate: string;
+    endDate: string;
+    limitations?: LimitationCode[];
+    excludedExerciseIds?: string[];
+  },
 ): ProgramContent {
   const directions = listDirections(db);
   const validIds = new Set(directions.map((direction) => direction.id));
@@ -123,9 +142,18 @@ export function buildProgramContent(
   if (priorities.length === 0) throw new Error('At least one priority direction is required');
 
   const exercises = listExercises(db);
+  const limitations = normalizeLimitations(params.limitations);
+  const excludedExerciseIds = normalizeExcludedExerciseIds(params.excludedExerciseIds);
+  const blockedDirections = [...limitationsExcludingDirection(limitations).entries()].map(([directionId, reason]) => ({
+    directionId,
+    reason,
+  }));
+  const allowedExercises = exercises.filter(
+    (exercise) => !limitationExclusionReason(exercise, limitations, excludedExerciseIds),
+  );
   const pools = new Map<string, ExerciseDto[]>();
   for (const direction of directions) {
-    pools.set(direction.id, exercises.filter((exercise) => exercise.directionId === direction.id));
+    pools.set(direction.id, allowedExercises.filter((exercise) => exercise.directionId === direction.id));
   }
   const userSeed = hashString(params.userId);
   const weeks: ProgramWeek[] = [];
@@ -212,7 +240,13 @@ export function buildProgramContent(
       'Seven directions rotate as weekly focus days; chosen priorities receive additional tasks.',
       'Program content is generated locally. It is a practice hypothesis (status D), not a validated dose or medical prescription.',
       'The daily total is capped by the user budget; task durations are not inflated automatically.',
+      ...(limitations.length > 0
+        ? ['Structured limitations and your exclusions were applied before assigning practices. Restricted practices are not assigned automatically.']
+        : []),
     ],
+    limitations,
+    excludedExerciseIds,
+    blockedDirections,
   };
 }
 
@@ -337,12 +371,21 @@ export function generateProgram(
     const program = getProgramRow(db, userId)!;
     const versions = all<ProgramVersionRow>(db, 'SELECT * FROM program_versions WHERE program_id = ?', [programId]);
     const versionNumber = versions.reduce((max, row) => Math.max(max, row.version), 0) + 1;
+    const storedConstraints = readStoredConstraints(
+      parseJson<Record<string, unknown>>(
+        get<{ constraints_json: string }>(db, 'SELECT constraints_json FROM profiles WHERE user_id = ?', [userId])
+          ?.constraints_json,
+        {},
+      ),
+    );
     const content = buildProgramContent(db, {
       userId,
       budgetMinutes: options.budgetMinutes,
       priorities: options.priorities,
       startDate: program.start_date,
       endDate: program.end_date,
+      limitations: storedConstraints.limitations,
+      excludedExerciseIds: storedConstraints.excludedExerciseIds,
     });
     const versionId = newId();
     run(

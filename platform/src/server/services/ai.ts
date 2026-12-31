@@ -1,4 +1,4 @@
-import { all, get, run, type Db } from '../db/client.js';
+import { all, run, type Db } from '../db/client.js';
 import type { AppConfig } from '../config.js';
 import { ApiError, badRequest, unavailable } from '../errors.js';
 import { addDays, excerpt, localDate, newId, nowIso } from '../utils.js';
@@ -10,6 +10,7 @@ import {
 } from './analytics.js';
 import { getExercise } from './catalog.js';
 import { getProgramRow, getProgramVersion, parseProgramContent } from './program.js';
+import { AI_DATA_CATEGORIES } from '../../shared/legal.js';
 
 export type AiKind = 'chat' | 'progress_analysis' | 'exercise_explanation' | 'program_advice' | 'report';
 
@@ -25,15 +26,14 @@ export interface AiStatus {
   error: string | null;
   hasConsent: boolean;
   kindOptions: AiKind[];
+  connection: {
+    state: 'not_configured' | 'unverified' | 'available' | 'error';
+    checkedAt: string | null;
+    error: string | null;
+  };
+  processingLocation: 'local' | 'external' | null;
+  dataCategories: string[];
 }
-
-const KIND_LABELS: Record<AiKind, string> = {
-  chat: 'вопрос-ответ',
-  progress_analysis: 'анализ прогресса',
-  exercise_explanation: 'объяснение упражнения',
-  program_advice: 'предложение по программе',
-  report: 'отчёт',
-};
 
 const SYSTEM_PROMPT = [
   'Ты — встроенный ИИ-помощник приложения HUMAN DEVELOPMENT 2.0.',
@@ -58,7 +58,11 @@ function buildContext(
   const stats = getTaskStats(db, userId, addDays(today, -13), today);
   const selfRatings = getSelfRatingOverview(db, userId);
   const latest = getLatestMeasurements(db, userId, 20);
-  const goals = all<Record<string, unknown>>(db, "SELECT id, direction_id, title, status, target_date FROM goals WHERE user_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 20", [userId]);
+  const goals = all<Record<string, unknown>>(
+    db,
+    "SELECT direction_id, title, status, target_date FROM goals WHERE user_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 10",
+    [userId],
+  );
   const program = getProgramRow(db, userId);
   let programInfo: Record<string, unknown> | null = null;
   if (program && program.active_version_id) {
@@ -86,6 +90,7 @@ function buildContext(
       partial: stats.partial,
       skipped: stats.skipped,
       scheduled: stats.scheduled,
+      evaluated: stats.evaluated,
       adherence: stats.adherence,
       byDirection: stats.byDirection.map((item) => ({
         directionId: item.directionId,
@@ -95,6 +100,7 @@ function buildContext(
         partial: item.partial,
         skipped: item.skipped,
         scheduled: item.scheduled,
+        evaluated: item.evaluated,
         adherence: item.adherence,
       })),
     },
@@ -103,16 +109,12 @@ function buildContext(
       directionId: item.directionId,
       firstValue: item.firstValue,
       latestValue: item.latestValue,
-      note: item.note,
     })),
-    latestMeasurements: latest.slice(0, 12).map((item) => ({
+    latestMeasurements: latest.filter((item) => item.value !== null).slice(0, 8).map((item) => ({
       metric: item.metricName,
-      metricId: item.metricId,
       value: item.value,
-      valueText: item.valueText,
       unit: item.metricUnit,
       measuredAt: item.measuredAt,
-      validated: item.metricValidated,
     })),
     activeGoals: goals,
   };
@@ -167,6 +169,8 @@ function extractChatText(payload: unknown): string {
 }
 
 export class AiService {
+  private connection: { state: 'unverified' | 'available' | 'error'; checkedAt: string | null; error: string | null } | null = null;
+
   constructor(
     private readonly db: Db,
     private readonly config: AppConfig,
@@ -174,6 +178,9 @@ export class AiService {
 
   status(userId: string): AiStatus {
     const profile = getProfileByUserId(this.db, userId);
+    const connectionState = !this.config.aiConfigured
+      ? 'not_configured'
+      : (this.connection?.state ?? 'unverified');
     return {
       provider: this.config.aiProvider,
       configured: this.config.aiConfigured,
@@ -181,7 +188,54 @@ export class AiService {
       error: this.config.aiConfigError,
       hasConsent: profile ? hasAiConsent(profile) : false,
       kindOptions: ['chat', 'progress_analysis', 'exercise_explanation', 'program_advice', 'report'],
+      connection: {
+        state: connectionState,
+        checkedAt: this.connection?.checkedAt ?? null,
+        error: this.config.aiConfigError ?? this.connection?.error ?? null,
+      },
+      processingLocation: this.config.aiConfigured ? this.processingLocation() : null,
+      dataCategories: [...AI_DATA_CATEGORIES],
     };
+  }
+
+  private processingLocation(): 'local' | 'external' {
+    try {
+      const host = new URL(this.config.aiBaseUrl).hostname;
+      return ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(host) ? 'local' : 'external';
+    } catch {
+      return 'external';
+    }
+  }
+
+  async checkConnection(): Promise<AiStatus['connection']> {
+    if (!this.config.aiConfigured) {
+      return { state: 'not_configured', checkedAt: null, error: this.config.aiConfigError };
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5_000);
+    const checkedAt = nowIso();
+    try {
+      const url = this.config.aiProvider === 'ollama'
+        ? `${this.config.aiBaseUrl}/api/tags`
+        : `${this.config.aiBaseUrl}/models`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: this.config.aiProvider === 'openai'
+          ? { authorization: `Bearer ${this.config.aiApiKey}` }
+          : undefined,
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      this.connection = { state: 'available', checkedAt, error: null };
+    } catch (error) {
+      const message = error instanceof Error && error.name === 'AbortError'
+        ? 'Проверка соединения превысила 5 секунд'
+        : error instanceof Error ? error.message : String(error);
+      this.connection = { state: 'error', checkedAt, error: message.slice(0, 300) };
+    } finally {
+      clearTimeout(timer);
+    }
+    return this.connection;
   }
 
   async chat(input: {
@@ -212,20 +266,20 @@ export class AiService {
     }
     const message = input.message.trim();
     if (message.length < 1 || message.length > 4000) throw badRequest('Вопрос должен быть от 1 до 4000 символов', 'INVALID_AI_MESSAGE');
-    const history = (input.history ?? []).slice(-10).filter((item) => (item.role === 'user' || item.role === 'assistant') && item.content.trim().length > 0);
+    const history = (input.history ?? []).slice(-6).filter((item) => (item.role === 'user' || item.role === 'assistant') && item.content.trim().length > 0);
     const context = buildContext(this.db, input.userId, input.kind, input.context);
     const userPrompt = `${promptFor(input.kind, message)}\n\nКонтекст пользователя (только его собственные данные):\n${context}`;
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      ...history.map((item) => ({ role: item.role, content: item.content.slice(0, 2000) })),
+      ...history.map((item) => ({ role: item.role, content: item.content.slice(0, 1500) })),
       { role: 'user', content: userPrompt },
     ];
     const started = Date.now();
-    let answer = '';
-    let errorMessage: string | null = null;
+    let answer: string;
     try {
       answer = await this.callProvider(messages);
       if (!answer.trim()) throw new Error('AI provider returned an empty response');
+      this.connection = { state: 'available', checkedAt: nowIso(), error: null };
       const responseText = answer.trim().slice(0, 8000);
       const id = this.record(input.userId, input.kind, message, responseText, Date.now() - started, 'ok', null);
       return {
@@ -239,7 +293,8 @@ export class AiService {
         canRefuse: true,
       };
     } catch (error) {
-      errorMessage = error instanceof Error ? error.message : String(error);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      this.connection = { state: 'error', checkedAt: nowIso(), error: errorMessage.slice(0, 300) };
       this.record(input.userId, input.kind, message, '', Date.now() - started, 'error', errorMessage);
       if (error instanceof ApiError) throw error;
       throw new ApiError(502, 'AI_PROVIDER_ERROR', `AI-провайдер не ответил: ${errorMessage.slice(0, 300)}`);

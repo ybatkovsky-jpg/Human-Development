@@ -5,7 +5,7 @@ import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatDate, formatDateTime } from '../lib/date';
 import { Badge, Card, DirectionIcon, EmptyState, ErrorState, LoadingState, PageHeader, SectionHeader } from '../components/ui';
-import type { Direction, Exercise, ProgramResponse } from '../lib/types';
+import type { Exercise, ProgramResponse } from '../lib/types';
 
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const DAY_LABELS: Record<number, string> = { 1: 'Понедельник', 2: 'Вторник', 3: 'Среда', 4: 'Четверг', 5: 'Пятница', 6: 'Суббота', 0: 'Воскресенье' };
@@ -59,6 +59,24 @@ export function ProgramPage() {
         <div className="callout callout-info"><strong>Изменения вступают в силу {program.effectiveFrom}.</strong> Сегодняшние задания ещё относятся к предыдущей версии. После смены дня календарь начнёт использовать новую программу.</div>
       ) : null}
 
+      {(data.blockedDirections ?? []).length > 0 ? (
+        <div className="callout callout-warn" role="status">
+          <strong>Автоматическое назначение ограничено вашими ответами.</strong>
+          <ul className="bulleted" style={{ marginTop: 8 }}>
+            {(data.blockedDirections ?? []).map((item) => (
+              <li key={item.directionId}>{directionsMap.get(item.directionId)?.name ?? item.directionId}: {item.reason}</li>
+            ))}
+          </ul>
+          <p className="small" style={{ marginTop: 8 }}>Это безопасный отказ от автоматического подбора в затронутых направлениях, а не оценка ваших возможностей. Каталог и ручные цели остаются доступны.</p>
+        </div>
+      ) : null}
+
+      {(data.excludedExerciseIds ?? []).length > 0 ? (
+        <div className="callout callout-info">
+          <strong>Вы исключили практик: {(data.excludedExerciseIds ?? []).length}.</strong> Они не попадут в новые версии программы при обновлении или принятии адаптации. Текущая версия сохраняет ваши явные решения и историю.
+        </div>
+      ) : null}
+
       <div className="page-grid">
         <div className="stack">
           <Card>
@@ -102,6 +120,7 @@ export function ProgramPage() {
               <li>Каждое из семи направлений становится фокусом одного дня недели.</li>
               <li>Выбранные приоритеты получают дополнительные практики, если остаётся бюджет.</li>
               <li>Суммарная длительность дня не превышает выбранный бюджет; приложение не сокращает протоколы произвольно.</li>
+              <li>Структурированные ограничения и ваш отказ от отдельных практик применяются до назначения; потенциально неподходящие практики не выбираются автоматически.</li>
               <li>Если тема не подходит или нагрузка велика, можно перенести, пропустить, заменить действие или уменьшить бюджет в следующей адаптации.</li>
               <li>Прошлые версии и причины изменений сохраняются в истории; принятие рекомендации создаёт новую версию.</li>
             </ul>

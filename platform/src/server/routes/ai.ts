@@ -17,6 +17,15 @@ export function registerAiRoutes(app: FastifyInstance, ctx: AppContext): void {
     return service.status(auth.id);
   });
 
+  app.post('/api/ai/check', async (request) => {
+    const auth = request.authUser!;
+    await service.checkConnection();
+    writeAudit(ctx.db, auth.id, 'ai.connection_check', 'ai_status', auth.id, {
+      state: service.status(auth.id).connection.state,
+    });
+    return service.status(auth.id);
+  });
+
   app.post(
     '/api/ai/chat',
     { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } },

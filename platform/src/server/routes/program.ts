@@ -9,7 +9,7 @@ import {
   parseProgramContent,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
-import { daysBetween, localDate, parseJson } from '../utils.js';
+import { daysBetween, localDate } from '../utils.js';
 
 export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): void {
   app.get('/api/program', async (request) => {
@@ -47,6 +47,9 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
       budgetMinutes: content.budgetMinutes,
       priorities: content.priorities,
       notes: content.notes,
+      limitations: content.limitations ?? [],
+      excludedExerciseIds: content.excludedExerciseIds ?? [],
+      blockedDirections: content.blockedDirections ?? [],
       versionHistory: versions.map((row) => ({
         version: row.version,
         effectiveFrom: row.effective_from,

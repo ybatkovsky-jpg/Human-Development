@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowUpRight, CalendarDays, CheckCircle2, ChevronRight, Clock3, Compass, ListChecks, Sparkles, Target, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, ChevronRight, ListChecks, Sparkles, X } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatDate, localHourInTimeZone, percent } from '../lib/date';
 import { useToast } from '../lib/toast';
-import { Badge, Button, Card, DirectionIcon, EmptyState, ErrorState, LoadingState, ProgressRing, SectionHeader } from '../components/ui';
+import { Button, Card, DirectionIcon, EmptyState, ErrorState, LoadingState, ProgressRing, SectionHeader } from '../components/ui';
 import { TaskRow } from '../components/TaskRow';
 import type { DashboardResponse, Recommendation } from '../lib/types';
 
@@ -80,6 +80,26 @@ export function DashboardPage() {
         </div>
       </header>
 
+      <Card>
+        <SectionHeader
+          title="Сегодня"
+          description={data.tasksToday.length ? 'Сначала — действие. Откройте задание, чтобы прочитать инструкцию и внести результат.' : 'На сегодня заданий нет.'}
+          action={<Link to="/app/calendar" className="btn btn-ghost btn-sm">Весь календарь <ArrowUpRight size={14} /></Link>}
+        />
+        {data.tasksToday.length === 0 ? (
+          <EmptyState
+            icon={<ListChecks size={22} />}
+            title="Свободный день"
+            text="Заданий на сегодня нет. Можно отдохнуть или открыть каталог и добавить одно посильное дополнительное действие."
+            action={<Link to="/app/exercises" className="btn btn-ghost btn-sm">Открыть упражнения</Link>}
+          />
+        ) : (
+          <div className="list">
+            {data.tasksToday.map((task) => <TaskRow key={task.id} task={task} />)}
+          </div>
+        )}
+      </Card>
+
       <div className="grid-4 metrics-grid">
         <Card className="kpi-card">
           <span className="kpi-label">План на сегодня</span>
@@ -88,8 +108,8 @@ export function DashboardPage() {
         </Card>
         <Card className="kpi-card">
           <span className="kpi-label">Соблюдение за 7 дней</span>
-          <span className="kpi-value">{percent(weekly.adherence)}</span>
-          <span className="kpi-note">Проектный порог 80% — не медицинский норматив</span>
+          <span className="kpi-value">{weekly.evaluated > 0 ? percent(weekly.adherence) : 'Нет данных'}</span>
+          <span className="kpi-note">{weekly.evaluated > 0 ? `${weekly.evaluated} итоговых заданий · проектный ориентир 80% не является медицинской нормой` : 'Пока нет выполненных, пропущенных или просроченных заданий'}</span>
         </Card>
         <Card className="kpi-card">
           <span className="kpi-label">Активные цели</span>
@@ -127,33 +147,13 @@ export function DashboardPage() {
       <div className="page-grid">
         <div className="stack">
           <Card>
-            <SectionHeader
-              title="Сегодня"
-              description={data.tasksToday.length ? 'Откройте задание, чтобы прочитать инструкцию и внести результат.' : 'На сегодня заданий нет.'}
-              action={<Link to="/app/calendar" className="btn btn-ghost btn-sm">Весь календарь <ArrowUpRight size={14} /></Link>}
-            />
-            {data.tasksToday.length === 0 ? (
-              <EmptyState
-                icon={<ListChecks size={22} />}
-                title="Свободный день"
-                text="Заданий на сегодня нет. Можно отдохнуть или открыть каталог и добавить одно посильное дополнительное действие."
-                action={<Link to="/app/exercises" className="btn btn-ghost btn-sm">Открыть упражнения</Link>}
-              />
-            ) : (
-              <div className="list">
-                {data.tasksToday.map((task) => <TaskRow key={task.id} task={task} />)}
-              </div>
-            )}
-          </Card>
-
-          <Card>
             <SectionHeader title="Семь направлений" description="Личная карта самооценки и приоритетов. Это не рейтинг личности." action={<Link to="/app/directions" className="btn btn-ghost btn-sm">Подробнее <ChevronRight size={14} /></Link>} />
             <div className="direction-mini-grid">
               {data.directions.map((direction) => (
                 <Link key={direction.id} to={`/app/directions/${direction.slug}`} className="direction-mini" style={{ '--direction-color': direction.color } as React.CSSProperties}>
                   <span className="direction-icon"><DirectionIcon name={direction.icon} size={16} /></span>
                   <strong>{direction.name}</strong>
-                  <span className="muted small">{direction.selfRating !== null ? `${direction.selfRating}/10` : 'нет оценки'}{direction.priority > 0 ? ' · приоритет' : ''}</span>
+                  <span className="muted small">{direction.selfRating !== null ? `${direction.selfRating}/10` : 'Нет измерения'}{direction.priority > 0 ? ' · приоритет' : ''}</span>
                 </Link>
               ))}
             </div>
@@ -163,15 +163,22 @@ export function DashboardPage() {
         <div className="stack">
           <Card>
             <SectionHeader title="Соблюдение недели" description="Накопительный результат за 7 дней." />
-            <div className="cluster" style={{ gap: 20, alignItems: 'center' }}>
-              <ProgressRing value={weekly.adherence * 100} size={92} stroke={8} />
-              <div className="grow">
-                <div className="kpi-value" style={{ fontSize: '1.35rem' }}>{weekly.completed} выполнено</div>
-                <p className="muted small">Частично: {weekly.partial} · пропущено: {weekly.skipped} · запланировано: {weekly.scheduled}</p>
-                <div className="divider" style={{ margin: '12px 0' }} />
-                <p className="muted small">Выполнено по плану: {weekly.completedPlannedMinutes} из {weekly.plannedMinutes} минут.</p>
+            {weekly.evaluated === 0 ? (
+              <div>
+                <p className="muted">Пока нет данных для расчёта соблюдения: запланированные задания ещё не стали итоговыми.</p>
+                <p className="muted small" style={{ marginTop: 8 }}>Запланировано: {weekly.scheduled}. Это текущий план, а не невыполнение.</p>
               </div>
-            </div>
+            ) : (
+              <div className="cluster" style={{ gap: 20, alignItems: 'center' }}>
+                <ProgressRing value={weekly.adherence * 100} size={92} stroke={8} label={`${Math.round(weekly.adherence * 100)}%`} ariaLabel={`Соблюдение за 7 дней: ${Math.round(weekly.adherence * 100)} процентов`} />
+                <div className="grow">
+                  <div className="kpi-value" style={{ fontSize: '1.35rem' }}>{weekly.completed} выполнено</div>
+                  <p className="muted small">Частично: {weekly.partial} · пропущено: {weekly.skipped} · ещё запланировано: {weekly.scheduled}</p>
+                  <div className="divider" style={{ margin: '12px 0' }} />
+                  <p className="muted small">Выполнено по плану: {weekly.completedPlannedMinutes} из {weekly.plannedMinutes} минут.</p>
+                </div>
+              </div>
+            )}
             <div className="callout" style={{ marginTop: 14 }}>
               <strong>Порог 80% — проектный.</strong> Он помогает принимать решения об изменениях, а не оценивать вашу личность. Если соблюдать план пока трудно, уменьшим объём.
             </div>
@@ -198,7 +205,7 @@ export function DashboardPage() {
               <span className="state-icon"><Sparkles size={20} /></span>
               <div>
                 <h2 className="card-title">AI-помощник</h2>
-                <p className="muted small" style={{ marginBottom: 12 }}>{data.aiConfigured ? 'Провайдер настроен. Помощник объясняет данные и предлагает шаги, но не меняет программу сам.' : 'Провайдер AI пока не настроен. Это честно отображается на странице помощника.'}</p>
+                <p className="muted small" style={{ marginBottom: 12 }}>{data.aiConfigured ? 'AI настроен; состояние соединения не проверено. Помощник предлагает шаги, но не меняет программу сам.' : 'AI не настроен в этом окружении. Помощник недоступен; остальные функции работают.'}</p>
                 <Link to="/app/ai" className="btn btn-ghost btn-sm">Открыть AI-помощника</Link>
               </div>
             </div>
