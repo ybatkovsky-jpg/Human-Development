@@ -1,0 +1,181 @@
+import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
+import type { AppContext } from '../context.js';
+import { all, get, run } from '../db/client.js';
+import { badRequest, notFound } from '../errors.js';
+import { writeAudit } from '../services/audit.js';
+import { getMetric } from '../services/catalog.js';
+import { isValidDateString, newId, nowIso } from '../utils.js';
+
+interface MeasurementRow {
+  id: string;
+  user_id: string;
+  metric_id: string;
+  value: number | null;
+  value_text: string | null;
+  measured_at: string;
+  note: string | null;
+  source: string;
+  created_at: string;
+  metric_name: string;
+  metric_unit: string;
+  metric_frequency: string;
+  metric_direction_id: string | null;
+  metric_origin: string;
+  metric_status: string;
+  metric_evidence_grade: string | null;
+  metric_is_validated: number;
+}
+
+const MEASUREMENT_SELECT = `SELECT m.*, mt.name AS metric_name, mt.unit AS metric_unit, mt.frequency AS metric_frequency,
+  mt.direction_id AS metric_direction_id, mt.origin AS metric_origin, mt.status AS metric_status,
+  mt.evidence_grade AS metric_evidence_grade, mt.is_validated AS metric_is_validated
+  FROM measurements m JOIN metrics mt ON mt.id = m.metric_id`;
+
+function mapMeasurement(row: MeasurementRow) {
+  return {
+    id: row.id,
+    metricId: row.metric_id,
+    value: row.value,
+    valueText: row.value_text,
+    measuredAt: row.measured_at,
+    note: row.note,
+    source: row.source,
+    createdAt: row.created_at,
+    metricName: row.metric_name,
+    metricUnit: row.metric_unit,
+    metricFrequency: row.metric_frequency,
+    directionId: row.metric_direction_id,
+    metricOrigin: row.metric_origin,
+    metricStatus: row.metric_status,
+    metricEvidenceGrade: row.metric_evidence_grade,
+    metricValidated: Boolean(row.metric_is_validated),
+  };
+}
+
+export function normalizeMeasuredAt(input: string | undefined): string {
+  if (!input) return nowIso();
+  if (isValidDateString(input)) return `${input}T12:00:00.000Z`;
+  const parsed = new Date(input);
+  if (Number.isNaN(parsed.getTime())) throw badRequest('Некорректная дата измерения', 'INVALID_DATE');
+  return parsed.toISOString();
+}
+
+export function insertMeasurement(
+  db: Parameters<typeof run>[0],
+  input: {
+    userId: string;
+    metricId: string;
+    value?: number | null;
+    valueText?: string | null;
+    measuredAt?: string;
+    note?: string | null;
+    source?: string;
+  },
+): string {
+  const metric = getMetric(db, input.metricId);
+  if (!metric) throw badRequest('Неизвестная метрика', 'UNKNOWN_METRIC');
+  const hasValue = typeof input.value === 'number' && Number.isFinite(input.value);
+  const hasText = typeof input.valueText === 'string' && input.valueText.trim().length > 0;
+  if (!hasValue && !hasText) throw badRequest('Укажите числовое значение или текстовое описание', 'MEASUREMENT_VALUE_REQUIRED');
+  const now = nowIso();
+  const id = newId();
+  run(
+    db,
+    `INSERT INTO measurements (id, user_id, metric_id, value, value_text, measured_at, note, source, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      id,
+      input.userId,
+      input.metricId,
+      hasValue ? input.value! : null,
+      hasText ? input.valueText!.trim() : null,
+      normalizeMeasuredAt(input.measuredAt),
+      input.note?.trim() || null,
+      input.source ?? 'manual',
+      now,
+    ],
+  );
+  return id;
+}
+
+export function registerMeasurementRoutes(app: FastifyInstance, ctx: AppContext): void {
+  app.get('/api/measurements', async (request) => {
+    const auth = request.authUser!;
+    const query = z
+      .object({
+        metricId: z.string().optional(),
+        directionId: z.string().optional(),
+        from: z.string().optional(),
+        to: z.string().optional(),
+        limit: z.coerce.number().int().min(1).max(2000).optional(),
+      })
+      .safeParse(request.query);
+    if (!query.success) throw badRequest('Некорректный фильтр измерений', 'VALIDATION_ERROR');
+    const where = ['m.user_id = ?'];
+    const params: Array<string | number> = [auth.id];
+    if (query.data.metricId) {
+      where.push('m.metric_id = ?');
+      params.push(query.data.metricId);
+    }
+    if (query.data.directionId) {
+      where.push('mt.direction_id = ?');
+      params.push(query.data.directionId);
+    }
+    if (query.data.from) {
+      if (!isValidDateString(query.data.from)) throw badRequest('Некорректная дата from', 'INVALID_DATE');
+      where.push('m.measured_at >= ?');
+      params.push(`${query.data.from}T00:00:00.000Z`);
+    }
+    if (query.data.to) {
+      if (!isValidDateString(query.data.to)) throw badRequest('Некорректная дата to', 'INVALID_DATE');
+      where.push('m.measured_at <= ?');
+      params.push(`${query.data.to}T23:59:59.999Z`);
+    }
+    params.push(Math.min(query.data.limit ?? 1000, 2000));
+    const measurements = all<MeasurementRow>(
+      ctx.db,
+      `${MEASUREMENT_SELECT} WHERE ${where.join(' AND ')} ORDER BY m.measured_at DESC, m.created_at DESC LIMIT ?`,
+      params,
+    ).map(mapMeasurement);
+    return { measurements };
+  });
+
+  app.post('/api/measurements', async (request, reply) => {
+    const auth = request.authUser!;
+    const parsed = z
+      .object({
+        metricId: z.string().min(1).max(40),
+        value: z.number().finite().optional(),
+        valueText: z.string().max(4000).optional(),
+        measuredAt: z.string().optional(),
+        note: z.string().max(2000).optional(),
+      })
+      .safeParse(request.body);
+    if (!parsed.success) throw badRequest('Проверьте поля измерения', 'VALIDATION_ERROR', parsed.error.issues);
+    const metric = getMetric(ctx.db, parsed.data.metricId);
+    if (!metric) throw badRequest('Неизвестная метрика', 'UNKNOWN_METRIC');
+    const id = insertMeasurement(ctx.db, {
+      userId: auth.id,
+      metricId: parsed.data.metricId,
+      value: parsed.data.value,
+      valueText: parsed.data.valueText,
+      measuredAt: parsed.data.measuredAt,
+      note: parsed.data.note,
+      source: 'manual',
+    });
+    writeAudit(ctx.db, auth.id, 'measurement.create', 'measurement', id, { metricId: parsed.data.metricId });
+    const row = get<MeasurementRow>(ctx.db, `${MEASUREMENT_SELECT} WHERE m.id = ? AND m.user_id = ?`, [id, auth.id])!;
+    return reply.code(201).send({ measurement: mapMeasurement(row) });
+  });
+
+  app.delete('/api/measurements/:id', async (request) => {
+    const auth = request.authUser!;
+    const params = z.object({ id: z.string().min(1) }).parse(request.params);
+    const existing = get<{ id: string }>(ctx.db, 'SELECT id FROM measurements WHERE id = ? AND user_id = ?', [params.id, auth.id]);
+    if (!existing) throw notFound('Измерение не найдено');
+    run(ctx.db, 'DELETE FROM measurements WHERE id = ? AND user_id = ?', [params.id, auth.id]);
+    writeAudit(ctx.db, auth.id, 'measurement.delete', 'measurement', params.id);
+    return { deleted: true };
+  });
+}

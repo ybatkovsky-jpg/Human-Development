@@ -1,0 +1,272 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Bot, Clock3, Download, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react';
+import { api, errorMessage } from '../lib/api';
+import { useAuth } from '../lib/auth';
+import { useTheme } from '../lib/theme';
+import { useToast } from '../lib/toast';
+import { Badge, Button, Card, ErrorState, Field, LoadingState, Modal, PageHeader, Spinner, Toggle } from '../components/ui';
+import type { AppConfigResponse, Theme } from '../lib/types';
+
+function timezoneOptions(): string[] {
+  try {
+    const intl = Intl as unknown as { supportedValuesOf?: (key: string) => string[] };
+    return intl.supportedValuesOf ? intl.supportedValuesOf('timeZone') : [];
+  } catch {
+    return [];
+  }
+}
+
+const themeOptions: Array<{ value: Theme; label: string }> = [
+  { value: 'system', label: 'Как в системе' },
+  { value: 'light', label: 'Светлая' },
+  { value: 'dark', label: 'Тёмная' },
+];
+
+const weekdays = [
+  { value: 1, label: 'Понедельник' },
+  { value: 2, label: 'Вторник' },
+  { value: 3, label: 'Среда' },
+  { value: 4, label: 'Четверг' },
+  { value: 5, label: 'Пятница' },
+  { value: 6, label: 'Суббота' },
+  { value: 0, label: 'Воскресенье' },
+];
+
+export function SettingsPage() {
+  const navigate = useNavigate();
+  const { me, refreshMe, logout } = useAuth();
+  const { theme, setTheme } = useTheme();
+  const { notify } = useToast();
+  const queryClient = useQueryClient();
+  const configQuery = useQuery<AppConfigResponse>({ queryKey: ['config'], queryFn: () => api('/api/config') });
+  const [form, setForm] = useState({
+    displayName: '',
+    timezone: 'UTC',
+    dailyMinutes: 60,
+    theme: theme as Theme,
+    dailyTasks: true,
+    weeklyReports: true,
+    challengeDeadlines: true,
+    telegramEnabled: false,
+    reminderHour: 9,
+    weeklyReportDay: 0,
+  });
+  const [aiPending, setAiPending] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteText, setDeleteText] = useState('');
+  const [deletePending, setDeletePending] = useState(false);
+  const [exportPending, setExportPending] = useState(false);
+  const timezones = useMemo(() => timezoneOptions(), []);
+
+  useEffect(() => {
+    if (!me) return;
+    setForm({
+      displayName: me.profile.displayName ?? me.user.displayName ?? '',
+      timezone: me.profile.timezone,
+      dailyMinutes: me.profile.dailyMinutes,
+      theme: me.profile.theme,
+      dailyTasks: me.profile.notificationPrefs.dailyTasks,
+      weeklyReports: me.profile.notificationPrefs.weeklyReports,
+      challengeDeadlines: me.profile.notificationPrefs.challengeDeadlines,
+      telegramEnabled: me.profile.notificationPrefs.telegramEnabled,
+      reminderHour: me.profile.notificationPrefs.reminderHour,
+      weeklyReportDay: me.profile.notificationPrefs.weeklyReportDay,
+    });
+  }, [me]);
+
+  const saveMutation = useMutation({
+    mutationFn: () =>
+      api('/api/me', {
+        method: 'PATCH',
+        body: {
+          displayName: form.displayName.trim() || undefined,
+          timezone: form.timezone.trim(),
+          dailyMinutes: form.dailyMinutes,
+          theme: form.theme,
+          notificationPrefs: {
+            dailyTasks: form.dailyTasks,
+            weeklyReports: form.weeklyReports,
+            challengeDeadlines: form.challengeDeadlines,
+            telegramEnabled: form.telegramEnabled,
+            reminderHour: form.reminderHour,
+            weeklyReportDay: form.weeklyReportDay,
+          },
+        },
+      }),
+    onSuccess: async () => {
+      setTheme(form.theme);
+      notify('Настройки сохранены', 'success');
+      await Promise.all([
+        refreshMe(),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+        queryClient.invalidateQueries({ queryKey: ['program'] }),
+        queryClient.invalidateQueries({ queryKey: ['directions'] }),
+      ]);
+    },
+    onError: (error) => notify(errorMessage(error), 'error'),
+  });
+
+  async function toggleAiConsent(allowed: boolean) {
+    setAiPending(true);
+    try {
+      await api('/api/me/ai-consent', { method: 'POST', body: { allowed } });
+      await Promise.all([refreshMe(), queryClient.invalidateQueries({ queryKey: ['aiStatus'] })]);
+      notify(allowed ? 'Согласие на AI-обработку включено' : 'Согласие на AI-обработку отозвано', 'success');
+    } catch (error) {
+      notify(errorMessage(error), 'error');
+    } finally {
+      setAiPending(false);
+    }
+  }
+
+  async function exportData() {
+    setExportPending(true);
+    try {
+      const data = await api<Record<string, unknown>>('/api/me/export');
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'human-development-2-export.json';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      notify('Экспорт подготовлен и скачан', 'success');
+    } catch (error) {
+      notify(errorMessage(error), 'error');
+    } finally {
+      setExportPending(false);
+    }
+  }
+
+  async function deleteAccount() {
+    if (deleteText.trim() !== 'УДАЛИТЬ') return;
+    setDeletePending(true);
+    try {
+      await api('/api/me', { method: 'DELETE', body: { confirm: 'DELETE' } });
+      setDeleteOpen(false);
+      logout();
+      navigate('/', { replace: true });
+      notify('Аккаунт и личные данные удалены. Исследовательский каталог сохранён.', 'info');
+    } catch (error) {
+      notify(errorMessage(error), 'error');
+    } finally {
+      setDeletePending(false);
+    }
+  }
+
+  function handleThemeChange(next: Theme) {
+    setForm((current) => ({ ...current, theme: next }));
+    setTheme(next);
+  }
+
+  if (!me) return <LoadingState />;
+  const config = configQuery.data;
+  const isTelegramLinked = me.telegram.linked;
+  const aiAvailable = Boolean(config?.ai.configured);
+  const aiConsented = me.consents.aiProcessing;
+
+  return (
+    <div className="stack-xl">
+      <PageHeader eyebrow="Аккаунт и границы" title="Настройки" description="Профиль, тема, ритм, уведомления и согласия. Изменения сохраняются отдельно от принятия адаптации программы." />
+      {configQuery.isError ? <ErrorState title="Конфигурация недоступна" message={errorMessage(configQuery.error)} onRetry={() => void configQuery.refetch()} /> : null}
+
+      <Card>
+        <h2 className="card-title" style={{ marginBottom: 14 }}>Профиль и ритм</h2>
+        <div className="form-stack">
+          <div className="form-grid">
+            <Field label="Как вас называть">
+              <input className="input" value={form.displayName} onChange={(event) => setForm({ ...form, displayName: event.target.value })} maxLength={80} />
+            </Field>
+            <Field label="Часовой пояс" hint="Влияет на даты заданий, напоминания и отчёты.">
+              <input className="input" list="settings-timezones" value={form.timezone} onChange={(event) => setForm({ ...form, timezone: event.target.value })} />
+              <datalist id="settings-timezones">{timezones.map((zone) => <option key={zone} value={zone} />)}</datalist>
+            </Field>
+            <Field label="Доступно минут в день" hint="Станет ограничением для будущих изменений программы; текущая программа останется прежней до принятия адаптации.">
+              <select className="select" value={form.dailyMinutes} onChange={(event) => setForm({ ...form, dailyMinutes: Number(event.target.value) })}>
+                {[...new Set([15, 30, 60, 90, form.dailyMinutes])].sort((a, b) => a - b).map((minutes) => <option key={minutes} value={minutes}>{minutes} минут</option>)}
+              </select>
+            </Field>
+            <Field label="Тема">
+              <select className="select" value={form.theme} onChange={(event) => handleThemeChange(event.target.value as Theme)}>
+                {themeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </Field>
+          </div>
+          <p className="field-hint">В production доступ к аккаунту должен быть только через Telegram. Локальный вход, если он включён в окружении, предназначен для проверки и не должен использоваться для реальных персональных данных.</p>
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="card-title" style={{ marginBottom: 6 }}>Уведомления</h2>
+        <p className="muted small" style={{ marginBottom: 14 }}>Внутренние уведомления остаются в приложении. Telegram-доставка включается отдельно и требует привязанного бота.</p>
+        <div className="stack-sm">
+          <Toggle checked={form.dailyTasks} onChange={(value) => setForm({ ...form, dailyTasks: value })} label="Ежедневный план" hint="Напоминание в выбранный час, если есть незакрытые задания." />
+          <Toggle checked={form.weeklyReports} onChange={(value) => setForm({ ...form, weeklyReports: value })} label="Недельный обзор" hint="Короткий отчёт о соблюдении и результате недели." />
+          <Toggle checked={form.challengeDeadlines} onChange={(value) => setForm({ ...form, challengeDeadlines: value })} label="Сроки испытаний" hint="Напоминание об активной попытке накануне или в день срока." />
+          <Toggle checked={form.telegramEnabled} onChange={(value) => setForm({ ...form, telegramEnabled: value })} label="Доставлять в Telegram" hint={isTelegramLinked ? 'Если бот настроен в окружении, уведомления будут отправлены в Telegram.' : 'Telegram не привязан к профилю. В локальном входе доставка недоступна.'} disabled={!isTelegramLinked} />
+          <div className="form-grid">
+            <Field label="Час напоминаний" hint="В вашем часовом поясе.">
+              <select className="select" value={form.reminderHour} onChange={(event) => setForm({ ...form, reminderHour: Number(event.target.value) })}>
+                {Array.from({ length: 24 }, (_, hour) => <option key={hour} value={hour}>{String(hour).padStart(2, '0')}:00</option>)}
+              </select>
+            </Field>
+            <Field label="День недельного обзора">
+              <select className="select" value={form.weeklyReportDay} onChange={(event) => setForm({ ...form, weeklyReportDay: Number(event.target.value) })}>
+                {weekdays.map((day) => <option key={day.value} value={day.value}>{day.label}</option>)}
+              </select>
+            </Field>
+          </div>
+        </div>
+        <div className="form-actions"><Button variant="primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>{saveMutation.isPending ? <Spinner /> : <Save size={16} />} Сохранить настройки</Button></div>
+      </Card>
+
+      <div className="page-grid-wide">
+        <Card>
+          <h2 className="card-title" style={{ marginBottom: 6 }}>AI-обработка</h2>
+          <p className="muted small" style={{ marginBottom: 14 }}>Согласие независимо от согласия на обработку данных. Его можно отозвать в любой момент; уже сохранённые заметки и измерения останутся.</p>
+          {!aiAvailable ? <div className="callout callout-info"><strong>Провайдер не настроен.</strong> В этом окружении AI-функции недоступны; управление согласием всё равно сохраняется. {config?.ai.error ? `Причина: ${config.ai.error}.` : ''}</div> : null}
+          <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить AI-обработку моих данных" hint={aiConsented ? 'Согласие включено. Отзыв возможен в любой момент.' : 'Без согласия AI-помощник не отвечает на запросы.'} disabled={aiPending} />
+          <div className="divider" />
+          <div className="between"><Link to="/app/privacy" className="link-button"><ShieldCheck size={15} style={{ verticalAlign: '-2px' }} /> Политика данных</Link><Badge tone={me.consents.privacy ? 'good' : 'danger'}>согласие на данные: {me.consents.privacy ? 'да' : 'нет'}</Badge></div>
+        </Card>
+        <Card>
+          <h2 className="card-title" style={{ marginBottom: 6 }}>Telegram</h2>
+          <p className="muted small" style={{ marginBottom: 14 }}>{isTelegramLinked ? 'Профиль связан с Telegram через проверенный initData.' : 'Профиль не связан с Telegram. В production регистрация и вход должны идти через Telegram Mini App.'}</p>
+          <div className="cluster">
+            <Badge tone={isTelegramLinked ? 'good' : 'neutral'}><Bot size={13} /> {isTelegramLinked ? 'подключён' : 'не подключён'}</Badge>
+            {me.telegram.botUsername ? <a className="btn btn-ghost btn-sm" href={`https://t.me/${me.telegram.botUsername}?startapp=open`} target="_blank" rel="noopener noreferrer">Открыть бота @{me.telegram.botUsername}</a> : <span className="muted small">бот не указан в окружении</span>}
+          </div>
+          {!isTelegramLinked ? <p className="field-hint" style={{ marginTop: 10 }}>Локальный вход не является производственным способом авторизации. Он предназначен для проверки на этом стенде.</p> : null}
+        </Card>
+      </div>
+
+      <Card>
+        <h2 className="card-title" style={{ marginBottom: 6 }}>Ваши данные</h2>
+        <p className="muted small" style={{ marginBottom: 14 }}>Экспорт включает профиль, цели, измерения, программы, задания, результаты, рекомендации, уведомления, AI-журнал и журнал действий. Секреты и токены не входят. Удаление необратимо.</p>
+        <div className="cluster">
+          <Button variant="ghost" onClick={() => void exportData()} disabled={exportPending}>{exportPending ? <Spinner /> : <Download size={16} />} Экспортировать JSON</Button>
+          <Button variant="danger" onClick={() => setDeleteOpen(true)}><Trash2 size={16} /> Удалить аккаунт</Button>
+        </div>
+        <div className="divider" />
+        <div className="cluster" style={{ justifyContent: 'space-between' }}>
+          <span className="muted small">{me.user.isDev ? 'Локальный профиль' : 'Telegram-профиль'} · часовой пояс {me.profile.timezone} · бюджет {me.profile.dailyMinutes} мин</span>
+          <Button variant="ghost" size="sm" onClick={() => { logout(); navigate('/', { replace: true }); }}><LogOut size={15} /> Выйти</Button>
+        </div>
+      </Card>
+
+      <Modal open={deleteOpen} onClose={() => { if (!deletePending) { setDeleteOpen(false); setDeleteText(''); } }} title="Удалить аккаунт и личные данные?" footer={<><Button variant="ghost" onClick={() => { setDeleteOpen(false); setDeleteText(''); }} disabled={deletePending}>Отмена</Button><Button variant="danger" onClick={() => void deleteAccount()} disabled={deletePending || deleteText.trim() !== 'УДАЛИТЬ'}>{deletePending ? 'Удаляем…' : 'Удалить навсегда'}</Button></>}>
+        <div className="form-stack">
+          <div className="callout callout-danger"><strong>Действие необратимо.</strong> Будут удалены профиль, цели, измерения, программы, задания, результаты, рекомендации, уведомления, AI-журнал и персональные настройки. Исследовательский каталог и справочные материалы не удаляются.</div>
+          <p className="muted">Если вы хотите сохранить копию, сначала выполните экспорт JSON.</p>
+          <Field label="Для подтверждения введите УДАЛИТЬ">
+            <input className="input" value={deleteText} onChange={(event) => setDeleteText(event.target.value)} autoComplete="off" placeholder="УДАЛИТЬ" />
+          </Field>
+        </div>
+      </Modal>
+    </div>
+  );
+}
