@@ -506,6 +506,16 @@ export interface ReplanConstraintsResult {
   effectiveFrom: string;
 }
 
+/**
+ * Single server/UI rule for the budget a limitations replan would apply: keep
+ * the planned version's budget, lower it to the profile cap if needed, and
+ * never increase it. Replanning cannot raise a budget; that is a separate
+ * adaptation decision.
+ */
+export function proposedReplanBudget(currentBudgetMinutes: number, profileDailyMinutes: number): number {
+  return Math.max(15, Math.min(currentBudgetMinutes, profileDailyMinutes, 240));
+}
+
 export function replanProgramWithConstraints(
   db: Db,
   userId: string,
@@ -539,7 +549,7 @@ export function replanProgramWithConstraints(
   // A limitations review must never undo a previously accepted budget
   // reduction. It can keep the current budget or lower it to the profile cap,
   // but an increase requires a separate adaptation decision.
-  const budgetMinutes = Math.max(15, Math.min(currentContent.budgetMinutes, profile.daily_minutes, 240));
+  const budgetMinutes = proposedReplanBudget(currentContent.budgetMinutes, profile.daily_minutes);
   let pausedTasks = 0;
   const result = transaction(db, () => {
     const scheduled = all<{ id: string; exercise_id: string | null }>(

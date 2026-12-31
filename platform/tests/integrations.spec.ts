@@ -458,7 +458,7 @@ describe('Scheduler, notifications and adaptation engine', () => {
       db,
       `INSERT INTO measurements (id, user_id, metric_id, value, measured_at, source, created_at)
        VALUES (?, ?, 'S05', 9, ?, 'test', ?)`,
-      [`adaptation-measurement-${Date.now()}`, tg.user.id, nowIso(), nowIso()],
+      [`adaptation-measurement-${Date.now()}`, tg.user.id, now.toISOString(), nowIso()],
     );
     const { maybeCreateAdaptationSuggestion, acceptRecommendation } = await import('../src/server/services/adaptation.js');
     const recommendation = maybeCreateAdaptationSuggestion(db, tg.user.id, now);

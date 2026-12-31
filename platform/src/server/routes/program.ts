@@ -9,12 +9,19 @@ import {
   getProgramVersion,
   latestVersionForProgram,
   parseProgramContent,
+  proposedReplanBudget,
   replanProgramWithConstraints,
   versionEffectiveOn,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
-import { daysBetween, isValidDateString, localDate } from '../utils.js';
-import { LIMITATION_CODES, normalizeExcludedExerciseIds, normalizeLimitations } from '../../shared/constraints.js';
+import { addDays, daysBetween, isValidDateString, localDate, parseJson } from '../utils.js';
+import {
+  LIMITATION_CODES,
+  limitationsExcludingDirection,
+  normalizeExcludedExerciseIds,
+  normalizeLimitations,
+  readStoredConstraints,
+} from '../../shared/constraints.js';
 import { getExercise } from '../services/catalog.js';
 import { writeAudit } from '../services/audit.js';
 
@@ -84,8 +91,61 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
     if (!version) throw notFound('Версия программы не найдена');
     const content = parseProgramContent(version);
     const latest = latestVersionForProgram(ctx.db, program.id);
+    const latestContent = latest ? parseProgramContent(latest) : content;
+    const plannedBudgetMinutes = proposedReplanBudget(
+      Number(latestContent.budgetMinutes) || profile.daily_minutes,
+      profile.daily_minutes,
+    );
     const currentWeekIndex = Math.max(0, Math.min(content.weeks.length - 1, Math.floor(daysBetween(program.start_date, viewDate) / 7)));
-    const currentWeek = content.weeks[currentWeekIndex];
+    const storedConstraints = readStoredConstraints(parseJson<Record<string, unknown>>(profile.constraints_json, {}));
+    const currentLimitations = storedConstraints.limitations;
+    const currentExcludedExerciseIds = storedConstraints.excludedExerciseIds;
+    const currentBlockedDirections = [...limitationsExcludingDirection(currentLimitations).entries()]
+      .map(([directionId, reason]) => ({ directionId, reason }));
+
+    // The visible week is assembled day by day from the version effective on
+    // that date. After a replan the current day may still use the old version
+    // (with explicitly paused items) while coming days already use the new one.
+    const weekStart = addDays(program.start_date, currentWeekIndex * 7);
+    const weekEndCandidate = addDays(weekStart, 6);
+    const weekEnd = weekEndCandidate > program.end_date ? program.end_date : weekEndCandidate;
+    const mergedDays = [];
+    for (let date = weekStart; date <= weekEnd; date = addDays(date, 1)) {
+      const dayVersion = versionEffectiveOn(ctx.db, program.id, date);
+      if (!dayVersion) continue;
+      const dayContent = parseProgramContent(dayVersion);
+      const dayWeekIndex = Math.floor(daysBetween(program.start_date, date) / 7);
+      const dayWeek = dayContent.weeks.find((week) => week.weekIndex === dayWeekIndex);
+      const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+      const day = dayWeek?.days.find((item) => item.weekday === weekday);
+      if (!day) continue;
+      const instanceRows = all<{ exercise_id: string | null; status: string }>(
+        ctx.db,
+        `SELECT t.exercise_id, ti.status FROM task_instances ti JOIN tasks t ON t.id = ti.task_id
+         WHERE ti.user_id = ? AND ti.due_date = ? AND t.program_version_id = ?`,
+        [auth.id, date, dayVersion.id],
+      );
+      const statusesByExercise = new Map<string, Set<string>>();
+      for (const row of instanceRows) {
+        if (!row.exercise_id) continue;
+        const statuses = statusesByExercise.get(row.exercise_id) ?? new Set<string>();
+        statuses.add(row.status);
+        statusesByExercise.set(row.exercise_id, statuses);
+      }
+      mergedDays.push({
+        ...day,
+        date,
+        version: dayVersion.version,
+        effectiveVersionId: dayVersion.id,
+        items: day.items.map((item) => {
+          const statuses = statusesByExercise.get(item.exerciseId);
+          const paused = Boolean(statuses?.has('cancelled'))
+            && ![...(statuses ?? [])].some((status) => status !== 'cancelled');
+          return { ...item, paused };
+        }),
+      });
+    }
+    const currentWeek = { ...content.weeks[currentWeekIndex], days: mergedDays };
     const versions = all<{ version: number; effective_from: string; change_reason: string | null; created_at: string }>(
       ctx.db,
       'SELECT version, effective_from, change_reason, created_at FROM program_versions WHERE program_id = ? ORDER BY version DESC',
@@ -112,16 +172,18 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
           effectiveFrom: latest.effective_from,
           changeReason: latest.change_reason,
           createdAt: latest.created_at,
+          budgetMinutes: latestContent.budgetMinutes,
         }
         : null,
       currentWeekIndex,
       currentWeek,
       budgetMinutes: content.budgetMinutes,
+      plannedBudgetMinutes,
       priorities: content.priorities,
       notes: content.notes,
-      limitations: content.limitations ?? [],
-      excludedExerciseIds: content.excludedExerciseIds ?? [],
-      blockedDirections: content.blockedDirections ?? [],
+      limitations: currentLimitations,
+      excludedExerciseIds: currentExcludedExerciseIds,
+      blockedDirections: currentBlockedDirections,
       versionHistory: versions.map((row) => ({
         version: row.version,
         effectiveFrom: row.effective_from,

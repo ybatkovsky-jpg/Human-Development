@@ -550,7 +550,7 @@ button.chip { font-family: inherit; }
   .mobile-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px; padding: 4px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: .67rem; font-weight: 650; text-decoration: none; cursor: pointer; }
   .mobile-nav-item.active { color: var(--primary); background: var(--primary-soft); }
   .mobile-nav-item:hover { text-decoration: none; }
-  .toast { bottom: 84px; right: 16px; }
+  .toast { top: calc(10px + env(safe-area-inset-top)); bottom: auto; left: 12px; right: 12px; max-width: none; }
   .page-head { flex-direction: column; gap: 12px; margin-bottom: 18px; }
   .page-actions { justify-content: flex-start; }
   .task-action-bar { gap: 7px; }

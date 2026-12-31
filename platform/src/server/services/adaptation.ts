@@ -9,6 +9,7 @@ import {
   getProgramVersion,
   latestVersionForProgram,
   parseProgramContent,
+  versionEffectiveOn,
 } from './program.js';
 import { SLEEP_DURATION_METRIC_ID, SLEEP_QUALITY_METRIC_ID } from '../../shared/metrics.js';
 import { metricNumericRange } from '../../shared/measurement-rules.js';
@@ -130,34 +131,53 @@ function numericRows(
   );
 }
 
+interface ObservationAnalysis {
+  latestByDay: DailyObservation[];
+  allValues: number[];
+  dayCount: number;
+}
+
 /**
- * Converts raw rows into at most one observation per local calendar day. The
- * latest valid value of the day wins, out-of-range and future values are
- * ignored, and observationCounts therefore count days, not rows.
+ * Converts raw rows into at most one "latest" observation per local calendar
+ * day while retaining every valid value for adverse-signal detection. An
+ * adverse morning reading therefore stays visible even if a normal evening
+ * reading is added; observationCounts count distinct local days, not rows.
+ * Out-of-range values and measurements with a timestamp after `now` are
+ * ignored.
  */
-function dailyObservations(
+function analyzeObservations(
   rows: DatedNumericRow[],
   metricId: string,
   timeZone: string,
   fromDay: string,
   toDay: string,
-): DailyObservation[] {
+  now: Date,
+): ObservationAnalysis {
   const range = metricNumericRange(metricId);
   const byDay = new Map<string, { value: number; order: string }>();
+  const days = new Set<string>();
+  const allValues: number[] = [];
   for (const row of rows) {
     if (typeof row.value !== 'number' || !Number.isFinite(row.value)) continue;
     if (!range || row.value < range.min || row.value > range.max) continue;
     const parsed = new Date(row.measured_at);
     if (Number.isNaN(parsed.getTime())) continue;
+    if (parsed.getTime() > now.getTime()) continue;
     const day = localDate(parsed, timeZone);
     if (day < fromDay || day > toDay) continue;
+    days.add(day);
+    allValues.push(row.value);
     const order = `${row.measured_at}|${row.created_at}`;
     const existing = byDay.get(day);
     if (!existing || order >= existing.order) byDay.set(day, { value: row.value, order });
   }
-  return [...byDay.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([day, entry]) => ({ day, value: entry.value }));
+  return {
+    latestByDay: [...byDay.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([day, entry]) => ({ day, value: entry.value })),
+    allValues,
+    dayCount: days.size,
+  };
 }
 
 function hasAdverseEvent(
@@ -168,6 +188,7 @@ function hasAdverseEvent(
   toDay: string,
   fromIso: string,
   toIso: string,
+  now: Date,
 ): boolean {
   const rows = all<DatedTextRow>(
     db,
@@ -180,6 +201,7 @@ function hasAdverseEvent(
     if (typeof row.value_text !== 'string' || row.value_text.trim().length === 0) continue;
     const parsed = new Date(row.measured_at);
     if (Number.isNaN(parsed.getTime())) continue;
+    if (parsed.getTime() > now.getTime()) continue;
     const day = localDate(parsed, timeZone);
     if (day >= fromDay && day <= toDay) return true;
   }
@@ -228,27 +250,33 @@ export function evaluateAdaptationSuggestion(db: Db, userId: string, now = new D
   // local calendar day is computed per row afterwards.
   const queryFrom = `${addDays(today, -(OBSERVATION_WINDOW_DAYS + 4))}T00:00:00.000Z`;
   const queryTo = `${addDays(today, 2)}T00:00:00.000Z`;
-  const fatigueDaily = dailyObservations(
+  const fatigueAnalysis = analyzeObservations(
     numericRows(db, userId, FATIGUE_METRIC_ID, queryFrom, queryTo),
     FATIGUE_METRIC_ID,
     timeZone,
     observationFrom,
     observationTo,
+    now,
   );
-  const sleepDurationDaily = dailyObservations(
+  const sleepDurationAnalysis = analyzeObservations(
     numericRows(db, userId, SLEEP_DURATION_METRIC_ID, queryFrom, queryTo),
     SLEEP_DURATION_METRIC_ID,
     timeZone,
     observationFrom,
     observationTo,
+    now,
   );
-  const sleepQualityDaily = dailyObservations(
+  const sleepQualityAnalysis = analyzeObservations(
     numericRows(db, userId, SLEEP_QUALITY_METRIC_ID, queryFrom, queryTo),
     SLEEP_QUALITY_METRIC_ID,
     timeZone,
     observationFrom,
     observationTo,
+    now,
   );
+  const fatigueDaily = fatigueAnalysis.latestByDay;
+  const sleepDurationDaily = sleepDurationAnalysis.latestByDay;
+  const sleepQualityDaily = sleepQualityAnalysis.latestByDay;
   const fatigueValues = fatigueDaily.map((item) => item.value);
   const sleepDurationValues = sleepDurationDaily.map((item) => item.value);
   const sleepQualityValues = sleepQualityDaily.map((item) => item.value);
@@ -259,9 +287,12 @@ export function evaluateAdaptationSuggestion(db: Db, userId: string, now = new D
   const latestSleepDuration = last(sleepDurationValues);
   const latestSleepQuality = last(sleepQualityValues);
 
-  const adverseFatigue = fatigueValues.some((value) => value >= FATIGUE_HIGH_THRESHOLD);
-  const adverseSleepDuration = sleepDurationValues.some((value) => value < SLEEP_DURATION_LOW_THRESHOLD);
-  const adverseSleepQuality = sleepQualityValues.some((value) => value <= SLEEP_QUALITY_LOW_THRESHOLD);
+  // Adverse signals are evaluated over every valid observation in the
+  // window, not only over the last value of each day. A normal evening value
+  // must not erase an adverse morning measurement.
+  const adverseFatigue = fatigueAnalysis.allValues.some((value) => value >= FATIGUE_HIGH_THRESHOLD);
+  const adverseSleepDuration = sleepDurationAnalysis.allValues.some((value) => value < SLEEP_DURATION_LOW_THRESHOLD);
+  const adverseSleepQuality = sleepQualityAnalysis.allValues.some((value) => value <= SLEEP_QUALITY_LOW_THRESHOLD);
   const adverseEvent = hasAdverseEvent(
     db,
     userId,
@@ -270,6 +301,7 @@ export function evaluateAdaptationSuggestion(db: Db, userId: string, now = new D
     observationTo,
     queryFrom,
     queryTo,
+    now,
   );
   const hasAdverse = adverseFatigue || adverseSleepDuration || adverseSleepQuality || adverseEvent;
 
@@ -284,9 +316,9 @@ export function evaluateAdaptationSuggestion(db: Db, userId: string, now = new D
   const currentBudget = Number(content.budgetMinutes) || profile.daily_minutes;
   const available = profile.daily_minutes;
   const observationCounts = {
-    sleepDuration: sleepDurationDaily.length,
-    sleepQuality: sleepQualityDaily.length,
-    fatigue: fatigueDaily.length,
+    sleepDuration: sleepDurationAnalysis.dayCount,
+    sleepQuality: sleepQualityAnalysis.dayCount,
+    fatigue: fatigueAnalysis.dayCount,
   };
   const sufficientObservations =
     observationCounts.sleepDuration >= MIN_OBSERVATION_DAYS_FOR_INCREASE
@@ -528,8 +560,17 @@ export function acceptRecommendation(db: Db, userId: string, id: string): { reco
     );
     run(
       db,
-      "UPDATE recommendations SET status = 'accepted', decided_at = ? WHERE id = ? AND user_id = ? AND status = 'pending'",
-      [decidedAt, id, userId],
+      "UPDATE recommendations SET status = 'accepted', decided_at = ?, action_json = ? WHERE id = ? AND user_id = ? AND status = 'pending'",
+      [
+        decidedAt,
+        JSON.stringify({
+          ...action,
+          createdProgramVersionId: result.version.id,
+          createdProgramVersion: result.version.version,
+        }),
+        id,
+        userId,
+      ],
     );
   });
   return { recommendation: mapRecommendation(getRecommendation(db, userId, id)!), programVersionId };
@@ -561,6 +602,58 @@ function isAdverseMeasurement(metricId: string, value: number | null | undefined
  * every pending adaptation offer; any other measurement expires pending load
  * increases because their grounds must be recalculated.
  */
+function pausePendingIncreaseAfterAdverseSignal(db: Db, userId: string, now: Date): boolean {
+  const profile = getProfileByUserId(db, userId);
+  const program = getProgramRow(db, userId);
+  if (!profile || !program || !program.active_version_id) return false;
+  const today = localDate(now, profile.timezone);
+  const pending = latestVersionForProgram(db, program.id);
+  const effective = versionEffectiveOn(db, program.id, today);
+  if (!pending || !effective) return false;
+  if (pending.id === effective.id || pending.effective_from <= today) return false;
+  if (pending.created_by !== 'adaptation') return false;
+  const pendingContent = parseProgramContent(pending);
+  const effectiveContent = parseProgramContent(effective);
+  const pendingBudget = Number(pendingContent.budgetMinutes) || 0;
+  const effectiveBudget = Number(effectiveContent.budgetMinutes) || 0;
+  if (pendingBudget <= effectiveBudget) return false;
+
+  // The increase was already accepted for tomorrow. A new adverse signal must
+  // stop it from taking effect; supersede it with a version that preserves
+  // the effective budget, then require a fresh recommendation confirmation.
+  const budget = Math.max(15, Math.min(effectiveBudget, profile.daily_minutes, 240));
+  const effectiveFrom = addDays(today, 1);
+  generateProgramWithinTransaction(db, userId, {
+    budgetMinutes: budget,
+    priorities: effectiveContent.priorities,
+    effectiveFrom,
+    createdBy: 'system',
+    changeReason: 'Увеличение нагрузки приостановлено: новое тревожное измерение',
+  });
+  run(
+    db,
+    `UPDATE recommendations SET status = 'expired', decided_at = ?
+     WHERE user_id = ? AND status = 'accepted'
+       AND json_extract(action_json, '$.createdProgramVersionId') = ?`,
+    [nowIso(), userId, pending.id],
+  );
+  run(
+    db,
+    `INSERT OR IGNORE INTO notifications (id, user_id, type, title, body, link, dedupe_key, created_at)
+     VALUES (?, ?, 'system', ?, ?, '/app/program', ?, ?)`,
+    [
+      newId(),
+      userId,
+      'Увеличение нагрузки приостановлено',
+      `Новое тревожное измерение отменило вступающее в силу увеличение бюджета. Бюджет сохранён на уровне ${budget} минут; новая версия вступает в силу ${effectiveFrom}. Рекомендация пересчитана — подтвердите её отдельно, если она появится.`,
+      `adaptation-paused:${pending.id}`,
+      nowIso(),
+    ],
+  );
+  maybeCreateAdaptationSuggestion(db, userId, now);
+  return true;
+}
+
 export function expireStaleRecommendationsForNewData(
   db: Db,
   userId: string,
@@ -568,11 +661,13 @@ export function expireStaleRecommendationsForNewData(
 ): number {
   const decidedAt = nowIso();
   if (isAdverseMeasurement(input.metricId, input.numericValue)) {
-    return run(
+    const expired = run(
       db,
       "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE user_id = ? AND status = 'pending'",
       [decidedAt, userId],
     );
+    pausePendingIncreaseAfterAdverseSignal(db, userId, new Date());
+    return expired;
   }
   return run(
     db,

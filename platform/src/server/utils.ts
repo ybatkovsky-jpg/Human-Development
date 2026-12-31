@@ -73,6 +73,46 @@ export function addDays(dateString: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+function timeZoneOffsetMs(instant: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(instant);
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? '0');
+  const localAsUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+  return localAsUtc - instant.getTime();
+}
+
+/**
+ * Returns the UTC instant for a wall-clock date/time in an IANA time zone.
+ * Used for date-only user input so that "2026-12-31" stays 2026-12-31 in the
+ * user's local calendar even for UTC+14 or UTC−12.
+ */
+export function zonedDateTimeToUtc(
+  dateString: string,
+  time: { hour: number; minute?: number; second?: number },
+  timeZone: string,
+): Date {
+  const [year, month, day] = dateString.split('-').map(Number);
+  const minute = time.minute ?? 0;
+  const second = time.second ?? 0;
+  const targetLocalAsUtc = Date.UTC(year, month - 1, day, time.hour, minute, second);
+  let guess = targetLocalAsUtc;
+  for (let iteration = 0; iteration < 4; iteration += 1) {
+    const offset = timeZoneOffsetMs(new Date(guess), timeZone);
+    const next = targetLocalAsUtc - offset;
+    if (next === guess) break;
+    guess = next;
+  }
+  return new Date(guess);
+}
+
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }

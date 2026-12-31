@@ -198,7 +198,7 @@ describe('H2-UX-06 service regressions', () => {
       expect(explanation.observationCounts).toEqual({ sleepDuration: 3, sleepQuality: 3, fatigue: 3 });
 
       // Adverse data arrives directly (isolating acceptance-time re-evaluation).
-      insertRawMeasurement(db, userId, 'S05', 10, new Date(now.getTime() + 1000).toISOString());
+      insertRawMeasurement(db, userId, 'S05', 10, now.toISOString());
 
       let thrown: any = null;
       try {
@@ -232,7 +232,7 @@ describe('H2-UX-06 service regressions', () => {
         userId,
         metricId: 'X04',
         valueText: 'Нежелательное событие: головокружение после практики',
-        measuredAt: new Date(now.getTime() + 1000).toISOString(),
+        measuredAt: now.toISOString(),
         source: 'test',
       });
       expect(get<{ status: string }>(db, 'SELECT status FROM recommendations WHERE id = ?', [recommendation!.id])?.status)
@@ -309,8 +309,8 @@ describe('H2-UX-06 service regressions', () => {
       // Safe observations on days -0, -1, -2 (7.5 h, 8/10, 3/10).
       // Today gets a very low fatigue value after a bad night: the average may
       // still be moderate, but the recent adverse day must block increase.
-      insertRawMeasurement(db, userId, 'P-SLEEP-HOURS', 3, new Date(now.getTime() + 1000).toISOString());
-      insertRawMeasurement(db, userId, 'S05', 1, new Date(now.getTime() + 2000).toISOString());
+      insertRawMeasurement(db, userId, 'P-SLEEP-HOURS', 3, now.toISOString());
+      insertRawMeasurement(db, userId, 'S05', 1, now.toISOString());
       const recommendation = maybeCreateAdaptationSuggestion(db, userId, now);
       expect(recommendation).not.toBeNull();
       expect(recommendation!.type).toBe('recovery');
@@ -801,7 +801,8 @@ describe('H2-UX-06 API regressions', () => {
     expect(current.json().program.viewDate).toBe(today);
     expect(current.json().pendingVersion?.version).toBe(2);
     expect(current.json().pendingVersion?.effectiveFrom).toBe(tomorrow);
-    expect(current.json().blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(false);
+    expect(current.json().limitations).toContain('mental_crisis');
+    expect(current.json().blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
 
     const future = await app.inject({ method: 'GET', url: `/api/program?date=${tomorrow}`, headers });
     expect(future.statusCode, JSON.stringify(future.json())).toBe(200);

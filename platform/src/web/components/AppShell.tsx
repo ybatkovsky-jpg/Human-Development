@@ -190,8 +190,11 @@ export function AppShell() {
   }
 
   async function handleLogout() {
-    await logout();
+    const result = await logout();
     navigate('/');
+    if (!result.serverRevoked) {
+      notify('Выход выполнен только на этом устройстве: сервер не подтвердил отзыв сессии. Старый токен может оставаться действующим — повторите выход, когда соединение восстановится.', 'error');
+    }
   }
 
   return (

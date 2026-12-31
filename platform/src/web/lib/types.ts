@@ -385,6 +385,7 @@ export interface ProgramItem {
   minutes: number;
   kind: TaskKind;
   reason: 'focus' | 'priority';
+  paused?: boolean;
 }
 
 export interface ProgramDay {
@@ -392,6 +393,9 @@ export interface ProgramDay {
   focusDirectionId: string;
   items: ProgramItem[];
   totalMinutes: number;
+  date?: string;
+  version?: number;
+  effectiveVersionId?: string;
 }
 
 export interface ProgramResponse {
@@ -414,10 +418,12 @@ export interface ProgramResponse {
     effectiveFrom: string;
     changeReason: string | null;
     createdAt: string;
+    budgetMinutes?: number;
   } | null;
   currentWeekIndex?: number;
   currentWeek?: { weekIndex: number; days: ProgramDay[] };
   budgetMinutes?: number;
+  plannedBudgetMinutes?: number;
   priorities?: string[];
   notes?: string[];
   limitations?: string[];

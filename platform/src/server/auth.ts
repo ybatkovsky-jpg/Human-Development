@@ -43,17 +43,19 @@ export async function signSessionToken(
 export async function verifySessionToken(token: string, secret: string): Promise<SessionTokenClaims | null> {
   try {
     const result = await jwtVerify(token, new TextEncoder().encode(secret), { algorithms: ['HS256'] });
-    const userId = typeof result.payload.sub === 'string' ? result.payload.sub : null;
+    const payload = result.payload;
+    const userId = typeof payload.sub === 'string' ? payload.sub : null;
     if (!userId) return null;
-    const rawVersion = result.payload.ses;
-    const sessionVersion = typeof rawVersion === 'number' && Number.isInteger(rawVersion) && rawVersion >= 0
-      ? rawVersion
-      : 0;
-    const rawTelegram = result.payload.tg;
-    const telegramUserId = typeof rawTelegram === 'number' && Number.isSafeInteger(rawTelegram)
-      ? rawTelegram
-      : null;
-    return { userId, sessionVersion, telegramUserId };
+    // Tokens issued before H2-UX-06 have neither `ses` nor `tg`. Treating the
+    // missing claims as 0/null would let a legacy Telegram JWT bypass the
+    // server-side identity binding, so such tokens are rejected outright and
+    // the user has to sign in again.
+    const rawVersion = payload.ses;
+    if (typeof rawVersion !== 'number' || !Number.isInteger(rawVersion) || rawVersion < 0) return null;
+    if (!('tg' in payload)) return null;
+    const rawTelegram = payload.tg;
+    if (rawTelegram !== null && !(typeof rawTelegram === 'number' && Number.isSafeInteger(rawTelegram))) return null;
+    return { userId, sessionVersion: rawVersion, telegramUserId: rawTelegram };
   } catch {
     return null;
   }

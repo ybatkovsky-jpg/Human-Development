@@ -1,12 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { AppContext } from '../context.js';
-import { all, get, run } from '../db/client.js';
+import { all, get, run, transaction, type Db } from '../db/client.js';
 import { badRequest, conflict, notFound } from '../errors.js';
 import { writeAudit } from '../services/audit.js';
 import { getMetric } from '../services/catalog.js';
 import { expireStaleRecommendationsForNewData } from '../services/adaptation.js';
-import { isValidDateString, localDate, newId, nowIso } from '../utils.js';
+import { isValidDateString, localDate, newId, nowIso, zonedDateTimeToUtc } from '../utils.js';
 import { isTextOnlyMetric, metricNumericRange } from '../../shared/measurement-rules.js';
 
 interface MeasurementRow {
@@ -61,7 +61,9 @@ export function normalizeMeasuredAt(input: string | undefined, timezone = 'UTC',
     if (input > localDate(now, timezone)) {
       throw badRequest('Нельзя указать будущую дату измерения', 'FUTURE_MEASUREMENT');
     }
-    return `${input}T12:00:00.000Z`;
+    // Store local noon converted to UTC. A fixed 12:00 UTC would be the next
+    // calendar day in UTC+13/+14 and the previous one in UTC−12.
+    return zonedDateTimeToUtc(input, { hour: 12 }, timezone).toISOString();
   }
   const parsed = new Date(input);
   if (Number.isNaN(parsed.getTime())) throw badRequest('Некорректная дата измерения', 'INVALID_DATE');
@@ -72,7 +74,25 @@ export function normalizeMeasuredAt(input: string | undefined, timezone = 'UTC',
 }
 
 export function insertMeasurement(
-  db: Parameters<typeof run>[0],
+  db: Db,
+  input: {
+    userId: string;
+    metricId: string;
+    value?: number | null;
+    valueText?: string | null;
+    measuredAt?: string;
+    note?: string | null;
+    source?: string;
+  },
+): string {
+  const inTransaction = Boolean((db as Db & { isTransaction?: boolean }).isTransaction);
+  return inTransaction
+    ? insertMeasurementWithinTransaction(db, input)
+    : transaction(db, () => insertMeasurementWithinTransaction(db, input));
+}
+
+function insertMeasurementWithinTransaction(
+  db: Db,
   input: {
     userId: string;
     metricId: string;

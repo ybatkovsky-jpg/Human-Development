@@ -4,6 +4,7 @@ import { createHmac } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { completeOnboarding, loginDev } from './helpers';
+import { AI_CONSENT_VERSION } from '../../src/shared/legal';
 
 test.describe.configure({ timeout: 600_000 });
 
@@ -319,7 +320,7 @@ test('изменение ограничений после регистраци�
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('С сегодняшнего дня будут приостановлены');
   await expect(dialog).toContainText('История, уже выполненные задания и результаты сохраняются');
-  await expect(dialog).toContainText('Бюджет: сейчас 30 минут; после пересмотра — 30 минут');
+  await expect(dialog).toContainText('Бюджет действующей версии — 30 минут; последней запланированной — 30 минут; после пересмотра — 30 минут');
   await page.getByRole('button', { name: 'Подтвердить и пересобрать' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Ограничения сохранены' })).toBeVisible();
   const after = await apiFromPage<any>(page, '/api/program');
@@ -329,7 +330,8 @@ test('изменение ограничений после регистраци�
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   const tomorrowIso = tomorrow.toISOString().slice(0, 10);
   expect(after.pendingVersion?.effectiveFrom).toBe(tomorrowIso);
-  expect(after.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(false);
+  expect(after.limitations).toContain('mental_crisis');
+  expect(after.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
   const pendingPlan = await apiFromPage<any>(page, `/api/program?date=${tomorrowIso}`);
   expect(pendingPlan.program.version).toBe(2);
   expect(pendingPlan.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
@@ -346,7 +348,9 @@ test('изменение ограничений после регистраци�
   }, { startIso, endIso });
   await page.goto('/app/program', { waitUntil: 'networkidle' });
   await expect(page.getByText(/Изменения вступают в силу/)).toBeVisible();
-  await expect(page.getByText(/показанная неделя относятся к действующей версии 1/)).toBeVisible();
+  await expect(page.getByText(/Сегодняшние задания относятся к действующей версии 1/)).toBeVisible();
+  await expect(page.getByText('Автоматическое назначение ограничено вашими ответами.')).toBeVisible();
+  await expect(page.getByText('Учтённые ограничения.')).toBeVisible();
   await expect(page.getByText(`${expectedWeek} · семь последовательных дней программы.`)).toBeVisible();
 });
 
@@ -655,6 +659,103 @@ test('действующий токен A не принимается, если 
   await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
   await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
   await context.close();
+});
+
+test('подтверждение пересмотра показывает бюджет будущей версии, совпадающий с результатом сервера', async ({ page }) => {
+  test.setTimeout(180_000);
+  await loginDev(page, 'UX Planned Budget');
+  await completeOnboarding(page, { budget: 60, goal: 'UX Budget: сверить бюджет подтверждения с сервером' });
+  await apiFromPage(page, '/api/me', 'PATCH', { dailyMinutes: 30 });
+  await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  const before = await apiFromPage<any>(page, '/api/program');
+  expect(before.budgetMinutes).toBe(60);
+  expect(before.plannedBudgetMinutes).toBe(30);
+  await expect(page.getByText(/Бюджет действующей версии: 60 минут; бюджет последней запланированной версии \(он сохранится при пересмотре\): 30 минут/)).toBeVisible();
+  await page.getByRole('checkbox', { name: /Исключить публичные выступления и показ работ/ }).check();
+  const dialog = page.getByRole('dialog', { name: 'Пересчитать будущую программу?' });
+  await page.getByRole('button', { name: 'Пересмотреть будущую программу' }).click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('Бюджет действующей версии — 60 минут; последней запланированной — 30 минут; после пересмотра — 30 минут');
+  await page.getByRole('button', { name: 'Подтвердить и пересобрать' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Ограничения сохранены' })).toBeVisible();
+  const after = await apiFromPage<any>(page, '/api/program');
+  expect(after.program.version).toBe(1);
+  expect(after.budgetMinutes).toBe(60);
+  expect(after.plannedBudgetMinutes).toBe(30);
+  expect(after.pendingVersion?.version).toBe(2);
+  expect(after.pendingVersion?.budgetMinutes).toBe(30);
+  const tomorrow = new Date(`${after.program.today}T00:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const future = await apiFromPage<any>(page, `/api/program?date=${tomorrow.toISOString().slice(0, 10)}`);
+  expect(future.program.version).toBe(2);
+  expect(future.budgetMinutes).toBe(30);
+});
+
+test('офлайн-выход очищает локальную сессию и не сообщает об успешном серверном отзыве', async ({ page, request }) => {
+  test.setTimeout(120_000);
+  await loginDev(page, 'UX Offline Logout');
+  await completeOnboarding(page, { budget: 30, goal: 'UX Logout: проверить офлайн-выход' });
+  await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  const oldToken = await page.evaluate(() => window.localStorage.getItem('hd2_token'));
+  expect(oldToken).toBeTruthy();
+  let logoutRequests = 0;
+  await page.route('**/api/auth/logout', (route) => {
+    logoutRequests += 1;
+    return route.abort();
+  });
+  await page.getByRole('button', { name: 'Выйти', exact: true }).click();
+  await page.waitForURL((url) => url.pathname === '/', { timeout: 15_000 });
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
+  expect(logoutRequests).toBe(1);
+  await expect(page.getByText(/Выход выполнен только на этом устройстве/)).toBeVisible();
+  const stillActive = await request.get('/api/me', { headers: { authorization: `Bearer ${oldToken}` } });
+  expect(stillActive.status()).toBe(200);
+});
+
+test('включение AI-согласия в настройках и AI-помощнике передаёт получателя и версию условий', async ({ page }) => {
+  test.setTimeout(180_000);
+  await loginDev(page, 'UX AI Recipient Client');
+  await completeOnboarding(page, { budget: 30, goal: 'UX AI: проверить payload согласия' });
+  const captured: Array<Record<string, unknown>> = [];
+  const status = {
+    provider: 'openai',
+    configured: true,
+    model: 'model-x',
+    error: null,
+    hasConsent: false,
+    kindOptions: ['chat', 'progress_analysis', 'exercise_explanation', 'program_advice', 'report'],
+    connection: { state: 'unverified', checkedAt: null, error: null, apiReachable: null, modelVerified: null },
+    processingLocation: 'external',
+    endpointHost: 'ai.example.test',
+    recipientKey: 'recipient-x',
+    dataCategories: ['Профиль и цели', 'Измерения'],
+  };
+  await page.route('**/api/ai/status', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(status),
+  }));
+  await page.route('**/api/me/ai-consent', (route) => {
+    const body = (route.request().postDataJSON() ?? {}) as Record<string, unknown>;
+    captured.push(body);
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ aiProcessingAllowed: Boolean(body.allowed) }),
+    });
+  });
+
+  await page.goto('/app/ai', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Разрешить AI-обработку' }).click();
+  await expect.poll(() => captured.length).toBe(1);
+  expect(captured[0]).toMatchObject({ allowed: true, recipient: 'recipient-x', consentVersion: AI_CONSENT_VERSION });
+
+  await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  const toggleLabel = page.locator('label.toggle').filter({ hasText: 'Разрешить передачу перечисленных данных' });
+  await expect(toggleLabel).toBeVisible();
+  await toggleLabel.click();
+  await expect.poll(() => captured.length).toBe(2);
+  expect(captured[1]).toMatchObject({ allowed: true, recipient: 'recipient-x', consentVersion: AI_CONSENT_VERSION });
 });
 
 test('выход отзывает серверную сессию; ошибка очистки CloudStorage не восстанавливает старый доступ', async ({ browser, request }) => {

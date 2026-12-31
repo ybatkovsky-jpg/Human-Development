@@ -8,6 +8,7 @@ import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import { Badge, Button, Card, ErrorState, LoadingState, PageHeader, SectionHeader, Spinner } from '../components/ui';
 import type { AiChatResponse, AiStatus, ExerciseDetailResponse } from '../lib/types';
+import { AI_CONSENT_VERSION } from '../../shared/legal';
 
 type AiKind = 'chat' | 'progress_analysis' | 'exercise_explanation' | 'program_advice' | 'report';
 interface ChatMessage {
@@ -60,7 +61,14 @@ export function AiPage() {
   async function allowAi() {
     setConsentPending(true);
     try {
-      await api('/api/me/ai-consent', { method: 'POST', body: { allowed: true } });
+      await api('/api/me/ai-consent', {
+        method: 'POST',
+        body: {
+          allowed: true,
+          recipient: statusQuery.data?.recipientKey,
+          consentVersion: AI_CONSENT_VERSION,
+        },
+      });
       await Promise.all([
         refreshMe(),
         queryClient.invalidateQueries({ queryKey: ['aiStatus'] }),
@@ -68,6 +76,7 @@ export function AiPage() {
       notify('Согласие на AI-обработку включено. Его можно отозвать в настройках.', 'success');
     } catch (err) {
       notify(errorMessage(err), 'error');
+      await queryClient.invalidateQueries({ queryKey: ['aiStatus'] });
     } finally {
       setConsentPending(false);
     }

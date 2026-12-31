@@ -144,10 +144,30 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
 
   app.post('/api/me/ai-consent', async (request) => {
     const auth = request.authUser!;
-    const parsed = z.object({ allowed: z.boolean() }).safeParse(request.body);
+    const parsed = z
+      .object({
+        allowed: z.boolean(),
+        recipient: z.string().min(1).max(128).optional(),
+        consentVersion: z.string().min(1).max(128).optional(),
+      })
+      .safeParse(request.body);
     if (!parsed.success) throw badRequest('Некорректное значение согласия AI', 'VALIDATION_ERROR');
-    if (parsed.data.allowed && !ctx.config.aiConfigured) {
-      throw badRequest('AI-провайдер не настроен: согласие с получателем данных сейчас невозможно.', 'AI_NOT_CONFIGURED');
+    if (parsed.data.allowed) {
+      if (!ctx.config.aiConfigured) {
+        throw badRequest('AI-провайдер не настроен: согласие с получателем данных сейчас невозможно.', 'AI_NOT_CONFIGURED');
+      }
+      if (
+        parsed.data.recipient !== aiRecipientKey(ctx.config)
+        || parsed.data.consentVersion !== AI_CONSENT_VERSION
+      ) {
+        // The page may have been opened before the provider/endpoint/model
+        // changed. Consent is valid only for the recipient the user actually
+        // saw; revocation (allowed:false) stays available unconditionally.
+        throw badRequest(
+          'Получатель AI-данных или условия согласия изменились. Обновите страницу и подтвердите согласие заново.',
+          'AI_CONSENT_RECIPIENT_CHANGED',
+        );
+      }
     }
     const profile = ensureProfile(ctx.db, auth.id);
     const consents = parseJson<Record<string, unknown>>(profile.consents_json, {});

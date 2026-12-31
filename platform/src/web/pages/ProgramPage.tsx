@@ -66,7 +66,7 @@ export function ProgramPage() {
       </div>
 
       {pendingVersion ? (
-        <div className="callout callout-info"><strong>Изменения вступают в силу {pendingVersion.effectiveFrom}.</strong> Сегодняшние задания и показанная неделя относятся к действующей версии {program.version}. С указанной даты календарь и программа начнут использовать версию {pendingVersion.version}. {pendingVersion.changeReason ? `Причина: ${pendingVersion.changeReason}.` : ''}</div>
+        <div className="callout callout-info"><strong>Изменения вступают в силу {pendingVersion.effectiveFrom}.</strong> Сегодняшние задания относятся к действующей версии {program.version}. С указанной даты расписание и календарь используют версию {pendingVersion.version}; будущие дни этой недели уже показаны по новой версии. {pendingVersion.changeReason ? `Причина: ${pendingVersion.changeReason}.` : ''}</div>
       ) : null}
 
       {(data.blockedDirections ?? []).length > 0 ? (
@@ -109,7 +109,7 @@ export function ProgramPage() {
                 return (
                   <div key={weekday} className="card" style={{ padding: 16, boxShadow: 'none', background: 'var(--surface-2)' }}>
                     <div className="between" style={{ marginBottom: 10 }}>
-                      <div className="cluster"><strong>{DAY_LABELS[weekday]}</strong>{focus ? <Badge tone="neutral"><DirectionIcon name={focus.icon} size={12} /> {focus.name}</Badge> : null}</div>
+                      <div className="cluster"><strong>{DAY_LABELS[weekday]}</strong>{day.date ? <span className="muted small">{formatDate(day.date)}</span> : null}{day.version ? <Badge tone="neutral">v{day.version}</Badge> : null}{focus ? <Badge tone="neutral"><DirectionIcon name={focus.icon} size={12} /> {focus.name}</Badge> : null}</div>
                       <span className="muted small"><Clock3 size={13} style={{ verticalAlign: '-2px' }} /> {day.totalMinutes} мин</span>
                     </div>
                     {day.items.length === 0 ? <p className="muted small">Свободный день или день без отдельного задания.</p> : (
@@ -120,9 +120,9 @@ export function ProgramPage() {
                             <div className="between" key={`${item.exerciseId}-${index}`} style={{ alignItems: 'flex-start', gap: 12 }}>
                               <div>
                                 <Link to={`/app/exercises/${item.exerciseId}`} className="link-reset" style={{ fontWeight: 650 }}>{exercise?.name ?? item.exerciseId}</Link>
-                                <div className="muted small">{KIND_LABELS[item.kind] ?? item.kind} {item.reason === 'priority' ? '· дополнительный приоритет' : '· основной фокус дня'}</div>
+                                <div className="muted small">{KIND_LABELS[item.kind] ?? item.kind} {item.paused ? '· приостановлено до пересмотра ограничений' : item.reason === 'priority' ? '· дополнительный приоритет' : '· основной фокус дня'}</div>
                               </div>
-                              <Badge tone={item.reason === 'priority' ? 'primary' : 'neutral'}>{item.minutes} мин</Badge>
+                              <Badge tone={item.paused ? 'warn' : item.reason === 'priority' ? 'primary' : 'neutral'}>{item.paused ? 'приостановлено' : `${item.minutes} мин`}</Badge>
                             </div>
                           );
                         })}

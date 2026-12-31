@@ -44,7 +44,7 @@ interface AuthContextValue {
   isLoading: boolean;
   loginDev: (displayName: string, acceptPrivacy: boolean) => Promise<AuthResponse>;
   loginTelegram: (acceptPrivacy: boolean) => Promise<AuthResponse>;
-  logout: () => Promise<void>;
+  logout: () => Promise<{ serverRevoked: boolean }>;
   refreshMe: () => Promise<void>;
 }
 
@@ -188,17 +188,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response;
   }, [activateSession]);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (): Promise<{ serverRevoked: boolean }> => {
+    let serverRevoked = true;
     if (token) {
       try {
         await api('/api/auth/logout', { method: 'POST', body: {} });
       } catch {
         // Local logout must still complete if the request cannot reach the
-        // server. The cleanup marker above prevents a stale CloudStorage token
-        // from silently restoring the session.
+        // server. The caller receives serverRevoked=false and must not claim
+        // that the server-side session was terminated.
+        serverRevoked = false;
       }
     }
     await clearSession();
+    return { serverRevoked };
   }, [token, clearSession]);
 
   const refreshMe = useCallback(async () => {

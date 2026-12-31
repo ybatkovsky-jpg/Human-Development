@@ -24,10 +24,16 @@ export function makeAuthPreHandler(
     if ((bundle.rawUser.session_version ?? 0) !== claims.sessionVersion) {
       throw unauthorized('Сессия завершена. Войдите снова.', 'SESSION_REVOKED');
     }
-    // Telegram-issued sessions are bound to the Telegram identity. When the
-    // client restores a saved token inside another user's Telegram WebView,
-    // the server (not the client) must reject it before any data is returned.
-    if (claims.telegramUserId !== null) {
+    // A Telegram-linked account is bound to its Telegram identity even if a
+    // token somehow lacks the `tg` claim. The check is driven by the stored
+    // account link, not only by token claims, so legacy/mismatched tokens
+    // cannot bypass it. Telegram-issued tokens for non-linked accounts are
+    // inconsistent and rejected as well.
+    const linkedTelegramId = bundle.rawUser.telegram_user_id;
+    if (linkedTelegramId !== null) {
+      if (claims.telegramUserId !== null && claims.telegramUserId !== linkedTelegramId) {
+        throw unauthorized('Сессия принадлежит другому пользователю Telegram', 'TELEGRAM_IDENTITY_MISMATCH');
+      }
       const header = request.headers['x-telegram-init-data'];
       const initData = Array.isArray(header) ? header[0] : header;
       if (!initData) {
@@ -39,12 +45,11 @@ export function makeAuthPreHandler(
       const verified = verifyTelegramInitData(initData, options.telegramBotToken, {
         maxAgeSeconds: 30 * 24 * 60 * 60,
       });
-      if (
-        verified.user.id !== claims.telegramUserId
-        || bundle.rawUser.telegram_user_id !== verified.user.id
-      ) {
+      if (verified.user.id !== linkedTelegramId) {
         throw unauthorized('Сессия принадлежит другому пользователю Telegram', 'TELEGRAM_IDENTITY_MISMATCH');
       }
+    } else if (claims.telegramUserId !== null) {
+      throw unauthorized('Сессия принадлежит другому пользователю Telegram', 'TELEGRAM_IDENTITY_MISMATCH');
     }
     request.authUser = bundle.user;
   };
