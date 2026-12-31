@@ -299,9 +299,9 @@ button.chip { font-family: inherit; }
 .direction-card h3 { font-size: 1.06rem; margin-bottom: 5px; }
 .direction-card p { color: var(--muted); font-size: .86rem; line-height: 1.45; flex: 1; }
 .direction-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .8rem; color: var(--muted); }
-.direction-mini { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: inherit; text-decoration: none; min-height: 96px; }
+.direction-mini { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: inherit; text-decoration: none; min-height: 96px; min-width: 0; }
 .direction-mini:hover { border-color: var(--border-strong); text-decoration: none; }
-.direction-mini strong { font-size: .84rem; line-height: 1.25; }
+.direction-mini strong { font-size: .84rem; line-height: 1.25; overflow-wrap: anywhere; }
 .direction-mini .direction-icon { width: 30px; height: 30px; border-radius: 9px; }
 .direction-banner { display: flex; align-items: center; gap: 14px; border-radius: var(--radius); padding: 18px 20px; background: color-mix(in srgb, var(--direction-color, var(--primary)) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--direction-color, var(--primary)) 28%, var(--border)); }
 .direction-banner h1 { margin-bottom: 3px; }
@@ -513,14 +513,14 @@ button.chip { font-family: inherit; }
   .hero-title { font-size: clamp(2.6rem, 6vw, 4.6rem); }
 }
 @media (max-width: 1020px) {
-  .page-grid, .task-detail-grid, .ai-layout { grid-template-columns: 1fr; }
-  .page-grid-wide { grid-template-columns: 1fr; }
+  .page-grid, .task-detail-grid, .ai-layout { grid-template-columns: minmax(0, 1fr); }
+  .page-grid-wide { grid-template-columns: minmax(0, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .auth-layout { grid-template-columns: 1fr; max-width: 640px; gap: 18px; align-items: start; }
+  .auth-layout { grid-template-columns: minmax(0, 1fr); max-width: 640px; gap: 18px; align-items: start; }
   .auth-intro { padding-top: 24px; }
   .auth-intro h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
-  .landing-hero { grid-template-columns: 1fr; padding-top: 24px; }
+  .landing-hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .hero-visual { min-height: 430px; order: -1; }
   .constellation { max-width: 420px; }
 }
@@ -542,7 +542,7 @@ button.chip { font-family: inherit; }
   .task-action-bar { gap: 7px; }
   .direction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .landing-directions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: minmax(0, 1fr); }
   .landing-nav a:not(.landing-nav-cta) { display: none; }
   .landing-header { padding: 16px 0; }
   .hero-visual { min-height: 360px; }
@@ -554,7 +554,7 @@ button.chip { font-family: inherit; }
 @media (max-width: 720px) {
   .content { padding-left: 13px; padding-right: 13px; }
   .card { padding: 16px; border-radius: 16px; }
-  .grid-4, .grid-3, .grid-2, .form-grid, .form-grid-3, .direction-grid, .priority-grid { grid-template-columns: 1fr; }
+  .grid-4, .grid-3, .grid-2, .form-grid, .form-grid-3, .direction-grid, .priority-grid { grid-template-columns: minmax(0, 1fr); }
   .direction-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-4.metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-grid, .page-grid-wide { gap: 16px; }
@@ -585,9 +585,9 @@ button.chip { font-family: inherit; }
 }
 @media (max-width: 420px) {
   .topbar-actions .btn { padding: 8px 10px; }
-  .metrics-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: minmax(0, 1fr); }
   .constellation-node { font-size: .64rem; padding: 5px 7px; }
-  .direction-mini-grid { grid-template-columns: 1fr 1fr; }
+  .direction-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .segmented { width: 100%; }
   .segmented button { flex: 1; }
 }
