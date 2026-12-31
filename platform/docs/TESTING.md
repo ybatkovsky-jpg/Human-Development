@@ -79,6 +79,8 @@ TypeScript закреплён на `6.0.3`: `typescript-eslint` 8.79.0 подд�
 
 Подробные матрицы и ограничения: [H2-UX-04-ACCEPTANCE.md](H2-UX-04-ACCEPTANCE.md), [H2-UX-05-ACCEPTANCE.md](H2-UX-05-ACCEPTANCE.md), [H2-UX-06-ACCEPTANCE.md](H2-UX-06-ACCEPTANCE.md), [H2-UX-07-ACCEPTANCE.md](H2-UX-07-ACCEPTANCE.md), [H2-UX-08-ACCEPTANCE.md](H2-UX-08-ACCEPTANCE.md) и [H2-UX-09-ACCEPTANCE.md](H2-UX-09-ACCEPTANCE.md).
 
+Финальная независимая UX-приёмка Веры: **ACCEPTED** по HEAD `d419a14` ([H2-UX-09-REVIEW.md](vera/H2-UX-09-REVIEW.md)); H2-UX-01–09 CLOSED. Следующий гейт — H2-STG-01; staging/security/mobile UAT не проверены.
+
 - 17 скриншотов мобильной ширины 390 px сохранены в `docs/screenshots/h2-ux-04/` (они перегенерированы после H2-UX-09; в скриншотах входа виден тестовый Telegram-способ).
 - На каждом экране проверены `h1`, отсутствие горизонтальной прокрутки и axe-нарушений, а также размеры целевых областей; selector включает кнопки, ссылки-кнопки, навигацию, поля, `summary`, textarea и range, а также подписи чекбоксов.
 - Onboarding: на всех четырёх ширинах проверяются шаг 0 (required error, заполненное состояние), шаг 1 (required error, заполненное), шаг 2 (смешанные null/числовые самооценки), шаг 3 (предпросмотр, AI-согласие недоступно без провайдера) и успешное создание.

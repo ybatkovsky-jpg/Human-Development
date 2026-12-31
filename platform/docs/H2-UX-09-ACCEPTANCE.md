@@ -1,6 +1,8 @@
 # H2-UX-09 — закрытие R35 и H2-OBS-01
 
-**Статус:** локальная реализация H2-UX-09 завершена и автоматизированно проверена. **Повторное независимое ревью Веры ещё не проводилось.**
+**Статус:** локальная реализация H2-UX-09 завершена, автоматизированно проверена и **принята Верой**: `ACCEPTED`, `H2-UX-01–09: CLOSED`. Остальные контуры (staging, security, mobile UAT) не закрыты.
+
+> **Итог независимой приёмки:** Вера проверила HEAD `d419a14a9742` (ревью: [H2-UX-09-REVIEW.md](vera/H2-UX-09-REVIEW.md)): R35 — PASS, H2-OBS-01 — PASS, R01–R34 — CLOSED, Vitest 63/63, Playwright 19/19, оба CI run — SUCCESS; новых замечаний, блокирующих UX-приёмку, нет. Следующий гейт — **H2-STG-01** (отдельная интеграционная/staging-приёмка). Merge — **HOLD**, production — **NO-GO**, научная приёмка не изменена.
 
 - Ветка: `feature/human2-platform`, PR #1: https://github.com/ybatkovsky-jpg/Human-Development/pull/1
 - Проверенное Верой ревью H2-UX-08: HEAD `a4678e995f3e0168d71c02ce6ab32ba356734739`; полный текст сохранён в [H2-UX-08-REVIEW.md](vera/H2-UX-08-REVIEW.md). Вердикт: `CHANGES_REQUIRED` по одному MEDIUM H2-R35 и LOW H2-OBS-01; BLOCKER/HIGH — 0/0. R31, R33, R34 признаны PASS; R32 — PARTIAL из-за пограничного дефекта дублей.

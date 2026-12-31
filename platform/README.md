@@ -9,7 +9,7 @@
 | Контур | Статус |
 |---|---|
 | Backend + SQLite + каталог 58 упражнений / 39 метрик | `LOCAL VERIFIED` |
-| Frontend, 17 обязательных экранов, темы, mobile-first | `LOCAL VERIFIED` + Playwright E2E; H2-UX-09 локально проверен, повторное независимое ревью Веры ожидает |
+| Frontend, 17 обязательных экранов, темы, mobile-first | `LOCAL VERIFIED` + Playwright E2E; UX/UI-приёмка **ACCEPTED Верой** (H2-UX-01–09 CLOSED); staging не проверен |
 | Полный пользовательский цикл | `LOCAL VERIFIED` (E2E, production build) |
 | Telegram initData, webhook, бот, доставка уведомлений | `LOCAL PROTOCOL VERIFIED` против локального HTTP-двойника; реальный Telegram **не проверен** |
 | AI-провайдер | Адаптеры `openai`/`ollama`; OpenAI-совместимый протокол `LOCAL PROTOCOL VERIFIED`. Реальный внешний провайдер/локальная модель **не проверены** |
@@ -95,6 +95,7 @@ npm run db:backup       # VACUUM INTO копия в backups/
 - [H2-UX-08 — закрытие R31–R34](docs/H2-UX-08-ACCEPTANCE.md)
 - [Повторное ревью H2-UX-08](docs/vera/H2-UX-08-REVIEW.md)
 - [H2-UX-09 — закрытие R35 и H2-OBS-01](docs/H2-UX-09-ACCEPTANCE.md)
+- [Финальная приёмка H2-UX-09 Верой](docs/vera/H2-UX-09-REVIEW.md)
 - [Скриншоты проверенных экранов](docs/screenshots/)
 
 ## Данные и этика
@@ -105,5 +106,5 @@ npm run db:backup       # VACUUM INTO копия в backups/
 
 - Docker/PostgreSQL в текущей среде недоступны; используется обоснованная альтернатива SQLite.
 - Нет реальных Telegram-токена/домена и AI-ключей; соответствующие статусы нельзя повышать до `STAGING VERIFIED`.
-- Вера провела независимые статические ревью H2-UX-03, H2-UX-04, H2-UX-05, H2-UX-06, H2-UX-07 и H2-UX-08 (без запуска приложения) и во всех случаях выставила `CHANGES_REQUIRED`: UX-01–UX-12, H2-R01–R13, H2-R14–R23, H2-R24–R30, H2-R31–R34, затем H2-R35 и LOW H2-OBS-01. Исправления H2-R35/H2-OBS-01 внесены в H2-UX-09 и локально проверены; повторное независимое ревью нового HEAD ожидает. Это не заменяет staging/security-приёмку.
+- Вера провела независимые статические ревью H2-UX-03…H2-UX-08 (без запуска приложения) и выставляла `CHANGES_REQUIRED` (UX-01–UX-12, H2-R01–R13, H2-R14–R23, H2-R24–R30, H2-R31–R34, H2-R35 + LOW H2-OBS-01); все замечания исправлены в H2-UX-04…H2-UX-09. Финальное ревью H2-UX-09 (HEAD `d419a14`) — **ACCEPTED**, UX-приёмка H2-UX-01–09 **CLOSED**. Это статическая UX-приёмка; staging, реальный Telegram/AI/HTTPS, Docker, мобильный UAT и независимый security-аудит остаются не проверенными.
 - Некоторые возможности (например, реальная отправка сообщений в Telegram и реальный AI-ответ) проверены только локальными протокольными двойниками; это не равно проверке внешнего сервиса.
