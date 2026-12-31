@@ -92,7 +92,7 @@ AI доступен пользователю только после отдел�
 
 ## 6. Docker
 
-Docker daemon в среде не работает; образ и compose **не проверялись**. Артефакты подготовлены:
+Локальный Docker daemon в среде не работает, поэтому `docker compose up` здесь не запускался. При этом GitHub Actions (workflow `human2-ci.yml`, job `docker`) **собирает образ `platform/Dockerfile` и smoke-тестирует контейнер**: `/api/health` → ok, `/` → 200 HTML с `id="root"`, production dev-вход → 404. Подтверждённые прогоны: push run `52952846076` и PR run `52952855638` (успешные job `docker`). Артефакты и команда:
 
 ```powershell
 cd platform
@@ -101,7 +101,7 @@ docker compose up --build
 
 Перед запуском задайте `SESSION_SECRET` и корректный `APP_URL`; не используйте dev-вход. Образ монтирует `human2_data` в `/app/var`, seed-данные лежат отдельно в `/app/seed`. Это не заменяет staging-проверку.
 
-При статическом разборе .dockerignore найден и исправлен дефект: из build context исключались `src/web`, `tsconfig*.json` и `vite.config.ts`, необходимые для `npm run build` внутри образа. Теперь эти build-входы остаются в контексте; тест `tests/h2-stg-preflight.spec.ts` закрепляет это. Реальный `docker build`/`docker compose up` всё ещё нужно выполнить на машине с daemon.
+При статическом разборе .dockerignore найден и исправлен дефект: из build context исключались `src/web`, `tsconfig*.json` и `vite.config.ts`, необходимые для `npm run build` внутри образа. Теперь эти build-входы остаются в контексте; тест `tests/h2-stg-preflight.spec.ts` закрепляет это. CI-сборка образа и контейнерный smoke уже подтверждены; `docker compose up`, монтирование `human2_data` с сохранением между перезапусками, healthcheck и внешняя staging-сеть всё ещё требуют проверки на машине с daemon.
 
 ## 7. Backup и восстановление
 
@@ -134,5 +134,7 @@ npm run db:backup
 - [ ] Backup + restore на отдельном стенде.
 - [ ] Production browser check с CSP и HTTPS.
 - [ ] Независимое code/security review.
+- [x] Docker image build и контейнерный smoke в GitHub Actions (job `docker`: health, SPA, dev-auth 404).
+- [ ] `docker compose up` с volume persistence, healthcheck и параметрами реального staging на машине с daemon.
 
 Локальный production-mode preflight (`npm run preflight:staging`) уже пройден: 28 проверок, включая health/config/CSP/static, отключённый dev-вход, legacy-JWT, date-only дубли и отзыв сессии. Он **не** проверяет реальный Telegram, HTTPS, AI-провайдера, Docker и мобильный WebView; см. [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md).

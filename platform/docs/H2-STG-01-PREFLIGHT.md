@@ -1,6 +1,6 @@
 # H2-STG-01 — локальный preflight и что остаётся для staging
 
-**Статус:** локальный production-mode preflight выполнен; **staging-приёмка H2-STG-01 не начата и не закрыта** — для неё нужны внешние доступы (HTTPS-домен, реальный Telegram-бот, реальный AI-провайдер/модель, Docker daemon). UX-приёмка H2-UX-01–09 уже закрыта Верой (`ACCEPTED`), это отдельный следующий гейт.
+**Статус:** локальный production-mode preflight выполнен; Docker image build и контейнерный smoke подтверждены в GitHub Actions; **staging-приёмка H2-STG-01 не начата и не закрыта** — для неё нужны внешние доступы (HTTPS-домен, реальный Telegram-бот, реальный AI-провайдер/модель, реальная staging-БД и мобильный WebView). UX-приёмка H2-UX-01–09 уже закрыта Верой (`ACCEPTED`), это отдельный следующий гейт.
 
 Дата: 2026-12-31. Ветка: `feature/human2-platform`. `main` не изменялся. Merge — HOLD, production — NO-GO.
 
@@ -52,11 +52,21 @@ npm run preflight:staging
 
 Остаточная неблокирующая неоднозначность (отмечена Верой): старые записи не различают date-only и явное время, поэтому legacy-совместимое сопоставление по timestamp может дать ложное совпадение/несовпадение в нетипичных случаях. На реальном staging нужно повторить миграцию на копии заполненной БД и смешанных сценариях ввода; автоматическая перезапись истории не делается.
 
-## 3. Docker: статическая проверка артефактов
+## 3. Docker: build и контейнерный smoke в CI
 
-Docker daemon в среде недоступен, поэтому `docker build`/`docker compose up` **не выполнялись и не считаются проверенными**. При статическом разборе найден и исправлен дефект `.dockerignore`: ранее из build context исключались `src/web`, `tsconfig*.json` и `vite.config.ts`, без которых `npm run build` (`vite build` + `tsc -p tsconfig.server.json`) внутри образа не мог бы собрать приложение. Теперь эти входные файлы остаются в контексте; исключаются только локальные артефакты, секреты, тесты/документация и локальные БД. `tests/h2-stg-preflight.spec.ts` закрепляет это правило и наличие обязательных файлов Docker-сборки.
+Локальный Docker daemon в среде недоступен, поэтому `docker compose up` здесь не выполнялся. Однако GitHub Actions workflow `human2-ci.yml` теперь содержит job `docker`, который на `ubuntu-latest`:
 
-`Dockerfile`/`docker-compose.yml` по-прежнему требуют реальной проверки на машине с работающим Docker: multi-stage build, `npm ci --omit=dev` в runtime, монтирование `human2_data` в `/app/var`, запуск `node dist/server/server/index.js`, `/api/health` и повторный запуск с сохранённой БД.
+1. собирает образ: `docker build -t human2:ci platform` (реальный multi-stage `Dockerfile`, `npm ci` в build и `npm ci --omit=dev` в runtime);
+2. запускает контейнер с `NODE_ENV=production`, `ALLOW_DEV_AUTH=false`, сильным `SESSION_SECRET`, без Telegram-токена и AI;
+3. проверяет `/api/health` → ok, `/` → 200 HTML с `id="root"`, `POST /api/auth/dev` → 404; при ошибке печатает логи и удаляет контейнер.
+
+Подтверждённые прогоны: push run **52952846076** и PR run **52952855638** — job `docker` **success**. Тот же workflow теперь выполняет `npm run preflight:staging` в job `verify` после сборки — шаг **success**.
+
+При статическом разборе ранее найден и исправлен дефект `.dockerignore`: из build context исключались `src/web`, `tsconfig*.json` и `vite.config.ts`, без которых `npm run build` (`vite build` + `tsc -p tsconfig.server.json`) внутри образа не мог бы собрать приложение. Теперь эти входные файлы остаются в контексте; исключаются только локальные артефакты, секреты, тесты/документация и локальные БД. `tests/h2-stg-preflight.spec.ts` закрепляет это правило и наличие обязательных файлов Docker-сборки.
+
+Дополнительно локально проверен скомпилированный entry point (тот же CMD, что в Dockerfile): `node dist/server/server/index.js` с production-переменными и файловой SQLite — `/api/health` → ok (58 упражнений / 39 метрик), `/` → 200 HTML с `id="root"`, `POST /api/auth/dev` → 404.
+
+`docker-compose.yml`, монтирование `human2_data` в `/app/var` с сохранением между перезапусками, healthcheck и параметры реального staging всё ещё требуют проверки на машине с daemon.
 
 В CORS `allowedHeaders` добавлен `x-telegram-init-data`: при размещении фронтенда на отдельном origin (нестандартная конфигурация) браузерный preflight не заблокирует обязательный заголовок Telegram-сессии.
 
@@ -67,7 +77,8 @@ Docker daemon в среде недоступен, поэтому `docker build`/
 - [ ] Реальный Telegram-бот: `TELEGRAM_BOT_TOKEN`, username, webhook secret/menu button; `/start`, `/today`, Mini App login, проверка identity, уведомления, deep link, выход.
 - [ ] Реальный AI-провайдер или Ollama: запрос, согласие на точного получателя, отказ, недоступность/ошибка провайдера, отсутствие автоматических изменений программы.
 - [ ] Миграция `001 → 003` на копии **реальной заполненной** staging/production-БД и проверка backup → restore на отдельном стенде (локальный тест на синтетической заполненной БД уже есть).
-- [ ] Реальный Docker build/run/compose и healthcheck на машине с daemon.
+- [x] Docker image build и контейнерный smoke в GitHub Actions (job `docker`: health, SPA, dev-auth 404).
+- [ ] `docker compose up`, volume persistence, healthcheck и реальные staging-параметры на машине с daemon.
 - [ ] Мобильный UAT в реальных Telegram WebView на Android и iOS.
 - [ ] Независимый security-аудит/пентест, решение владельца по JWT-хранению, внешний backup, APM/мониторинг.
 - [ ] Сквозной сценарий: регистрация → программа → задания → аналитика → адаптация → экспорт/удаление.

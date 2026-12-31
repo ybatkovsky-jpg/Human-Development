@@ -29,7 +29,7 @@
 - Вера провела статическое ревью H2-UX-08 (HEAD `a4678e9`) и выставила `CHANGES_REQUIRED` по H2-R35 и LOW H2-OBS-01; текст: `docs/vera/H2-UX-08-REVIEW.md`.
 - H2-UX-09 (код и тесты, `a01a2ec625e9`): миграция `003_measured_on.sql` — стабильная локальная календарная дата `measured_on` для date-only ввода; дубль одинакового date-only обнаруживается и в тот же день, и на следующий (legacy-строки — по сохранённому timestamp); явные timestamp остаются отдельными измерениями, исторические данные не переписываются; DST-кейсы New_York/Santiago и три часовых пояса проверены; R31/R26 больше не зависят от системного времени (три предыдущих календарных дня). Evidence: `docs/H2-UX-09-ACCEPTANCE.md`.
 - Вера провела финальное независимое статическое ревью H2-UX-09 (HEAD `d419a14`) и выставила **ACCEPTED**; `H2-UX-01–09: CLOSED`; текст: `docs/vera/H2-UX-09-REVIEW.md`. Следующий гейт — H2-STG-01 (staging, реальные Telegram/AI, HTTPS, SQLite-миграция на заполненной БД, mobile UAT, security); merge HOLD, production NO-GO.
-- H2-STG-01 local production-mode preflight (без внешних доступов): `npm run preflight:staging` на собранном production-сервере с файловой SQLite — 28 проверок PASS (health/config/CSP/static, dev-auth off, signed session, legacy JWT 401, date-only duplicate, logout/SESSION_REVOKED); заполненная БД 001→003 без перезаписи данных и backup integrity_check — автoтест; статически исправлен `.dockerignore` (build-входы возвращены в контекст). Это не staging: реальные Telegram/AI/HTTPS/Docker/mobile UAT/security не проверены. Evidence: `docs/H2-STG-01-PREFLIGHT.md`.
+- H2-STG-01 local production-mode preflight (без внешних доступов): `npm run preflight:staging` на собранном production-сервере с файловой SQLite — 28 проверок PASS (health/config/CSP/static, dev-auth off, signed session, legacy JWT 401, date-only duplicate, logout/SESSION_REVOKED); заполненная БД 001→003 без перезаписи данных и backup integrity_check — автoтест; статически исправлен `.dockerignore` (build-входы возвращены в контекст); локально проверен скомпилированный entry point `node dist/server/server/index.js` (health ok, `/` 200, dev-auth 404). В GitHub Actions (runs 52952846076 / 52952855638) job `docker` **собрал образ и успешно прошёл контейнерный smoke** (health, SPA, dev-auth 404); job `verify` выполнил шаг `preflight:staging` — success. Это не staging: реальные Telegram/AI/HTTPS/compose+volume/mobile UAT/security не проверены. Evidence: `docs/H2-STG-01-PREFLIGHT.md`.
 
 ## Проверки
 
@@ -48,15 +48,15 @@
 
 `LOCAL VERIFIED`: приложение, API, SQLite, UI, E2E, production build.
 `LOCAL PROTOCOL VERIFIED`: Telegram Bot API/initData и OpenAI-compatible AI через локальные HTTP-двойники.
-`STAGING VERIFIED` / `PRODUCTION VERIFIED`: **не присвоены**. Реальный Telegram, HTTPS-домен, AI-ключ/модель и Docker не проверялись.
+`STAGING VERIFIED` / `PRODUCTION VERIFIED`: **не присвоены**. Реальный Telegram, HTTPS-домен и AI-ключ/модель не проверялись; Docker image build и контейнерный smoke подтверждены в CI, но `docker compose`/volume persistence и staging-сеть не проверялись.
 
 ## Открытые блокеры
 
 1. Реальный Telegram: нужен токен бота, username, HTTPS `APP_URL`, `TELEGRAM_WEBHOOK_SECRET`, webhook и menu button.
 2. Реальный AI: ключ OpenAI-совместимого API или установленная модель Ollama.
 3. Staging: HTTPS/reverse proxy, production-секреты, реальный browser+Telegram check, внешний backup.
-4. Docker: daemon недоступен, образ/compose не запускались.
-5. UX/UI-приёмка H2-UX-01–09 закрыта Верой (ACCEPTED). Локальный production-mode preflight выполнен (28 проверок) и миграция 001→003 проверена на синтетической заполненной БД; открыты реальные внешние условия H2-STG-01: HTTPS staging, реальный Telegram Mini App, реальный AI-провайдер, миграция/backup-restore на реальной staging-БД, Docker build/run, мобильный UAT Android/iOS, независимый security-аудит и разрешение владельца на merge/запуск.
+4. Docker: локальный daemon недоступен; CI job `docker` успешно собирает образ и smoke-тестирует контейнер; `docker compose up`, volume persistence, healthcheck и реальная staging-сеть не проверялись.
+5. UX/UI-приёмка H2-UX-01–09 закрыта Верой (ACCEPTED). Локальный production-mode preflight выполнен (28 проверок) и миграция 001→003 проверена на синтетической заполненной БД; открыты реальные внешние условия H2-STG-01: HTTPS staging, реальный Telegram Mini App, реальный AI-провайдер, миграция/backup-restore на реальной staging-БД, Docker compose/volume (образ и container smoke уже подтверждены в CI), мобильный UAT Android/iOS, независимый security-аудит и разрешение владельца на merge/запуск.
 
 ## Что дальше после доступов
 

@@ -6,9 +6,9 @@
 
 Локально работающий продукт собран, запущен и проверен в реальном Chrome: 7 направлений, 17 обязательных экранов, полный цикл пользователя, SQLite, API, Telegram/AI adapters, тесты и эксплуатационные материалы. Исследовательское ядро не изменялось; `main` не изменялся.
 
-**Production/staging-приёмка НЕ ПРОЙДЕНА полностью.** Причины: отсутствуют реальный Telegram-токен/HTTPS-домен, реальный AI-ключ/модель и доступный Docker; реальные внешние интеграции и staging в Telegram не проверялись. Проект нельзя объявлять production-complete. Ниже — критерий за критерием.
+**Production/staging-приёмка НЕ ПРОЙДЕНА полностью.** Причины: отсутствуют реальный Telegram-токен/HTTPS-домен, реальный AI-ключ/модель и staging-доступы; реальные внешние интеграции и staging в Telegram не проверялись. Docker image build и контейнерный smoke подтверждены в GitHub Actions, но `docker compose`, volume persistence и staging-сеть не проверялись. Проект нельзя объявлять production-complete. Ниже — критерий за критерием.
 
-**UX-приёмка:** Вера провела независимые статические ревью H2-UX-03…H2-UX-08 и выставляла `CHANGES_REQUIRED` (UX-01–UX-12, H2-R01–R13, H2-R14–R23, H2-R24–R30, H2-R31–R34, H2-R35 + LOW H2-OBS-01); все замечания исправлены в H2-UX-04…H2-UX-09. Финальное ревью H2-UX-09 (HEAD `d419a14`) — **ACCEPTED**, `H2-UX-01–09: CLOSED` ([H2-UX-09-REVIEW.md](vera/H2-UX-09-REVIEW.md)). Это статическая UX-приёмка: **staging, реальный Telegram/AI/HTTPS, Docker, мобильный UAT и независимый security-аудит не проверены**; следующий гейт — H2-STG-01, merge HOLD, production NO-GO.
+**UX-приёмка:** Вера провела независимые статические ревью H2-UX-03…H2-UX-08 и выставляла `CHANGES_REQUIRED` (UX-01–UX-12, H2-R01–R13, H2-R14–R23, H2-R24–R30, H2-R31–R34, H2-R35 + LOW H2-OBS-01); все замечания исправлены в H2-UX-04…H2-UX-09. Финальное ревью H2-UX-09 (HEAD `d419a14`) — **ACCEPTED**, `H2-UX-01–09: CLOSED` ([H2-UX-09-REVIEW.md](vera/H2-UX-09-REVIEW.md)). Это статическая UX-приёмка: **staging, реальный Telegram/AI/HTTPS, мобильный UAT и независимый security-аудит не проверены**; Docker image build/container smoke подтверждён в CI, compose/volume — нет. Следующий гейт — H2-STG-01, merge HOLD, production NO-GO.
 
 ## Критерии из мастер-задания
 
@@ -37,13 +37,13 @@
 
 ## Что именно осталось для полного PASS
 
-Локальный production-mode preflight уже выполнен: `npm run preflight:staging` (после `npm run build`) — 28 проверок (health/config/CSP/static, отключённый dev-вход, legacy-JWT, date-only дубли, logout/отзыв), плюс автоматический тест миграции заполненной БД `001 → 003`, backup `VACUUM INTO` + integrity_check и статическая проверка Docker build context (`.dockerignore` исправлен: `src/web`, `tsconfig*.json`, `vite.config.ts` снова входят в контекст). Это **локальная** проверка; подробности и границы — [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md). Для полного PASS по-прежнему нужны реальные внешние доступы:
+Локальный production-mode preflight уже выполнен: `npm run preflight:staging` (после `npm run build`) — 28 проверок (health/config/CSP/static, отключённый dev-вход, legacy-JWT, date-only дубли, logout/отзыв), плюс автоматический тест миграции заполненной БД `001 → 003`, backup `VACUUM INTO` + integrity_check и статическая проверка Docker build context (`.dockerignore` исправлен: `src/web`, `tsconfig*.json`, `vite.config.ts` снова входят в контекст). В GitHub Actions job `docker` собрал образ и успешно прошёл контейнерный smoke (`/api/health`, `/`, dev-auth 404); job `verify` выполнил `preflight:staging`. Это **не** staging; подробности и границы — [H2-STG-01-PREFLIGHT.md](H2-STG-01-PREFLIGHT.md). Для полного PASS по-прежнему нужны реальные внешние доступы:
 
 1. **Telegram**: создать бота, выдать `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME`, задать HTTPS `APP_URL` и `TELEGRAM_WEBHOOK_SECRET`, настроить webhook/menu button, пройти `/start`, Mini App, `/today`, уведомления и deep links в реальном Telegram.
 2. **AI**: выдать ключ OpenAI-совместимого провайдера или установить модель Ollama, выполнить реальный запрос и проверить, что UI не маскирует отсутствие/ошибку.
 3. **Staging**: HTTPS/reverse proxy, production секреты, внешний backup, фактическая проверка в браузере и Telegram; после этого обновить статусы на `STAGING VERIFIED`.
 4. **Security**: независимое ревью/пентест, решение по хранению JWT (localStorage vs httpOnly cookie), проверка заголовков/политик за реальным прокси.
-5. **Docker**: поднять на машине с работающим Docker и проверить build/run/compose; текущие Dockerfile/compose не исполнялись.
+5. **Docker**: image build и контейнерный smoke подтверждены в GitHub Actions; остаётся `docker compose up` с volume persistence, healthcheck и реальными staging-параметрами на машине с daemon.
 6. **AI/Telegram production evidence**: зафиксировать реальные сообщения/логи без секретов; текущие `LOCAL PROTOCOL VERIFIED` нельзя переименовывать в `STAGING VERIFIED`.
 
 ## Что уже является сильной стороной
