@@ -2,6 +2,8 @@
 
 **Статус:** локальная реализация H2-UX-07 завершена и автоматизированно проверена. **Повторное независимое ревью Веры ещё не проводилось.**
 
+> **Обновление после ревью:** Вера провела статическое ревью H2-UX-07 (HEAD `60b9536`) и выставила `CHANGES_REQUIRED` по остаточным дефектам H2-R31–H2-R34 ([H2-UX-07-REVIEW.md](vera/H2-UX-07-REVIEW.md)). Они исправлены в H2-UX-08; актуальная матрица — в [H2-UX-08-ACCEPTANCE.md](H2-UX-08-ACCEPTANCE.md). Текст ниже сохранён как исторический срез H2-UX-07.
+
 - Ветка: `feature/human2-platform`, PR #1: https://github.com/ybatkovsky-jpg/Human-Development/pull/1
 - Проверенное Верой ревью H2-UX-06: HEAD `4af6eb726ea6111046501c88e6067e3cc9a6929f`; полный текст сохранён в [H2-UX-06-REVIEW.md](vera/H2-UX-06-REVIEW.md). Вердикт: `CHANGES_REQUIRED` по H2-R24–H2-R30 и остаточному LOW (toast).
 - **Проверяемый SHA реализации H2-UX-07: `53ee7cf40fe2`** (`fix(h2-ux-07): close residual session, consent and state-consistency defects`). Коммит содержит код, тесты, обновлённые скриншоты и документацию.

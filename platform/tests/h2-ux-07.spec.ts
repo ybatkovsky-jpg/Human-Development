@@ -636,5 +636,46 @@ describe('H2-UX-07 upgrade and API regressions', () => {
     expect(tomorrowDay?.version).toBe(2);
     expect(futureDays.filter((day) => day.date >= tomorrow).every((day) => day.version === 2)).toBe(true);
     expect(future.json().limitations).toContain('mental_crisis');
+
+    const tasksResponse = await app.inject({
+      method: 'GET',
+      url: `/api/tasks?from=${today}&to=${today}`,
+      headers,
+    });
+    expect(tasksResponse.statusCode, JSON.stringify(tasksResponse.json())).toBe(200);
+    const tasks = tasksResponse.json().tasks as Array<{
+      id: string;
+      status: string;
+      exercise: { id: string } | null;
+    }>;
+    const counts = new Map<string, number>();
+    for (const task of tasks) {
+      if (!task.exercise) continue;
+      counts.set(task.exercise.id, (counts.get(task.exercise.id) ?? 0) + 1);
+    }
+    const target = tasks.find((task) => (
+      task.status === 'scheduled' && task.exercise && counts.get(task.exercise.id) === 1
+    ));
+    expect(target).toBeTruthy();
+    const cancel = await app.inject({
+      method: 'POST',
+      url: `/api/tasks/instances/${target!.id}/cancel`,
+      headers,
+    });
+    expect(cancel.statusCode, JSON.stringify(cancel.json())).toBe(200);
+
+    const afterCancel = await app.inject({ method: 'GET', url: '/api/program', headers });
+    const afterDays = afterCancel.json().currentWeek.days as Array<{
+      date: string;
+      totalMinutes: number;
+      plannedTotalMinutes: number;
+      pausedMinutes: number;
+      items: Array<{ exerciseId: string; minutes: number; paused: boolean }>;
+    }>;
+    const afterToday = afterDays.find((day) => day.date === today)!;
+    const pausedItem = afterToday.items.find((item) => item.exerciseId === target!.exercise!.id);
+    expect(pausedItem?.paused).toBe(true);
+    expect(afterToday.pausedMinutes).toBeGreaterThanOrEqual(pausedItem!.minutes);
+    expect(afterToday.totalMinutes).toBe(afterToday.plannedTotalMinutes - afterToday.pausedMinutes);
   });
 });

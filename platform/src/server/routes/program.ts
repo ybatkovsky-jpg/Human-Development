@@ -132,17 +132,26 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
         statuses.add(row.status);
         statusesByExercise.set(row.exercise_id, statuses);
       }
+      const items = day.items.map((item) => {
+        const statuses = statusesByExercise.get(item.exerciseId);
+        const paused = Boolean(statuses?.has('cancelled'))
+          && ![...(statuses ?? [])].some((status) => status !== 'cancelled');
+        return { ...item, paused };
+      });
+      const pausedMinutes = items.filter((item) => item.paused).reduce((sum, item) => sum + item.minutes, 0);
+      const activeMinutes = items.filter((item) => !item.paused).reduce((sum, item) => sum + item.minutes, 0);
       mergedDays.push({
         ...day,
         date,
         version: dayVersion.version,
         effectiveVersionId: dayVersion.id,
-        items: day.items.map((item) => {
-          const statuses = statusesByExercise.get(item.exerciseId);
-          const paused = Boolean(statuses?.has('cancelled'))
-            && ![...(statuses ?? [])].some((status) => status !== 'cancelled');
-          return { ...item, paused };
-        }),
+        items,
+        // original version total, paused minutes and actual active assignment
+        // duration are exposed separately so the UI never counts paused time
+        // as an active plan.
+        plannedTotalMinutes: day.totalMinutes,
+        pausedMinutes,
+        totalMinutes: activeMinutes,
       });
     }
     const currentWeek = { ...content.weeks[currentWeekIndex], days: mergedDays };

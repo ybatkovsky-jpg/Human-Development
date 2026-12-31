@@ -110,7 +110,7 @@ export function ProgramPage() {
                   <div key={weekday} className="card" style={{ padding: 16, boxShadow: 'none', background: 'var(--surface-2)' }}>
                     <div className="between" style={{ marginBottom: 10 }}>
                       <div className="cluster"><strong>{DAY_LABELS[weekday]}</strong>{day.date ? <span className="muted small">{formatDate(day.date)}</span> : null}{day.version ? <Badge tone="neutral">v{day.version}</Badge> : null}{focus ? <Badge tone="neutral"><DirectionIcon name={focus.icon} size={12} /> {focus.name}</Badge> : null}</div>
-                      <span className="muted small"><Clock3 size={13} style={{ verticalAlign: '-2px' }} /> {day.totalMinutes} мин</span>
+                      <span className="muted small"><Clock3 size={13} style={{ verticalAlign: '-2px' }} /> {day.totalMinutes} мин{day.pausedMinutes ? ` · приостановлено ${day.pausedMinutes} мин из ${day.plannedTotalMinutes ?? day.totalMinutes + day.pausedMinutes}` : ''}</span>
                     </div>
                     {day.items.length === 0 ? <p className="muted small">Свободный день или день без отдельного задания.</p> : (
                       <div className="stack-sm">

@@ -58,12 +58,26 @@ function mapMeasurement(row: MeasurementRow) {
 export function normalizeMeasuredAt(input: string | undefined, timezone = 'UTC', now = new Date()): string {
   if (!input) return nowIso();
   if (isValidDateString(input)) {
-    if (input > localDate(now, timezone)) {
+    const today = localDate(now, timezone);
+    if (input > today) {
       throw badRequest('Нельзя указать будущую дату измерения', 'FUTURE_MEASUREMENT');
     }
-    // Store local noon converted to UTC. A fixed 12:00 UTC would be the next
-    // calendar day in UTC+13/+14 and the previous one in UTC−12.
-    return zonedDateTimeToUtc(input, { hour: 12 }, timezone).toISOString();
+    if (input < today) {
+      // Past dates are stored as local noon converted to UTC. A fixed 12:00
+      // UTC would be the next calendar day in UTC+13/+14 and the previous one
+      // in UTC−12; local noon is also away from DST transitions at midnight.
+      return zonedDateTimeToUtc(input, { hour: 12 }, timezone).toISOString();
+    }
+    // Today's date-only input must never get a timestamp in the future (for
+    // example local noon at 08:00), and it must be deterministic so that two
+    // identical date-only submissions are still detected as duplicates. Use
+    // the start of the current local day; if a DST transition makes that
+    // instant not belong to the requested local date, fall back to `now`.
+    const startOfDay = zonedDateTimeToUtc(input, { hour: 0 }, timezone);
+    if (startOfDay.getTime() <= now.getTime() && localDate(startOfDay, timezone) === input) {
+      return startOfDay.toISOString();
+    }
+    return now.toISOString();
   }
   const parsed = new Date(input);
   if (Number.isNaN(parsed.getTime())) throw badRequest('Некорректная дата измерения', 'INVALID_DATE');

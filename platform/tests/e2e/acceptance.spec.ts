@@ -670,12 +670,12 @@ test('подтверждение пересмотра показывает бю�
   const before = await apiFromPage<any>(page, '/api/program');
   expect(before.budgetMinutes).toBe(60);
   expect(before.plannedBudgetMinutes).toBe(30);
-  await expect(page.getByText(/Бюджет действующей версии: 60 минут; бюджет последней запланированной версии \(он сохранится при пересмотре\): 30 минут/)).toBeVisible();
+  await expect(page.getByText(/Бюджет действующей версии: 60 минут; бюджет последней запланированной версии: 60 минут; после пересмотра: 30 минут; лимит профиля: 30 минут/)).toBeVisible();
   await page.getByRole('checkbox', { name: /Исключить публичные выступления и показ работ/ }).check();
   const dialog = page.getByRole('dialog', { name: 'Пересчитать будущую программу?' });
   await page.getByRole('button', { name: 'Пересмотреть будущую программу' }).click();
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('Бюджет действующей версии — 60 минут; последней запланированной — 30 минут; после пересмотра — 30 минут');
+  await expect(dialog).toContainText('Бюджет действующей версии — 60 минут; последней запланированной — 60 минут; после пересмотра — 30 минут');
   await page.getByRole('button', { name: 'Подтвердить и пересобрать' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Ограничения сохранены' })).toBeVisible();
   const after = await apiFromPage<any>(page, '/api/program');
@@ -684,6 +684,7 @@ test('подтверждение пересмотра показывает бю�
   expect(after.plannedBudgetMinutes).toBe(30);
   expect(after.pendingVersion?.version).toBe(2);
   expect(after.pendingVersion?.budgetMinutes).toBe(30);
+  await expect(page.getByText(/Бюджет действующей версии: 60 минут; бюджет последней запланированной версии: 30 минут; после пересмотра: 30 минут/)).toBeVisible();
   const tomorrow = new Date(`${after.program.today}T00:00:00Z`);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   const future = await apiFromPage<any>(page, `/api/program?date=${tomorrow.toISOString().slice(0, 10)}`);

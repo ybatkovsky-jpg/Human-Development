@@ -229,11 +229,11 @@ export function SettingsPage() {
   const aiConsented = Boolean(aiStatus?.hasConsent ?? me.consents.aiProcessing);
   const savedLimitations = normalizeLimitations(me.profile.constraints.limitations);
   const effectiveBudget = programQuery.data?.budgetMinutes ?? me.profile.dailyMinutes;
-  // The server computes what a replan will actually apply: the latest planned
-  // version's budget clamped to the profile cap. The modal must show that
-  // value, not the version effective today, when a future version exists.
-  const plannedBudget = programQuery.data?.plannedBudgetMinutes ?? effectiveBudget;
-  const proposedBudget = plannedBudget;
+  // Three distinct values: the version effective today, the actual budget of
+  // the latest planned version (pending if one exists), and the result a
+  // replan would apply after clamping to the profile cap.
+  const latestPlannedBudget = programQuery.data?.pendingVersion?.budgetMinutes ?? effectiveBudget;
+  const proposedBudget = programQuery.data?.plannedBudgetMinutes ?? effectiveBudget;
   const limitationsChanged =
     [...limitations].sort().join(',') !== [...savedLimitations].sort().join(',');
 
@@ -271,7 +271,7 @@ export function SettingsPage() {
       <Card>
         <h2 className="card-title" style={{ marginBottom: 6 }}>Мои ограничения и безопасность</h2>
         <p className="muted small" style={{ marginBottom: 14 }}>
-          Если состояние или доступные условия изменились, отметьте актуальные ограничения. После подтверждения несовместимые запланированные задания с сегодняшнего дня будут приостановлены, а с завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, выполненные задания и результаты сохраняются. Бюджет действующей версии: {effectiveBudget} минут; бюджет последней запланированной версии (он сохранится при пересмотре): {plannedBudget} минут; лимит профиля: {me.profile.dailyMinutes} минут. Пересмотр не увеличит нагрузку.
+          Если состояние или доступные условия изменились, отметьте актуальные ограничения. После подтверждения несовместимые запланированные задания с сегодняшнего дня будут приостановлены, а с завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, выполненные задания и результаты сохраняются. Бюджет действующей версии: {effectiveBudget} минут; бюджет последней запланированной версии: {latestPlannedBudget} минут; после пересмотра: {proposedBudget} минут; лимит профиля: {me.profile.dailyMinutes} минут. Пересмотр не увеличит нагрузку.
         </p>
         <div className="form-stack" role="group" aria-label="Мои ограничения для автоматического подбора">
           {LIMITATION_CODES.map((code) => {
@@ -390,7 +390,7 @@ export function SettingsPage() {
             </ul>
           </div>
           <div className="callout callout-info">
-            С сегодняшнего дня будут приостановлены несовместимые запланированные задания. С завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, уже выполненные задания и результаты сохраняются. Бюджет действующей версии — {effectiveBudget} минут; последней запланированной — {plannedBudget} минут; после пересмотра — {proposedBudget} минут. Увеличение нагрузки этим действием не выполняется.
+            С сегодняшнего дня будут приостановлены несовместимые запланированные задания. С завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, уже выполненные задания и результаты сохраняются. Бюджет действующей версии — {effectiveBudget} минут; последней запланированной — {latestPlannedBudget} минут; после пересмотра — {proposedBudget} минут. Увеличение нагрузки этим действием не выполняется.
           </div>
           <div className="callout callout-warn">
             <strong>Решение остаётся за вами.</strong> До подтверждения ограничения и программа не меняются. Если выбор ошибочен, нажмите «Отмена» и снимите лишние пункты.

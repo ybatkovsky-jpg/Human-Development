@@ -611,7 +611,9 @@ function pausePendingIncreaseAfterAdverseSignal(db: Db, userId: string, now: Dat
   const effective = versionEffectiveOn(db, program.id, today);
   if (!pending || !effective) return false;
   if (pending.id === effective.id || pending.effective_from <= today) return false;
-  if (pending.created_by !== 'adaptation') return false;
+  // A limitations replan after an accepted increase creates a version with
+  // created_by='user' but keeps the increased budget. The guard must be based
+  // on the actual future budget, not on who authored the version.
   const pendingContent = parseProgramContent(pending);
   const effectiveContent = parseProgramContent(effective);
   const pendingBudget = Number(pendingContent.budgetMinutes) || 0;

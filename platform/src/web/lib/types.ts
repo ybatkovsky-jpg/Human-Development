@@ -393,6 +393,8 @@ export interface ProgramDay {
   focusDirectionId: string;
   items: ProgramItem[];
   totalMinutes: number;
+  plannedTotalMinutes?: number;
+  pausedMinutes?: number;
   date?: string;
   version?: number;
   effectiveVersionId?: string;

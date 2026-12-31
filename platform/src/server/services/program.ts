@@ -580,6 +580,10 @@ export function replanProgramWithConstraints(
       "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE user_id = ? AND status = 'pending'",
       [nowText, userId],
     );
+    const futureIncrease = budgetMinutes > (
+      Number(parseProgramContent(versionEffectiveOn(db, currentProgram.id, today) ?? currentVersion).budgetMinutes)
+      || profile.daily_minutes
+    );
     const generated = generateProgramWithinTransaction(db, userId, {
       budgetMinutes,
       priorities: currentContent.priorities,
@@ -587,6 +591,29 @@ export function replanProgramWithConstraints(
       createdBy: 'user',
       changeReason: 'Пересмотр ограничений пользователем',
     });
+    if (futureIncrease) {
+      // Replan may author the next version, but an accepted load increase can
+      // remain planned. Carry the recommendation link forward so an adverse
+      // measurement can still find and cancel that increase.
+      const accepted = all<{ id: string; action_json: string }>(
+        db,
+        "SELECT id, action_json FROM recommendations WHERE user_id = ? AND status = 'accepted'",
+        [userId],
+      );
+      for (const recommendation of accepted) {
+        const action = parseJson<Record<string, unknown>>(recommendation.action_json, {});
+        if (action.createdProgramVersionId !== currentVersion.id) continue;
+        run(db, 'UPDATE recommendations SET action_json = ? WHERE id = ? AND user_id = ?', [
+          JSON.stringify({
+            ...action,
+            createdProgramVersionId: generated.version.id,
+            createdProgramVersion: generated.version.version,
+          }),
+          recommendation.id,
+          userId,
+        ]);
+      }
+    }
     ensureTaskInstances(db, userId, { throughDays: 14, now });
     pausedTasks = affected.length;
     return generated;
