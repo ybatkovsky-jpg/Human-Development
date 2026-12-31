@@ -7,7 +7,7 @@ test.describe('HUMAN DEVELOPMENT 2.0 — полный пользовательс
     page.on('pageerror', (error) => pageErrors.push(error.message));
 
     await registerAndOnboard(page, { name: 'E2E Полный цикл', budget: 60 });
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Добрый');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('E2E');
 
     const themeButton = page.locator('button[aria-label*="тему"]');
     const themeBefore = await page.locator('html').getAttribute('data-theme');

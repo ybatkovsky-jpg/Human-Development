@@ -44,9 +44,27 @@ export async function registerAndOnboard(
 }
 
 export async function assertNoHorizontalOverflow(page: Page): Promise<void> {
-  const metrics = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  expect(metrics.scrollWidth, `horizontal overflow: document ${metrics.scrollWidth}px vs viewport ${metrics.innerWidth}px`).toBeLessThanOrEqual(metrics.innerWidth + 1);
+  const metrics = await page.evaluate(() => {
+    const viewport = window.innerWidth;
+    const offenders = Array.from(document.querySelectorAll('*'))
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          tag: element.tagName,
+          cls: (element.getAttribute('class') ?? '').slice(0, 90),
+          right: Math.round(rect.right),
+          left: Math.round(rect.left),
+          text: ((element as HTMLElement).innerText ?? '').replace(/\s+/g, ' ').slice(0, 70),
+        };
+      })
+      .filter((item) => item.right > viewport + 1 || item.left < -1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 8);
+    return { scrollWidth: document.documentElement.scrollWidth, innerWidth: viewport, offenders };
+  });
+  const offenderText = metrics.offenders.map((item) => `${item.tag}.${item.cls} [${item.left}..${item.right}] "${item.text}"`).join(' | ');
+  expect(
+    metrics.scrollWidth,
+    `horizontal overflow: document ${metrics.scrollWidth}px vs viewport ${metrics.innerWidth}px; offenders: ${offenderText}`,
+  ).toBeLessThanOrEqual(metrics.innerWidth + 1);
 }
