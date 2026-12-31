@@ -17,8 +17,22 @@ export interface VerifiedTelegramInitData {
   startParam: string | null;
 }
 
-export async function signSessionToken(userId: string, secret: string): Promise<string> {
-  return await new SignJWT({ role: 'user' })
+export interface SessionTokenClaims {
+  userId: string;
+  sessionVersion: number;
+  telegramUserId: number | null;
+}
+
+export async function signSessionToken(
+  userId: string,
+  secret: string,
+  options: { sessionVersion?: number; telegramUserId?: number | null } = {},
+): Promise<string> {
+  return await new SignJWT({
+    role: 'user',
+    ses: options.sessionVersion ?? 0,
+    tg: options.telegramUserId ?? null,
+  })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(userId)
     .setIssuedAt()
@@ -26,10 +40,20 @@ export async function signSessionToken(userId: string, secret: string): Promise<
     .sign(new TextEncoder().encode(secret));
 }
 
-export async function verifySessionToken(token: string, secret: string): Promise<string | null> {
+export async function verifySessionToken(token: string, secret: string): Promise<SessionTokenClaims | null> {
   try {
     const result = await jwtVerify(token, new TextEncoder().encode(secret), { algorithms: ['HS256'] });
-    return typeof result.payload.sub === 'string' ? result.payload.sub : null;
+    const userId = typeof result.payload.sub === 'string' ? result.payload.sub : null;
+    if (!userId) return null;
+    const rawVersion = result.payload.ses;
+    const sessionVersion = typeof rawVersion === 'number' && Number.isInteger(rawVersion) && rawVersion >= 0
+      ? rawVersion
+      : 0;
+    const rawTelegram = result.payload.tg;
+    const telegramUserId = typeof rawTelegram === 'number' && Number.isSafeInteger(rawTelegram)
+      ? rawTelegram
+      : null;
+    return { userId, sessionVersion, telegramUserId };
   } catch {
     return null;
   }

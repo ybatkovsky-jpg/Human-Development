@@ -30,7 +30,10 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void 
     const verified = verifyTelegramInitData(parsed.data.initData, ctx.config.telegramBotToken);
     const result = upsertTelegramUser(ctx.db, verified.user);
     acceptPrivacy(ctx.db, result.user.id, 'telegram');
-    const token = await signSessionToken(result.user.id, ctx.config.sessionSecret);
+    const token = await signSessionToken(result.user.id, ctx.config.sessionSecret, {
+      sessionVersion: result.user.session_version,
+      telegramUserId: result.user.telegram_user_id,
+    });
     const authUser = toAuthUser(result.user, result.profile);
     writeAudit(ctx.db, result.user.id, 'auth.telegram', 'user', result.user.id, { newUser: result.isNew });
     return reply.send({
@@ -54,7 +57,10 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void 
     }
     const result = upsertDevUser(ctx.db, parsed.data.devKey, parsed.data.displayName);
     acceptPrivacy(ctx.db, result.user.id, 'dev');
-    const token = await signSessionToken(result.user.id, ctx.config.sessionSecret);
+    const token = await signSessionToken(result.user.id, ctx.config.sessionSecret, {
+      sessionVersion: result.user.session_version,
+      telegramUserId: null,
+    });
     const authUser = toAuthUser(result.user, result.profile);
     writeAudit(ctx.db, result.user.id, 'auth.dev', 'user', result.user.id, { newUser: result.isNew });
     return reply.send({

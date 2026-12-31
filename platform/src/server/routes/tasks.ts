@@ -10,6 +10,7 @@ import { ensureTaskInstances } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
 import { addDays, daysBetween, isValidDateString, localDate, newId, nowIso, parseJson } from '../utils.js';
 import { insertMeasurement } from './measurements.js';
+import { limitationExclusionReason, readStoredConstraints } from '../../shared/constraints.js';
 
 interface InstanceJoinedRow {
   id: string;
@@ -364,6 +365,20 @@ export function registerTaskRoutes(app: FastifyInstance, ctx: AppContext): void 
     const existing = getRawInstance(ctx.db, auth.id, params.id);
     if (!existing) throw notFound('Задание не найдено');
     if (existing.instance_status === 'cancelled') throw conflict('Отменённое задание нельзя повторить', 'TASK_CANCELLED');
+    if (existing.exercise_id) {
+      // Repeating a previously completed catalog exercise is a new assignment:
+      // current limitations and exclusions must apply, while the historical
+      // result of the original task stays untouched.
+      const constraints = readStoredConstraints(parseJson<Record<string, unknown>>(profile.constraints_json, {}));
+      const reason = limitationExclusionReason(
+        { id: existing.exercise_id },
+        constraints.limitations,
+        constraints.excludedExerciseIds,
+      );
+      if (reason) {
+        throw conflict(`Повтор задания заблокирован действующими ограничениями: ${reason}`, 'LIMITATION_BLOCKS_TASK');
+      }
+    }
     const id = newId();
     const now = nowIso();
     run(

@@ -7,11 +7,13 @@ import {
   ensureTaskInstances,
   getProgramRow,
   getProgramVersion,
+  latestVersionForProgram,
   parseProgramContent,
   replanProgramWithConstraints,
+  versionEffectiveOn,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
-import { daysBetween, localDate } from '../utils.js';
+import { daysBetween, isValidDateString, localDate } from '../utils.js';
 import { LIMITATION_CODES, normalizeExcludedExerciseIds, normalizeLimitations } from '../../shared/constraints.js';
 import { getExercise } from '../services/catalog.js';
 import { writeAudit } from '../services/audit.js';
@@ -67,14 +69,22 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
   app.get('/api/program', async (request) => {
     const auth = request.authUser!;
     const program = getProgramRow(ctx.db, auth.id);
-    if (!program) return { program: null };
+    if (!program) return { program: null, pendingVersion: null };
     ensureTaskInstances(ctx.db, auth.id, { throughDays: 14 });
-    const version = program.active_version_id ? getProgramVersion(ctx.db, program.active_version_id) : undefined;
-    if (!version) throw notFound('Версия программы не найдена');
-    const content = parseProgramContent(version);
+    const query = z.object({ date: z.string().optional() }).safeParse(request.query);
+    if (!query.success) throw badRequest('Некорректная дата просмотра программы', 'VALIDATION_ERROR');
     const profile = getProfileByUserId(ctx.db, auth.id)!;
     const today = localDate(new Date(), profile.timezone);
-    const currentWeekIndex = Math.max(0, Math.min(content.weeks.length - 1, Math.floor(daysBetween(program.start_date, today) / 7)));
+    const viewDate = query.data.date ?? today;
+    if (!isValidDateString(viewDate)) throw badRequest('Некорректная дата просмотра программы', 'INVALID_DATE');
+    const version =
+      versionEffectiveOn(ctx.db, program.id, viewDate)
+      ?? latestVersionForProgram(ctx.db, program.id)
+      ?? (program.active_version_id ? getProgramVersion(ctx.db, program.active_version_id) : undefined);
+    if (!version) throw notFound('Версия программы не найдена');
+    const content = parseProgramContent(version);
+    const latest = latestVersionForProgram(ctx.db, program.id);
+    const currentWeekIndex = Math.max(0, Math.min(content.weeks.length - 1, Math.floor(daysBetween(program.start_date, viewDate) / 7)));
     const currentWeek = content.weeks[currentWeekIndex];
     const versions = all<{ version: number; effective_from: string; change_reason: string | null; created_at: string }>(
       ctx.db,
@@ -89,11 +99,21 @@ export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): vo
         startDate: program.start_date,
         endDate: program.end_date,
         today,
+        viewDate,
         activeVersionId: version.id,
         version: version.version,
         effectiveFrom: version.effective_from,
         changeReason: version.change_reason,
       },
+      pendingVersion: latest && latest.effective_from > today && latest.id !== version.id
+        ? {
+          id: latest.id,
+          version: latest.version,
+          effectiveFrom: latest.effective_from,
+          changeReason: latest.change_reason,
+          createdAt: latest.created_at,
+        }
+        : null,
       currentWeekIndex,
       currentWeek,
       budgetMinutes: content.budgetMinutes,

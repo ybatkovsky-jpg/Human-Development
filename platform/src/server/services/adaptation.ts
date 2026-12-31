@@ -1,15 +1,29 @@
-import { all, get, run, type Db } from '../db/client.js';
-import { badRequest, notFound } from '../errors.js';
+import { all, get, run, transaction, type Db } from '../db/client.js';
+import { badRequest, conflict, notFound } from '../errors.js';
 import { addDays, localDate, newId, nowIso, parseJson, startOfWeek } from '../utils.js';
 import { getProfileByUserId } from './users.js';
 import {
   ensureTaskInstances,
-  generateProgram,
+  generateProgramWithinTransaction,
   getProgramRow,
   getProgramVersion,
+  latestVersionForProgram,
   parseProgramContent,
 } from './program.js';
 import { SLEEP_DURATION_METRIC_ID, SLEEP_QUALITY_METRIC_ID } from '../../shared/metrics.js';
+import { metricNumericRange } from '../../shared/measurement-rules.js';
+
+const FATIGUE_METRIC_ID = 'S05';
+const ADVERSE_EVENT_METRIC_ID = 'X04';
+const OBSERVATION_WINDOW_DAYS = 7;
+const MIN_OBSERVATION_DAYS_FOR_INCREASE = 3;
+// Project data-quality thresholds, not medically validated cut-offs.
+const FATIGUE_HIGH_THRESHOLD = 7;
+const SLEEP_DURATION_LOW_THRESHOLD = 6;
+const SLEEP_QUALITY_LOW_THRESHOLD = 4;
+
+export type AdaptationType = 'reduce_load' | 'recovery' | 'increase_challenge';
+const ADAPTATION_TYPES = new Set<string>(['reduce_load', 'recovery', 'increase_challenge']);
 
 interface RecommendationRow {
   id: string;
@@ -30,8 +44,20 @@ interface InstanceStatusRow {
   status: string;
 }
 
-interface NumericMeasurementRow {
+interface DatedNumericRow {
   value: number | null;
+  measured_at: string;
+  created_at: string;
+}
+
+interface DatedTextRow {
+  value_text: string | null;
+  measured_at: string;
+}
+
+interface DailyObservation {
+  day: string;
+  value: number;
 }
 
 export interface RecommendationDto {
@@ -45,6 +71,18 @@ export interface RecommendationDto {
   source: string;
   createdAt: string;
   decidedAt: string | null;
+}
+
+export interface AdaptationCandidate {
+  type: AdaptationType;
+  title: string;
+  body: string;
+  currentBudget: number;
+  newBudget: number;
+  programId: string;
+  programVersionId: string;
+  programVersion: number;
+  explanation: Record<string, unknown>;
 }
 
 export function mapRecommendation(row: RecommendationRow): RecommendationDto {
@@ -76,28 +114,102 @@ export function listRecommendations(db: Db, userId: string, status?: string): Re
   return all<RecommendationRow>(db, 'SELECT * FROM recommendations WHERE user_id = ? ORDER BY created_at DESC', [userId]);
 }
 
-export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = new Date()): RecommendationRow | null {
+function numericRows(
+  db: Db,
+  userId: string,
+  metricId: string,
+  fromIso: string,
+  toIso: string,
+): DatedNumericRow[] {
+  return all<DatedNumericRow>(
+    db,
+    `SELECT value, measured_at, created_at FROM measurements
+     WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND measured_at < ?
+     ORDER BY measured_at ASC, created_at ASC`,
+    [userId, metricId, fromIso, toIso],
+  );
+}
+
+/**
+ * Converts raw rows into at most one observation per local calendar day. The
+ * latest valid value of the day wins, out-of-range and future values are
+ * ignored, and observationCounts therefore count days, not rows.
+ */
+function dailyObservations(
+  rows: DatedNumericRow[],
+  metricId: string,
+  timeZone: string,
+  fromDay: string,
+  toDay: string,
+): DailyObservation[] {
+  const range = metricNumericRange(metricId);
+  const byDay = new Map<string, { value: number; order: string }>();
+  for (const row of rows) {
+    if (typeof row.value !== 'number' || !Number.isFinite(row.value)) continue;
+    if (!range || row.value < range.min || row.value > range.max) continue;
+    const parsed = new Date(row.measured_at);
+    if (Number.isNaN(parsed.getTime())) continue;
+    const day = localDate(parsed, timeZone);
+    if (day < fromDay || day > toDay) continue;
+    const order = `${row.measured_at}|${row.created_at}`;
+    const existing = byDay.get(day);
+    if (!existing || order >= existing.order) byDay.set(day, { value: row.value, order });
+  }
+  return [...byDay.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([day, entry]) => ({ day, value: entry.value }));
+}
+
+function hasAdverseEvent(
+  db: Db,
+  userId: string,
+  timeZone: string,
+  fromDay: string,
+  toDay: string,
+  fromIso: string,
+  toIso: string,
+): boolean {
+  const rows = all<DatedTextRow>(
+    db,
+    `SELECT value_text, measured_at FROM measurements
+     WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND measured_at < ?
+     ORDER BY measured_at ASC, created_at ASC`,
+    [userId, ADVERSE_EVENT_METRIC_ID, fromIso, toIso],
+  );
+  for (const row of rows) {
+    if (typeof row.value_text !== 'string' || row.value_text.trim().length === 0) continue;
+    const parsed = new Date(row.measured_at);
+    if (Number.isNaN(parsed.getTime())) continue;
+    const day = localDate(parsed, timeZone);
+    if (day >= fromDay && day <= toDay) return true;
+  }
+  return false;
+}
+
+function average(values: number[]): number | null {
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+}
+
+function last(values: number[]): number | null {
+  return values.length ? values[values.length - 1] : null;
+}
+
+/**
+ * Deterministic adaptation evaluation shared by suggestion creation and
+ * acceptance. Everything is recalculated from current data, so a pending
+ * recommendation can never apply stale grounds for a load increase.
+ */
+export function evaluateAdaptationSuggestion(db: Db, userId: string, now = new Date()): AdaptationCandidate | null {
   const profile = getProfileByUserId(db, userId);
   const program = getProgramRow(db, userId);
   if (!profile || !program || !program.active_version_id) return null;
-  const version = getProgramVersion(db, program.active_version_id);
-  if (!version) return null;
-  const content = parseProgramContent(version);
   const timeZone = profile.timezone;
   const today = localDate(now, timeZone);
-  const weekKey = startOfWeek(today);
-  const dedupeKey = `adaptation:${weekKey}`;
-  const existingPending = get<RecommendationRow>(
-    db,
-    "SELECT * FROM recommendations WHERE user_id = ? AND status = 'pending' ORDER BY created_at DESC LIMIT 1",
-    [userId],
-  );
-  if (existingPending) return null;
-  const existingThisWeek = get<RecommendationRow>(db, 'SELECT * FROM recommendations WHERE user_id = ? AND dedupe_key = ?', [
-    userId,
-    dedupeKey,
-  ]);
-  if (existingThisWeek) return null;
+  // The next version will replace the latest planned version (possibly a
+  // pending one accepted earlier), so its budget is the correct baseline.
+  const version = latestVersionForProgram(db, program.id) ?? getProgramVersion(db, program.active_version_id);
+  if (!version) return null;
+  const content = parseProgramContent(version);
 
   const windowStart = addDays(today, -14);
   const instances = all<InstanceStatusRow>(
@@ -110,117 +222,203 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
   const partial = instances.filter((row) => row.status === 'partial').length;
   const adherence = (completed + partial * 0.5) / instances.length;
 
-  const recentFrom = `${addDays(today, -7)}T00:00:00.000Z`;
-  const fatigueRows = all<NumericMeasurementRow>(
-    db,
-    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = 'S05' AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
-    [userId, recentFrom],
+  const observationFrom = addDays(today, -(OBSERVATION_WINDOW_DAYS - 1));
+  const observationTo = today;
+  // SQL bounds are deliberately wider than the local-day window; the exact
+  // local calendar day is computed per row afterwards.
+  const queryFrom = `${addDays(today, -(OBSERVATION_WINDOW_DAYS + 4))}T00:00:00.000Z`;
+  const queryTo = `${addDays(today, 2)}T00:00:00.000Z`;
+  const fatigueDaily = dailyObservations(
+    numericRows(db, userId, FATIGUE_METRIC_ID, queryFrom, queryTo),
+    FATIGUE_METRIC_ID,
+    timeZone,
+    observationFrom,
+    observationTo,
   );
-  const sleepDurationRows = all<NumericMeasurementRow>(
-    db,
-    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
-    [userId, SLEEP_DURATION_METRIC_ID, recentFrom],
+  const sleepDurationDaily = dailyObservations(
+    numericRows(db, userId, SLEEP_DURATION_METRIC_ID, queryFrom, queryTo),
+    SLEEP_DURATION_METRIC_ID,
+    timeZone,
+    observationFrom,
+    observationTo,
   );
-  const sleepQualityRows = all<NumericMeasurementRow>(
-    db,
-    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
-    [userId, SLEEP_QUALITY_METRIC_ID, recentFrom],
+  const sleepQualityDaily = dailyObservations(
+    numericRows(db, userId, SLEEP_QUALITY_METRIC_ID, queryFrom, queryTo),
+    SLEEP_QUALITY_METRIC_ID,
+    timeZone,
+    observationFrom,
+    observationTo,
   );
-  const adverse = get<{ count: number }>(
+  const fatigueValues = fatigueDaily.map((item) => item.value);
+  const sleepDurationValues = sleepDurationDaily.map((item) => item.value);
+  const sleepQualityValues = sleepQualityDaily.map((item) => item.value);
+  const avgFatigue = average(fatigueValues);
+  const avgSleepDuration = average(sleepDurationValues);
+  const avgSleepQuality = average(sleepQualityValues);
+  const latestFatigue = last(fatigueValues);
+  const latestSleepDuration = last(sleepDurationValues);
+  const latestSleepQuality = last(sleepQualityValues);
+
+  const adverseFatigue = fatigueValues.some((value) => value >= FATIGUE_HIGH_THRESHOLD);
+  const adverseSleepDuration = sleepDurationValues.some((value) => value < SLEEP_DURATION_LOW_THRESHOLD);
+  const adverseSleepQuality = sleepQualityValues.some((value) => value <= SLEEP_QUALITY_LOW_THRESHOLD);
+  const adverseEvent = hasAdverseEvent(
     db,
-    `SELECT COUNT(*) AS count FROM measurements WHERE user_id = ? AND metric_id = 'X04' AND measured_at >= ?`,
-    [userId, recentFrom],
+    userId,
+    timeZone,
+    observationFrom,
+    observationTo,
+    queryFrom,
+    queryTo,
   );
-  const avg = (rows: NumericMeasurementRow[]) => {
-    const values = rows.map((row) => row.value).filter((value): value is number => typeof value === 'number');
-    return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-  };
-  const avgFatigue = avg(fatigueRows);
-  const avgSleepDuration = avg(sleepDurationRows);
-  const avgSleepQuality = avg(sleepQualityRows);
-  const hasAdverse = (adverse?.count ?? 0) > 0;
-  const highFatigue = avgFatigue !== null && avgFatigue >= 7;
-  const lowSleepDuration = avgSleepDuration !== null && avgSleepDuration < 6;
-  const lowSleepQuality = avgSleepQuality !== null && avgSleepQuality <= 4;
+  const hasAdverse = adverseFatigue || adverseSleepDuration || adverseSleepQuality || adverseEvent;
+
   const difficultyRows = all<{ difficulty: number | null }>(
     db,
     `SELECT difficulty FROM task_results WHERE user_id = ? AND created_at >= ? AND difficulty IS NOT NULL ORDER BY created_at DESC LIMIT 30`,
     [userId, `${addDays(today, -14)}T00:00:00.000Z`],
   );
   const difficultyValues = difficultyRows.map((row) => row.difficulty).filter((value): value is number => value !== null);
-  const avgDifficulty = difficultyValues.length
-    ? difficultyValues.reduce((sum, value) => sum + value, 0) / difficultyValues.length
-    : null;
+  const avgDifficulty = average(difficultyValues);
 
   const currentBudget = Number(content.budgetMinutes) || profile.daily_minutes;
   const available = profile.daily_minutes;
-  let type: 'reduce_load' | 'recovery' | 'increase_challenge' | null = null;
+  const observationCounts = {
+    sleepDuration: sleepDurationDaily.length,
+    sleepQuality: sleepQualityDaily.length,
+    fatigue: fatigueDaily.length,
+  };
+  const sufficientObservations =
+    observationCounts.sleepDuration >= MIN_OBSERVATION_DAYS_FOR_INCREASE
+    && observationCounts.sleepQuality >= MIN_OBSERVATION_DAYS_FOR_INCREASE
+    && observationCounts.fatigue >= MIN_OBSERVATION_DAYS_FOR_INCREASE;
+
+  let type: AdaptationType | null = null;
   let newBudget = currentBudget;
   let title = '';
   let body = '';
-  if (lowSleepDuration || lowSleepQuality || highFatigue || hasAdverse) {
+  if (hasAdverse) {
     type = 'recovery';
     newBudget = Math.max(15, Math.round((currentBudget * 0.8) / 5) * 5);
     title = 'Восстановление: уменьшить объём на 20%';
+    const formatAverage = (value: number | null, unit: string) => (value === null ? '' : ` (среднее ${value.toFixed(1)}${unit})`);
     const reasons = [
-      lowSleepDuration ? `средняя продолжительность сна ${avgSleepDuration!.toFixed(1)} ч` : null,
-      lowSleepQuality ? `среднее субъективное качество сна ${avgSleepQuality!.toFixed(1)}/10` : null,
-      highFatigue ? `средняя усталость ${avgFatigue!.toFixed(1)}/10` : null,
-      hasAdverse ? 'зафиксировано нежелательное событие' : null,
+      adverseSleepDuration
+        ? `есть дни со сном менее ${SLEEP_DURATION_LOW_THRESHOLD} ч${formatAverage(avgSleepDuration, ' ч')}`
+        : null,
+      adverseSleepQuality
+        ? `есть дни с субъективным качеством сна ${SLEEP_QUALITY_LOW_THRESHOLD}/10 и ниже${formatAverage(avgSleepQuality, '/10')}`
+        : null,
+      adverseFatigue
+        ? `есть дни с усталостью ${FATIGUE_HIGH_THRESHOLD}/10 и выше${formatAverage(avgFatigue, '/10')}`
+        : null,
+      adverseEvent ? 'зафиксировано нежелательное событие' : null,
     ].filter(Boolean);
-    body = `За последнюю неделю: ${reasons.join(', ')}. Предлагаю уменьшить ежедневный бюджет до ${newBudget} минут и сохранить безопасный минимум. Это пороги платформы, не диагноз.`;
+    body = `За последние ${OBSERVATION_WINDOW_DAYS} дней: ${reasons.join(', ')}. Предлагаю уменьшить ежедневный бюджет до ${newBudget} минут и сохранить безопасный минимум. Это пороги платформы, не диагноз.`;
   } else if (adherence < 0.8) {
     type = 'reduce_load';
     newBudget = Math.max(15, Math.round((currentBudget * 0.8) / 5) * 5);
     title = 'Упростить программу';
     body = `Соблюдение за последние две недели — ${(adherence * 100).toFixed(0)}%. Предлагаю уменьшить ежедневный бюджет до ${newBudget} минут и оставить минимальную привычку.`;
   } else if (
-    avgDifficulty !== null &&
-    avgDifficulty <= 4 &&
-    currentBudget + 15 <= available &&
-    instances.length >= 8 &&
-    sleepDurationRows.length >= 3 &&
-    sleepQualityRows.length >= 3 &&
-    fatigueRows.length >= 3 &&
-    avgSleepDuration !== null &&
-    avgSleepQuality !== null &&
-    avgFatigue !== null &&
-    !lowSleepDuration &&
-    !lowSleepQuality &&
-    !highFatigue &&
-    !hasAdverse
+    avgDifficulty !== null
+    && avgDifficulty <= 4
+    && currentBudget + 15 <= available
+    && instances.length >= 8
+    && sufficientObservations
+    && !hasAdverse
+    && avgSleepDuration !== null
+    && avgSleepQuality !== null
+    && avgFatigue !== null
+    && latestSleepDuration !== null
+    && latestSleepQuality !== null
+    && latestFatigue !== null
   ) {
     type = 'increase_challenge';
     newBudget = currentBudget + 15;
     title = 'Можно немного увеличить практику';
-    body = `Соблюдение ${(adherence * 100).toFixed(0)}%, средняя сложность ${avgDifficulty.toFixed(1)}/10. За неделю есть не менее трёх записей продолжительности сна, качества сна и усталости; по проектным порогам тревожных сигналов нет. Предлагаю увеличить бюджет до ${newBudget} минут; решение остаётся за вами.`;
+    body = `Соблюдение ${(adherence * 100).toFixed(0)}%, средняя сложность ${avgDifficulty.toFixed(1)}/10. За последние ${OBSERVATION_WINDOW_DAYS} дней зафиксировано отдельных дней наблюдений: сон — ${observationCounts.sleepDuration}, качество сна — ${observationCounts.sleepQuality}, усталость — ${observationCounts.fatigue}. Все эти дни без тревожных сигналов; по проектным порогам данных достаточно. Предлагаю увеличить бюджет до ${newBudget} минут; решение остаётся за вами.`;
   }
   if (!type) return null;
 
-  const explanation = JSON.stringify({
-    rule: 'adaptation_engine_v1',
+  const explanation: Record<string, unknown> = {
+    rule: 'adaptation_engine_v2',
     windowDays: 14,
+    observationWindowDays: OBSERVATION_WINDOW_DAYS,
     adherence,
     completed,
     partial,
     total: instances.length,
     avgFatigue,
+    latestFatigue,
     avgSleepDurationHours: avgSleepDuration,
+    latestSleepDurationHours: latestSleepDuration,
     avgSleepQuality,
-    observationCounts: {
-      sleepDuration: sleepDurationRows.length,
-      sleepQuality: sleepQualityRows.length,
-      fatigue: fatigueRows.length,
+    latestSleepQuality,
+    observationCounts,
+    minimumObservationDaysForIncrease: MIN_OBSERVATION_DAYS_FOR_INCREASE,
+    adverseSignals: {
+      fatigue: adverseFatigue,
+      sleepDuration: adverseSleepDuration,
+      sleepQuality: adverseSleepQuality,
+      adverseEvent,
     },
     avgDifficulty,
     hasAdverse,
     currentBudget,
     newBudget,
     availableDailyMinutes: available,
-    note: 'Это детерминированное предложение по проектным порогам, не медицинская рекомендация. Изменение не применяется без согласия пользователя; новая версия вступит в силу со следующего дня.',
-  });
+    programId: program.id,
+    programVersionId: version.id,
+    programVersion: version.version,
+    evaluatedAt: now.toISOString(),
+    note: 'Это детерминированное предложение по проектным порогам, не медицинская рекомендация. Изменение не применяется без согласия пользователя; новая версия вступит в силу со следующего дня. Решение пересчитывается в момент принятия.',
+  };
+  return {
+    type,
+    title,
+    body,
+    currentBudget,
+    newBudget,
+    programId: program.id,
+    programVersionId: version.id,
+    programVersion: version.version,
+    explanation,
+  };
+}
+
+export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = new Date()): RecommendationRow | null {
+  const profile = getProfileByUserId(db, userId);
+  const program = getProgramRow(db, userId);
+  if (!profile || !program || !program.active_version_id) return null;
+  const today = localDate(now, profile.timezone);
+  const weekKey = `adaptation:${startOfWeek(today)}`;
+  const existingPending = get<RecommendationRow>(
+    db,
+    "SELECT * FROM recommendations WHERE user_id = ? AND status = 'pending' ORDER BY created_at DESC LIMIT 1",
+    [userId],
+  );
+  if (existingPending) return null;
+  const existingThisWeek = all<RecommendationRow>(
+    db,
+    `SELECT * FROM recommendations
+     WHERE user_id = ? AND dedupe_key LIKE ? AND status IN ('pending', 'accepted', 'dismissed')`,
+    [userId, `${weekKey}%`],
+  );
+  if (existingThisWeek.length > 0) return null;
+
+  const candidate = evaluateAdaptationSuggestion(db, userId, now);
+  if (!candidate) return null;
+  const existingKeys = all<{ dedupe_key: string }>(
+    db,
+    'SELECT dedupe_key FROM recommendations WHERE user_id = ? AND dedupe_key LIKE ?',
+    [userId, `${weekKey}%`],
+  );
+  // Expired recommendations keep their row for audit, so a fresh calculation
+  // in the same week uses the next key instead of colliding with the old one.
+  const dedupeKey = existingKeys.length === 0 ? weekKey : `${weekKey}:${existingKeys.length + 1}`;
   const id = newId();
-  const nowIsoValue = nowIso();
+  const nowValue = nowIso();
   run(
     db,
     `INSERT INTO recommendations (id, user_id, type, title, body, explanation, action_json, status, source, dedupe_key, created_at)
@@ -228,39 +426,85 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
     [
       id,
       userId,
-      type,
-      title,
-      body,
-      explanation,
-      JSON.stringify({ type, budgetMinutes: newBudget, currentBudgetMinutes: currentBudget, effectivePolicy: 'next_day' }),
+      candidate.type,
+      candidate.title,
+      candidate.body,
+      JSON.stringify(candidate.explanation),
+      JSON.stringify({
+        type: candidate.type,
+        budgetMinutes: candidate.newBudget,
+        currentBudgetMinutes: candidate.currentBudget,
+        effectivePolicy: 'next_day',
+        programId: candidate.programId,
+        programVersionId: candidate.programVersionId,
+        programVersion: candidate.programVersion,
+        evaluatedAt: candidate.explanation.evaluatedAt,
+      }),
       dedupeKey,
-      nowIsoValue,
+      nowValue,
     ],
   );
   return getRecommendation(db, userId, id) ?? null;
+}
+
+function expirePendingRecommendation(db: Db, userId: string, id: string): void {
+  run(
+    db,
+    "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE id = ? AND user_id = ? AND status = 'pending'",
+    [nowIso(), id, userId],
+  );
 }
 
 export function acceptRecommendation(db: Db, userId: string, id: string): { recommendation: RecommendationDto; programVersionId?: string } {
   const row = getRecommendation(db, userId, id);
   if (!row) throw notFound('Рекомендация не найдена');
   if (row.status !== 'pending') throw badRequest('Рекомендация уже обработана', 'RECOMMENDATION_ALREADY_DECIDED');
-  const action = parseJson<{ type?: string; budgetMinutes?: number }>(row.action_json, {});
+  const action = parseJson<{ type?: string; budgetMinutes?: number; programVersionId?: string }>(row.action_json, {});
+  if (!action.type || !ADAPTATION_TYPES.has(action.type)) {
+    run(db, "UPDATE recommendations SET status = 'accepted', decided_at = ? WHERE id = ? AND user_id = ?", [
+      nowIso(),
+      id,
+      userId,
+    ]);
+    return { recommendation: mapRecommendation(getRecommendation(db, userId, id)!) };
+  }
+  const profile = getProfileByUserId(db, userId);
+  const program = getProgramRow(db, userId);
+  if (!profile || !program || !program.active_version_id) {
+    throw badRequest('Активная программа не найдена', 'PROGRAM_NOT_FOUND');
+  }
+  const now = new Date();
+  const today = localDate(now, profile.timezone);
+  const currentVersion = latestVersionForProgram(db, program.id) ?? getProgramVersion(db, program.active_version_id);
+  if (!currentVersion) throw badRequest('Версия программы не найдена', 'PROGRAM_NOT_FOUND');
+
+  const stale: () => never = () => {
+    expirePendingRecommendation(db, userId, id);
+    throw conflict(
+      'Рекомендация устарела: данные о состоянии или версия программы изменились. Дождитесь нового расчёта.',
+      'RECOMMENDATION_STALE',
+    );
+  };
+  if (action.programVersionId !== currentVersion.id) stale();
+  const requestedBudget = Number(action.budgetMinutes);
+  if (!Number.isFinite(requestedBudget)) stale();
+  const candidate = evaluateAdaptationSuggestion(db, userId, now);
+  if (
+    !candidate
+    || candidate.programVersionId !== currentVersion.id
+    || candidate.type !== action.type
+    || candidate.newBudget !== requestedBudget
+  ) {
+    stale();
+  }
+  const budget = Math.max(15, Math.min(candidate.newBudget, profile.daily_minutes, 240));
+  const content = parseProgramContent(currentVersion);
+  const effectiveFrom = addDays(today, 1);
+  const decidedAt = nowIso();
   let programVersionId: string | undefined;
-  if (action.type && ['reduce_load', 'recovery', 'increase_challenge'].includes(action.type)) {
-    const program = getProgramRow(db, userId);
-    if (!program || !program.active_version_id) throw badRequest('Активная программа не найдена', 'PROGRAM_NOT_FOUND');
-    const currentVersion = getProgramVersion(db, program.active_version_id);
-    if (!currentVersion) throw badRequest('Версия программы не найдена', 'PROGRAM_NOT_FOUND');
-    const content = parseProgramContent(currentVersion);
-    const requestedBudget = Number(action.budgetMinutes ?? content.budgetMinutes);
-    if (!Number.isFinite(requestedBudget)) throw badRequest('Некорректный бюджет адаптации', 'INVALID_ADAPTATION');
-    const profile = getProfileByUserId(db, userId);
-    const budget = Math.max(15, Math.min(requestedBudget, profile?.daily_minutes ?? requestedBudget, 240));
-    const now = new Date();
-    const today = localDate(now, profile?.timezone ?? 'UTC');
-    const effectiveFrom = addDays(today, 1);
+  transaction(db, () => {
     ensureTaskInstances(db, userId, { throughDays: 2, now });
-    const result = generateProgram(db, userId, {
+    const result = generateProgramWithinTransaction(db, userId, {
       budgetMinutes: budget,
       priorities: content.priorities,
       effectiveFrom,
@@ -282,13 +526,12 @@ export function acceptRecommendation(db: Db, userId: string, id: string): { reco
         nowIso(),
       ],
     );
-  }
-  const decidedAt = nowIso();
-  run(db, "UPDATE recommendations SET status = 'accepted', decided_at = ? WHERE id = ? AND user_id = ?", [
-    decidedAt,
-    id,
-    userId,
-  ]);
+    run(
+      db,
+      "UPDATE recommendations SET status = 'accepted', decided_at = ? WHERE id = ? AND user_id = ? AND status = 'pending'",
+      [decidedAt, id, userId],
+    );
+  });
   return { recommendation: mapRecommendation(getRecommendation(db, userId, id)!), programVersionId };
 }
 
@@ -302,4 +545,38 @@ export function dismissRecommendation(db: Db, userId: string, id: string): Recom
     userId,
   ]);
   return mapRecommendation(getRecommendation(db, userId, id)!);
+}
+
+function isAdverseMeasurement(metricId: string, value: number | null | undefined): boolean {
+  if (metricId === ADVERSE_EVENT_METRIC_ID) return true;
+  if (typeof value !== 'number' || !Number.isFinite(value)) return false;
+  if (metricId === FATIGUE_METRIC_ID) return value >= FATIGUE_HIGH_THRESHOLD;
+  if (metricId === SLEEP_DURATION_METRIC_ID) return value < SLEEP_DURATION_LOW_THRESHOLD;
+  if (metricId === SLEEP_QUALITY_METRIC_ID) return value <= SLEEP_QUALITY_LOW_THRESHOLD;
+  return false;
+}
+
+/**
+ * Invalidate pending suggestions when new data arrives. Adverse data expires
+ * every pending adaptation offer; any other measurement expires pending load
+ * increases because their grounds must be recalculated.
+ */
+export function expireStaleRecommendationsForNewData(
+  db: Db,
+  userId: string,
+  input: { metricId: string; numericValue?: number | null },
+): number {
+  const decidedAt = nowIso();
+  if (isAdverseMeasurement(input.metricId, input.numericValue)) {
+    return run(
+      db,
+      "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE user_id = ? AND status = 'pending'",
+      [decidedAt, userId],
+    );
+  }
+  return run(
+    db,
+    "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE user_id = ? AND status = 'pending' AND type = 'increase_challenge'",
+    [decidedAt, userId],
+  );
 }

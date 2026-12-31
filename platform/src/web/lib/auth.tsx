@@ -7,6 +7,24 @@ import { useTheme } from './theme';
 import type { AuthResponse, MeResponse } from './types';
 
 const DEV_KEY_STORAGE = 'hd2_dev_key';
+const CLOUD_CLEANUP_PENDING_KEY = 'hd2_cloud_cleanup_pending';
+
+function cloudCleanupPending(): boolean {
+  try {
+    return window.localStorage.getItem(CLOUD_CLEANUP_PENDING_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setCloudCleanupPending(pending: boolean): void {
+  try {
+    if (pending) window.localStorage.setItem(CLOUD_CLEANUP_PENDING_KEY, '1');
+    else window.localStorage.removeItem(CLOUD_CLEANUP_PENDING_KEY);
+  } catch {
+    // Restricted storage: the server-side session revocation remains the primary guarantee.
+  }
+}
 
 function getOrCreateDevKey(): string {
   try {
@@ -38,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { setTheme } = useTheme();
   const lastThemeUserId = useRef<string | null>(null);
   const skipCloudRestore = useRef(false);
-  const cloudWriteQueue = useRef(Promise.resolve());
+  const cloudWriteQueue = useRef<Promise<unknown>>(Promise.resolve());
   const [, setTelegramIdentityTick] = useState(0);
 
   useEffect(() => {
@@ -49,6 +67,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (token || skipCloudRestore.current) return;
+    // A previous logout could not confirm CloudStorage removal. Do not restore
+    // whatever stayed there; the server has already revoked that token.
+    if (cloudCleanupPending()) return;
     let cancelled = false;
     const timeout = window.setTimeout(() => {
       void readTelegramCloudToken().then((cloudToken) => {
@@ -103,12 +124,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // Restricted storage may be unavailable; no draft can be cleared in that case.
     }
-    await enqueueCloudWrite(null);
+    const cloudCleared = await enqueueCloudWrite(null);
+    if (!cloudCleared) setCloudCleanupPending(true);
   }, [enqueueCloudWrite, queryClient, setTheme]);
 
   const activateSession = useCallback(
     (nextToken: string) => {
       skipCloudRestore.current = false;
+      setCloudCleanupPending(false);
       cancelAllApiRequests();
       void queryClient.cancelQueries();
       queryClient.clear();
@@ -165,7 +188,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response;
   }, [activateSession]);
 
-  const logout = useCallback(() => clearSession(), [clearSession]);
+  const logout = useCallback(async () => {
+    if (token) {
+      try {
+        await api('/api/auth/logout', { method: 'POST', body: {} });
+      } catch {
+        // Local logout must still complete if the request cannot reach the
+        // server. The cleanup marker above prevents a stale CloudStorage token
+        // from silently restoring the session.
+      }
+    }
+    await clearSession();
+  }, [token, clearSession]);
 
   const refreshMe = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: ['me'] });

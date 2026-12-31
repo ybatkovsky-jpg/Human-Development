@@ -182,7 +182,7 @@ export function AiPage() {
               <span className="state-icon"><Info size={22} /></span>
               <div>
                 <strong>AI-провайдер не настроен в этом окружении.</strong>
-                <p>Приложение не имитирует AI. Аналитика, задания, программа и рекомендации правил работают без него. Для включения укажите в окружении <code>AI_PROVIDER</code>, <code>AI_BASE_URL</code> и <code>AI_MODEL</code> (и ключ для OpenAI-совместимого провайдера). {status.error ? ` Причина: ${status.error}.` : ''}</p>
+                <p>Приложение не имитирует AI. Аналитика, задания, программа и рекомендации правил работают без него. Администратору нужно настроить AI-провайдера в серверном окружении — порядок настройки описан в документации по развёртыванию.</p>
               </div>
             </div>
           ) : !status.hasConsent ? (
@@ -195,7 +195,7 @@ export function AiPage() {
               <ul className="bulleted" style={{ textAlign: 'left', maxWidth: 680, margin: '0 0 14px' }} aria-label="Категории данных, передаваемых AI-провайдеру">
                 {status.dataCategories.map((category) => <li key={category}>{category}</li>)}
               </ul>
-              <p className="small muted" style={{ marginBottom: 12 }}>{status.provider === 'ollama' ? 'Провайдер Ollama.' : 'OpenAI-совместимый провайдер.'} Обработка: {status.processingLocation === 'local' ? 'локальный адрес провайдера (данные не покидают этот хост, если адрес действительно локальный).' : 'внешний провайдер; данные передаются за пределы приложения.'}</p>
+              <p className="small muted" style={{ marginBottom: 12 }}>{status.provider === 'ollama' ? 'Провайдер Ollama.' : 'OpenAI-совместимый провайдер.'}{status.endpointHost ? ` Адрес получателя: ${status.endpointHost}.` : ''} Обработка: {status.processingLocation === 'local' ? 'локальный адрес провайдера (данные не покидают этот хост, если адрес действительно локальный).' : 'внешний провайдер; данные передаются за пределы приложения.'}</p>
               <Button variant="primary" onClick={() => void allowAi()} disabled={consentPending}>{consentPending ? <Spinner /> : null} Разрешить AI-обработку</Button>
             </div>
           ) : (
@@ -270,7 +270,7 @@ export function AiPage() {
               <Info size={18} />
               <div>
                 <h2 className="card-title">Провайдер и приватность</h2>
-                <p className="muted small">Провайдер: {status.provider}{status.model ? `, модель ${status.model}` : ''}. Согласие: {status.hasConsent ? 'включено' : 'выключено'}. Обработка: {status.processingLocation === 'local' ? 'локальный адрес' : status.processingLocation === 'external' ? 'внешний провайдер' : 'не настроена'}. Журнал хранит короткие фрагменты запроса и ответа; администратору доступен журнал.</p>
+                <p className="muted small">Провайдер: {status.provider}{status.model ? `, модель ${status.model}` : ''}.{status.endpointHost ? ` Адрес получателя: ${status.endpointHost}.` : ''} Согласие: {status.hasConsent ? 'включено' : 'выключено'}. Обработка: {status.processingLocation === 'local' ? 'локальный адрес' : status.processingLocation === 'external' ? 'внешний провайдер' : 'не настроена'}. Журнал хранит короткие фрагменты запроса и ответа; администратору доступен журнал.</p>
                 <details style={{ marginTop: 10 }}>
                   <summary className="small" style={{ cursor: 'pointer', fontWeight: 650 }}>Какие данные передаются</summary>
                   <ul className="bulleted small" style={{ marginTop: 8 }}>

@@ -103,7 +103,7 @@ describe('Telegram Mini App and bot protocol', () => {
     const onboarding = await app.inject({
       method: 'POST',
       url: '/api/onboarding',
-      headers: { authorization: `Bearer ${token}` },
+      headers: { authorization: `Bearer ${token}`, 'x-telegram-init-data': initData },
       payload: {
         timezone: 'UTC',
         dailyMinutes: 30,
@@ -230,6 +230,13 @@ describe('AI provider adapter and consent', () => {
   });
 
   it('calls an OpenAI-compatible endpoint and stores a non-authoritative AI interaction', async () => {
+    const aiConfig = loadConfig({
+      ...baseOverrides,
+      aiProvider: 'openai',
+      aiBaseUrl: stub.url,
+      aiModel: 'local-test-model',
+      aiApiKey: 'test-ai-key',
+    });
     const onboarding = await app.inject({
       method: 'POST',
       url: '/api/onboarding',
@@ -245,6 +252,8 @@ describe('AI provider adapter and consent', () => {
         opportunitiesText: '',
         interests: [],
         aiProcessingAllowed: true,
+        aiConsentRecipient: aiRecipientKey(aiConfig),
+        aiConsentVersion: AI_CONSENT_VERSION,
         telegramNotifications: false,
       },
     });
@@ -527,11 +536,14 @@ describe('Scheduler, notifications and adaptation engine', () => {
       ['S05', 3],
     ] as const) {
       for (let index = 0; index < 3; index += 1) {
+        // Three separate local days: the engine must count observation days,
+        // not rows. Three rows with the same timestamp are one day only.
+        const measuredAt = new Date(now.getTime() - index * 24 * 60 * 60 * 1000).toISOString();
         run(
           db,
           `INSERT INTO measurements (id, user_id, metric_id, value, measured_at, source, created_at)
            VALUES (?, ?, ?, ?, ?, 'test', ?)`,
-          [randomUUID(), tg.user.id, metricId, value, nowIso(), nowIso()],
+          [randomUUID(), tg.user.id, metricId, value, measuredAt, nowIso()],
         );
       }
     }

@@ -2,10 +2,12 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { AppContext } from '../context.js';
 import { all, get, run } from '../db/client.js';
-import { badRequest, notFound } from '../errors.js';
+import { badRequest, conflict, notFound } from '../errors.js';
 import { writeAudit } from '../services/audit.js';
 import { getMetric } from '../services/catalog.js';
-import { isValidDateString, newId, nowIso } from '../utils.js';
+import { expireStaleRecommendationsForNewData } from '../services/adaptation.js';
+import { isValidDateString, localDate, newId, nowIso } from '../utils.js';
+import { isTextOnlyMetric, metricNumericRange } from '../../shared/measurement-rules.js';
 
 interface MeasurementRow {
   id: string;
@@ -53,11 +55,19 @@ function mapMeasurement(row: MeasurementRow) {
   };
 }
 
-export function normalizeMeasuredAt(input: string | undefined): string {
+export function normalizeMeasuredAt(input: string | undefined, timezone = 'UTC', now = new Date()): string {
   if (!input) return nowIso();
-  if (isValidDateString(input)) return `${input}T12:00:00.000Z`;
+  if (isValidDateString(input)) {
+    if (input > localDate(now, timezone)) {
+      throw badRequest('Нельзя указать будущую дату измерения', 'FUTURE_MEASUREMENT');
+    }
+    return `${input}T12:00:00.000Z`;
+  }
   const parsed = new Date(input);
   if (Number.isNaN(parsed.getTime())) throw badRequest('Некорректная дата измерения', 'INVALID_DATE');
+  if (parsed.getTime() > now.getTime() + 5 * 60 * 1000) {
+    throw badRequest('Нельзя указать будущую дату измерения', 'FUTURE_MEASUREMENT');
+  }
   return parsed.toISOString();
 }
 
@@ -78,6 +88,47 @@ export function insertMeasurement(
   const hasValue = typeof input.value === 'number' && Number.isFinite(input.value);
   const hasText = typeof input.valueText === 'string' && input.valueText.trim().length > 0;
   if (!hasValue && !hasText) throw badRequest('Укажите числовое значение или текстовое описание', 'MEASUREMENT_VALUE_REQUIRED');
+  if (isTextOnlyMetric(input.metricId)) {
+    if (hasValue) {
+      throw badRequest(
+        'Для этой метрики числовая шкала не определена. Укажите текстовое описание.',
+        'METRIC_TEXT_ONLY',
+      );
+    }
+  } else {
+    const range = metricNumericRange(input.metricId);
+    if (!range) throw badRequest('Для метрики не заданы правила числовой шкалы', 'UNKNOWN_METRIC');
+    if (!hasValue) {
+      throw badRequest(
+        `Для этой метрики укажите числовое значение в диапазоне ${range.min}–${range.max}.`,
+        'MEASUREMENT_NUMERIC_REQUIRED',
+      );
+    }
+    if (input.value! < range.min || input.value! > range.max) {
+      throw badRequest(
+        `Значение вне допустимого диапазона ${range.min}–${range.max}. Проверьте единицу измерения.`,
+        'MEASUREMENT_OUT_OF_RANGE',
+        { metricId: input.metricId, min: range.min, max: range.max },
+      );
+    }
+  }
+  const timezone =
+    get<{ timezone: string }>(db, 'SELECT timezone FROM profiles WHERE user_id = ?', [input.userId])?.timezone ?? 'UTC';
+  const measuredAt = normalizeMeasuredAt(input.measuredAt, timezone);
+  const valueText = hasText ? input.valueText!.trim() : null;
+  const sameMoment = all<{ value: number | null; value_text: string | null }>(
+    db,
+    'SELECT value, value_text FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at = ?',
+    [input.userId, input.metricId, measuredAt],
+  );
+  const duplicate = sameMoment.some((row) => {
+    const sameValue = hasValue ? row.value !== null && row.value === input.value! : row.value === null;
+    const sameText = hasText ? row.value_text === valueText : row.value_text === null;
+    return sameValue && sameText;
+  });
+  if (duplicate) {
+    throw conflict('Такое измерение уже сохранено. Измените значение или время.', 'DUPLICATE_MEASUREMENT');
+  }
   const now = nowIso();
   const id = newId();
   run(
@@ -89,13 +140,20 @@ export function insertMeasurement(
       input.userId,
       input.metricId,
       hasValue ? input.value! : null,
-      hasText ? input.valueText!.trim() : null,
-      normalizeMeasuredAt(input.measuredAt),
+      valueText,
+      measuredAt,
       input.note?.trim() || null,
       input.source ?? 'manual',
       now,
     ],
   );
+  // Any new measurement requires a fresh recommendation calculation. An
+  // adverse measurement invalidates all pending suggestions, a neutral one
+  // only pending load increases.
+  expireStaleRecommendationsForNewData(db, input.userId, {
+    metricId: input.metricId,
+    numericValue: hasValue ? input.value! : null,
+  });
   return id;
 }
 

@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import { parseBearer, verifySessionToken } from './auth.js';
+import { parseBearer, verifySessionToken, verifyTelegramInitData } from './auth.js';
 import { ApiError, unauthorized } from './errors.js';
 import { getUserProfile, type AuthUser } from './services/users.js';
 import type { Db } from './db/client.js';
@@ -10,14 +10,42 @@ declare module 'fastify' {
   }
 }
 
-export function makeAuthPreHandler(db: Db, sessionSecret: string) {
+export function makeAuthPreHandler(
+  db: Db,
+  options: { sessionSecret: string; telegramBotToken?: string },
+) {
   return async function authPreHandler(request: FastifyRequest, _reply: FastifyReply): Promise<void> {
     const token = parseBearer(request.headers.authorization);
     if (!token) throw unauthorized();
-    const userId = await verifySessionToken(token, sessionSecret);
-    if (!userId) throw unauthorized('Сессия недействительна или истекла', 'INVALID_SESSION');
-    const bundle = getUserProfile(db, userId);
+    const claims = await verifySessionToken(token, options.sessionSecret);
+    if (!claims) throw unauthorized('Сессия недействительна или истекла', 'INVALID_SESSION');
+    const bundle = getUserProfile(db, claims.userId);
     if (!bundle) throw unauthorized('Пользователь не найден', 'USER_NOT_FOUND');
+    if ((bundle.rawUser.session_version ?? 0) !== claims.sessionVersion) {
+      throw unauthorized('Сессия завершена. Войдите снова.', 'SESSION_REVOKED');
+    }
+    // Telegram-issued sessions are bound to the Telegram identity. When the
+    // client restores a saved token inside another user's Telegram WebView,
+    // the server (not the client) must reject it before any data is returned.
+    if (claims.telegramUserId !== null) {
+      const header = request.headers['x-telegram-init-data'];
+      const initData = Array.isArray(header) ? header[0] : header;
+      if (!initData) {
+        throw unauthorized('Нужно подтверждение текущего пользователя Telegram', 'TELEGRAM_IDENTITY_REQUIRED');
+      }
+      if (!options.telegramBotToken) {
+        throw unauthorized('Telegram-авторизация не настроена', 'TELEGRAM_NOT_CONFIGURED');
+      }
+      const verified = verifyTelegramInitData(initData, options.telegramBotToken, {
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      });
+      if (
+        verified.user.id !== claims.telegramUserId
+        || bundle.rawUser.telegram_user_id !== verified.user.id
+      ) {
+        throw unauthorized('Сессия принадлежит другому пользователю Telegram', 'TELEGRAM_IDENTITY_MISMATCH');
+      }
+    }
     request.authUser = bundle.user;
   };
 }

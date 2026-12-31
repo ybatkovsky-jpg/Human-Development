@@ -402,10 +402,18 @@ export interface ProgramResponse {
     startDate: string;
     endDate: string;
     today: string;
+    viewDate?: string;
     activeVersionId: string;
     version: number;
     effectiveFrom: string;
     changeReason: string | null;
+  } | null;
+  pendingVersion?: {
+    id: string;
+    version: number;
+    effectiveFrom: string;
+    changeReason: string | null;
+    createdAt: string;
   } | null;
   currentWeekIndex?: number;
   currentWeek?: { weekIndex: number; days: ProgramDay[] };
@@ -487,6 +495,8 @@ export interface AiStatus {
     modelVerified: boolean | null;
   };
   processingLocation: 'local' | 'external' | null;
+  endpointHost: string | null;
+  recipientKey: string | null;
   dataCategories: string[];
 }
 

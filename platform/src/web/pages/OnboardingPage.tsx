@@ -6,7 +6,8 @@ import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import { Button, Card, DirectionIcon, Field, Logo, Spinner, Toggle } from '../components/ui';
-import { CONSENT_TEXT } from '../../shared/legal';
+import { AI_CONSENT_VERSION, CONSENT_TEXT } from '../../shared/legal';
+import { aiConsentIsCurrent } from '../../shared/ai-consent';
 import type { AiStatus } from '../lib/types';
 import {
   LIMITATION_CODES,
@@ -54,6 +55,8 @@ interface OnboardingDraft {
   excludedExerciseIds: string[];
   interests: string;
   aiProcessingAllowed: boolean;
+  aiConsentRecipient: string | null;
+  aiConsentVersion: string | null;
   telegramNotifications: boolean;
 }
 
@@ -150,6 +153,9 @@ export function OnboardingPage() {
   );
   const [interests, setInterests] = useState(storedDraft?.interests ?? (me?.profile.interests ?? []).join(', '));
   const [aiProcessingAllowed, setAiProcessingAllowed] = useState(Boolean(storedDraft?.aiProcessingAllowed));
+  const [aiConsentRecipient, setAiConsentRecipient] = useState<string | null>(storedDraft?.aiConsentRecipient ?? null);
+  const [aiConsentVersion, setAiConsentVersion] = useState<string | null>(storedDraft?.aiConsentVersion ?? null);
+  const [aiRecipientChanged, setAiRecipientChanged] = useState(false);
   const [telegramNotifications, setTelegramNotifications] = useState(Boolean(storedDraft?.telegramNotifications));
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -172,6 +178,8 @@ export function OnboardingPage() {
       excludedExerciseIds: [],
       interests: '',
       aiProcessingAllowed: false,
+      aiConsentRecipient: null,
+      aiConsentVersion: null,
       telegramNotifications: false,
     };
   }, [directions, me?.profile.displayName, me?.profile.timezone, me?.user.displayName]);
@@ -207,6 +215,8 @@ export function OnboardingPage() {
       excludedExerciseIds,
       interests,
       aiProcessingAllowed,
+      aiConsentRecipient,
+      aiConsentVersion,
       telegramNotifications,
     };
     const signature = JSON.stringify(draft);
@@ -238,6 +248,8 @@ export function OnboardingPage() {
     excludedExerciseIds,
     interests,
     aiProcessingAllowed,
+    aiConsentRecipient,
+    aiConsentVersion,
     telegramNotifications,
     createBlankDraft,
   ]);
@@ -263,6 +275,18 @@ export function OnboardingPage() {
     enabled: step === 3,
     retry: false,
   });
+
+  useEffect(() => {
+    const status = aiStatusQuery.data;
+    if (!status || !aiProcessingAllowed) return;
+    if (aiConsentIsCurrent({ allowed: aiProcessingAllowed, recipient: aiConsentRecipient, version: aiConsentVersion }, status)) return;
+    // The provider, endpoint or model changed since the consent was ticked.
+    // Never carry the saved boolean onto the new recipient.
+    setAiProcessingAllowed(false);
+    setAiConsentRecipient(null);
+    setAiConsentVersion(null);
+    setAiRecipientChanged(true);
+  }, [aiStatusQuery.data, aiProcessingAllowed, aiConsentRecipient, aiConsentVersion]);
 
   function togglePriority(id: string) {
     setPriorities((current) => {
@@ -332,6 +356,9 @@ export function OnboardingPage() {
     setExcludedExerciseIds(blank.excludedExerciseIds);
     setInterests(blank.interests);
     setAiProcessingAllowed(false);
+    setAiConsentRecipient(null);
+    setAiConsentVersion(null);
+    setAiRecipientChanged(false);
     setTelegramNotifications(false);
     setError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -346,6 +373,11 @@ export function OnboardingPage() {
     setError(null);
     setPending(true);
     try {
+      const aiAllowed = !aiRecipientChanged
+        && aiConsentIsCurrent(
+          { allowed: aiProcessingAllowed, recipient: aiConsentRecipient, version: aiConsentVersion },
+          aiStatusQuery.data,
+        );
       await api('/api/onboarding', {
         method: 'POST',
         body: {
@@ -360,7 +392,9 @@ export function OnboardingPage() {
           constraintsText,
           opportunitiesText,
           interests: interests.split(',').map((item) => item.trim()).filter(Boolean),
-          aiProcessingAllowed: aiProcessingAllowed && Boolean(aiStatusQuery.data?.configured),
+          aiProcessingAllowed: aiAllowed,
+          aiConsentRecipient: aiAllowed ? aiConsentRecipient : undefined,
+          aiConsentVersion: aiAllowed ? aiConsentVersion : undefined,
           telegramNotifications,
         },
       });
@@ -393,12 +427,10 @@ export function OnboardingPage() {
       </div>
       <div className="eyebrow">Шаг {step + 1} из {STEPS.length} · {STEPS[step]}</div>
       <h1 className="page-title">{STEPS[step] === 'Ритм' ? 'Как устроен ваш реальный день?' : STEPS[step] === 'Цели и приоритеты' ? 'Куда вы хотите двигаться?' : STEPS[step] === 'Точка старта' ? 'Где вы сейчас?' : 'Что вы разрешаете системе?'}</h1>
-      <div className="between" style={{ alignItems: 'flex-start', gap: 16, marginBottom: 20 }}>
-        <p className="page-lead">
-          Обследование задаёт бюджет, приоритеты и безопасные ограничения, но не является диагнозом. Черновик сохраняется только в этом браузере и удаляется после создания программы или кнопкой «Удалить черновик».
-        </p>
-        <button type="button" className="link-button small" onClick={clearDraftAndForm}>Удалить черновик</button>
-      </div>
+      <p className="page-lead" style={{ marginBottom: 8 }}>
+        Обследование задаёт бюджет, приоритеты и безопасные ограничения, но не является диагнозом. Черновик сохраняется только в этом браузере и удаляется после создания программы или кнопкой «Удалить черновик».
+      </p>
+      <button type="button" className="link-button small" style={{ marginBottom: 20 }} onClick={clearDraftAndForm}>Удалить черновик</button>
 
       <Card>
         {step === 0 ? (
@@ -615,14 +647,24 @@ export function OnboardingPage() {
               <>
                 <div className="callout callout-info">
                   <strong>Кому и какие данные передаются.</strong> Провайдер: {aiStatusQuery.data.provider}
-                  {aiStatusQuery.data.model ? `, модель ${aiStatusQuery.data.model}` : ''}. Обработка: {aiStatusQuery.data.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. Это персональный контекст, не полное обезличивание; имя и логин не передаются.
+                  {aiStatusQuery.data.model ? `, модель ${aiStatusQuery.data.model}` : ''}.{aiStatusQuery.data.endpointHost ? ` Адрес получателя: ${aiStatusQuery.data.endpointHost}.` : ''} Обработка: {aiStatusQuery.data.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. Это персональный контекст, не полное обезличивание; имя и логин не передаются.
                   <ul className="bulleted" style={{ marginTop: 8 }}>
                     {aiStatusQuery.data.dataCategories.map((category) => <li key={category}>{category}</li>)}
                   </ul>
                 </div>
+                {aiRecipientChanged ? (
+                  <div className="callout callout-warn" role="alert">
+                    <strong>Получатель AI-данных изменился.</strong> Сохранённое согласие относилось к другому адресу, провайдеру или модели и больше не действует. Если вы согласны передавать перечисленные данные новому получателю, включите согласие заново.
+                  </div>
+                ) : null}
                 <Toggle
                   checked={aiProcessingAllowed}
-                  onChange={setAiProcessingAllowed}
+                  onChange={(value) => {
+                    setAiRecipientChanged(false);
+                    setAiProcessingAllowed(value);
+                    setAiConsentRecipient(value ? aiStatusQuery.data?.recipientKey ?? null : null);
+                    setAiConsentVersion(value ? AI_CONSENT_VERSION : null);
+                  }}
                   label="Разрешить передачу перечисленных данных этому AI-провайдеру"
                   hint={CONSENT_TEXT.ai}
                 />

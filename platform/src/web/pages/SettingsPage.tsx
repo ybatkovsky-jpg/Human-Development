@@ -7,7 +7,7 @@ import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 import { useToast } from '../lib/toast';
 import { Badge, Button, Card, ErrorState, Field, LoadingState, Modal, PageHeader, Spinner, Toggle } from '../components/ui';
-import type { AiStatus, AppConfigResponse, Theme } from '../lib/types';
+import type { AiStatus, AppConfigResponse, ProgramResponse, Theme } from '../lib/types';
 import { AI_DATA_CATEGORIES } from '../../shared/legal';
 import {
   LIMITATION_CODES,
@@ -50,6 +50,7 @@ export function SettingsPage() {
   const queryClient = useQueryClient();
   const configQuery = useQuery<AppConfigResponse>({ queryKey: ['config'], queryFn: () => api('/api/config') });
   const aiStatusQuery = useQuery<AiStatus>({ queryKey: ['aiStatus'], queryFn: () => api('/api/ai/status') });
+  const programQuery = useQuery<ProgramResponse>({ queryKey: ['program'], queryFn: () => api('/api/program') });
   const [form, setForm] = useState({
     displayName: '',
     timezone: 'UTC',
@@ -209,6 +210,8 @@ export function SettingsPage() {
   const aiAvailable = Boolean(aiStatus?.configured);
   const aiConsented = Boolean(aiStatus?.hasConsent ?? me.consents.aiProcessing);
   const savedLimitations = normalizeLimitations(me.profile.constraints.limitations);
+  const currentBudget = programQuery.data?.budgetMinutes ?? me.profile.dailyMinutes;
+  const proposedBudget = Math.max(15, Math.min(currentBudget, me.profile.dailyMinutes, 240));
   const limitationsChanged =
     [...limitations].sort().join(',') !== [...savedLimitations].sort().join(',');
 
@@ -246,7 +249,7 @@ export function SettingsPage() {
       <Card>
         <h2 className="card-title" style={{ marginBottom: 6 }}>Мои ограничения и безопасность</h2>
         <p className="muted small" style={{ marginBottom: 14 }}>
-          Если состояние или доступные условия изменились, отметьте актуальные ограничения. После подтверждения несовместимые запланированные задания с сегодняшнего дня будут приостановлены, а с завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, выполненные задания и результаты сохраняются; используется сохранённый дневной бюджет {me.profile.dailyMinutes} минут.
+          Если состояние или доступные условия изменились, отметьте актуальные ограничения. После подтверждения несовместимые запланированные задания с сегодняшнего дня будут приостановлены, а с завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, выполненные задания и результаты сохраняются. Текущий бюджет программы: {currentBudget} минут; лимит профиля: {me.profile.dailyMinutes} минут. Пересмотр сохранит текущий бюджет или снизит его до лимита, но не увеличит нагрузку.
         </p>
         <div className="form-stack" role="group" aria-label="Мои ограничения для автоматического подбора">
           {LIMITATION_CODES.map((code) => {
@@ -311,16 +314,16 @@ export function SettingsPage() {
                 <div className="callout callout-info"><strong>AI-провайдер не настроен.</strong> Согласие на AI-обработку сейчас недоступно, потому что получатель данных не задан. Когда провайдер будет настроен, потребуется новое согласие с его названием и местом обработки.</div>
               ) : (
                 <div className="callout callout-info">
-                  <strong>Получатель данных.</strong> Провайдер: {aiStatus.provider}{aiStatus.model ? `, модель ${aiStatus.model}` : ''}. Обработка: {aiStatus.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. {aiStatus.error ? `Состояние: ${aiStatus.error}.` : ''}
+                  <strong>Получатель данных.</strong> Провайдер: {aiStatus.provider}{aiStatus.model ? `, модель ${aiStatus.model}` : ''}.{aiStatus.endpointHost ? ` Адрес получателя: ${aiStatus.endpointHost}.` : ''} Обработка: {aiStatus.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. {aiStatus.error ? `Состояние: ${aiStatus.error}.` : ''}
                 </div>
               )}
-              <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить передачу перечисленных данных AI-провайдеру" hint={aiConsented ? 'Согласие для текущего получателя включено. Отзыв возможен в любой момент.' : aiAvailable ? 'Без согласия AI-помощник не отвечает на запросы. Нажмите, только если согласны с перечнем ниже и получателем выше.' : 'Сначала владелец должен настроить AI-провайдера.'} disabled={aiPending || !aiAvailable} />
               <div className="callout callout-info" style={{ marginTop: 12 }}>
                 <strong>Полный перечень передаваемых данных.</strong>
                 <ul className="bulleted small" style={{ marginTop: 8 }}>
                   {(aiStatus.dataCategories ?? AI_DATA_CATEGORIES).map((category) => <li key={category}>{category}</li>)}
                 </ul>
               </div>
+              <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить передачу перечисленных данных AI-провайдеру" hint={aiConsented ? 'Согласие для текущего получателя включено. Отзыв возможен в любой момент.' : aiAvailable ? 'Без согласия AI-помощник не отвечает на запросы. Нажмите, только если согласны с перечнем выше и получателем выше.' : 'Сначала владелец должен настроить AI-провайдера.'} disabled={aiPending || !aiAvailable} />
             </>
           ) : null}
           <div className="divider" />
@@ -365,7 +368,7 @@ export function SettingsPage() {
             </ul>
           </div>
           <div className="callout callout-info">
-            С сегодняшнего дня будут приостановлены несовместимые запланированные задания. С завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, уже выполненные задания и результаты сохраняются. Дневной бюджет: {me.profile.dailyMinutes} минут (сохранённый).
+            С сегодняшнего дня будут приостановлены несовместимые запланированные задания. С завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, уже выполненные задания и результаты сохраняются. Бюджет: сейчас {currentBudget} минут; после пересмотра — {proposedBudget} минут. Увеличение нагрузки этим действием не выполняется.
           </div>
           <div className="callout callout-warn">
             <strong>Решение остаётся за вами.</strong> До подтверждения ограничения и программа не меняются. Если выбор ошибочен, нажмите «Отмена» и снимите лишние пункты.

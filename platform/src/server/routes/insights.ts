@@ -19,6 +19,7 @@ import {
   getProgramRow,
   getProgramVersion,
   parseProgramContent,
+  versionEffectiveOn,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
 import { getTaskInstance } from './tasks.js';
@@ -44,7 +45,8 @@ export function registerInsightRoutes(app: FastifyInstance, ctx: AppContext): vo
     const program = getProgramRow(ctx.db, auth.id);
     let programView: Record<string, unknown> | null = null;
     if (program) {
-      const version = program.active_version_id ? getProgramVersion(ctx.db, program.active_version_id) : undefined;
+      const version = versionEffectiveOn(ctx.db, program.id, today)
+        ?? (program.active_version_id ? getProgramVersion(ctx.db, program.active_version_id) : undefined);
       if (version) {
         const content = parseProgramContent(version);
         programView = {

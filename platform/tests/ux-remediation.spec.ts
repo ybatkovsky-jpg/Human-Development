@@ -15,7 +15,6 @@ import {
 } from '../src/server/services/program.js';
 import { acceptPrivacy, getProfileByUserId, upsertDevUser } from '../src/server/services/users.js';
 import { addDays, localDate, newId, nowIso } from '../src/server/utils.js';
-import { acceptRecommendation } from '../src/server/services/adaptation.js';
 import { LIMITATION_CODES, limitationExclusionReason, type LimitationCode } from '../src/shared/constraints.js';
 import { EXERCISE_REQUIREMENTS } from '../src/shared/exercise-requirements.js';
 
@@ -233,6 +232,20 @@ describe('H2-UX-04 safety and truthful-data regressions', () => {
       const scheduled = insertTask('PSY-001', 'scheduled');
       const completed = insertTask('PSY-002', 'completed');
 
+      const recommendationId = newId();
+      run(
+        db,
+        `INSERT INTO recommendations (id, user_id, type, title, body, explanation, action_json, status, source, dedupe_key, created_at)
+         VALUES (?, ?, 'increase_challenge', 'Test increase', 'Test body', '{}', ?, 'pending', 'test', ?, ?)`,
+        [
+          recommendationId,
+          user.user.id,
+          JSON.stringify({ type: 'increase_challenge', budgetMinutes: 45 }),
+          `replan-adaptation:${now.getTime()}`,
+          nowIso(),
+        ],
+      );
+
       const result = replanProgramWithConstraints(db, user.user.id, {
         limitations: ['mental_crisis'],
         now,
@@ -252,35 +265,10 @@ describe('H2-UX-04 safety and truthful-data regressions', () => {
           }
         }
       }
-
-      const recommendationId = newId();
-      run(
-        db,
-        `INSERT INTO recommendations (id, user_id, type, title, body, explanation, action_json, status, source, dedupe_key, created_at)
-         VALUES (?, ?, 'reduce_load', 'Test reduction', 'Test body', '{}', ?, 'pending', 'test', ?, ?)`,
-        [
-          recommendationId,
-          user.user.id,
-          JSON.stringify({ type: 'reduce_load', budgetMinutes: 20 }),
-          `replan-adaptation:${now.getTime()}`,
-          nowIso(),
-        ],
-      );
-      const accepted = acceptRecommendation(db, user.user.id, recommendationId);
-      expect(accepted.programVersionId).toBeTruthy();
-      const adaptedVersion = get<{ content_json: string }>(
-        db,
-        'SELECT content_json FROM program_versions WHERE id = ?',
-        [accepted.programVersionId],
-      )!;
-      const adaptedContent = JSON.parse(adaptedVersion.content_json);
-      for (const week of adaptedContent.weeks) {
-        for (const day of week.days) {
-          for (const item of day.items) {
-            expect(limitationExclusionReason({ id: item.exerciseId }, ['mental_crisis'], [])).toBeNull();
-          }
-        }
-      }
+      // Changing limitations must invalidate pending adaptation offers: they
+      // were calculated against the old constraints and version.
+      expect(get<{ status: string }>(db, 'SELECT status FROM recommendations WHERE id = ?', [recommendationId])?.status)
+        .toBe('expired');
     } finally {
       db.close();
     }

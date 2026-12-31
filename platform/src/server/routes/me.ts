@@ -229,4 +229,14 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
       version: PRIVACY_VERSION,
     };
   });
+
+  app.post('/api/auth/logout', async (request) => {
+    const auth = request.authUser!;
+    // Incrementing the stored session version revokes every JWT issued before
+    // this logout, including copies kept in Telegram CloudStorage after a
+    // failed client-side removal.
+    run(ctx.db, 'UPDATE users SET session_version = session_version + 1 WHERE id = ?', [auth.id]);
+    writeAudit(ctx.db, auth.id, 'auth.logout', 'user', auth.id);
+    return { ok: true };
+  });
 }

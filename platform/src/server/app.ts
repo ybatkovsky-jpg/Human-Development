@@ -149,7 +149,10 @@ export async function buildApp(overrides: Partial<AppConfig> = {}, options: Buil
   registerTelegramRoutes(app, ctx);
 
   await app.register(async (protectedApp) => {
-    protectedApp.addHook('preHandler', makeAuthPreHandler(db, config.sessionSecret));
+    protectedApp.addHook('preHandler', makeAuthPreHandler(db, {
+      sessionSecret: config.sessionSecret,
+      telegramBotToken: config.telegramBotToken,
+    }));
     registerMeRoutes(protectedApp, ctx);
     registerOnboardingRoutes(protectedApp, ctx);
     registerGoalRoutes(protectedApp, ctx);

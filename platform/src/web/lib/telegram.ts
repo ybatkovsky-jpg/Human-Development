@@ -100,29 +100,31 @@ export function readTelegramCloudToken(): Promise<string | null> {
   });
 }
 
-export function writeTelegramCloudToken(token: string | null): Promise<void> {
-  if (!getTelegramInitData()) return Promise.resolve();
+export function writeTelegramCloudToken(token: string | null): Promise<boolean> {
+  // No Telegram context or no CloudStorage means there is no persisted token
+  // that could restore a revoked session, so cleanup is trivially confirmed.
+  if (!getTelegramInitData()) return Promise.resolve(true);
   const tg = getTelegramWebApp();
-  if (!cloudStorageAvailable(tg)) return Promise.resolve();
+  if (!cloudStorageAvailable(tg)) return Promise.resolve(true);
   const cloud = tg.CloudStorage;
   return new Promise((resolve) => {
     let settled = false;
-    const finish = () => {
+    const finish = (confirmed: boolean) => {
       if (settled) return;
       settled = true;
-      resolve();
+      resolve(confirmed);
     };
-    const timer = window.setTimeout(finish, 1500);
-    const callback = () => {
+    const timer = window.setTimeout(() => finish(false), 1500);
+    const callback = (error?: unknown) => {
       window.clearTimeout(timer);
-      finish();
+      finish(!error);
     };
     try {
       if (token) cloud.setItem('hd2_token', token, callback);
       else cloud.removeItem('hd2_token', callback);
     } catch {
       window.clearTimeout(timer);
-      finish();
+      finish(false);
     }
   });
 }

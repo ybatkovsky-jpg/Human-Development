@@ -37,11 +37,16 @@ export function ProgramPage() {
   const program = data.program;
   const exercises = new Map((exercisesQuery.data?.exercises ?? []).map((exercise) => [exercise.id, exercise]));
   const directionsMap = new Map(directions.map((direction) => [direction.id, direction]));
-  const pendingEffective = program.effectiveFrom > program.today;
+  const pendingVersion = data.pendingVersion ?? null;
   const weekStart = addDays(program.startDate, (data.currentWeekIndex ?? 0) * 7);
-  const weekEnd = addDays(weekStart, 6);
+  const weekEndCandidate = addDays(weekStart, 6);
+  const weekEnd = weekEndCandidate > program.endDate ? program.endDate : weekEndCandidate;
   const weekStartWeekday = new Date(`${weekStart}T00:00:00Z`).getUTCDay();
-  const dayOrder = Array.from({ length: 7 }, (_, offset) => (weekStartWeekday + offset) % 7);
+  const dayOrder = Array.from({ length: 7 }, (_, offset) => offset)
+    .filter((offset) => addDays(weekStart, offset) <= program.endDate)
+    .map((offset) => (weekStartWeekday + offset) % 7);
+  const weekDayCount = dayOrder.length;
+  const weekDaysWord = weekDayCount === 7 ? 'семь' : weekDayCount === 6 ? 'шесть' : String(weekDayCount);
   const activeLimitations = normalizeLimitations(data.limitations);
 
   return (
@@ -55,13 +60,13 @@ export function ProgramPage() {
 
       <div className="grid-4 metrics-grid">
         <Card className="kpi-card"><span className="kpi-label">Бюджет дня</span><span className="kpi-value">{data.budgetMinutes ?? '—'}<small style={{ fontSize: '.85rem', fontWeight: 500, letterSpacing: 0 }}> мин</small></span><span className="kpi-note">не больше доступного времени</span></Card>
-        <Card className="kpi-card"><span className="kpi-label">Версия</span><span className="kpi-value">{program.version}</span><span className="kpi-note">действует с {program.effectiveFrom}</span></Card>
+        <Card className="kpi-card"><span className="kpi-label">Версия</span><span className="kpi-value">{program.version}</span><span className="kpi-note">действует с {program.effectiveFrom}{pendingVersion ? ` · готовится v${pendingVersion.version}` : ''}</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Неделя</span><span className="kpi-value">{(data.currentWeekIndex ?? 0) + 1}</span><span className="kpi-note">из {Math.max(1, Math.ceil(90 / 7))} недель цикла</span></Card>
         <Card className="kpi-card"><span className="kpi-label">Приоритеты</span><span className="kpi-value" style={{ fontSize: '1.15rem' }}>{(data.priorities ?? []).length}</span><span className="kpi-note">{(data.priorities ?? []).map((id) => directionsMap.get(id)?.name ?? id).join(' · ')}</span></Card>
       </div>
 
-      {pendingEffective ? (
-        <div className="callout callout-info"><strong>Изменения вступают в силу {program.effectiveFrom}.</strong> Сегодняшние задания ещё относятся к предыдущей версии. После смены дня календарь начнёт использовать новую программу.</div>
+      {pendingVersion ? (
+        <div className="callout callout-info"><strong>Изменения вступают в силу {pendingVersion.effectiveFrom}.</strong> Сегодняшние задания и показанная неделя относятся к действующей версии {program.version}. С указанной даты календарь и программа начнут использовать версию {pendingVersion.version}. {pendingVersion.changeReason ? `Причина: ${pendingVersion.changeReason}.` : ''}</div>
       ) : null}
 
       {(data.blockedDirections ?? []).length > 0 ? (
@@ -95,7 +100,7 @@ export function ProgramPage() {
       <div className="page-grid">
         <div className="stack">
           <Card>
-            <SectionHeader title={`Неделя ${(data.currentWeekIndex ?? 0) + 1}`} description={`${formatDate(weekStart)} — ${formatDate(weekEnd)} · семь последовательных дней программы.`} />
+            <SectionHeader title={`Неделя ${(data.currentWeekIndex ?? 0) + 1}`} description={`${formatDate(weekStart)} — ${formatDate(weekEnd)} · ${weekDaysWord} последовательных дней программы.`} />
             <div className="stack">
               {dayOrder.map((weekday) => {
                 const day = data.currentWeek!.days.find((item) => item.weekday === weekday);

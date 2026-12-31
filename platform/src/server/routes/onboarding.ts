@@ -49,6 +49,8 @@ const onboardingSchema = z.object({
   opportunitiesText: z.string().max(3000).default(''),
   interests: z.array(z.string().trim().min(1).max(80)).max(30).default([]),
   aiProcessingAllowed: z.boolean().default(false),
+  aiConsentRecipient: z.string().min(1).max(128).optional(),
+  aiConsentVersion: z.string().min(1).max(128).optional(),
   telegramNotifications: z.boolean().default(false),
 });
 
@@ -135,6 +137,21 @@ export function registerOnboardingRoutes(app: FastifyInstance, ctx: AppContext):
     if (profile.onboarding_completed_at) throw conflict('Первичное обследование уже завершено', 'ONBOARDING_ALREADY_COMPLETED');
     if (parsed.data.aiProcessingAllowed && !ctx.config.aiConfigured) {
       throw badRequest('AI-провайдер не настроен: согласие с получателем данных сейчас невозможно.', 'AI_NOT_CONFIGURED');
+    }
+    if (
+      parsed.data.aiProcessingAllowed
+      && (
+        parsed.data.aiConsentRecipient !== aiRecipientKey(ctx.config)
+        || parsed.data.aiConsentVersion !== AI_CONSENT_VERSION
+      )
+    ) {
+      // A draft saved while provider A was configured may be submitted after
+      // provider B replaced it. The stored boolean is not enough: the consent
+      // must carry the exact recipient key and legal version the user saw.
+      throw badRequest(
+        'Получатель AI-данных или условия согласия изменились. Вернитесь к шагу согласия и подтвердите его заново.',
+        'AI_CONSENT_RECIPIENT_CHANGED',
+      );
     }
 
     for (const priority of parsed.data.priorities) {

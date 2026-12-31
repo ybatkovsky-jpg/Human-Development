@@ -161,7 +161,14 @@ export function buildProgramContent(
 
   for (let weekIndex = 0; weekIndex < weekCount; weekIndex += 1) {
     const days: ProgramDay[] = [];
+    const allowedWeekdays = new Set<number>();
+    for (let offset = 0; offset < 7; offset += 1) {
+      const date = addDays(params.startDate, weekIndex * 7 + offset);
+      if (date > params.endDate) break;
+      allowedWeekdays.add(new Date(`${date}T00:00:00Z`).getUTCDay());
+    }
     for (let weekday = 0; weekday < 7; weekday += 1) {
+      if (!allowedWeekdays.has(weekday)) continue;
       const focusDirectionId = FOCUS_BY_WEEKDAY[weekday];
       const pool = pools.get(focusDirectionId) ?? [];
       const selected = new Set<string>();
@@ -347,6 +354,14 @@ export function generateProgram(
   userId: string,
   options: GenerateProgramOptions,
 ): { program: ProgramRow; version: ProgramVersionRow; content: ProgramContent; tasksCreated: number } {
+  return transaction(db, () => generateProgramWithinTransaction(db, userId, options));
+}
+
+export function generateProgramWithinTransaction(
+  db: Db,
+  userId: string,
+  options: GenerateProgramOptions,
+): { program: ProgramRow; version: ProgramVersionRow; content: ProgramContent; tasksCreated: number } {
   const now = nowIso();
   const timeZone =
     get<{ timezone: string }>(db, 'SELECT timezone FROM profiles WHERE user_id = ?', [userId])?.timezone ?? 'UTC';
@@ -355,7 +370,7 @@ export function generateProgram(
   const endDate = addDays(startDate, PROGRAM_LENGTH_DAYS - 1);
   const effectiveFrom = options.effectiveFrom ?? startDate;
 
-  return transaction(db, () => {
+  {
     const existing = getProgramRow(db, userId);
     let programId: string;
     if (existing) {
@@ -425,7 +440,7 @@ export function generateProgram(
     const tasksCreated = createTasksForVersion(db, userId, versionId, content);
     const version = getProgramVersion(db, versionId)!;
     return { program: getProgramRow(db, userId)!, version, content, tasksCreated };
-  });
+  }
 }
 
 export function ensureTaskInstances(
@@ -504,9 +519,6 @@ export function replanProgramWithConstraints(
   if (!profile) throw new Error('Profile not found');
   const currentProgram = getProgramRow(db, userId);
   if (!currentProgram?.active_version_id) throw new Error('Active program not found');
-  const currentVersion = getProgramVersion(db, currentProgram.active_version_id);
-  if (!currentVersion) throw new Error('Active program version not found');
-  const currentContent = parseProgramContent(currentVersion);
   const limitations = normalizeLimitations(options.limitations);
   if (limitations.length === 0) throw new Error('At least one limitation selection is required');
   const stored = readStoredConstraints(parseJson(profile.constraints_json, {}));
@@ -517,20 +529,30 @@ export function replanProgramWithConstraints(
   const today = localDate(now, profile.timezone);
   const effectiveFrom = addDays(today, 1);
   const nowText = nowIso();
-
-  const scheduled = all<{ id: string; exercise_id: string | null }>(
-    db,
-    `SELECT ti.id, t.exercise_id
-     FROM task_instances ti JOIN tasks t ON t.id = ti.task_id
-     WHERE ti.user_id = ? AND ti.status = 'scheduled' AND ti.due_date >= ?`,
-    [userId, today],
-  );
-  const affected = scheduled.filter(
-    (row) => row.exercise_id !== null
-      && limitationExclusionReason({ id: row.exercise_id }, limitations, excludedExerciseIds) !== null,
-  );
-
-  transaction(db, () => {
+  // Replan creates a version effective tomorrow. Its budget must be based on
+  // the latest planned version (which may already be a pending adaptation),
+  // never on the profile cap that a previous reduction deliberately lowered.
+  const currentVersion = latestVersionForProgram(db, currentProgram.id)
+    ?? getProgramVersion(db, currentProgram.active_version_id);
+  if (!currentVersion) throw new Error('Active program version not found');
+  const currentContent = parseProgramContent(currentVersion);
+  // A limitations review must never undo a previously accepted budget
+  // reduction. It can keep the current budget or lower it to the profile cap,
+  // but an increase requires a separate adaptation decision.
+  const budgetMinutes = Math.max(15, Math.min(currentContent.budgetMinutes, profile.daily_minutes, 240));
+  let pausedTasks = 0;
+  const result = transaction(db, () => {
+    const scheduled = all<{ id: string; exercise_id: string | null }>(
+      db,
+      `SELECT ti.id, t.exercise_id
+       FROM task_instances ti JOIN tasks t ON t.id = ti.task_id
+       WHERE ti.user_id = ? AND ti.status = 'scheduled' AND ti.due_date >= ?`,
+      [userId, today],
+    );
+    const affected = scheduled.filter(
+      (row) => row.exercise_id !== null
+        && limitationExclusionReason({ id: row.exercise_id }, limitations, excludedExerciseIds) !== null,
+    );
     run(db, 'UPDATE profiles SET constraints_json = ?, updated_at = ? WHERE user_id = ?', [
       JSON.stringify({ ...stored, limitations, excludedExerciseIds }),
       nowText,
@@ -543,21 +565,27 @@ export function replanProgramWithConstraints(
         [nowText, row.id, userId],
       );
     }
+    run(
+      db,
+      "UPDATE recommendations SET status = 'expired', decided_at = ? WHERE user_id = ? AND status = 'pending'",
+      [nowText, userId],
+    );
+    const generated = generateProgramWithinTransaction(db, userId, {
+      budgetMinutes,
+      priorities: currentContent.priorities,
+      effectiveFrom,
+      createdBy: 'user',
+      changeReason: 'Пересмотр ограничений пользователем',
+    });
+    ensureTaskInstances(db, userId, { throughDays: 14, now });
+    pausedTasks = affected.length;
+    return generated;
   });
-
-  const result = generateProgram(db, userId, {
-    budgetMinutes: profile.daily_minutes,
-    priorities: currentContent.priorities,
-    effectiveFrom,
-    createdBy: 'user',
-    changeReason: 'Пересмотр ограничений пользователем',
-  });
-  ensureTaskInstances(db, userId, { throughDays: 14, now });
   return {
     program: result.program,
     version: result.version,
     content: result.content,
-    pausedTasks: affected.length,
+    pausedTasks,
     effectiveFrom,
   };
 }

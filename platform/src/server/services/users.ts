@@ -14,6 +14,7 @@ export interface UserRow {
   first_name: string | null;
   last_name: string | null;
   language_code: string;
+  session_version: number;
   created_at: string;
   last_login_at: string | null;
 }

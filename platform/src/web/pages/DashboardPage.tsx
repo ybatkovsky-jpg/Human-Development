@@ -42,7 +42,12 @@ export function DashboardPage() {
       notify('Изменение принято. Новая версия программы вступит в силу со следующего дня.', 'success');
       await invalidateAll();
     },
-    onError: (error) => notify(errorMessage(error), 'error'),
+    onError: async (error) => {
+      notify(errorMessage(error), 'error');
+      // A stale recommendation is already marked expired on the server. Drop
+      // the outdated card instead of leaving an actionable offer on screen.
+      await invalidateAll();
+    },
   });
 
   const dismissMutation = useMutation({
@@ -51,7 +56,10 @@ export function DashboardPage() {
       notify('Рекомендация отклонена. Программа не изменилась.', 'info');
       await invalidateAll();
     },
-    onError: (error) => notify(errorMessage(error), 'error'),
+    onError: async (error) => {
+      notify(errorMessage(error), 'error');
+      await invalidateAll();
+    },
   });
 
   if (dashboardQuery.isLoading) return <LoadingState text="Собираем ваш день…" />;

@@ -504,7 +504,7 @@ button.chip { font-family: inherit; }
 .modal-head h2 { font-size: 1.18rem; }
 .modal-body { padding: 10px 22px 18px; overflow-y: auto; }
 .modal-foot { padding: 13px 22px 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.toast { position: fixed; z-index: 300; right: 22px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: .88rem; animation: toast-in 200ms ease-out; }
+.toast { position: fixed; z-index: 300; right: 22px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: .88rem; animation: toast-in 200ms ease-out; pointer-events: none; }
 .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-top: 6px; flex: none; }
 .toast-success .toast-dot { background: var(--good); } .toast-error .toast-dot { background: var(--danger); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

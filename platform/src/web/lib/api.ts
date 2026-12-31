@@ -1,4 +1,5 @@
 import { getNetworkState, reportNetworkFailure, reportRequestSuccess } from './network';
+import { getTelegramInitData } from './telegram';
 
 export const TOKEN_KEY = 'hd2_token';
 
@@ -76,6 +77,8 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   const requestToken = token;
   const requestGeneration = sessionGeneration;
   if (requestToken) headers.set('authorization', `Bearer ${requestToken}`);
+  const telegramInitData = getTelegramInitData();
+  if (telegramInitData) headers.set('x-telegram-init-data', telegramInitData);
   const controller = new AbortController();
   activeRequests.add(controller);
   const forwardAbort = () => controller.abort();

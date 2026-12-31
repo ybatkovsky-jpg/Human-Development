@@ -9,9 +9,9 @@ import {
   getTaskStats,
 } from './analytics.js';
 import { getExercise } from './catalog.js';
-import { getProgramRow, getProgramVersion, parseProgramContent } from './program.js';
+import { getProgramRow, getProgramVersion, parseProgramContent, versionEffectiveOn } from './program.js';
 import { AI_DATA_CATEGORIES } from '../../shared/legal.js';
-import { aiProcessingLocation } from './ai-recipient.js';
+import { aiRecipientInfo, aiRecipientKey } from './ai-recipient.js';
 
 export type AiKind = 'chat' | 'progress_analysis' | 'exercise_explanation' | 'program_advice' | 'report';
 
@@ -35,6 +35,8 @@ export interface AiStatus {
     modelVerified: boolean | null;
   };
   processingLocation: 'local' | 'external' | null;
+  endpointHost: string | null;
+  recipientKey: string | null;
   dataCategories: string[];
 }
 
@@ -69,7 +71,7 @@ function buildContext(
   const program = getProgramRow(db, userId);
   let programInfo: Record<string, unknown> | null = null;
   if (program && program.active_version_id) {
-    const version = getProgramVersion(db, program.active_version_id);
+    const version = versionEffectiveOn(db, program.id, today) ?? getProgramVersion(db, program.active_version_id);
     if (version) {
       const content = parseProgramContent(version);
       programInfo = {
@@ -187,6 +189,7 @@ export class AiService {
 
   status(userId: string): AiStatus {
     const profile = getProfileByUserId(this.db, userId);
+    const recipient = aiRecipientInfo(this.config);
     const connection = !this.config.aiConfigured
       ? {
         state: 'not_configured' as const,
@@ -210,7 +213,9 @@ export class AiService {
       hasConsent: profile ? hasAiConsent(profile, this.config) : false,
       kindOptions: ['chat', 'progress_analysis', 'exercise_explanation', 'program_advice', 'report'],
       connection,
-      processingLocation: aiProcessingLocation(this.config),
+      processingLocation: recipient.processingLocation,
+      endpointHost: this.config.aiConfigured ? recipient.endpointHost : null,
+      recipientKey: this.config.aiConfigured ? aiRecipientKey(this.config) : null,
       dataCategories: [...AI_DATA_CATEGORIES],
     };
   }

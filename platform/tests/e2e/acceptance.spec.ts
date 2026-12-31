@@ -319,11 +319,20 @@ test('изменение ограничений после регистраци�
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('С сегодняшнего дня будут приостановлены');
   await expect(dialog).toContainText('История, уже выполненные задания и результаты сохраняются');
+  await expect(dialog).toContainText('Бюджет: сейчас 30 минут; после пересмотра — 30 минут');
   await page.getByRole('button', { name: 'Подтвердить и пересобрать' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Ограничения сохранены' })).toBeVisible();
   const after = await apiFromPage<any>(page, '/api/program');
-  expect(after.program.version).toBe(2);
-  expect(after.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
+  expect(after.program.version).toBe(1);
+  expect(after.pendingVersion?.version).toBe(2);
+  const tomorrow = new Date(`${after.program.today}T00:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const tomorrowIso = tomorrow.toISOString().slice(0, 10);
+  expect(after.pendingVersion?.effectiveFrom).toBe(tomorrowIso);
+  expect(after.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(false);
+  const pendingPlan = await apiFromPage<any>(page, `/api/program?date=${tomorrowIso}`);
+  expect(pendingPlan.program.version).toBe(2);
+  expect(pendingPlan.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
   await expect(page.getByRole('checkbox', { name: /Сейчас тяжёлое психическое состояние или кризис/ })).toBeChecked();
 
   const start = new Date(`${after.program.startDate}T00:00:00Z`);
@@ -336,7 +345,8 @@ test('изменение ограничений после регистраци�
     return `${fmt(startIso)} — ${fmt(endIso)}`;
   }, { startIso, endIso });
   await page.goto('/app/program', { waitUntil: 'networkidle' });
-  await expect(page.getByText('Автоматическое назначение ограничено вашими ответами.')).toBeVisible();
+  await expect(page.getByText(/Изменения вступают в силу/)).toBeVisible();
+  await expect(page.getByText(/показанная неделя относятся к действующей версии 1/)).toBeVisible();
   await expect(page.getByText(`${expectedWeek} · семь последовательных дней программы.`)).toBeVisible();
 });
 
@@ -363,11 +373,80 @@ test('модальное окно удерживает и восстанавли
   await expect(page.locator('#root')).not.toHaveAttribute('aria-hidden', 'true');
 
   await page.goto('/app/settings', { waitUntil: 'networkidle' });
-  await expect(page.getByText('Полный перечень передаваемых данных.')).toBeVisible();
-  await expect(page.getByRole('checkbox', { name: /Разрешить передачу перечисленных данных AI-провайдеру/ })).toBeDisabled();
+  const dataList = page.getByText('Полный перечень передаваемых данных.');
+  const aiConsentToggle = page.getByRole('checkbox', { name: /Разрешить передачу перечисленных данных AI-провайдеру/ });
+  await expect(dataList).toBeVisible();
+  await expect(aiConsentToggle).toBeDisabled();
+  const listBox = await dataList.boundingBox();
+  const toggleBox = await aiConsentToggle.boundingBox();
+  expect(listBox && toggleBox).toBeTruthy();
+  expect(listBox!.y).toBeLessThan(toggleBox!.y);
   await page.getByRole('link', { name: 'Политика данных' }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Как обрабатываются данные');
+});
+
+test('черновик AI-согласия не переносится на другого получателя', async ({ page }) => {
+  test.setTimeout(180_000);
+  const baseStatus = {
+    provider: 'openai',
+    configured: true,
+    model: 'model-a',
+    error: null,
+    hasConsent: false,
+    kindOptions: ['chat', 'progress_analysis', 'exercise_explanation', 'program_advice', 'report'],
+    connection: { state: 'unverified', checkedAt: null, error: null, apiReachable: null, modelVerified: null },
+    processingLocation: 'external',
+    endpointHost: 'a.example.test',
+    recipientKey: 'recipient-a',
+    dataCategories: ['Профиль и цели', 'Измерения'],
+  };
+  const statusB = {
+    ...baseStatus,
+    model: 'model-b',
+    endpointHost: 'b.example.test',
+    recipientKey: 'recipient-b',
+  };
+  let currentStatus = baseStatus;
+  await page.route('**/api/ai/status', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(currentStatus),
+  }));
+  await loginDev(page, 'AI Draft Recipient');
+  await page.getByRole('button', { name: '30 мин', exact: true }).click();
+  await page.getByRole('checkbox', { name: /Нет известных ограничений для обычных практик/ }).check();
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await page.getByRole('button', { name: /Интеллектуальное/ }).click();
+  await page.locator('textarea').first().fill('Проверить смену AI-получателя');
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Что вы разрешаете');
+  const consentLabel = page.locator('label.toggle').filter({ hasText: 'Разрешить передачу перечисленных данных' });
+  const consent = consentLabel.getByRole('checkbox');
+  await expect(consent).toBeEnabled();
+  await expect(page.getByText(/Адрес получателя: a\.example\.test/)).toBeVisible();
+  await consentLabel.click();
+  await expect(consent).toBeChecked();
+  const draftKey = await page.evaluate(() => Object.keys(window.localStorage).find((key) => key.startsWith('hd2_onboarding_draft:')) ?? null);
+  expect(draftKey).toBeTruthy();
+  const readDraft = async () => JSON.parse(
+    (await page.evaluate((key) => window.localStorage.getItem(key), draftKey)) ?? '{}',
+  ) as Record<string, unknown>;
+  await expect.poll(async () => (await readDraft()).aiConsentRecipient).toBe('recipient-a');
+
+  currentStatus = statusB;
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Что вы разрешаете');
+  await expect(page.getByText(/Получатель AI-данных изменился/)).toBeVisible();
+  await expect(consent).not.toBeChecked();
+  await expect.poll(async () => (await readDraft()).aiProcessingAllowed).toBe(false);
+  await expect(page.getByText(/Адрес получателя: b\.example\.test/)).toBeVisible();
+
+  await consentLabel.click();
+  await expect(consent).toBeChecked();
+  await expect.poll(async () => (await readDraft()).aiConsentRecipient).toBe('recipient-b');
+  await expect.poll(async () => (await readDraft()).aiProcessingAllowed).toBe(true);
 });
 
 test('незавершённое обследование восстанавливает шаг и значения после перезагрузки, затем удаляет черновик', async ({ page }) => {
@@ -572,6 +651,62 @@ test('действующий токен A не принимается, если 
   const page = await context.newPage();
   await page.goto('/login', { waitUntil: 'networkidle' });
   await page.evaluate((token) => window.localStorage.setItem('hd2_token', token), tokenA);
+  await page.goto('/app', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
+  await context.close();
+});
+
+test('выход отзывает серверную сессию; ошибка очистки CloudStorage не восстанавливает старый доступ', async ({ browser, request }) => {
+  test.setTimeout(240_000);
+  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport: { width: 390, height: 844 } });
+  await context.route('https://telegram.org/js/telegram-web-app.js', (route) => route.abort());
+  await context.addInitScript(() => {
+    const key = 'hd2_fake_cloud_token';
+    let cloudToken = window.localStorage.getItem(key);
+    const finish = (callback?: (error: unknown) => void) => callback?.(null);
+    (window as any).Telegram = {
+      WebApp: {
+        initData: 'query_id=fake&user=fake',
+        version: '7.0',
+        isVersionAtLeast: () => true,
+        ready: () => undefined,
+        expand: () => undefined,
+        setHeaderColor: () => undefined,
+        setBackgroundColor: () => undefined,
+        CloudStorage: {
+          getItem: (_name: string, callback: (error: unknown, value: string | null) => void) => window.setTimeout(() => callback(null, cloudToken), 0),
+          setItem: (_name: string, value: string, callback?: (error: unknown) => void) => {
+            cloudToken = value;
+            window.localStorage.setItem(key, value);
+            finish(callback);
+          },
+          removeItem: (_name: string, callback?: (error: unknown) => void) => {
+            // Simulate a Telegram client whose CloudStorage refuses deletion:
+            // the stale token stays there, but server-side revocation and the
+            // cleanup marker must both prevent its restoration.
+            callback?.(new Error('CloudStorage remove failed'));
+          },
+        },
+      },
+    };
+  });
+  const page = await context.newPage();
+  await loginDev(page, 'Logout Session');
+  const oldToken = await page.evaluate(() => window.localStorage.getItem('hd2_token'));
+  expect(oldToken).toBeTruthy();
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_fake_cloud_token'))).toBe(oldToken);
+  await completeOnboarding(page, { budget: 30, goal: 'Проверить отзыв сессии при выходе' });
+  await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Выйти', exact: true }).click();
+  await page.waitForURL((url) => url.pathname === '/', { timeout: 15_000 });
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
+  expect(await page.evaluate(() => window.localStorage.getItem('hd2_fake_cloud_token'))).toBe(oldToken);
+  expect(await page.evaluate(() => window.localStorage.getItem('hd2_cloud_cleanup_pending'))).toBe('1');
+  const oldSession = await request.get('/api/me', { headers: { authorization: `Bearer ${oldToken}` } });
+  expect(oldSession.status()).toBe(401);
+  expect((await oldSession.json()).error.code).toBe('SESSION_REVOKED');
+  await page.reload({ waitUntil: 'networkidle' });
   await page.goto('/app', { waitUntil: 'networkidle' });
   await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
   await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
