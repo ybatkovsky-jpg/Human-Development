@@ -9,6 +9,7 @@ import {
   getProgramVersion,
   parseProgramContent,
 } from './program.js';
+import { SLEEP_DURATION_METRIC_ID, SLEEP_QUALITY_METRIC_ID } from '../../shared/metrics.js';
 
 interface RecommendationRow {
   id: string;
@@ -115,10 +116,15 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
     `SELECT value FROM measurements WHERE user_id = ? AND metric_id = 'S05' AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
     [userId, recentFrom],
   );
-  const sleepRows = all<NumericMeasurementRow>(
+  const sleepDurationRows = all<NumericMeasurementRow>(
     db,
-    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = 'X03' AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
-    [userId, recentFrom],
+    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
+    [userId, SLEEP_DURATION_METRIC_ID, recentFrom],
+  );
+  const sleepQualityRows = all<NumericMeasurementRow>(
+    db,
+    `SELECT value FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at >= ? AND value IS NOT NULL ORDER BY measured_at DESC LIMIT 20`,
+    [userId, SLEEP_QUALITY_METRIC_ID, recentFrom],
   );
   const adverse = get<{ count: number }>(
     db,
@@ -130,10 +136,12 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
     return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
   };
   const avgFatigue = avg(fatigueRows);
-  const avgSleep = avg(sleepRows);
+  const avgSleepDuration = avg(sleepDurationRows);
+  const avgSleepQuality = avg(sleepQualityRows);
   const hasAdverse = (adverse?.count ?? 0) > 0;
   const highFatigue = avgFatigue !== null && avgFatigue >= 7;
-  const lowSleep = avgSleep !== null && avgSleep < 6;
+  const lowSleepDuration = avgSleepDuration !== null && avgSleepDuration < 6;
+  const lowSleepQuality = avgSleepQuality !== null && avgSleepQuality <= 4;
   const difficultyRows = all<{ difficulty: number | null }>(
     db,
     `SELECT difficulty FROM task_results WHERE user_id = ? AND created_at >= ? AND difficulty IS NOT NULL ORDER BY created_at DESC LIMIT 30`,
@@ -150,12 +158,13 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
   let newBudget = currentBudget;
   let title = '';
   let body = '';
-  if (lowSleep || highFatigue || hasAdverse) {
+  if (lowSleepDuration || lowSleepQuality || highFatigue || hasAdverse) {
     type = 'recovery';
     newBudget = Math.max(15, Math.round((currentBudget * 0.8) / 5) * 5);
     title = 'Восстановление: уменьшить объём на 20%';
     const reasons = [
-      lowSleep ? `средний сон ${avgSleep!.toFixed(1)} ч` : null,
+      lowSleepDuration ? `средняя продолжительность сна ${avgSleepDuration!.toFixed(1)} ч` : null,
+      lowSleepQuality ? `среднее субъективное качество сна ${avgSleepQuality!.toFixed(1)}/10` : null,
       highFatigue ? `средняя усталость ${avgFatigue!.toFixed(1)}/10` : null,
       hasAdverse ? 'зафиксировано нежелательное событие' : null,
     ].filter(Boolean);
@@ -169,12 +178,22 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
     avgDifficulty !== null &&
     avgDifficulty <= 4 &&
     currentBudget + 15 <= available &&
-    instances.length >= 8
+    instances.length >= 8 &&
+    sleepDurationRows.length >= 3 &&
+    sleepQualityRows.length >= 3 &&
+    fatigueRows.length >= 3 &&
+    avgSleepDuration !== null &&
+    avgSleepQuality !== null &&
+    avgFatigue !== null &&
+    !lowSleepDuration &&
+    !lowSleepQuality &&
+    !highFatigue &&
+    !hasAdverse
   ) {
     type = 'increase_challenge';
     newBudget = currentBudget + 15;
     title = 'Можно немного увеличить практику';
-    body = `Соблюдение ${(adherence * 100).toFixed(0)}%, средняя сложность ${avgDifficulty.toFixed(1)}/10, сон и усталость без тревожных сигналов по доступным данным. Предлагаю увеличить бюджет до ${newBudget} минут.`;
+    body = `Соблюдение ${(adherence * 100).toFixed(0)}%, средняя сложность ${avgDifficulty.toFixed(1)}/10. За неделю есть не менее трёх записей продолжительности сна, качества сна и усталости; по проектным порогам тревожных сигналов нет. Предлагаю увеличить бюджет до ${newBudget} минут; решение остаётся за вами.`;
   }
   if (!type) return null;
 
@@ -186,7 +205,13 @@ export function maybeCreateAdaptationSuggestion(db: Db, userId: string, now = ne
     partial,
     total: instances.length,
     avgFatigue,
-    avgSleep,
+    avgSleepDurationHours: avgSleepDuration,
+    avgSleepQuality,
+    observationCounts: {
+      sleepDuration: sleepDurationRows.length,
+      sleepQuality: sleepQualityRows.length,
+      fatigue: fatigueRows.length,
+    },
     avgDifficulty,
     hasAdverse,
     currentBudget,

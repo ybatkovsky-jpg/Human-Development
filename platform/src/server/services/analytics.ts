@@ -1,6 +1,7 @@
 import { all, type Db } from '../db/client.js';
 import { listDirections } from './catalog.js';
 import { addDays, startOfWeek } from '../utils.js';
+import { SLEEP_DURATION_METRIC_ID } from '../../shared/metrics.js';
 
 interface TaskStatRow {
   id: string;
@@ -329,7 +330,7 @@ export function buildPeriodReport(
   const selfRating = getSelfRatingOverview(db, userId);
   const goals = getGoalsSummary(db, userId);
   const challenges = getChallengeSummary(db, userId, from, to);
-  const sleepSeries = getMeasurementSeries(db, userId, 'X03', from, to).filter((point) => point.value !== null);
+  const sleepSeries = getMeasurementSeries(db, userId, SLEEP_DURATION_METRIC_ID, from, to).filter((point) => point.value !== null);
   const fatigueSeries = getMeasurementSeries(db, userId, 'S05', from, to).filter((point) => point.value !== null);
   const adverse = getMeasurementSeries(db, userId, 'X04', from, to);
   const average = (values: Array<number | null>) => {

@@ -48,6 +48,22 @@ export function getTelegramInitData(): string | null {
   return tg?.initData || null;
 }
 
+export function getTelegramUserId(): number | null {
+  const tg = getTelegramWebApp();
+  const unsafeId = tg?.initDataUnsafe?.user?.id;
+  if (typeof unsafeId === 'number' && Number.isFinite(unsafeId)) return unsafeId;
+  const initData = getTelegramInitData();
+  if (!initData) return null;
+  try {
+    const rawUser = new URLSearchParams(initData).get('user');
+    if (!rawUser) return null;
+    const user = JSON.parse(rawUser) as { id?: unknown };
+    return typeof user.id === 'number' && Number.isFinite(user.id) ? user.id : null;
+  } catch {
+    return null;
+  }
+}
+
 export function getTelegramStartParam(): string | null {
   const tg = getTelegramWebApp();
   const value = tg?.initDataUnsafe?.start_param;

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, cancelAllApiRequests, loadStoredToken, setApiToken, setUnauthorizedHandler } from './api';
-import { initTelegramWebApp, readTelegramCloudToken, writeTelegramCloudToken, getTelegramInitData } from './telegram';
+import { getTelegramInitData, getTelegramUserId, initTelegramWebApp, readTelegramCloudToken, writeTelegramCloudToken } from './telegram';
 import { useTheme } from './theme';
 import type { AuthResponse, MeResponse } from './types';
 
@@ -39,9 +39,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const lastThemeUserId = useRef<string | null>(null);
   const skipCloudRestore = useRef(false);
   const cloudWriteQueue = useRef(Promise.resolve());
+  const [, setTelegramIdentityTick] = useState(0);
 
   useEffect(() => {
     initTelegramWebApp();
+    const timer = window.setTimeout(() => setTelegramIdentityTick((value) => value + 1), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     if (token || skipCloudRestore.current) return;
     let cancelled = false;
     const timeout = window.setTimeout(() => {
@@ -66,6 +72,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
+  const telegramLinkedUserId = meQuery.data?.user.telegramUserId ?? null;
+  const currentTelegramUserId = getTelegramUserId();
+  const identityMismatch = Boolean(
+    token
+    && meQuery.data
+    && telegramLinkedUserId !== null
+    && telegramLinkedUserId !== currentTelegramUserId,
+  );
 
   const enqueueCloudWrite = useCallback((nextToken: string | null) => {
     const operation = cloudWriteQueue.current.catch(() => undefined).then(() => writeTelegramCloudToken(nextToken));
@@ -82,6 +96,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     lastThemeUserId.current = null;
     setTheme('system');
     queryClient.clear();
+    try {
+      for (const key of Object.keys(window.localStorage)) {
+        if (key.startsWith('hd2_onboarding_draft:')) window.localStorage.removeItem(key);
+      }
+    } catch {
+      // Restricted storage may be unavailable; no draft can be cleared in that case.
+    }
     await enqueueCloudWrite(null);
   }, [enqueueCloudWrite, queryClient, setTheme]);
 
@@ -105,6 +126,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     return () => setUnauthorizedHandler(null);
   }, [clearSession]);
+
+  useEffect(() => {
+    if (identityMismatch) void clearSession();
+  }, [identityMismatch, clearSession]);
 
   useEffect(() => {
     if (!meQuery.data) return;
@@ -149,14 +174,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(
     () => ({
       token,
-      me: meQuery.data,
-      isLoading: Boolean(token) && meQuery.isLoading,
+      me: identityMismatch ? undefined : meQuery.data,
+      isLoading: Boolean(token) && (meQuery.isLoading || identityMismatch),
       loginDev,
       loginTelegram,
       logout,
       refreshMe,
     }),
-    [token, meQuery.data, meQuery.isLoading, loginDev, loginTelegram, logout, refreshMe],
+    [token, meQuery.data, meQuery.isLoading, identityMismatch, loginDev, loginTelegram, logout, refreshMe],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

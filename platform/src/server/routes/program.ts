@@ -1,17 +1,69 @@
 import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
 import type { AppContext } from '../context.js';
 import { all } from '../db/client.js';
-import { notFound } from '../errors.js';
+import { badRequest, conflict, notFound } from '../errors.js';
 import {
   ensureTaskInstances,
   getProgramRow,
   getProgramVersion,
   parseProgramContent,
+  replanProgramWithConstraints,
 } from '../services/program.js';
 import { getProfileByUserId } from '../services/users.js';
 import { daysBetween, localDate } from '../utils.js';
+import { LIMITATION_CODES, normalizeExcludedExerciseIds, normalizeLimitations } from '../../shared/constraints.js';
+import { getExercise } from '../services/catalog.js';
+import { writeAudit } from '../services/audit.js';
 
 export function registerProgramRoutes(app: FastifyInstance, ctx: AppContext): void {
+  app.post('/api/program/replan', async (request) => {
+    const auth = request.authUser!;
+    const parsed = z
+      .object({
+        confirm: z.literal(true),
+        limitations: z.array(z.enum(LIMITATION_CODES)).min(1).max(LIMITATION_CODES.length),
+        excludedExerciseIds: z.array(z.string().min(2).max(40)).max(100).optional(),
+      })
+      .safeParse(request.body);
+    if (!parsed.success) {
+      throw badRequest('Подтвердите пересмотр программы и проверьте ограничения', 'VALIDATION_ERROR', parsed.error.issues);
+    }
+    const limitations = normalizeLimitations(parsed.data.limitations);
+    if (limitations.length === 0) {
+      throw badRequest('Укажите хотя бы одно ограничение или «Нет известных ограничений».', 'LIMITATIONS_REQUIRED');
+    }
+    if (!getProgramRow(ctx.db, auth.id)) {
+      throw conflict('Сначала создайте программу', 'PROGRAM_NOT_FOUND');
+    }
+    let excludedExerciseIds: string[] | undefined;
+    if (parsed.data.excludedExerciseIds !== undefined) {
+      excludedExerciseIds = normalizeExcludedExerciseIds(parsed.data.excludedExerciseIds);
+      for (const id of excludedExerciseIds) {
+        if (!getExercise(ctx.db, id)) throw badRequest(`Неизвестная практика: ${id}`, 'UNKNOWN_EXERCISE');
+      }
+    }
+    const result = replanProgramWithConstraints(ctx.db, auth.id, {
+      limitations,
+      excludedExerciseIds,
+    });
+    writeAudit(ctx.db, auth.id, 'program.replan.constraints', 'program_version', result.version.id, {
+      version: result.version.version,
+      effectiveFrom: result.effectiveFrom,
+      pausedTasks: result.pausedTasks,
+      limitations,
+    });
+    return {
+      ok: true,
+      programVersionId: result.version.id,
+      programVersion: result.version.version,
+      effectiveFrom: result.effectiveFrom,
+      pausedTasks: result.pausedTasks,
+      limitations,
+      blockedDirections: result.content.blockedDirections ?? [],
+    };
+  });
+
   app.get('/api/program', async (request) => {
     const auth = request.authUser!;
     const program = getProgramRow(ctx.db, auth.id);

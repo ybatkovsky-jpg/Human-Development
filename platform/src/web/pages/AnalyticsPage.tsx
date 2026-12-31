@@ -18,6 +18,7 @@ import { formatDate, formatNumber, percent } from '../lib/date';
 import { useToast } from '../lib/toast';
 import { Badge, Button, Card, EmptyState, ErrorState, Field, LoadingState, Modal, PageHeader, SectionHeader } from '../components/ui';
 import type { AnalyticsOverview, Measurement, Metric, PeriodReport } from '../lib/types';
+import { LEGACY_MIXED_SLEEP_METRIC_ID } from '../../shared/metrics';
 
 const periodOptions = [
   { value: 'week', label: 'Неделя' },
@@ -97,7 +98,7 @@ export function AnalyticsPage() {
   });
 
   function openMeasurement() {
-    const first = metricsQuery.data?.metrics?.[0];
+    const first = metricsQuery.data?.metrics?.find((metric) => metric.id !== LEGACY_MIXED_SLEEP_METRIC_ID);
     setMetricId(first?.id ?? '');
     setMeasuredAt(today);
     setValue('');
@@ -167,7 +168,7 @@ export function AnalyticsPage() {
           <div className="grid-2">
             <div>
               <div className="field-label"><Droplets size={14} style={{ verticalAlign: '-2px' }} /> Сон, часы</div>
-              {sleepChart.length === 0 ? <p className="empty-line">Нет записей X03.</p> : (
+              {sleepChart.length === 0 ? <p className="empty-line">Нет записей продолжительности сна.</p> : (
                 <div className="chart-wrap chart-wrap-sm" style={{ height: 190 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={sleepChart} margin={{ top: 8, right: 4, left: -26, bottom: 0 }}>
@@ -256,9 +257,10 @@ export function AnalyticsPage() {
         <div className="form-stack">
           <Field label="Показатель" hint="Метрики проекта и платформенные самооценки. Не объединяйте разные шкалы в одну оценку.">
             <select className="select" value={metricId} onChange={(event) => setMetricId(event.target.value)}>
-              {(metricsQuery.data?.metrics ?? []).map((metric) => <option value={metric.id} key={metric.id}>{metric.name} · {metric.unit} · {metric.frequency}</option>)}
+              {(metricsQuery.data?.metrics ?? []).filter((metric) => metric.id !== LEGACY_MIXED_SLEEP_METRIC_ID).map((metric) => <option value={metric.id} key={metric.id}>{metric.name} · {metric.unit} · {metric.frequency}</option>)}
             </select>
           </Field>
+          <p className="field-hint">Историческая метрика X03 смешивает часы и качество и не предлагается для новых записей. Выберите отдельные «Сон: продолжительность» или «Сон: субъективное качество».</p>
           {selectedMetric ? <div className="callout"><strong>Протокол.</strong> {selectedMetric.protocol} <span className="muted">Статус: {selectedMetric.status}.</span></div> : null}
           <div className="form-grid">
             <Field label="Значение" hint="Число или короткое описание. Для шкал 0–10 используйте целое значение.">

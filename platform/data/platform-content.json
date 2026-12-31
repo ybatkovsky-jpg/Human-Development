@@ -171,6 +171,38 @@
       "sortOrder": 36
     }
   ],
+  "platformMetrics": [
+    {
+      "id": "P-SLEEP-HOURS",
+      "directionId": "physical",
+      "slug": "sleep-duration-hours",
+      "name": "Сон: продолжительность",
+      "unit": "часы",
+      "frequency": "день",
+      "protocol": "Сколько часов вы спали в основном ночном эпизоде? Один числовой ответ в часах. Субъективное качество сна оценивается отдельно и не смешивается с длительностью.",
+      "source": "platform:sleep-diary",
+      "evidenceGrade": "D",
+      "status": "PLATFORM_SELF_REPORT_NOT_VALIDATED",
+      "origin": "platform:measurement",
+      "isValidated": false,
+      "sortOrder": 37
+    },
+    {
+      "id": "P-SLEEP-QUALITY",
+      "directionId": "physical",
+      "slug": "sleep-quality-0-10",
+      "name": "Сон: субъективное качество",
+      "unit": "0–10",
+      "frequency": "день",
+      "protocol": "Оцените субъективное качество сна за ночь по шкале 0–10. Это невалидированная самооценка, не диагноз и не клиническая шкала.",
+      "source": "platform:sleep-diary",
+      "evidenceGrade": "D",
+      "status": "PLATFORM_SELF_REPORT_NOT_VALIDATED",
+      "origin": "platform:measurement",
+      "isValidated": false,
+      "sortOrder": 38
+    }
+  ],
   "platformExercises": [
     {
       "id": "SOC-001",

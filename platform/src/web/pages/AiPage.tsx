@@ -78,7 +78,10 @@ export function AiPage() {
     try {
       const next = await api<AiStatus>('/api/ai/check', { method: 'POST' });
       queryClient.setQueryData(['aiStatus'], next);
-      notify(next.connection.state === 'available' ? 'Соединение с AI-провайдером доступно.' : 'Проверка соединения не удалась.', next.connection.state === 'available' ? 'success' : 'error');
+      notify(
+        next.connection.state === 'available' ? 'API доступен, настроенная модель ответила на технический запрос.' : 'Не удалось подтвердить работоспособность модели. Проверьте подробности.',
+        next.connection.state === 'available' ? 'success' : 'error',
+      );
     } catch (err) {
       notify(errorMessage(err), 'error');
     } finally {
@@ -91,7 +94,7 @@ export function AiPage() {
     if (!message || sending) return;
     setError(null);
     const userMessage: ChatMessage = { id: `u-${Date.now()}`, role: 'user', content: message };
-    const prior = messages.slice(-10).map((item) => ({ role: item.role, content: item.content }));
+    const prior = messages.slice(-6).map((item) => ({ role: item.role, content: item.content }));
     setMessages((current) => [...current, userMessage]);
     setInput('');
     setSending(true);
@@ -129,11 +132,17 @@ export function AiPage() {
     state: status.configured ? 'unverified' as const : 'not_configured' as const,
     checkedAt: null,
     error: status.error,
+    apiReachable: null,
+    modelVerified: null,
   };
   const connectionLabel = connection.state === 'available'
-    ? 'Соединение доступно'
+    ? 'Модель проверена'
     : connection.state === 'error'
-      ? 'Ошибка соединения'
+      ? connection.apiReachable === true
+        ? 'API доступен, модель не проверена'
+        : 'Ошибка соединения'
+      : connection.state === 'api_available'
+        ? 'API доступен, модель не проверена'
       : connection.state === 'unverified'
         ? 'Настроен, соединение не проверено'
         : 'AI не настроен';
@@ -141,7 +150,7 @@ export function AiPage() {
     ? 'good'
     : connection.state === 'error'
       ? 'danger'
-      : connection.state === 'unverified'
+      : (connection.state === 'unverified' || connection.state === 'api_available')
         ? 'warn'
         : 'neutral';
   const consentLabel = status.hasConsent ? 'согласие включено' : 'нужно согласие';
@@ -193,7 +202,11 @@ export function AiPage() {
             <>
               {connection.state !== 'available' ? (
                 <div className="callout callout-warn" style={{ margin: '14px 18px 0' }} role="status">
-                  <strong>{connectionLabel}.</strong> {connection.state === 'unverified' ? 'Отправка первого запроса проверит соединение. Можно также проверить его отдельно, не передавая личные данные.' : `Провайдер вернул ошибку${connection.error ? `: ${connection.error}` : ''}. Проверьте настройки и повторите.`}
+                  <strong>{connectionLabel}.</strong> {connection.state === 'unverified'
+                    ? 'Отправка первого запроса подтвердит работу модели. Техническая проверка отправляет провайдеру только фиксированный запрос без ваших данных.'
+                    : connection.apiReachable === true
+                      ? `API отвечает, но настроенная модель не подтвердила работу${connection.error ? `: ${connection.error}` : ''}.`
+                      : `Провайдер вернул ошибку${connection.error ? `: ${connection.error}` : ''}. Проверьте настройки и повторите.`}
                 </div>
               ) : null}
               <div className="ai-messages" aria-live="polite">
@@ -247,7 +260,7 @@ export function AiPage() {
             </ul>
             {status.configured ? (
               <Button variant="ghost" size="sm" style={{ marginTop: 14 }} onClick={() => void checkConnection()} disabled={connectionPending}>
-                {connectionPending ? <Spinner size={15} /> : <RefreshCw size={15} />} Проверить соединение
+                {connectionPending ? <Spinner size={15} /> : <RefreshCw size={15} />} Проверить API и модель
               </Button>
             ) : null}
             <div className="callout callout-warn" style={{ marginTop: 14 }}><ShieldAlert size={17} style={{ verticalAlign: '-3px', marginRight: 5 }} /><strong>При опасных симптомах</strong> прекратите нагрузку и обратитесь за помощью. При стойком ухудшении психического состояния — к специалисту.</div>

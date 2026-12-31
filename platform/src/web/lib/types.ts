@@ -480,9 +480,11 @@ export interface AiStatus {
   hasConsent: boolean;
   kindOptions: string[];
   connection: {
-    state: 'not_configured' | 'unverified' | 'available' | 'error';
+    state: 'not_configured' | 'unverified' | 'api_available' | 'available' | 'error';
     checkedAt: string | null;
     error: string | null;
+    apiReachable: boolean | null;
+    modelVerified: boolean | null;
   };
   processingLocation: 'local' | 'external' | null;
   dataCategories: string[];

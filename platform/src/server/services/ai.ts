@@ -11,6 +11,7 @@ import {
 import { getExercise } from './catalog.js';
 import { getProgramRow, getProgramVersion, parseProgramContent } from './program.js';
 import { AI_DATA_CATEGORIES } from '../../shared/legal.js';
+import { aiProcessingLocation } from './ai-recipient.js';
 
 export type AiKind = 'chat' | 'progress_analysis' | 'exercise_explanation' | 'program_advice' | 'report';
 
@@ -27,9 +28,11 @@ export interface AiStatus {
   hasConsent: boolean;
   kindOptions: AiKind[];
   connection: {
-    state: 'not_configured' | 'unverified' | 'available' | 'error';
+    state: 'not_configured' | 'unverified' | 'api_available' | 'available' | 'error';
     checkedAt: string | null;
     error: string | null;
+    apiReachable: boolean | null;
+    modelVerified: boolean | null;
   };
   processingLocation: 'local' | 'external' | null;
   dataCategories: string[];
@@ -169,7 +172,13 @@ function extractChatText(payload: unknown): string {
 }
 
 export class AiService {
-  private connection: { state: 'unverified' | 'available' | 'error'; checkedAt: string | null; error: string | null } | null = null;
+  private connection: {
+    state: 'unverified' | 'api_available' | 'available' | 'error';
+    checkedAt: string | null;
+    error: string | null;
+    apiReachable: boolean | null;
+    modelVerified: boolean | null;
+  } | null = null;
 
   constructor(
     private readonly db: Db,
@@ -178,42 +187,47 @@ export class AiService {
 
   status(userId: string): AiStatus {
     const profile = getProfileByUserId(this.db, userId);
-    const connectionState = !this.config.aiConfigured
-      ? 'not_configured'
-      : (this.connection?.state ?? 'unverified');
+    const connection = !this.config.aiConfigured
+      ? {
+        state: 'not_configured' as const,
+        checkedAt: null,
+        error: this.config.aiConfigError,
+        apiReachable: null,
+        modelVerified: null,
+      }
+      : (this.connection ?? {
+        state: 'unverified' as const,
+        checkedAt: null,
+        error: null,
+        apiReachable: null,
+        modelVerified: null,
+      });
     return {
       provider: this.config.aiProvider,
       configured: this.config.aiConfigured,
       model: this.config.aiConfigured ? this.config.aiModel : null,
       error: this.config.aiConfigError,
-      hasConsent: profile ? hasAiConsent(profile) : false,
+      hasConsent: profile ? hasAiConsent(profile, this.config) : false,
       kindOptions: ['chat', 'progress_analysis', 'exercise_explanation', 'program_advice', 'report'],
-      connection: {
-        state: connectionState,
-        checkedAt: this.connection?.checkedAt ?? null,
-        error: this.config.aiConfigError ?? this.connection?.error ?? null,
-      },
-      processingLocation: this.config.aiConfigured ? this.processingLocation() : null,
+      connection,
+      processingLocation: aiProcessingLocation(this.config),
       dataCategories: [...AI_DATA_CATEGORIES],
     };
   }
 
-  private processingLocation(): 'local' | 'external' {
-    try {
-      const host = new URL(this.config.aiBaseUrl).hostname;
-      return ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(host) ? 'local' : 'external';
-    } catch {
-      return 'external';
-    }
-  }
-
   async checkConnection(): Promise<AiStatus['connection']> {
     if (!this.config.aiConfigured) {
-      return { state: 'not_configured', checkedAt: null, error: this.config.aiConfigError };
+      return {
+        state: 'not_configured',
+        checkedAt: null,
+        error: this.config.aiConfigError,
+        apiReachable: null,
+        modelVerified: null,
+      };
     }
+    const checkedAt = nowIso();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5_000);
-    const checkedAt = nowIso();
     try {
       const url = this.config.aiProvider === 'ollama'
         ? `${this.config.aiBaseUrl}/api/tags`
@@ -225,15 +239,51 @@ export class AiService {
           : undefined,
         signal: controller.signal,
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      this.connection = { state: 'available', checkedAt, error: null };
+      if (!response.ok) throw new Error(`API HTTP ${response.status}`);
+      this.connection = {
+        state: 'api_available',
+        checkedAt,
+        error: null,
+        apiReachable: true,
+        modelVerified: false,
+      };
     } catch (error) {
       const message = error instanceof Error && error.name === 'AbortError'
         ? 'Проверка соединения превысила 5 секунд'
         : error instanceof Error ? error.message : String(error);
-      this.connection = { state: 'error', checkedAt, error: message.slice(0, 300) };
+      this.connection = {
+        state: 'error',
+        checkedAt,
+        error: message.slice(0, 300),
+        apiReachable: false,
+        modelVerified: false,
+      };
+      return this.connection;
     } finally {
       clearTimeout(timer);
+    }
+    try {
+      const answer = await this.callProvider(
+        [{ role: 'user', content: 'Техническая проверка. Ответьте одним словом: OK' }],
+        { maxTokens: 16, timeoutMs: 10_000 },
+      );
+      if (!answer.trim()) throw new Error('пустой ответ модели');
+      this.connection = {
+        state: 'available',
+        checkedAt: nowIso(),
+        error: null,
+        apiReachable: true,
+        modelVerified: true,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.connection = {
+        state: 'error',
+        checkedAt: nowIso(),
+        error: `API доступен, но модель не ответила: ${message.slice(0, 240)}`,
+        apiReachable: true,
+        modelVerified: false,
+      };
     }
     return this.connection;
   }
@@ -255,7 +305,7 @@ export class AiService {
   }> {
     const profile = getProfileByUserId(this.db, input.userId);
     if (!profile) throw new ApiError(401, 'USER_NOT_FOUND', 'Профиль не найден');
-    if (!hasAiConsent(profile)) {
+    if (!hasAiConsent(profile, this.config)) {
       throw new ApiError(403, 'AI_CONSENT_REQUIRED', 'Включите согласие на AI-обработку в настройках');
     }
     if (!this.config.aiConfigured) {
@@ -279,7 +329,13 @@ export class AiService {
     try {
       answer = await this.callProvider(messages);
       if (!answer.trim()) throw new Error('AI provider returned an empty response');
-      this.connection = { state: 'available', checkedAt: nowIso(), error: null };
+      this.connection = {
+        state: 'available',
+        checkedAt: nowIso(),
+        error: null,
+        apiReachable: true,
+        modelVerified: true,
+      };
       const responseText = answer.trim().slice(0, 8000);
       const id = this.record(input.userId, input.kind, message, responseText, Date.now() - started, 'ok', null);
       return {
@@ -294,7 +350,13 @@ export class AiService {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
-      this.connection = { state: 'error', checkedAt: nowIso(), error: errorMessage.slice(0, 300) };
+      this.connection = {
+        state: 'error',
+        checkedAt: nowIso(),
+        error: errorMessage.slice(0, 300),
+        apiReachable: this.connection?.apiReachable ?? null,
+        modelVerified: false,
+      };
       this.record(input.userId, input.kind, message, '', Date.now() - started, 'error', errorMessage);
       if (error instanceof ApiError) throw error;
       throw new ApiError(502, 'AI_PROVIDER_ERROR', `AI-провайдер не ответил: ${errorMessage.slice(0, 300)}`);
@@ -332,16 +394,27 @@ export class AiService {
     return id;
   }
 
-  private async callProvider(messages: Array<{ role: string; content: string }>): Promise<string> {
+  private async callProvider(
+    messages: Array<{ role: string; content: string }>,
+    options: { maxTokens?: number; timeoutMs?: number } = {},
+  ): Promise<string> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 60_000);
+    const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 60_000);
     try {
       if (this.config.aiProvider === 'ollama') {
         const response = await fetch(`${this.config.aiBaseUrl}/api/chat`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           signal: controller.signal,
-          body: JSON.stringify({ model: this.config.aiModel, messages, stream: false, options: { temperature: 0.2 } }),
+          body: JSON.stringify({
+            model: this.config.aiModel,
+            messages,
+            stream: false,
+            options: {
+              temperature: 0.2,
+              ...(options.maxTokens ? { num_predict: options.maxTokens } : {}),
+            },
+          }),
         });
         const payload = await response.json().catch(() => null);
         if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);
@@ -355,7 +428,12 @@ export class AiService {
             authorization: `Bearer ${this.config.aiApiKey}`,
           },
           signal: controller.signal,
-          body: JSON.stringify({ model: this.config.aiModel, messages, temperature: 0.2 }),
+          body: JSON.stringify({
+            model: this.config.aiModel,
+            messages,
+            temperature: 0.2,
+            ...(options.maxTokens ? { max_tokens: options.maxTokens } : {}),
+          }),
         });
         const payload = await response.json().catch(() => null);
         if (!response.ok) {

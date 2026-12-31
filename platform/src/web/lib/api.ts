@@ -18,9 +18,11 @@ export class ApiClientError extends Error {
 
 let token: string | null = null;
 let unauthorizedHandler: (() => void) | null = null;
+let sessionGeneration = 0;
 const activeRequests = new Set<AbortController>();
 
 export function cancelAllApiRequests(): void {
+  sessionGeneration += 1;
   for (const controller of activeRequests) controller.abort();
   activeRequests.clear();
 }
@@ -71,7 +73,9 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   const headers = new Headers();
   headers.set('accept', 'application/json');
   if (options.body !== undefined) headers.set('content-type', 'application/json');
-  if (token) headers.set('authorization', `Bearer ${token}`);
+  const requestToken = token;
+  const requestGeneration = sessionGeneration;
+  if (requestToken) headers.set('authorization', `Bearer ${requestToken}`);
   const controller = new AbortController();
   activeRequests.add(controller);
   const forwardAbort = () => controller.abort();
@@ -79,43 +83,70 @@ export async function api<T>(path: string, options: { method?: string; body?: un
     if (options.signal.aborted) controller.abort();
     else options.signal.addEventListener('abort', forwardAbort, { once: true });
   }
-  let response: Response;
   try {
-    response = await fetch(path, {
-      method: options.method ?? 'GET',
-      headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: controller.signal,
-    });
-  } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') throw error;
-    reportNetworkFailure(method);
-    throw new ApiClientError('Нет соединения с сервером. Проверьте интернет и попробуйте снова.', 0, 'NETWORK_ERROR');
+    let response: Response;
+    try {
+      response = await fetch(path, {
+        method: options.method ?? 'GET',
+        headers,
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      if (isAbortError(error)) throw error;
+      reportNetworkFailure(method);
+      throw new ApiClientError('Нет соединения с сервером. Проверьте интернет и попробуйте снова.', 0, 'NETWORK_ERROR');
+    }
+    if (requestGeneration !== sessionGeneration) throw new DOMException('Session changed', 'AbortError');
+    let text: string;
+    try {
+      text = await response.text();
+    } catch (error) {
+      if (isAbortError(error)) throw error;
+      reportNetworkFailure(method);
+      throw new ApiClientError(
+        'Соединение прервано при чтении ответа. Изменение могло не сохраниться; проверьте данные после восстановления сети.',
+        0,
+        'NETWORK_ERROR',
+      );
+    }
+    reportRequestSuccess();
+    if (requestGeneration !== sessionGeneration) throw new DOMException('Session changed', 'AbortError');
+    let payload: unknown = null;
+    if (text) {
+      try {
+        payload = JSON.parse(text);
+      } catch {
+        payload = null;
+      }
+    }
+    if (!response.ok) {
+      const envelope = payload as { error?: { code?: string; message?: string; details?: unknown } } | null;
+      if (
+        response.status === 401
+        && requestToken
+        && requestToken === token
+        && requestGeneration === sessionGeneration
+      ) {
+        unauthorizedHandler?.();
+      }
+      throw new ApiClientError(
+        envelope?.error?.message ?? `Ошибка сервера (${response.status})`,
+        response.status,
+        envelope?.error?.code ?? 'API_ERROR',
+        envelope?.error?.details,
+      );
+    }
+    return payload as T;
   } finally {
     activeRequests.delete(controller);
     options.signal?.removeEventListener('abort', forwardAbort);
   }
-  reportRequestSuccess();
-  const text = await response.text();
-  let payload: unknown = null;
-  if (text) {
-    try {
-      payload = JSON.parse(text);
-    } catch {
-      payload = null;
-    }
-  }
-  if (!response.ok) {
-    const envelope = payload as { error?: { code?: string; message?: string; details?: unknown } } | null;
-    if (response.status === 401 && token) {
-      unauthorizedHandler?.();
-    }
-    throw new ApiClientError(
-      envelope?.error?.message ?? `Ошибка сервера (${response.status})`,
-      response.status,
-      envelope?.error?.code ?? 'API_ERROR',
-      envelope?.error?.details,
-    );
-  }
-  return payload as T;
+}
+
+function isAbortError(error: unknown): boolean {
+  return (
+    (typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === 'AbortError')
+    || (error instanceof Error && error.name === 'AbortError')
+  );
 }

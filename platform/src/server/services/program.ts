@@ -118,7 +118,7 @@ function pickExercise(
     .filter((exercise) => exercise.durationMin <= maxMinutes && !excludeIds.has(exercise.id))
     .sort((a, b) => a.durationMin - b.durationMin || a.id.localeCompare(b.id));
   if (fitting.length > 0) return fitting[Math.abs(seed) % fitting.length];
-  return pool.filter((exercise) => !excludeIds.has(exercise.id)).sort((a, b) => a.durationMin - b.durationMin || a.id.localeCompare(b.id))[0];
+  return undefined;
 }
 
 export function buildProgramContent(
@@ -180,12 +180,12 @@ export function buildProgramContent(
       if (primary) {
         items.push({
           exerciseId: primary.id,
-          minutes: Math.min(primary.durationMin, params.budgetMinutes),
+          minutes: primary.durationMin,
           kind: taskKindFor(primary, true),
           reason: 'focus',
         });
         selected.add(primary.id);
-        remaining -= Math.min(primary.durationMin, params.budgetMinutes);
+        remaining -= primary.durationMin;
       }
 
       const maxItems = 4;
@@ -240,6 +240,7 @@ export function buildProgramContent(
       'Seven directions rotate as weekly focus days; chosen priorities receive additional tasks.',
       'Program content is generated locally. It is a practice hypothesis (status D), not a validated dose or medical prescription.',
       'The daily total is capped by the user budget; task durations are not inflated automatically.',
+      'A practice is never shortened to fit the budget: exercises whose protocol exceeds the available time are not assigned.',
       ...(limitations.length > 0
         ? ['Structured limitations and your exclusions were applied before assigning practices. Restricted practices are not assigned automatically.']
         : []),
@@ -480,6 +481,85 @@ export function parseProgramContent(version: ProgramVersionRow): ProgramContent 
 export function programWeekForDate(content: ProgramContent, date: string): ProgramWeek | undefined {
   const index = Math.floor(daysBetween(content.startDate, date) / 7);
   return content.weeks.find((week) => week.weekIndex === index);
+}
+
+export interface ReplanConstraintsResult {
+  program: ProgramRow;
+  version: ProgramVersionRow;
+  content: ProgramContent;
+  pausedTasks: number;
+  effectiveFrom: string;
+}
+
+export function replanProgramWithConstraints(
+  db: Db,
+  userId: string,
+  options: { limitations: LimitationCode[]; excludedExerciseIds?: string[]; now?: Date },
+): ReplanConstraintsResult {
+  const profile = get<{ timezone: string; daily_minutes: number; constraints_json: string }>(
+    db,
+    'SELECT timezone, daily_minutes, constraints_json FROM profiles WHERE user_id = ?',
+    [userId],
+  );
+  if (!profile) throw new Error('Profile not found');
+  const currentProgram = getProgramRow(db, userId);
+  if (!currentProgram?.active_version_id) throw new Error('Active program not found');
+  const currentVersion = getProgramVersion(db, currentProgram.active_version_id);
+  if (!currentVersion) throw new Error('Active program version not found');
+  const currentContent = parseProgramContent(currentVersion);
+  const limitations = normalizeLimitations(options.limitations);
+  if (limitations.length === 0) throw new Error('At least one limitation selection is required');
+  const stored = readStoredConstraints(parseJson(profile.constraints_json, {}));
+  const excludedExerciseIds = options.excludedExerciseIds === undefined
+    ? stored.excludedExerciseIds
+    : normalizeExcludedExerciseIds(options.excludedExerciseIds);
+  const now = options.now ?? new Date();
+  const today = localDate(now, profile.timezone);
+  const effectiveFrom = addDays(today, 1);
+  const nowText = nowIso();
+
+  const scheduled = all<{ id: string; exercise_id: string | null }>(
+    db,
+    `SELECT ti.id, t.exercise_id
+     FROM task_instances ti JOIN tasks t ON t.id = ti.task_id
+     WHERE ti.user_id = ? AND ti.status = 'scheduled' AND ti.due_date >= ?`,
+    [userId, today],
+  );
+  const affected = scheduled.filter(
+    (row) => row.exercise_id !== null
+      && limitationExclusionReason({ id: row.exercise_id }, limitations, excludedExerciseIds) !== null,
+  );
+
+  transaction(db, () => {
+    run(db, 'UPDATE profiles SET constraints_json = ?, updated_at = ? WHERE user_id = ?', [
+      JSON.stringify({ ...stored, limitations, excludedExerciseIds }),
+      nowText,
+      userId,
+    ]);
+    for (const row of affected) {
+      run(
+        db,
+        "UPDATE task_instances SET status = 'cancelled', updated_at = ? WHERE id = ? AND user_id = ? AND status = 'scheduled'",
+        [nowText, row.id, userId],
+      );
+    }
+  });
+
+  const result = generateProgram(db, userId, {
+    budgetMinutes: profile.daily_minutes,
+    priorities: currentContent.priorities,
+    effectiveFrom,
+    createdBy: 'user',
+    changeReason: 'Пересмотр ограничений пользователем',
+  });
+  ensureTaskInstances(db, userId, { throughDays: 14, now });
+  return {
+    program: result.program,
+    version: result.version,
+    content: result.content,
+    pausedTasks: affected.length,
+    effectiveFrom,
+  };
 }
 
 export function currentWeekDates(program: ProgramRow, date: string): { start: string; end: string } {

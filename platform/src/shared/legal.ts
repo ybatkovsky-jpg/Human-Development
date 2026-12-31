@@ -1,6 +1,6 @@
 export const PRIVACY_VERSION = '2026-12-31';
 export const TERMS_VERSION = '2026-12-31';
-export const AI_CONSENT_VERSION = '2027-01-01-ai-context-v2';
+export const AI_CONSENT_VERSION = '2027-01-01-ai-recipient-v3';
 
 export const AI_DATA_CATEGORIES = [
   'Текст ваших сообщений и история диалога на этом экране (до 6 последних реплик).',

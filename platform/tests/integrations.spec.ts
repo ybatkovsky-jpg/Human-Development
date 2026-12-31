@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/server/app.js';
@@ -14,6 +15,9 @@ import { generateProgram, ensureTaskInstances } from '../src/server/services/pro
 import { runSchedulerTick } from '../src/server/services/notifications.js';
 import { TelegramClient } from '../src/server/services/telegram.js';
 import { addDays, localDate, localTimeParts, nowIso } from '../src/server/utils.js';
+import { AI_CONSENT_VERSION } from '../src/shared/legal.js';
+import { aiRecipientKey } from '../src/server/services/ai-recipient.js';
+import { hasAiConsent } from '../src/server/services/users.js';
 
 const baseOverrides = {
   nodeEnv: 'test',
@@ -167,10 +171,16 @@ describe('AI provider adapter and consent', () => {
   let stub: StubServer;
   let token: string;
   let failModels = false;
+  let failModelProbe = false;
 
   beforeAll(async () => {
     stub = await startStub((request, response) => {
       if (request.url === '/chat/completions') {
+        if (failModelProbe) {
+          response.writeHead(500, { 'content-type': 'application/json' });
+          response.end(JSON.stringify({ error: { message: 'model unavailable' } }));
+          return;
+        }
         response.writeHead(200, { 'content-type': 'application/json' });
         response.end(JSON.stringify({
           id: 'chatcmpl-test',
@@ -251,7 +261,7 @@ describe('AI provider adapter and consent', () => {
       url: '/api/measurements',
       headers: { authorization: `Bearer ${token}` },
       payload: {
-        metricId: 'X03',
+        metricId: 'P-SLEEP-HOURS',
         value: 7,
         measuredAt: new Date().toISOString().slice(0, 10),
         note: 'PRIVATE_AI_NOTE',
@@ -285,6 +295,7 @@ describe('AI provider adapter and consent', () => {
 
     const afterChat = await app.inject({ method: 'GET', url: '/api/ai/status', headers: { authorization: `Bearer ${token}` } });
     expect(afterChat.json().connection.state).toBe('available');
+    expect(afterChat.json().connection.modelVerified).toBe(true);
     failModels = true;
     const failedCheck = await app.inject({
       method: 'POST',
@@ -293,6 +304,7 @@ describe('AI provider adapter and consent', () => {
     });
     expect(failedCheck.statusCode).toBe(200);
     expect(failedCheck.json().connection.state).toBe('error');
+    expect(failedCheck.json().connection.apiReachable).toBe(false);
     failModels = false;
     const successfulCheck = await app.inject({
       method: 'POST',
@@ -300,11 +312,49 @@ describe('AI provider adapter and consent', () => {
       headers: { authorization: `Bearer ${token}` },
     });
     expect(successfulCheck.json().connection.state).toBe('available');
+    expect(successfulCheck.json().connection.modelVerified).toBe(true);
+    failModelProbe = true;
+    const modelFailure = await app.inject({
+      method: 'POST',
+      url: '/api/ai/check',
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(modelFailure.json().connection.state).toBe('error');
+    expect(modelFailure.json().connection.apiReachable).toBe(true);
+    expect(modelFailure.json().connection.modelVerified).toBe(false);
+    expect(modelFailure.json().connection.error).toContain('модель не ответила');
+    failModelProbe = false;
 
     const history = await app.inject({ method: 'GET', url: '/api/ai/history', headers: { authorization: `Bearer ${token}` } });
     expect(history.statusCode).toBe(200);
     expect(history.json().interactions[0].provider).toBe('openai');
     expect(history.json().interactions[0].status).toBe('ok');
+  });
+});
+
+describe('AI consent recipient binding', () => {
+  it('invalidates consent when provider, endpoint or model changes', () => {
+    const recipientA = loadConfig({
+      ...baseOverrides,
+      aiProvider: 'openai',
+      aiBaseUrl: 'https://ai.example.test/v1',
+      aiModel: 'model-a',
+      aiApiKey: 'test-key',
+    });
+    const profile = {
+      consents_json: JSON.stringify({
+        ai: {
+          processingAllowed: true,
+          version: AI_CONSENT_VERSION,
+          recipient: aiRecipientKey(recipientA),
+        },
+      }),
+    } as any;
+    expect(hasAiConsent(profile, recipientA)).toBe(true);
+    expect(hasAiConsent(profile, loadConfig({ ...recipientA, aiModel: 'model-b' }))).toBe(false);
+    expect(hasAiConsent(profile, loadConfig({ ...recipientA, aiBaseUrl: 'https://other.example.test/v1' }))).toBe(false);
+    expect(hasAiConsent(profile, loadConfig({ ...recipientA, aiProvider: 'ollama' }))).toBe(false);
+    expect(hasAiConsent(profile, loadConfig({ ...recipientA, aiProvider: 'none', aiConfigured: false }))).toBe(false);
   });
 });
 
@@ -422,5 +472,75 @@ describe('Scheduler, notifications and adaptation engine', () => {
     expect(after!.version).toBe(2);
     expect(after!.budget).toBeLessThan(60);
     expect(after!.budget).toBeGreaterThanOrEqual(15);
+  });
+
+  it('does not increase load without sufficient sleep-duration, sleep-quality and fatigue evidence', async () => {
+    const tg = upsertTelegramUser(db, { id: 777005, first_name: 'Adaptation Data User' });
+    acceptPrivacy(db, tg.user.id, 'test');
+    const now = new Date();
+    const today = localDate(now, 'UTC');
+    run(
+      db,
+      "UPDATE profiles SET timezone = 'UTC', daily_minutes = 90, onboarding_completed_at = ? WHERE user_id = ?",
+      [nowIso(), tg.user.id],
+    );
+    generateProgram(db, tg.user.id, {
+      budgetMinutes: 30,
+      priorities: ['intellectual', 'physical'],
+      startDate: today,
+      effectiveFrom: today,
+      changeReason: 'Adaptation missing-data seed',
+    });
+    ensureTaskInstances(db, tg.user.id, { throughDays: 14, now });
+    const instances = all<{ id: string }>(
+      db,
+      "SELECT id FROM task_instances WHERE user_id = ? AND status = 'scheduled' ORDER BY due_date LIMIT 12",
+      [tg.user.id],
+    );
+    expect(instances.length).toBeGreaterThanOrEqual(10);
+    instances.slice(0, 10).forEach((instance, index) => {
+      run(
+        db,
+        "UPDATE task_instances SET status = 'completed', progress = 100, completed_at = ?, due_date = ? WHERE id = ?",
+        [nowIso(), addDays(today, -12 + index), instance.id],
+      );
+    });
+    run(
+      db,
+      `INSERT INTO task_results (id, user_id, task_instance_id, status, completed_minutes, difficulty, created_at)
+       VALUES (?, ?, ?, 'completed', 10, 3, ?)`,
+      [randomUUID(), tg.user.id, instances[0].id, nowIso()],
+    );
+    // The legacy mixed X03 metric must not be interpreted as hours of sleep.
+    run(
+      db,
+      `INSERT INTO measurements (id, user_id, metric_id, value, measured_at, source, created_at)
+       VALUES (?, ?, 'X03', 5, ?, 'test', ?)`,
+      [randomUUID(), tg.user.id, nowIso(), nowIso()],
+    );
+    const { maybeCreateAdaptationSuggestion } = await import('../src/server/services/adaptation.js');
+    expect(maybeCreateAdaptationSuggestion(db, tg.user.id, now)).toBeNull();
+
+    for (const [metricId, value] of [
+      ['P-SLEEP-HOURS', 7.5],
+      ['P-SLEEP-QUALITY', 8],
+      ['S05', 3],
+    ] as const) {
+      for (let index = 0; index < 3; index += 1) {
+        run(
+          db,
+          `INSERT INTO measurements (id, user_id, metric_id, value, measured_at, source, created_at)
+           VALUES (?, ?, ?, ?, ?, 'test', ?)`,
+          [randomUUID(), tg.user.id, metricId, value, nowIso(), nowIso()],
+        );
+      }
+    }
+    const recommendation = maybeCreateAdaptationSuggestion(db, tg.user.id, now);
+    expect(recommendation).not.toBeNull();
+    expect(recommendation!.type).toBe('increase_challenge');
+    const explanation = JSON.parse(recommendation!.explanation);
+    expect(explanation.avgSleepDurationHours).toBe(7.5);
+    expect(explanation.avgSleepQuality).toBe(8);
+    expect(explanation.observationCounts).toEqual({ sleepDuration: 3, sleepQuality: 3, fatigue: 3 });
   });
 });

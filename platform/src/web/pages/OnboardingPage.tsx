@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check, Clock3, Compass, Info, ShieldCheck, Sparkles, Target, X } from 'lucide-react';
@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import { Button, Card, DirectionIcon, Field, Logo, Spinner, Toggle } from '../components/ui';
 import { CONSENT_TEXT } from '../../shared/legal';
+import type { AiStatus } from '../lib/types';
 import {
   LIMITATION_CODES,
   LIMITATION_HINTS,
@@ -155,6 +156,26 @@ export function OnboardingPage() {
   const clearedDraft = useRef(false);
   const timezoneList = useMemo(() => timezoneOptions(), []);
 
+  const createBlankDraft = useCallback((): OnboardingDraft => {
+    const fallbackTimezone = me?.profile.timezone && me.profile.timezone !== 'UTC' ? me.profile.timezone : defaultTimezone();
+    return {
+      step: 0,
+      displayName: me?.profile.displayName ?? me?.user.displayName ?? '',
+      timezone: fallbackTimezone,
+      dailyMinutes: 30,
+      primaryGoal: '',
+      priorities: [],
+      selfRatings: Object.fromEntries(directions.map((direction) => [direction.id, null])),
+      constraintsText: '',
+      opportunitiesText: '',
+      limitations: [],
+      excludedExerciseIds: [],
+      interests: '',
+      aiProcessingAllowed: false,
+      telegramNotifications: false,
+    };
+  }, [directions, me?.profile.displayName, me?.profile.timezone, me?.user.displayName]);
+
   useEffect(() => {
     if (me && !me.onboardingRequired) navigate('/app', { replace: true });
   }, [me, navigate]);
@@ -188,14 +209,22 @@ export function OnboardingPage() {
       aiProcessingAllowed,
       telegramNotifications,
     };
+    const signature = JSON.stringify(draft);
+    if (signature === JSON.stringify(createBlankDraft())) {
+      removeDraft(me?.user.id);
+      return;
+    }
     try {
-      window.localStorage.setItem(key, JSON.stringify(draft));
+      window.localStorage.setItem(key, signature);
     } catch {
       // The form still works without draft persistence.
     }
   }, [
     me?.user.id,
     me?.onboardingRequired,
+    me?.profile.displayName,
+    me?.profile.timezone,
+    me?.user.displayName,
     step,
     displayName,
     timezone,
@@ -210,6 +239,7 @@ export function OnboardingPage() {
     interests,
     aiProcessingAllowed,
     telegramNotifications,
+    createBlankDraft,
   ]);
 
   const previewQuery = useQuery<PreviewResponse>({
@@ -225,6 +255,12 @@ export function OnboardingPage() {
       },
     }),
     enabled: step === 3 && priorities.length > 0 && limitations.length > 0 && timezone.trim().length > 0,
+    retry: false,
+  });
+  const aiStatusQuery = useQuery<AiStatus>({
+    queryKey: ['aiStatus'],
+    queryFn: () => api<AiStatus>('/api/ai/status'),
+    enabled: step === 3,
     retry: false,
   });
 
@@ -279,6 +315,28 @@ export function OnboardingPage() {
     setStep((value) => Math.max(0, value - 1));
   }
 
+  function clearDraftAndForm() {
+    const blank = createBlankDraft();
+    clearedDraft.current = false;
+    removeDraft(me?.user.id);
+    setStep(0);
+    setDisplayName(blank.displayName);
+    setTimezone(blank.timezone);
+    setDailyMinutes(blank.dailyMinutes);
+    setPrimaryGoal(blank.primaryGoal);
+    setPriorities(blank.priorities);
+    setSelfRatings(blank.selfRatings);
+    setConstraintsText(blank.constraintsText);
+    setOpportunitiesText(blank.opportunitiesText);
+    setLimitations(blank.limitations);
+    setExcludedExerciseIds(blank.excludedExerciseIds);
+    setInterests(blank.interests);
+    setAiProcessingAllowed(false);
+    setTelegramNotifications(false);
+    setError(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   async function submit() {
     const message = validateStep();
     if (message) {
@@ -302,7 +360,7 @@ export function OnboardingPage() {
           constraintsText,
           opportunitiesText,
           interests: interests.split(',').map((item) => item.trim()).filter(Boolean),
-          aiProcessingAllowed,
+          aiProcessingAllowed: aiProcessingAllowed && Boolean(aiStatusQuery.data?.configured),
           telegramNotifications,
         },
       });
@@ -335,9 +393,12 @@ export function OnboardingPage() {
       </div>
       <div className="eyebrow">Шаг {step + 1} из {STEPS.length} · {STEPS[step]}</div>
       <h1 className="page-title">{STEPS[step] === 'Ритм' ? 'Как устроен ваш реальный день?' : STEPS[step] === 'Цели и приоритеты' ? 'Куда вы хотите двигаться?' : STEPS[step] === 'Точка старта' ? 'Где вы сейчас?' : 'Что вы разрешаете системе?'}</h1>
-      <p className="page-lead" style={{ marginBottom: 20 }}>
-        Обследование задаёт бюджет, приоритеты и безопасные ограничения, но не является диагнозом. Черновик сохраняется только в этом браузере и удаляется после создания программы.
-      </p>
+      <div className="between" style={{ alignItems: 'flex-start', gap: 16, marginBottom: 20 }}>
+        <p className="page-lead">
+          Обследование задаёт бюджет, приоритеты и безопасные ограничения, но не является диагнозом. Черновик сохраняется только в этом браузере и удаляется после создания программы или кнопкой «Удалить черновик».
+        </p>
+        <button type="button" className="link-button small" onClick={clearDraftAndForm}>Удалить черновик</button>
+      </div>
 
       <Card>
         {step === 0 ? (
@@ -546,15 +607,34 @@ export function OnboardingPage() {
               </>
             ) : null}
 
-            <Toggle
-              checked={aiProcessingAllowed}
-              onChange={setAiProcessingAllowed}
-              label="Разрешить передачу перечисленных данных AI-провайдеру"
-              hint={CONSENT_TEXT.ai}
-            />
-            <div className="callout callout-info">
-              <strong>Какие данные увидит AI-провайдер.</strong> Не «полностью обезличенные»: это персональный контекст. Точный перечень показан на странице AI-помощника и в настройках; согласие отдельное и отзываемое. Без него остальные функции работают.
-            </div>
+            {aiStatusQuery.isLoading ? (
+              <div className="cluster"><Spinner /> Проверяем, настроен ли AI-провайдер…</div>
+            ) : aiStatusQuery.isError ? (
+              <div className="callout callout-warn" role="alert">Не удалось проверить AI-провайдера: {errorMessage(aiStatusQuery.error)}. Согласие сейчас не включается; остальные функции доступны.</div>
+            ) : aiStatusQuery.data?.configured ? (
+              <>
+                <div className="callout callout-info">
+                  <strong>Кому и какие данные передаются.</strong> Провайдер: {aiStatusQuery.data.provider}
+                  {aiStatusQuery.data.model ? `, модель ${aiStatusQuery.data.model}` : ''}. Обработка: {aiStatusQuery.data.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. Это персональный контекст, не полное обезличивание; имя и логин не передаются.
+                  <ul className="bulleted" style={{ marginTop: 8 }}>
+                    {aiStatusQuery.data.dataCategories.map((category) => <li key={category}>{category}</li>)}
+                  </ul>
+                </div>
+                <Toggle
+                  checked={aiProcessingAllowed}
+                  onChange={setAiProcessingAllowed}
+                  label="Разрешить передачу перечисленных данных этому AI-провайдеру"
+                  hint={CONSENT_TEXT.ai}
+                />
+              </>
+            ) : (
+              <>
+                <div className="callout callout-info">
+                  <strong>AI-провайдер не настроен.</strong> Сейчас согласие на AI-обработку недоступно: нельзя согласиться на передачу данных получателю, который ещё не задан. Когда владелец настроит провайдера, приложение запросит согласие заново с указанием получателя.
+                </div>
+                <Toggle checked={false} onChange={() => undefined} disabled label="AI-согласие недоступно: провайдер не настроен" hint="Остальные функции работают без AI; согласие можно будет дать позже в настройках." />
+              </>
+            )}
             <Toggle
               checked={telegramNotifications}
               onChange={setTelegramNotifications}

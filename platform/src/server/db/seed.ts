@@ -120,6 +120,7 @@ interface ResearchSeed {
 interface PlatformContent {
   directions: SeedDirection[];
   selfRatingMetrics: SeedMetric[];
+  platformMetrics: SeedMetric[];
   platformExercises: PlatformPractice[];
   challenges: SeedChallenge[];
 }
@@ -129,6 +130,7 @@ export interface SeedSummary {
   platformExercises: number;
   importedMetrics: number;
   selfRatingMetrics: number;
+  platformMetrics: number;
   directions: number;
   sources: number;
   hypotheses: number;
@@ -171,7 +173,7 @@ export function seedCatalog(db: Db, dataDir = resolve(process.env.SEED_DIR ?? 'd
       );
     }
 
-    const allMetrics = [...research.metrics, ...platform.selfRatingMetrics];
+    const allMetrics = [...research.metrics, ...platform.selfRatingMetrics, ...platform.platformMetrics];
     for (const metric of allMetrics) {
       run(
         db,
@@ -415,6 +417,7 @@ export function seedCatalog(db: Db, dataDir = resolve(process.env.SEED_DIR ?? 'd
       platformExercises: platform.platformExercises.length,
       importedMetrics: research.metrics.length,
       selfRatingMetrics: platform.selfRatingMetrics.length,
+      platformMetrics: platform.platformMetrics.length,
       directions: platform.directions.length,
       sources: research.sources.length,
       hypotheses: research.hypotheses.length,

@@ -31,7 +31,7 @@ test.describe('HUMAN DEVELOPMENT 2.0 — полный пользовательс
 
     await page.goto('/app/analytics');
     await page.getByRole('button', { name: 'Добавить замер' }).click();
-    await page.getByLabel('Показатель').selectOption('X03');
+    await page.getByLabel('Показатель').selectOption('P-SLEEP-HOURS');
     await page.getByLabel('Значение').fill('7,5');
     await page.getByRole('button', { name: 'Сохранить замер' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Измерение сохранено' })).toBeVisible({ timeout: 15_000 });

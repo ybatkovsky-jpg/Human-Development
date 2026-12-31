@@ -109,6 +109,7 @@ p { margin: 0; }
 ul { margin: 0; padding-left: 1.2rem; }
 img, svg { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
 
@@ -245,7 +246,7 @@ img, svg { max-width: 100%; }
 .toggle-copy strong { font-weight: 600; font-size: .9rem; }
 .toggle-copy small { color: var(--muted); font-size: .79rem; line-height: 1.35; }
 .toggle-disabled { opacity: .55; cursor: not-allowed; }
-.range { width: 100%; accent-color: var(--primary); }
+.range { width: 100%; min-height: 44px; accent-color: var(--primary); }
 .range-row { display: flex; align-items: center; gap: 12px; }
 .range-value { min-width: 32px; text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--primary); }
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--surface-2); border: 1px solid var(--border); padding: 3px; border-radius: 11px; }

@@ -60,8 +60,9 @@ describe('API smoke', () => {
     const directions = await app.inject({ method: 'GET', url: '/api/catalog/directions' });
     expect(directions.json().directions.length).toBe(7);
     const metrics = await app.inject({ method: 'GET', url: '/api/catalog/metrics' });
-    expect(metrics.json().metrics.length).toBe(37);
+    expect(metrics.json().metrics.length).toBe(39);
     expect(metrics.json().metrics.filter((metric: any) => metric.origin === 'platform:self-rating').length).toBe(7);
+    expect(metrics.json().metrics.filter((metric: any) => metric.origin === 'platform:measurement').length).toBe(2);
     const skills = await app.inject({ method: 'GET', url: '/api/catalog/skills' });
     expect(skills.json().skills.length).toBe(51);
     const research = await app.inject({ method: 'GET', url: '/api/catalog/research' });
@@ -200,7 +201,7 @@ describe('API smoke', () => {
       method: 'POST',
       url: '/api/measurements',
       headers: authHeaders(),
-      payload: { metricId: 'X03', value: 7.5, measuredAt: '2026-12-31', note: 'Тестовый сон' },
+      payload: { metricId: 'P-SLEEP-HOURS', value: 7.5, measuredAt: '2026-12-31', note: 'Тестовый сон' },
     });
     expect(measurement.statusCode, JSON.stringify(measurement.json())).toBe(201);
     const analytics = await app.inject({ method: 'GET', url: '/api/analytics/overview?days=30', headers: authHeaders() });

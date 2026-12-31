@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { createHmac } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { completeOnboarding, loginDev } from './helpers';
@@ -8,6 +9,7 @@ test.describe.configure({ timeout: 600_000 });
 
 const SCREENSHOT_DIR = resolve('docs', 'screenshots', 'h2-ux-04');
 const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const E2E_TELEGRAM_BOT_TOKEN = 'e2e-telegram-bot-token';
 
 const mandatoryScreens = [
   { name: 'landing', label: 'Старт' },
@@ -65,7 +67,7 @@ async function inspectScreen(
       };
     }).filter((item) => item.right > viewport + 1 || item.left < -1).sort((a, b) => b.right - a.right).slice(0, 6);
     const controls = Array.from(document.querySelectorAll(
-      'button, a.btn, a.chip, a.link-button, .icon-btn, .avatar.link-reset, .topbar-mobile-brand, .sidebar > a.link-reset, .nav-item, .mobile-nav-item, label.checkbox-row, label.check-item, label.toggle, select, .input',
+      'button, a.btn, a.chip, a.link-button, .icon-btn, .avatar.link-reset, .topbar-mobile-brand, .sidebar > a.link-reset, .nav-item, .mobile-nav-item, label.checkbox-row, label.check-item, label.toggle, select, summary, [role="button"], .input, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])',
     )).filter((element) => {
       const elementHtml = element as HTMLElement;
       return elementHtml.offsetParent !== null;
@@ -123,13 +125,25 @@ async function apiFromPage<T = any>(page: Page, path: string, method = 'GET', bo
   }, { path, method, body });
 }
 
+function telegramInitData(user: { id: number; first_name: string; username?: string }): string {
+  const params = new URLSearchParams();
+  params.set('auth_date', String(Math.floor(Date.now() / 1000)));
+  params.set('query_id', 'AAHdF6IQAAAAAN0XohDhrOrc');
+  params.set('user', JSON.stringify(user));
+  const pairs = [...params.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const secretKey = createHmac('sha256', 'WebAppData').update(E2E_TELEGRAM_BOT_TOKEN).digest();
+  const hash = createHmac('sha256', secretKey).update(pairs.map(([key, value]) => `${key}=${value}`).join('\n')).digest('hex');
+  params.set('hash', hash);
+  return params.toString();
+}
+
 async function seedRealisticData(page: Page): Promise<string> {
   const taskResponse = await apiFromPage<{ tasks: any[] }>(page, '/api/tasks');
   const taskId = taskResponse.tasks?.[0]?.id as string | undefined;
   if (!taskId) throw new Error('No scheduled task id');
   const today = await page.evaluate(() => new Intl.DateTimeFormat('en-CA').format(new Date()));
   await apiFromPage(page, '/api/measurements', 'POST', {
-    metricId: 'X03',
+    metricId: 'P-SLEEP-HOURS',
     value: 7.2,
     measuredAt: today,
     note: 'E2E замер для проверки аналитики',
@@ -164,6 +178,44 @@ async function inspectAppScreens(
   }
 }
 
+async function completeOnboardingWithStateMatrix(page: Page, width: number, budget: number, goal: string): Promise<void> {
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await expect(page.getByRole('alert')).toContainText('ограничений');
+  await inspectScreen(page, width, 'onboarding-step0-required-error');
+  await page.getByRole('button', { name: `${budget} мин`, exact: true }).click();
+  await page.getByRole('checkbox', { name: /Нет известных ограничений для обычных практик/ }).check();
+  await page.locator('textarea').nth(0).fill('Заполненное состояние: ограничений нет, есть поддержка.');
+  await page.locator('textarea').nth(1).fill('Доступны прогулки и спокойное время вечером.');
+  await inspectScreen(page, width, 'onboarding-step0-filled');
+  await page.getByRole('button', { name: 'Далее' }).click();
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Куда вы хотите двигаться');
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await expect(page.getByRole('alert')).toContainText('главную цель');
+  await inspectScreen(page, width, 'onboarding-step1-required-error');
+  await page.locator('textarea').first().fill(goal);
+  await page.getByRole('button', { name: /Интеллектуальное/ }).click();
+  await page.getByRole('button', { name: /Физическое/ }).click();
+  await inspectScreen(page, width, 'onboarding-step1-filled');
+  await page.getByRole('button', { name: 'Далее' }).click();
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Где вы сейчас');
+  await page.getByRole('button', { name: 'Оценить' }).first().click();
+  await page.getByRole('slider', { name: /Самооценка: Физическое/ }).fill('7');
+  await inspectScreen(page, width, 'onboarding-step2-mixed');
+  await page.getByRole('button', { name: 'Далее' }).click();
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Что вы разрешаете');
+  await expect(page.getByText('Предварительный план на первую неделю')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Создать программу' })).toBeEnabled();
+  await inspectScreen(page, width, 'onboarding-step3-preview');
+  await expect(page.getByRole('checkbox', { name: /AI-согласие недоступно: провайдер не настроен/ })).toBeDisabled();
+  await page.getByRole('button', { name: 'Создать программу' }).click();
+  await page.waitForURL('**/app', { timeout: 30_000 });
+  await expect(page.getByText('План на сегодня')).toBeVisible();
+}
+
 test.beforeAll(async () => {
   await mkdir(SCREENSHOT_DIR, { recursive: true });
 });
@@ -190,10 +242,12 @@ test('все 17 экранов проверены на 360, 390, 768 и 1440 px;
     await inspectScreen(page, width, 'onboarding', {
       screenshot: width === 390 ? '03-onboarding-390.png' : undefined,
     });
-    await completeOnboarding(page, {
-      budget: width === 360 ? 15 : 30,
-      goal: `UX ${width}: устойчивый реалистичный прогресс без перегрузки`,
-    });
+    await completeOnboardingWithStateMatrix(
+      page,
+      width,
+      width === 360 ? 15 : 30,
+      `UX ${width}: устойчивый реалистичный прогресс без перегрузки`,
+    );
     const taskId = await seedRealisticData(page);
     await inspectAppScreens(page, width, taskId, { screenshots: width === 390 });
     expect(runtimeErrors, `Console/page errors at ${width}px`).toEqual([]);
@@ -238,7 +292,8 @@ test('предпросмотр не назначает ограниченное 
   await page.getByRole('button', { name: 'Пропустить самооценку' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Что вы разрешаете');
   await expect(page.getByText('Автоматическое назначение ограничено.')).toBeVisible();
-  await expect(page.getByText(/Физическое: Физические практики не назначены автоматически/)).toBeVisible();
+  await expect(page.getByText(/Физическое: Практики с физической нагрузкой не назначены автоматически/)).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /AI-согласие недоступно: провайдер не настроен/ })).toBeDisabled();
   const remove = page.locator('button[aria-label^="Убрать «"]').first();
   await remove.waitFor({ timeout: 15_000 });
   await remove.click();
@@ -248,6 +303,41 @@ test('предпросмотр не назначает ограниченное 
   await page.goto('/app/program', { waitUntil: 'networkidle' });
   await expect(page.getByText('Автоматическое назначение ограничено вашими ответами.')).toBeVisible();
   await expect(page.getByText(/Вы исключили практик: 1/)).toBeVisible();
+});
+
+test('изменение ограничений после регистрации требует подтверждения, создаёт новую версию и показывает недельный диапазон', async ({ page }) => {
+  await loginDev(page, 'UX Replan');
+  await completeOnboarding(page, { budget: 30, goal: 'UX Replan: изменить ограничения безопасно' });
+  await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  const before = await apiFromPage<any>(page, '/api/program');
+  expect(before.program.version).toBe(1);
+  await page.getByRole('checkbox', { name: /Сейчас тяжёлое психическое состояние или кризис/ }).check();
+  const trigger = page.getByRole('button', { name: 'Пересмотреть будущую программу' });
+  await expect(trigger).toBeEnabled();
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Пересчитать будущую программу?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('С сегодняшнего дня будут приостановлены');
+  await expect(dialog).toContainText('История, уже выполненные задания и результаты сохраняются');
+  await page.getByRole('button', { name: 'Подтвердить и пересобрать' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Ограничения сохранены' })).toBeVisible();
+  const after = await apiFromPage<any>(page, '/api/program');
+  expect(after.program.version).toBe(2);
+  expect(after.blockedDirections.some((item: any) => item.directionId === 'psychological')).toBe(true);
+  await expect(page.getByRole('checkbox', { name: /Сейчас тяжёлое психическое состояние или кризис/ })).toBeChecked();
+
+  const start = new Date(`${after.program.startDate}T00:00:00Z`);
+  start.setUTCDate(start.getUTCDate() + (after.currentWeekIndex ?? 0) * 7);
+  const startIso = start.toISOString().slice(0, 10);
+  start.setUTCDate(start.getUTCDate() + 6);
+  const endIso = start.toISOString().slice(0, 10);
+  const expectedWeek = await page.evaluate(({ startIso, endIso }) => {
+    const fmt = (value: string) => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(new Date(`${value}T12:00:00Z`));
+    return `${fmt(startIso)} — ${fmt(endIso)}`;
+  }, { startIso, endIso });
+  await page.goto('/app/program', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Автоматическое назначение ограничено вашими ответами.')).toBeVisible();
+  await expect(page.getByText(`${expectedWeek} · семь последовательных дней программы.`)).toBeVisible();
 });
 
 test('модальное окно удерживает и восстанавливает фокус, фон недоступен; ссылка на политику исправлена', async ({ page }) => {
@@ -273,6 +363,8 @@ test('модальное окно удерживает и восстанавли
   await expect(page.locator('#root')).not.toHaveAttribute('aria-hidden', 'true');
 
   await page.goto('/app/settings', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Полный перечень передаваемых данных.')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Разрешить передачу перечисленных данных AI-провайдеру/ })).toBeDisabled();
   await page.getByRole('link', { name: 'Политика данных' }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Как обрабатываются данные');
@@ -307,6 +399,24 @@ test('незавершённое обследование восстанавли
   expect(await page.evaluate(() => Object.keys(window.localStorage).filter((key) => key.startsWith('hd2_onboarding_draft:')))).toEqual([]);
 });
 
+test('незавершённый черновик можно удалить вручную, и он не восстанавливается после очистки', async ({ page }) => {
+  await loginDev(page, 'UX Draft Delete');
+  await page.getByRole('checkbox', { name: /Нет известных ограничений для обычных практик/ }).check();
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await page.locator('textarea').first().fill('Черновик, который пользователь решил удалить');
+  await page.getByRole('button', { name: /Интеллектуальное/ }).click();
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Где вы сейчас');
+  const before = await page.evaluate(() => Object.keys(window.localStorage).filter((key) => key.startsWith('hd2_onboarding_draft:')));
+  expect(before.length).toBe(1);
+  await page.getByRole('button', { name: 'Удалить черновик' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Как устроен');
+  await expect.poll(() => page.evaluate(() => Object.keys(window.localStorage).filter((key) => key.startsWith('hd2_onboarding_draft:')).length)).toBe(0);
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Как устроен');
+  await expect(page.locator('textarea').first()).toHaveValue('');
+});
+
 test('offline блокирует запись, различает сохранённые и неподтверждённые изменения и восстанавливается после reconnect', async ({ page }) => {
   await loginDev(page, 'UX Offline');
   await completeOnboarding(page, { budget: 30, goal: 'UX Offline: проверить статусы синхронизации' });
@@ -320,10 +430,17 @@ test('offline блокирует запись, различает сохранё
   await expect(page.locator('#root')).not.toHaveAttribute('inert');
 
   await page.unroute('**/api/notifications/read-all');
+  await page.route('**/api/dashboard', async (route) => {
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 2500));
+    await route.continue();
+  });
   await page.getByRole('button', { name: 'Проверить соединение' }).click();
   await expect(page.locator('.offline-banner')).toContainText('неподтверждённые изменения');
   await page.getByRole('button', { name: 'Проверить данные' }).click();
-  await expect(page.locator('.offline-banner')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Проверяем данные…' })).toBeVisible();
+  await expect(page.locator('.offline-banner')).toContainText('неподтверждённые изменения');
+  await expect(page.locator('.offline-banner')).toHaveCount(0, { timeout: 20_000 });
+  await page.unroute('**/api/dashboard');
   await page.keyboard.press('Escape');
 
   await page.context().setOffline(true);
@@ -335,6 +452,32 @@ test('offline блокирует запись, различает сохранё
   await expect(page.getByText('Изменение не отправлено и не сохранено')).toBeVisible();
   expect(writeRequests).toBe(0);
   await page.context().setOffline(false);
+  await expect(page.locator('.offline-banner')).toHaveCount(0, { timeout: 20_000 });
+  await page.keyboard.press('Escape');
+
+  await page.evaluate(() => {
+    const originalFetch = window.fetch;
+    (window as any).__hd2OriginalFetch = originalFetch;
+    window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).includes('/api/notifications/read-all')) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => { throw new TypeError('response body connection interrupted'); },
+        } as Response;
+      }
+      return originalFetch(input, init);
+    }) as typeof window.fetch;
+  });
+  await page.getByRole('button', { name: /Уведомления/ }).click();
+  await page.getByRole('button', { name: 'Прочитать все' }).click();
+  await expect(page.locator('.offline-banner')).toContainText('Не подтверждено сервером действий: 1');
+  await page.evaluate(() => {
+    window.fetch = (window as any).__hd2OriginalFetch;
+  });
+  await page.getByRole('button', { name: 'Проверить соединение' }).click();
+  await expect(page.locator('.offline-banner')).toContainText('неподтверждённые изменения');
+  await page.getByRole('button', { name: 'Проверить данные' }).click();
   await expect(page.locator('.offline-banner')).toHaveCount(0, { timeout: 20_000 });
 });
 
@@ -382,12 +525,14 @@ test('при 401 приватный кэш и токены очищаются; �
   await page.goto('/app/goals', { waitUntil: 'networkidle' });
   await expect(page.getByText('Секретная цель A')).toBeVisible();
   expect(await page.evaluate(() => window.localStorage.getItem('hd2_fake_cloud_token'))).toBe(tokenA);
+  await page.evaluate(() => window.localStorage.setItem('hd2_onboarding_draft:stale-private-user', '{"primaryGoal":"private draft"}'));
 
   await page.evaluate(() => window.localStorage.setItem('hd2_token', 'invalid-token-for-401-test'));
   await page.goto('/app/goals', { waitUntil: 'networkidle' }).catch(() => undefined);
   await expect(page).toHaveURL(/\/login$/);
   await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
   await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_fake_cloud_token'))).toBeNull();
+  await expect.poll(() => page.evaluate(() => Object.keys(window.localStorage).filter((key) => key.startsWith('hd2_onboarding_draft:')).length)).toBe(0);
 
   const secondDevKey = `second-account-dev-key-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   await page.evaluate((key) => window.localStorage.setItem('hd2_dev_key', key), secondDevKey);
@@ -398,5 +543,37 @@ test('при 401 приватный кэш и токены очищаются; �
   await page.goto('/app/goals', { waitUntil: 'networkidle' });
   await expect(page.getByText('Цель аккаунта B')).toBeVisible();
   await expect(page.getByText('Секретная цель A')).toHaveCount(0);
+  await context.close();
+});
+
+test('действующий токен A не принимается, если Telegram initData принадлежит пользователю B', async ({ browser, request }) => {
+  const initDataA = telegramInitData({ id: 990001, first_name: 'Alice', username: 'alice_e2e' });
+  const initDataB = telegramInitData({ id: 990002, first_name: 'Bob', username: 'bob_e2e' });
+  const auth = await request.post('/api/auth/telegram', { data: { initData: initDataA, acceptPrivacy: true } });
+  expect(auth.ok(), await auth.text()).toBeTruthy();
+  const tokenA = (await auth.json()).token as string;
+
+  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport: { width: 390, height: 844 } });
+  await context.route('https://telegram.org/js/telegram-web-app.js', (route) => route.abort());
+  await context.addInitScript((initData: string) => {
+    (window as any).Telegram = {
+      WebApp: {
+        initData,
+        version: '7.0',
+        isVersionAtLeast: () => true,
+        initDataUnsafe: { user: { id: 990002, first_name: 'Bob', username: 'bob_e2e' } },
+        ready: () => undefined,
+        expand: () => undefined,
+        setHeaderColor: () => undefined,
+        setBackgroundColor: () => undefined,
+      },
+    };
+  }, initDataB);
+  const page = await context.newPage();
+  await page.goto('/login', { waitUntil: 'networkidle' });
+  await page.evaluate((token) => window.localStorage.setItem('hd2_token', token), tokenA);
+  await page.goto('/app', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('hd2_token'))).toBeNull();
   await context.close();
 });

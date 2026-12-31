@@ -7,8 +7,15 @@ import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 import { useToast } from '../lib/toast';
 import { Badge, Button, Card, ErrorState, Field, LoadingState, Modal, PageHeader, Spinner, Toggle } from '../components/ui';
-import type { AppConfigResponse, Theme } from '../lib/types';
+import type { AiStatus, AppConfigResponse, Theme } from '../lib/types';
 import { AI_DATA_CATEGORIES } from '../../shared/legal';
+import {
+  LIMITATION_CODES,
+  LIMITATION_HINTS,
+  LIMITATION_LABELS,
+  normalizeLimitations,
+  type LimitationCode,
+} from '../../shared/constraints';
 
 function timezoneOptions(): string[] {
   try {
@@ -42,6 +49,7 @@ export function SettingsPage() {
   const { notify } = useToast();
   const queryClient = useQueryClient();
   const configQuery = useQuery<AppConfigResponse>({ queryKey: ['config'], queryFn: () => api('/api/config') });
+  const aiStatusQuery = useQuery<AiStatus>({ queryKey: ['aiStatus'], queryFn: () => api('/api/ai/status') });
   const [form, setForm] = useState({
     displayName: '',
     timezone: 'UTC',
@@ -59,6 +67,8 @@ export function SettingsPage() {
   const [deleteText, setDeleteText] = useState('');
   const [deletePending, setDeletePending] = useState(false);
   const [exportPending, setExportPending] = useState(false);
+  const [limitations, setLimitations] = useState<LimitationCode[]>([]);
+  const [replanOpen, setReplanOpen] = useState(false);
   const timezones = useMemo(() => timezoneOptions(), []);
 
   useEffect(() => {
@@ -75,6 +85,7 @@ export function SettingsPage() {
       reminderHour: me.profile.notificationPrefs.reminderHour,
       weeklyReportDay: me.profile.notificationPrefs.weeklyReportDay,
     });
+    setLimitations(normalizeLimitations(me.profile.constraints.limitations));
   }, [me]);
 
   const saveMutation = useMutation({
@@ -105,6 +116,23 @@ export function SettingsPage() {
         queryClient.invalidateQueries({ queryKey: ['program'] }),
         queryClient.invalidateQueries({ queryKey: ['directions'] }),
       ]);
+    },
+    onError: (error) => notify(errorMessage(error), 'error'),
+  });
+
+  const replanMutation = useMutation({
+    mutationFn: () =>
+      api<{ programVersion: number; effectiveFrom: string; pausedTasks: number }>('/api/program/replan', {
+        method: 'POST',
+        body: { confirm: true, limitations },
+      }),
+    onSuccess: async (result) => {
+      setReplanOpen(false);
+      notify(
+        `Ограничения сохранены. Версия программы ${result.programVersion} вступит в силу ${result.effectiveFrom}; приостановлено запланированных заданий: ${result.pausedTasks}.`,
+        'success',
+      );
+      await Promise.all([refreshMe(), queryClient.invalidateQueries()]);
     },
     onError: (error) => notify(errorMessage(error), 'error'),
   });
@@ -164,11 +192,25 @@ export function SettingsPage() {
     setTheme(next);
   }
 
+  function toggleLimitation(code: LimitationCode) {
+    setLimitations((current) => {
+      if (code === 'none') return ['none'];
+      const withoutNone = current.filter((item) => item !== 'none');
+      const next = withoutNone.includes(code)
+        ? withoutNone.filter((item) => item !== code)
+        : [...withoutNone, code];
+      return normalizeLimitations(next);
+    });
+  }
+
   if (!me) return <LoadingState />;
-  const config = configQuery.data;
   const isTelegramLinked = me.telegram.linked;
-  const aiAvailable = Boolean(config?.ai.configured);
-  const aiConsented = me.consents.aiProcessing;
+  const aiStatus = aiStatusQuery.data;
+  const aiAvailable = Boolean(aiStatus?.configured);
+  const aiConsented = Boolean(aiStatus?.hasConsent ?? me.consents.aiProcessing);
+  const savedLimitations = normalizeLimitations(me.profile.constraints.limitations);
+  const limitationsChanged =
+    [...limitations].sort().join(',') !== [...savedLimitations].sort().join(',');
 
   return (
     <div className="stack-xl">
@@ -186,7 +228,7 @@ export function SettingsPage() {
               <input className="input" list="settings-timezones" value={form.timezone} onChange={(event) => setForm({ ...form, timezone: event.target.value })} />
               <datalist id="settings-timezones">{timezones.map((zone) => <option key={zone} value={zone} />)}</datalist>
             </Field>
-            <Field label="Доступно минут в день" hint="Станет ограничением для будущих изменений программы; текущая программа останется прежней до принятия адаптации.">
+            <Field label="Доступно минут в день" hint="Сохранённый бюджет используется при принятии адаптации и при пересмотре ограничений; текущая программа не меняется до явного подтверждения.">
               <select className="select" value={form.dailyMinutes} onChange={(event) => setForm({ ...form, dailyMinutes: Number(event.target.value) })}>
                 {[...new Set([15, 30, 60, 90, form.dailyMinutes])].sort((a, b) => a - b).map((minutes) => <option key={minutes} value={minutes}>{minutes} минут</option>)}
               </select>
@@ -198,6 +240,33 @@ export function SettingsPage() {
             </Field>
           </div>
           <p className="field-hint">В production доступ к аккаунту должен быть только через Telegram. Локальный вход, если он включён в окружении, предназначен для проверки и не должен использоваться для реальных персональных данных.</p>
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="card-title" style={{ marginBottom: 6 }}>Мои ограничения и безопасность</h2>
+        <p className="muted small" style={{ marginBottom: 14 }}>
+          Если состояние или доступные условия изменились, отметьте актуальные ограничения. После подтверждения несовместимые запланированные задания с сегодняшнего дня будут приостановлены, а с завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, выполненные задания и результаты сохраняются; используется сохранённый дневной бюджет {me.profile.dailyMinutes} минут.
+        </p>
+        <div className="form-stack" role="group" aria-label="Мои ограничения для автоматического подбора">
+          {LIMITATION_CODES.map((code) => {
+            const checked = limitations.includes(code);
+            return (
+              <label key={code} className={`check-item ${checked ? 'check-item-done' : ''}`} style={{ cursor: 'pointer', alignItems: 'flex-start' }}>
+                <input type="checkbox" checked={checked} onChange={() => toggleLimitation(code)} />
+                <span>
+                  <strong>{LIMITATION_LABELS[code]}</strong>
+                  {LIMITATION_HINTS[code] ? <small className="muted" style={{ display: 'block', marginTop: 2 }}>{LIMITATION_HINTS[code]}</small> : null}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+        <div className="form-actions">
+          <Button variant="primary" onClick={() => setReplanOpen(true)} disabled={!limitationsChanged || limitations.length === 0 || replanMutation.isPending}>
+            <ShieldCheck size={16} /> Пересмотреть будущую программу
+          </Button>
+          {limitations.length === 0 ? <span className="error-text">Выберите хотя бы один вариант.</span> : !limitationsChanged ? <span className="muted small">Выбор совпадает с сохранённым.</span> : <span className="muted small">Потребуется подтверждение; до него программа не меняется.</span>}
         </div>
       </Card>
 
@@ -228,15 +297,32 @@ export function SettingsPage() {
       <div className="page-grid-wide">
         <Card>
           <h2 className="card-title" style={{ marginBottom: 6 }}>AI-обработка</h2>
-          <p className="muted small" style={{ marginBottom: 14 }}>Согласие независимо от согласия на обработку данных. Это передача персонального контекста, а не полное обезличивание: имя и логин не передаются. Согласие можно отозвать в любой момент; уже сохранённые заметки и измерения останутся.</p>
-          {!aiAvailable ? <div className="callout callout-info"><strong>Провайдер не настроен.</strong> В этом окружении AI-функции недоступны; управление согласием всё равно сохраняется. {config?.ai.error ? `Причина: ${config.ai.error}.` : ''}</div> : null}
-          <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить передачу перечисленных данных AI-провайдеру" hint={aiConsented ? 'Согласие включено. Отзыв возможен в любой момент.' : 'Без согласия AI-помощник не отвечает на запросы. Нажмите, только если согласны с перечнем ниже.'} disabled={aiPending} />
-          <details style={{ marginTop: 10 }}>
-            <summary className="small" style={{ cursor: 'pointer', fontWeight: 650 }}>Передаваемые категории данных</summary>
-            <ul className="bulleted small" style={{ marginTop: 8 }}>
-              {AI_DATA_CATEGORIES.map((category) => <li key={category}>{category}</li>)}
-            </ul>
-          </details>
+          <p className="muted small" style={{ marginBottom: 14 }}>Согласие независимо от согласия на обработку данных. Это передача персонального контекста, а не полное обезличивание: имя и логин не передаются. Согласие привязано к фактическому провайдеру, адресу и модели; при их смене оно перестаёт действовать и запрашивается заново. Отзыв возможен в любой момент; уже сохранённые заметки и измерения останутся.</p>
+          {aiStatusQuery.isLoading ? (
+            <div className="cluster"><Spinner /> Проверяем AI-получателя…</div>
+          ) : aiStatusQuery.isError ? (
+            <div className="callout callout-warn" role="alert">
+              Не удалось получить статус AI: {errorMessage(aiStatusQuery.error)}.
+              <div><Button variant="ghost" size="sm" style={{ marginTop: 8 }} onClick={() => void aiStatusQuery.refetch()}>Повторить</Button></div>
+            </div>
+          ) : aiStatus ? (
+            <>
+              {!aiAvailable ? (
+                <div className="callout callout-info"><strong>AI-провайдер не настроен.</strong> Согласие на AI-обработку сейчас недоступно, потому что получатель данных не задан. Когда провайдер будет настроен, потребуется новое согласие с его названием и местом обработки.</div>
+              ) : (
+                <div className="callout callout-info">
+                  <strong>Получатель данных.</strong> Провайдер: {aiStatus.provider}{aiStatus.model ? `, модель ${aiStatus.model}` : ''}. Обработка: {aiStatus.processingLocation === 'local' ? 'локальный адрес' : 'внешний провайдер'}. {aiStatus.error ? `Состояние: ${aiStatus.error}.` : ''}
+                </div>
+              )}
+              <Toggle checked={aiConsented} onChange={(value) => void toggleAiConsent(value)} label="Разрешить передачу перечисленных данных AI-провайдеру" hint={aiConsented ? 'Согласие для текущего получателя включено. Отзыв возможен в любой момент.' : aiAvailable ? 'Без согласия AI-помощник не отвечает на запросы. Нажмите, только если согласны с перечнем ниже и получателем выше.' : 'Сначала владелец должен настроить AI-провайдера.'} disabled={aiPending || !aiAvailable} />
+              <div className="callout callout-info" style={{ marginTop: 12 }}>
+                <strong>Полный перечень передаваемых данных.</strong>
+                <ul className="bulleted small" style={{ marginTop: 8 }}>
+                  {(aiStatus.dataCategories ?? AI_DATA_CATEGORIES).map((category) => <li key={category}>{category}</li>)}
+                </ul>
+              </div>
+            </>
+          ) : null}
           <div className="divider" />
           <div className="between"><Link to="/privacy" className="link-button"><ShieldCheck size={15} style={{ verticalAlign: '-2px' }} /> Политика данных</Link><Badge tone={me.consents.privacy ? 'good' : 'danger'}>согласие на данные: {me.consents.privacy ? 'да' : 'нет'}</Badge></div>
         </Card>
@@ -264,6 +350,28 @@ export function SettingsPage() {
           <Button variant="ghost" size="sm" onClick={() => { void logout().then(() => navigate('/', { replace: true })); }}><LogOut size={15} /> Выйти</Button>
         </div>
       </Card>
+
+      <Modal
+        open={replanOpen}
+        onClose={() => { if (!replanMutation.isPending) setReplanOpen(false); }}
+        title="Пересчитать будущую программу?"
+        footer={<><Button variant="ghost" onClick={() => setReplanOpen(false)} disabled={replanMutation.isPending}>Отмена</Button><Button variant="primary" onClick={() => replanMutation.mutate()} disabled={replanMutation.isPending || limitations.length === 0 || !limitationsChanged}>{replanMutation.isPending ? 'Пересобираем…' : 'Подтвердить и пересобрать'}</Button></>}
+      >
+        <div className="form-stack">
+          <div>
+            <strong>Новые ограничения</strong>
+            <ul className="bulleted" style={{ marginTop: 8 }}>
+              {limitations.map((code) => <li key={code}>{LIMITATION_LABELS[code]}</li>)}
+            </ul>
+          </div>
+          <div className="callout callout-info">
+            С сегодняшнего дня будут приостановлены несовместимые запланированные задания. С завтрашнего дня начнёт действовать новая версия программы на 90 дней. История, уже выполненные задания и результаты сохраняются. Дневной бюджет: {me.profile.dailyMinutes} минут (сохранённый).
+          </div>
+          <div className="callout callout-warn">
+            <strong>Решение остаётся за вами.</strong> До подтверждения ограничения и программа не меняются. Если выбор ошибочен, нажмите «Отмена» и снимите лишние пункты.
+          </div>
+        </div>
+      </Modal>
 
       <Modal open={deleteOpen} onClose={() => { if (!deletePending) { setDeleteOpen(false); setDeleteText(''); } }} title="Удалить аккаунт и личные данные?" footer={<><Button variant="ghost" onClick={() => { setDeleteOpen(false); setDeleteText(''); }} disabled={deletePending}>Отмена</Button><Button variant="danger" onClick={() => void deleteAccount()} disabled={deletePending || deleteText.trim() !== 'УДАЛИТЬ'}>{deletePending ? 'Удаляем…' : 'Удалить навсегда'}</Button></>}>
         <div className="form-stack">

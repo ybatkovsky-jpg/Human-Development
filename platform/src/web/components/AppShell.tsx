@@ -26,7 +26,7 @@ import { useTheme } from '../lib/theme';
 import { useToast } from '../lib/toast';
 import { formatDateTime } from '../lib/date';
 import { Logo, Spinner } from './ui';
-import { acknowledgeUnconfirmedWrites, checkConnectivity, useNetworkState } from '../lib/network';
+import { acknowledgeUnconfirmedWrites, checkConnectivity, getNetworkState, useNetworkState } from '../lib/network';
 import type { Notification } from '../lib/types';
 
 interface NotificationsResponse {
@@ -99,6 +99,7 @@ export function AppShell() {
   const network = useNetworkState();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [busyNotificationId, setBusyNotificationId] = useState<string | null>(null);
+  const [refreshingData, setRefreshingData] = useState(false);
   const notificationsRef = useRef<HTMLDivElement | null>(null);
   const wasOnline = useRef(network.online);
 
@@ -166,6 +167,25 @@ export function AppShell() {
       await queryClient.invalidateQueries({ queryKey: ['notifications'] });
     } catch (error) {
       notify(errorMessage(error), 'error');
+    }
+  }
+
+  async function verifyUnconfirmedChanges() {
+    if (refreshingData) return;
+    setRefreshingData(true);
+    try {
+      await queryClient.invalidateQueries();
+      const activeFailed = queryClient.getQueryCache().findAll({ type: 'active' }).some((query) => query.state.status === 'error');
+      if (!getNetworkState().online || activeFailed) {
+        notify('Не удалось обновить данные. Предупреждение о неподтверждённых изменениях остаётся.', 'error');
+        return;
+      }
+      acknowledgeUnconfirmedWrites();
+      notify('Данные обновлены с сервера. Проверьте, применилось ли ваше действие.', 'info');
+    } catch (error) {
+      notify(errorMessage(error), 'error');
+    } finally {
+      setRefreshingData(false);
     }
   }
 
@@ -237,12 +257,8 @@ export function AppShell() {
                   {network.checking ? <Spinner size={15} /> : <RefreshCw size={15} />} Проверить соединение
                 </button>
               ) : (
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
-                  acknowledgeUnconfirmedWrites();
-                  void queryClient.invalidateQueries();
-                  notify('Данные обновляются с сервера. Проверьте, применилось ли ваше действие.', 'info');
-                }}>
-                  <RefreshCw size={15} /> Проверить данные
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void verifyUnconfirmedChanges()} disabled={refreshingData}>
+                  {refreshingData ? <Spinner size={15} /> : <RefreshCw size={15} />} {refreshingData ? 'Проверяем данные…' : 'Проверить данные'}
                 </button>
               )}
             </div>

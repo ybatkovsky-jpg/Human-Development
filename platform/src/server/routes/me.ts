@@ -18,6 +18,7 @@ import {
   type ProfileRow,
 } from '../services/users.js';
 import { isValidTimeZone, nowIso, parseJson } from '../utils.js';
+import { aiRecipientKey } from '../services/ai-recipient.js';
 
 function serializeProfile(profile: ProfileRow) {
   return {
@@ -68,7 +69,7 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
       directions: serializeDirectionProfiles(ctx.db, auth.id),
       consents: {
         privacy: hasPrivacyConsent(profile),
-        aiProcessing: hasAiConsent(profile),
+        aiProcessing: hasAiConsent(profile, ctx.config),
       },
       onboardingRequired: !profile.onboarding_completed_at,
       telegram: {
@@ -145,12 +146,16 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
     const auth = request.authUser!;
     const parsed = z.object({ allowed: z.boolean() }).safeParse(request.body);
     if (!parsed.success) throw badRequest('Некорректное значение согласия AI', 'VALIDATION_ERROR');
+    if (parsed.data.allowed && !ctx.config.aiConfigured) {
+      throw badRequest('AI-провайдер не настроен: согласие с получателем данных сейчас невозможно.', 'AI_NOT_CONFIGURED');
+    }
     const profile = ensureProfile(ctx.db, auth.id);
     const consents = parseJson<Record<string, unknown>>(profile.consents_json, {});
     consents.ai = {
       processingAllowed: parsed.data.allowed,
       version: AI_CONSENT_VERSION,
       acceptedAt: parsed.data.allowed ? nowIso() : null,
+      recipient: parsed.data.allowed ? aiRecipientKey(ctx.config) : null,
     };
     run(ctx.db, 'UPDATE profiles SET consents_json = ?, updated_at = ? WHERE user_id = ?', [
       JSON.stringify(consents),
@@ -220,7 +225,7 @@ export function registerMeRoutes(app: FastifyInstance, ctx: AppContext): void {
     if (!profile) throw notFound();
     return {
       privacy: hasPrivacyConsent(profile),
-      aiProcessing: hasAiConsent(profile),
+      aiProcessing: hasAiConsent(profile, ctx.config),
       version: PRIVACY_VERSION,
     };
   });

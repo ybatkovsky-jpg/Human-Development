@@ -3,11 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { CalendarDays, Clock3, History, Layers3, ListChecks } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
-import { formatDate, formatDateTime } from '../lib/date';
+import { addDays, formatDate, formatDateTime } from '../lib/date';
 import { Badge, Card, DirectionIcon, EmptyState, ErrorState, LoadingState, PageHeader, SectionHeader } from '../components/ui';
 import type { Exercise, ProgramResponse } from '../lib/types';
+import { LIMITATION_LABELS, normalizeLimitations } from '../../shared/constraints';
 
-const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const DAY_LABELS: Record<number, string> = { 1: 'Понедельник', 2: 'Вторник', 3: 'Среда', 4: 'Четверг', 5: 'Пятница', 6: 'Суббота', 0: 'Воскресенье' };
 const KIND_LABELS: Record<string, string> = { daily: 'ежедневное', periodic: 'периодическое', extra: 'дополнительное', project: 'проектное', one_off: 'разовое', complex: 'комплексное' };
 
@@ -38,6 +38,11 @@ export function ProgramPage() {
   const exercises = new Map((exercisesQuery.data?.exercises ?? []).map((exercise) => [exercise.id, exercise]));
   const directionsMap = new Map(directions.map((direction) => [direction.id, direction]));
   const pendingEffective = program.effectiveFrom > program.today;
+  const weekStart = addDays(program.startDate, (data.currentWeekIndex ?? 0) * 7);
+  const weekEnd = addDays(weekStart, 6);
+  const weekStartWeekday = new Date(`${weekStart}T00:00:00Z`).getUTCDay();
+  const dayOrder = Array.from({ length: 7 }, (_, offset) => (weekStartWeekday + offset) % 7);
+  const activeLimitations = normalizeLimitations(data.limitations);
 
   return (
     <div className="stack-xl">
@@ -71,6 +76,16 @@ export function ProgramPage() {
         </div>
       ) : null}
 
+      {activeLimitations.length > 0 ? (
+        <div className="callout callout-info">
+          <strong>Учтённые ограничения.</strong>
+          <ul className="bulleted" style={{ marginTop: 8 }}>
+            {activeLimitations.map((code) => <li key={code}>{LIMITATION_LABELS[code]}</li>)}
+          </ul>
+          <p className="small" style={{ marginTop: 8 }}>Перед назначением проверяются требования каждой практики — физическая нагрузка, оборудование, улица, другие люди, публичность и психологическая чувствительность. Несовместимые практики не назначаются автоматически; протоколы не сокращаются под бюджет.</p>
+        </div>
+      ) : null}
+
       {(data.excludedExerciseIds ?? []).length > 0 ? (
         <div className="callout callout-info">
           <strong>Вы исключили практик: {(data.excludedExerciseIds ?? []).length}.</strong> Они не попадут в новые версии программы при обновлении или принятии адаптации. Текущая версия сохраняет ваши явные решения и историю.
@@ -80,9 +95,9 @@ export function ProgramPage() {
       <div className="page-grid">
         <div className="stack">
           <Card>
-            <SectionHeader title={`Неделя ${(data.currentWeekIndex ?? 0) + 1}`} description={`${formatDate(program.startDate)} — ${formatDate(program.endDate)} · дни недели с понедельника по воскресенье.`} />
+            <SectionHeader title={`Неделя ${(data.currentWeekIndex ?? 0) + 1}`} description={`${formatDate(weekStart)} — ${formatDate(weekEnd)} · семь последовательных дней программы.`} />
             <div className="stack">
-              {DAY_ORDER.map((weekday) => {
+              {dayOrder.map((weekday) => {
                 const day = data.currentWeek!.days.find((item) => item.weekday === weekday);
                 if (!day) return null;
                 const focus = directionsMap.get(day.focusDirectionId);
@@ -146,7 +161,7 @@ export function ProgramPage() {
               <div>
                 <h2 className="card-title">Нагрузка и восстановление</h2>
                 <p className="muted small">Бюджет программы — это не медицинская норма. Если 80% соблюдения сопровождаются усталостью, плохим сном или болью, нагрузка снижается. Если соблюдение устойчиво, можно предложить увеличение, но только с вашего согласия.</p>
-                <Link to="/app/settings" className="btn btn-ghost btn-sm" style={{ marginTop: 10 }}>Изменить доступное время</Link>
+                <Link to="/app/settings" className="btn btn-ghost btn-sm" style={{ marginTop: 10 }}>Ограничения и дневной бюджет</Link>
               </div>
             </div>
           </Card>

@@ -20,7 +20,7 @@ JWT подписывается HS256, срок 30 дней. Публичные �
 | GET | `/api/catalog/directions/:idOrSlug` | Направление + упражнения + метрики |
 | GET | `/api/catalog/exercises` | Фильтры `directionId`, `q`, `platformOnly`, `importedOnly` |
 | GET | `/api/catalog/exercises/:id` | Упражнение + версия/происхождение |
-| GET | `/api/catalog/metrics?directionId=` | Метрики; 30 импортированных + 7 платформенных самооценок |
+| GET | `/api/catalog/metrics?directionId=` | Метрики; 30 импортированных + 7 платформенных самооценок + 2 отдельные платформенные метрики сна (`P-SLEEP-HOURS`, `P-SLEEP-QUALITY`) |
 | GET | `/api/catalog/metrics/:id` | Метрика |
 | GET | `/api/catalog/challenges?directionId=` | Испытания |
 | GET | `/api/catalog/challenges/:id` | Испытание |
@@ -66,6 +66,7 @@ JWT подписывается HS256, срок 30 дней. Публичные �
 | POST | `/api/tasks/instances/:id/repeat` | Новый экземпляр задания |
 | POST | `/api/tasks/custom` | Разовое/дополнительное/комплексное/проектное задание |
 | GET | `/api/program` | Текущая программа, неделя, бюджет, версии, `limitations`, `excludedExerciseIds`, `blockedDirections` |
+| POST | `/api/program/replan` | `{confirm: true, limitations, excludedExerciseIds?}`: сохраняет ограничения, отменяет несовместимые scheduled-задачи с сегодняшнего дня, создаёт новую версию с завтрашнего дня; история сохраняется |
 
 ### Адаптация, испытания, аналитика
 
@@ -93,8 +94,8 @@ JWT подписывается HS256, срок 30 дней. Публичные �
 | GET | `/api/notifications?limit=` | Лента уведомлений и unread |
 | POST | `/api/notifications/:id/read` | Отметить прочитанным |
 | POST | `/api/notifications/read-all` | Отметить всё |
-| GET | `/api/ai/status` | Провайдер, модель, configured, consent, error; `connection.state` (`not_configured` / `unverified` / `available` / `error`), `processingLocation` (`local` / `external`), точный `dataCategories` |
-| POST | `/api/ai/check` | Проверить соединение с настроенным провайдером (`GET /models` или `/api/tags`), не передавая пользовательский контекст; возвращает обновлённый статус |
+| GET | `/api/ai/status` | Провайдер, модель, configured, consent, error; `connection.state` (`not_configured` / `unverified` / `api_available` / `available` / `error`), `apiReachable`, `modelVerified`, `processingLocation`, точный `dataCategories` |
+| POST | `/api/ai/check` | Проверить API (`GET /models` или `/api/tags`), затем работоспособность конкретной модели фиксированным коротким техническим запросом без данных пользователя; возвращает обновлённый статус |
 | POST | `/api/ai/chat` | `kind`, `message`, `history?`, `context?`; ответ с disclaimer и canRefuse |
 | GET | `/api/ai/history?limit=` | Последние AI-взаимодействия (excerpts) |
 
@@ -102,10 +103,13 @@ JWT подписывается HS256, срок 30 дней. Публичные �
 
 - Внешняя авторизация Telegram проверяется только на сервере; JWT не содержит секретов бота.
 - AI-провайдер не может изменить программу, нагрузку, цели или согласия через API.
-- AI-согласие привязано к версии `AI_CONSENT_VERSION` и категориям переданных данных; старое согласие без актуальной версии не считается действующим. Без согласия провайдер не вызывается.
+- AI-согласие привязано к версии `AI_CONSENT_VERSION`, категориям данных и хэшу получателя (provider + base URL + model); смена любого из этих параметров делает согласие недействительным. Без согласия или без настроенного получателя провайдер не вызывается; включить согласие при ненастроенном AI нельзя.
 - Автоматический контекст AI не включает имя/логин, свободные заметки, `valueText` и свободный текст ограничений; история диалога ограничена шестью последними репликами.
 - `POST /api/onboarding` требует явный `limitations` (минимум одно значение; `none` — отдельный осознанный ответ) и принимает `selfRatings` со значениями `0..10` или `null`. `null` означает «нет измерения»: запись в `measurements` не создаётся.
-- `limitations` блокируют автоматическое назначение: `unclear_physical_safety` / `physical_restriction` / `acute_pain_or_illness` — физические практики, `mental_crisis` — психологические, `no_social_contact` — социальные; `no_public_exposure` и `no_outdoor_or_equipment` исключают соответствующие практики. Исключения применяются при всех последующих версиях программы.
+- Для всех 58 практик заданы операционные требования: `physicalLoad`, `equipmentRequired`, `outdoorRequired`, `requiresOtherPerson`, `publicExposure`, `psychologicalSensitivity`. Фильтрация идёт по этим требованиям, а не по названию направления; неизвестные требования исключаются из автоматического назначения. `unclear_physical_safety` / `physical_restriction` / `acute_pain_or_illness` исключают `physicalLoad`, `mental_crisis` — `psychologicalSensitivity`, `no_social_contact` — `requiresOtherPerson`/`publicExposure`, `no_public_exposure` — `publicExposure`, `no_outdoor_or_equipment` — `outdoorRequired`/`equipmentRequired`. Исключения применяются при всех версиях, replan и адаптации.
+- Генератор не сокращает протокол: практика с длительностью больше бюджета не назначается; дневная сумма не превышает бюджет. Неизвестные ID практик не считаются безопасными.
+- `POST /api/program/replan` требует явного `confirm: true`; приостанавливаются только scheduled-задачи, завершённая история и результаты сохраняются. Новая версия вступает в силу со следующего дня, сегодняшние несовместимые задачи отменяются.
+- Исследовательская метрика `X03` («Сон», часы и качество) не изменена и не интерпретируется как часы: длительность и качество ведутся отдельными `P-SLEEP-HOURS` и `P-SLEEP-QUALITY`. Адаптация не предлагает увеличение без достаточных данных по длительности сна, качеству сна и усталости (не менее трёх наблюдений каждого за неделю) и при отсутствии тревожных сигналов.
 - Принятие рекомендации — отдельное явное действие пользователя; новая версия вступает в силу со следующего дня.
 - Отменённые задания не входят в знаменатель соблюдения; пропуск входит и не наказывается. Запланированные на сегодня/будущее не считаются невыполнением. `taskStats.evaluated` — число итоговых заданий; при `evaluated = 0` интерфейс показывает «Нет данных», а не 0%.
 - Общий индекс личности не рассчитывается и не возвращается ни одним маршрутом.

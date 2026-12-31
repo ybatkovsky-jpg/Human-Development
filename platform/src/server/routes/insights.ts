@@ -23,6 +23,7 @@ import {
 import { getProfileByUserId } from '../services/users.js';
 import { getTaskInstance } from './tasks.js';
 import { addDays, localDate, monthBounds, startOfWeek } from '../utils.js';
+import { SLEEP_DURATION_METRIC_ID } from '../../shared/metrics.js';
 
 function profileSelfRatingMap(db: Parameters<typeof all>[0], userId: string) {
   return new Map(
@@ -114,7 +115,7 @@ export function registerInsightRoutes(app: FastifyInstance, ctx: AppContext): vo
     const to = localDate(new Date(), profile.timezone);
     const from = addDays(to, -(query.data.days - 1));
     const taskStats = getTaskStats(ctx.db, auth.id, from, to);
-    const sleep = getMeasurementSeries(ctx.db, auth.id, 'X03', from, to).filter((point) => point.value !== null);
+    const sleep = getMeasurementSeries(ctx.db, auth.id, SLEEP_DURATION_METRIC_ID, from, to).filter((point) => point.value !== null);
     const fatigue = getMeasurementSeries(ctx.db, auth.id, 'S05', from, to).filter((point) => point.value !== null);
     const avg = (points: Array<{ value: number | null }>) => {
       const values = points.map((point) => point.value).filter((value): value is number => value !== null);
@@ -127,7 +128,7 @@ export function registerInsightRoutes(app: FastifyInstance, ctx: AppContext): vo
       timezone: profile.timezone,
       taskStats,
       selfRatings: getSelfRatingOverview(ctx.db, auth.id),
-      sleep: { average: avg(sleep), points: sleep, metricId: 'X03', note: 'Сон в часах, дневник; не диагностическая норма.' },
+      sleep: { average: avg(sleep), points: sleep, metricId: SLEEP_DURATION_METRIC_ID, note: 'Продолжительность сна в часах из отдельной платформенной метрики; смешанная X03 не интерпретируется как часы. Не диагностическая норма.' },
       fatigue: { average: avg(fatigue), points: fatigue, metricId: 'S05', note: 'Субъективная усталость 0–10; не диагноз.' },
       latestMeasurements: getLatestMeasurements(ctx.db, auth.id, 200),
       goals: getGoalsSummary(ctx.db, auth.id),

@@ -21,6 +21,7 @@ import {
   normalizeLimitations,
   type LimitationCode,
 } from '../../shared/constraints.js';
+import { aiRecipientKey } from '../services/ai-recipient.js';
 
 const directionEnum = z.enum(['physical', 'intellectual', 'psychological', 'moral', 'social', 'creative', 'practical']);
 const selfRatingShape = {
@@ -132,6 +133,9 @@ export function registerOnboardingRoutes(app: FastifyInstance, ctx: AppContext):
     const profile = getProfileByUserId(ctx.db, auth.id) ?? ensureProfile(ctx.db, auth.id);
     if (!hasPrivacyConsent(profile)) throw badRequest('Сначала примите согласие на обработку данных', 'PRIVACY_CONSENT_REQUIRED');
     if (profile.onboarding_completed_at) throw conflict('Первичное обследование уже завершено', 'ONBOARDING_ALREADY_COMPLETED');
+    if (parsed.data.aiProcessingAllowed && !ctx.config.aiConfigured) {
+      throw badRequest('AI-провайдер не настроен: согласие с получателем данных сейчас невозможно.', 'AI_NOT_CONFIGURED');
+    }
 
     for (const priority of parsed.data.priorities) {
       if (!getDirection(ctx.db, priority)) throw badRequest(`Неизвестное направление: ${priority}`, 'UNKNOWN_DIRECTION');
@@ -165,6 +169,7 @@ export function registerOnboardingRoutes(app: FastifyInstance, ctx: AppContext):
         processingAllowed: parsed.data.aiProcessingAllowed,
         version: AI_CONSENT_VERSION,
         acceptedAt: parsed.data.aiProcessingAllowed ? now : null,
+        recipient: parsed.data.aiProcessingAllowed ? aiRecipientKey(ctx.config) : null,
       },
     };
 
