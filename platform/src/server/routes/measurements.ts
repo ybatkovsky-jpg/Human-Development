@@ -16,6 +16,7 @@ interface MeasurementRow {
   value: number | null;
   value_text: string | null;
   measured_at: string;
+  measured_on: string | null;
   note: string | null;
   source: string;
   created_at: string;
@@ -41,6 +42,7 @@ function mapMeasurement(row: MeasurementRow) {
     value: row.value,
     valueText: row.value_text,
     measuredAt: row.measured_at,
+    measuredOn: row.measured_on,
     note: row.note,
     source: row.source,
     createdAt: row.created_at,
@@ -87,18 +89,19 @@ export function normalizeMeasuredAt(input: string | undefined, timezone = 'UTC',
   return parsed.toISOString();
 }
 
-export function insertMeasurement(
-  db: Db,
-  input: {
-    userId: string;
-    metricId: string;
-    value?: number | null;
-    valueText?: string | null;
-    measuredAt?: string;
-    note?: string | null;
-    source?: string;
-  },
-): string {
+export interface InsertMeasurementInput {
+  userId: string;
+  metricId: string;
+  value?: number | null;
+  valueText?: string | null;
+  measuredAt?: string;
+  note?: string | null;
+  source?: string;
+  /** Explicit clock for normalization; defaults to the current time. */
+  now?: Date;
+}
+
+export function insertMeasurement(db: Db, input: InsertMeasurementInput): string {
   const inTransaction = Boolean((db as Db & { isTransaction?: boolean }).isTransaction);
   return inTransaction
     ? insertMeasurementWithinTransaction(db, input)
@@ -107,15 +110,7 @@ export function insertMeasurement(
 
 function insertMeasurementWithinTransaction(
   db: Db,
-  input: {
-    userId: string;
-    metricId: string;
-    value?: number | null;
-    valueText?: string | null;
-    measuredAt?: string;
-    note?: string | null;
-    source?: string;
-  },
+  input: InsertMeasurementInput,
 ): string {
   const metric = getMetric(db, input.metricId);
   if (!metric) throw badRequest('Неизвестная метрика', 'UNKNOWN_METRIC');
@@ -148,13 +143,35 @@ function insertMeasurementWithinTransaction(
   }
   const timezone =
     get<{ timezone: string }>(db, 'SELECT timezone FROM profiles WHERE user_id = ?', [input.userId])?.timezone ?? 'UTC';
-  const measuredAt = normalizeMeasuredAt(input.measuredAt, timezone);
+  const nowDate = input.now ?? new Date();
+  const dateOnly = typeof input.measuredAt === 'string' && isValidDateString(input.measuredAt);
+  const measuredOn = dateOnly ? input.measuredAt! : null;
+  const measuredAt = normalizeMeasuredAt(input.measuredAt, timezone, nowDate);
   const valueText = hasText ? input.valueText!.trim() : null;
-  const sameMoment = all<{ value: number | null; value_text: string | null }>(
-    db,
-    'SELECT value, value_text FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at = ?',
-    [input.userId, input.metricId, measuredAt],
-  );
+  let sameMoment: Array<{ value: number | null; value_text: string | null }>;
+  if (measuredOn) {
+    // Duplicate detection for a date-only input uses the stable local calendar
+    // date, not the timestamp chosen for today's storage rule. Re-submitting
+    // the same date on another day must be recognized. Legacy rows without
+    // measured_on are matched via their stored local start/noon timestamps.
+    const localStart = zonedDateTimeToUtc(measuredOn, { hour: 0 }, timezone).toISOString();
+    const localNoon = zonedDateTimeToUtc(measuredOn, { hour: 12 }, timezone).toISOString();
+    const legacyNoon = `${measuredOn}T12:00:00.000Z`;
+    sameMoment = all<{ value: number | null; value_text: string | null }>(
+      db,
+      `SELECT value, value_text FROM measurements
+       WHERE user_id = ? AND metric_id = ? AND (
+         measured_on = ? OR (measured_on IS NULL AND measured_at IN (?, ?, ?))
+       )`,
+      [input.userId, input.metricId, measuredOn, localStart, localNoon, legacyNoon],
+    );
+  } else {
+    sameMoment = all<{ value: number | null; value_text: string | null }>(
+      db,
+      'SELECT value, value_text FROM measurements WHERE user_id = ? AND metric_id = ? AND measured_at = ?',
+      [input.userId, input.metricId, measuredAt],
+    );
+  }
   const duplicate = sameMoment.some((row) => {
     const sameValue = hasValue ? row.value !== null && row.value === input.value! : row.value === null;
     const sameText = hasText ? row.value_text === valueText : row.value_text === null;
@@ -163,12 +180,12 @@ function insertMeasurementWithinTransaction(
   if (duplicate) {
     throw conflict('Такое измерение уже сохранено. Измените значение или время.', 'DUPLICATE_MEASUREMENT');
   }
-  const now = nowIso();
+  const createdAt = nowIso();
   const id = newId();
   run(
     db,
-    `INSERT INTO measurements (id, user_id, metric_id, value, value_text, measured_at, note, source, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO measurements (id, user_id, metric_id, value, value_text, measured_at, note, source, created_at, measured_on)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       input.userId,
@@ -178,7 +195,8 @@ function insertMeasurementWithinTransaction(
       measuredAt,
       input.note?.trim() || null,
       input.source ?? 'manual',
-      now,
+      createdAt,
+      measuredOn,
     ],
   );
   // Any new measurement requires a fresh recommendation calculation. An

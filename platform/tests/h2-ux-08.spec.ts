@@ -138,9 +138,10 @@ describe('H2-UX-08 service regressions', () => {
         [newId(), userId, rows[0].id, nowIso()],
       );
       insertSafeDays(db, userId, [
-        { date: today, time: '09:00:00' },
+        // Three previous calendar days: independent of the current time of day.
         { date: addDays(today, -1), time: '09:00:00' },
         { date: addDays(today, -2), time: '09:00:00' },
+        { date: addDays(today, -3), time: '09:00:00' },
       ]);
 
       const increase = maybeCreateAdaptationSuggestion(db, userId, now);

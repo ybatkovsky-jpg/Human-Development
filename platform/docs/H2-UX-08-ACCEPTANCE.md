@@ -2,6 +2,8 @@
 
 **Статус:** локальная реализация H2-UX-08 завершена и автоматизированно проверена. **Повторное независимое ревью Веры ещё не проводилось.**
 
+> **Обновление после ревью:** Вера провела статическое ревью H2-UX-08 (HEAD `a4678e9`) и выставила `CHANGES_REQUIRED` по одному остаточному MEDIUM H2-R35 (повтор date-only измерения после смены календарного дня) и LOW H2-OBS-01 (зависимость теста R31 от системного времени); новых HIGH/BLOCKER нет ([H2-UX-08-REVIEW.md](vera/H2-UX-08-REVIEW.md)). Оба замечания исправлены в H2-UX-09; актуальная матрица — в [H2-UX-09-ACCEPTANCE.md](H2-UX-09-ACCEPTANCE.md). Текст ниже сохранён как исторический срез H2-UX-08.
+
 - Ветка: `feature/human2-platform`, PR #1: https://github.com/ybatkovsky-jpg/Human-Development/pull/1
 - Проверенное Верой ревью H2-UX-07: HEAD `60b9536f0e97e7c882a144dcfe326edc8046f289`; полный текст сохранён в [H2-UX-07-REVIEW.md](vera/H2-UX-07-REVIEW.md). Вердикт: `CHANGES_REQUIRED` по H2-R31–H2-R34 (2 HIGH, 2 MEDIUM; новых BLOCKER нет).
 - **Проверяемый SHA реализации H2-UX-08: `f030fea45509`** (`fix(h2-ux-08): close residual R31..R34 state, date and duration findings`). Коммит содержит код, тесты, обновлённые скриншоты и документацию.
